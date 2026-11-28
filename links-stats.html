@@ -55,7 +55,7 @@
         return '<div class="card"><h2>' + d.title + '</h2>' +
           '<div class="url">' + d.url + '</div>' +
           '<div class="clicks">' + d.clicks.toLocaleString("ar-EG") + ' <small>نقرة</small></div>' +
-          '<div class="short">اللينك المختصر: <a href="' + WORKER_BASE + '/r/' + s + '" target="_blank" rel="noopener">' + WORKER_BASE + '/r/' + s + '</a></div></div>';
+          '<div class="short">اللينك المختصر: <a href="https://muons2002.dpdns.org/r/' + s + '" target="_blank" rel="noopener">muons2002.dpdns.org/r/' + s + '</a></div></div>';
       }).join("");
     } catch (e) {
       box.innerHTML = '<p class="err">العدّاد لسه متفعلش — الـ Worker لسه متنشرش على Cloudflare.</p>';
