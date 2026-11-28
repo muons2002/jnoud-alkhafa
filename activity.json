@@ -1,0 +1,89 @@
+{
+  "title": "سجل النشاط",
+  "subtitle": "أكتر الأعضاء تفاعلاً في الجروب — حسب أبرز المنشورات في آخر سجل",
+  "note": "قايمة التفاعل فقط (آخر سجل): آخر 7 أيام (20–26 نوفمبر 2026): 124 منشور، 2,662 تعليق، 4,092 تفاعل — وأفضل يوم للنشر: الأحد. الترتيب حسب مجموع التعليقات والتفاعلات على أبرز المنشورات. أي تحديث يتضاف هنا بس من غير ما نلمس الصفحة.",
+  "members": [
+    {
+      "id": "mohamed-younes",
+      "name": "محمد يونس",
+      "posts": 48,
+      "comments": 3096,
+      "reactions": 3858,
+      "views": 72797
+    },
+    {
+      "id": "adam-raji",
+      "name": "Adam Raji",
+      "posts": 7,
+      "comments": 999,
+      "reactions": 647,
+      "views": 15666
+    },
+    {
+      "id": "mohamed-ghattas",
+      "name": "Mohamed Ghattas",
+      "posts": 13,
+      "comments": 673,
+      "reactions": 919,
+      "views": 5088
+    },
+    {
+      "id": "bouchachia-nabil",
+      "name": "Bouchachia Nabil",
+      "posts": 5,
+      "comments": 473,
+      "reactions": 478,
+      "views": 12152
+    },
+    {
+      "id": "ebrahim-moustafa",
+      "name": "Ebrahim Moustafa",
+      "posts": 6,
+      "comments": 521,
+      "reactions": 104,
+      "views": 3458
+    },
+    {
+      "id": "maged-magdy",
+      "name": "Maged Magdy",
+      "posts": 3,
+      "comments": 214,
+      "reactions": 278,
+      "views": 12830
+    },
+    {
+      "id": "mohamed-tarbah",
+      "name": "Mohamed Tarbah",
+      "posts": 3,
+      "comments": 128,
+      "reactions": 296,
+      "views": 5129
+    },
+    {
+      "id": "sami-dz",
+      "name": "Sami Dz",
+      "posts": 1,
+      "comments": 174,
+      "reactions": 223,
+      "views": 1601
+    },
+    {
+      "id": "abu-al-qasim-rizq-allah",
+      "name": "ابو القاسم رزق الله",
+      "posts": 2,
+      "comments": 173,
+      "reactions": 135,
+      "views": 1087
+    },
+    {
+      "id": "odai-abdalwahab",
+      "name": "Odai Abdalwahab",
+      "posts": 1,
+      "comments": 66,
+      "reactions": 90,
+      "views": 3136
+    }
+  ],
+  "updated": "2026-11-28",
+  "version": 3
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سجل النشاط — جنود الخفاء</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #171208;
+    color: #f5e9c8;
+    min-height: 100vh;
+    padding: 20px 14px 40px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 26px; }
+  h1 {
+    font-size: 30px; font-weight: 700;
+    background: linear-gradient(90deg, #C9932B, #F5C451, #C9932B);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .sub { color: #d8c49a; font-size: 16px; line-height: 1.7; }
+  .gold-line { height: 2px; margin: 18px auto 0; max-width: 320px;
+    background: linear-gradient(90deg, transparent, #C9932B, transparent); }
+
+  /* ملحوظة فوق القايمة */
+  .source-note {
+    border: 1px dashed #C9932B; border-radius: 14px; padding: 14px 18px;
+    margin-bottom: 20px; color: #d8c49a; font-size: 15px; line-height: 1.9; text-align: center;
+  }
+  .source-note b { color: #F5C451; }
+
+  /* صفوف الترتيب */
+  .rank-row {
+    display: flex; align-items: center; gap: 14px;
+    background: #221a0e; border: 1px solid #C9932B; border-radius: 14px;
+    padding: 16px 18px; margin-bottom: 12px;
+  }
+  .rank-row.top3 { border-width: 2px; background: #2a2010; }
+  .rank-num {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+    background: #221a0e; border: 2px solid #C9932B; color: #F5C451;
+    font-weight: 700; font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .rank-row.top3 .rank-num {
+    background: linear-gradient(135deg, #C9932B, #F5C451);
+    color: #171208; border: none;
+  }
+  .rank-info { flex: 1; min-width: 0; }
+  .rank-name { font-size: 19px; font-weight: 700; color: #F5C451; }
+  .rank-badge {
+    display: inline-block; margin-right: 8px; font-size: 12px; color: #171208;
+    background: linear-gradient(135deg, #C9932B, #F5C451);
+    border-radius: 20px; padding: 2px 10px; font-weight: 700; vertical-align: middle;
+  }
+  .rank-stats { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+  .rank-stat { color: #d8c49a; font-size: 14px; line-height: 1.6; }
+  .rank-stat b { color: #f5e9c8; font-weight: 700; }
+
+  /* صندوق الدعوة */
+  .join-box {
+    border: 1px dashed #C9932B; border-radius: 14px; padding: 18px;
+    margin-top: 22px; color: #d8c49a; font-size: 16px; line-height: 1.9; text-align: center;
+  }
+  .join-box b { color: #F5C451; }
+
+  footer { text-align: center; color: #a98f5f; font-size: 13px; line-height: 1.8; margin-top: 30px; }
+  .error { text-align: center; color: #f0b4b4; font-size: 16px; line-height: 1.9; padding: 30px 10px; }
+  .loading { text-align: center; color: #d8c49a; font-size: 16px; padding: 30px 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>سجل النشاط</h1>
+    <p class="sub">جنود الخفاء — أكتر الأعضاء تفاعلاً في الجروب<br>منشورات وتعليقات وتفاعلات، بشكل مستمر</p>
+    <div class="gold-line"></div>
+  </header>
+
+  <div class="source-note"><b>الترتيب حسب آخر إحصائية متاحة (لوحة الشرف الحالية)</b><br>والأرقام التفصيلية بتتحدث كل أسبوع من إحصائيات الجروب</div>
+
+  <main id="app">
+    <p class="loading">جاري تحميل السجل...</p>
+  </main>
+
+  <div class="join-box"><b>عايز اسمك يطلع هنا؟</b><br>اتفاعل في الجروب: انشر وعلّق وشارك ❤️</div>
+
+  <footer>
+    <p>جنود الخفاء — حب الخير للغير</p>
+  </footer>
+</div>
+
+<script>
+var members = [];
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function num(v) {
+  return (v === null || v === undefined) ? "—" : v;
+}
+
+function renderList() {
+  var app = document.getElementById("app");
+  var html = "";
+  members.forEach(function (m, i) {
+    var rank = i + 1;
+    var top3 = rank <= 3 ? " top3" : "";
+    var badge = rank === 1 ? '<span class="rank-badge">الأول</span>' : "";
+    html += '<div class="rank-row' + top3 + '">' +
+      '<span class="rank-num">' + rank + '</span>' +
+      '<div class="rank-info">' +
+        '<div class="rank-name">' + esc(m.name) + badge + '</div>' +
+        '<div class="rank-stats">' +
+          '<span class="rank-stat">منشورات: <b>' + num(m.posts) + '</b></span>' +
+          '<span class="rank-stat">تعليقات: <b>' + num(m.comments) + '</b></span>' +
+          '<span class="rank-stat">تفاعلات: <b>' + num(m.reactions) + '</b></span>' +
+          '<span class="rank-stat">المشاهدات: <b>' + num(m.views) + '</b></span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  });
+  app.innerHTML = html;
+}
+
+fetch("activity.json")
+  .then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  })
+  .then(function (data) {
+    members = data.members || [];
+    if (!members.length) throw new Error("no members");
+    renderList();
+  })
+  .catch(function () {
+    document.getElementById("app").innerHTML =
+      '<p class="error">السجل مش راضي يتحمل دلوقتي.<br>حدّث الصفحة وحاول تاني.</p>';
+  });
+</script>
+</body>
+</html>
