@@ -1481,6 +1481,40 @@
    ]
   },
   {
+   "key": "4m",
+   "name": "فرقة الفور إم",
+   "emoji": "🎸",
+   "color1": "#0e7c86",
+   "color2": "#f2b705",
+   "section": "🎶 فرق الزمن الجميل",
+   "tracks": [
+    {
+     "t": "الليلة الكبيرة",
+     "u": "https://muons2002.dpdns.org/4m/ellila-elkebeera.mp3"
+    },
+    {
+     "t": "قوللي ولا تخبيش يا زين",
+     "u": "https://muons2002.dpdns.org/4m/oully-wala-tkhabbeesh.mp3"
+    },
+    {
+     "t": "لا مش أنا اللي أبكي",
+     "u": "https://muons2002.dpdns.org/4m/la-mesh-ana.mp3"
+    },
+    {
+     "t": "التوبة",
+     "u": "https://muons2002.dpdns.org/4m/eltouba.mp3"
+    },
+    {
+     "t": "قلبي دليلي",
+     "u": "https://muons2002.dpdns.org/4m/alby-dalily.mp3"
+    },
+    {
+     "t": "دبدوبة التخينة",
+     "u": "https://muons2002.dpdns.org/4m/dabdouba.mp3"
+    }
+   ]
+  },
+  {
    "key": "bahr",
    "name": "بحر أبو جريشة",
    "emoji": "🌊",
