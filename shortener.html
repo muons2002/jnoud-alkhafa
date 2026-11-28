@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختصار الروابط — جنود الخفاء</title>
+<meta property="og:title" content="اختصار الروابط — جنود الخفاء">
+<meta property="og:description" content="صفحة اختصار روابط جنود الخفاء الخاصة — ضيف اللينك يطلع لك مختصر بعدّاد نقرات.">
+<meta property="og:image" content="https://muons2002.dpdns.org/royal-sharh.jpg">
+<meta property="og:type" content="website">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #171208; color: #f5e9c8; min-height: 100vh; padding: 20px 14px 40px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 26px; }
+  h1 { font-size: 30px; font-weight: 700; background: linear-gradient(90deg, #C9932B, #F5C451, #C9932B); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .sub { color: #d8c49a; font-size: 16px; line-height: 1.7; }
+  form { background: linear-gradient(180deg, #241b0d, #1a1409); border: 1px solid #C9932B; border-radius: 14px; padding: 20px; display: grid; gap: 12px; margin-bottom: 26px; }
+  label { font-size: 15px; color: #F5C451; font-weight: 700; }
+  input { width: 100%; background: #171208; color: #f5e9c8; border: 1px solid #C9932B; border-radius: 10px; padding: 12px; font-family: inherit; font-size: 16px; direction: ltr; text-align: right; }
+  input::placeholder { color: #8a7a55; }
+  button { background: linear-gradient(90deg, #C9932B, #F5C451); color: #171208; border: none; border-radius: 10px; padding: 14px; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+  button.small { padding: 8px 16px; font-size: 14px; }
+  .result { background: linear-gradient(180deg, #241b0d, #1a1409); border: 1px solid #C9932B; border-radius: 14px; padding: 18px; margin-bottom: 26px; display: none; }
+  .result .short { font-size: 19px; font-weight: 700; color: #F5C451; word-break: break-all; direction: ltr; text-align: center; margin: 8px 0 12px; }
+  .result .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .err { color: #e8a0a0; text-align: center; margin-bottom: 16px; min-height: 22px; }
+  .cards { display: grid; gap: 14px; }
+  .card { background: linear-gradient(180deg, #241b0d, #1a1409); border: 1px solid #C9932B; border-radius: 14px; padding: 18px; }
+  .card h2 { font-size: 19px; color: #F5C451; margin-bottom: 6px; }
+  .card .url { color: #d8c49a; font-size: 13px; word-break: break-all; }
+  .clicks { font-size: 30px; font-weight: 800; color: #F5C451; margin-top: 8px; }
+  .clicks small { font-size: 15px; color: #d8c49a; font-weight: 400; }
+  .short-line { margin-top: 8px; font-size: 14px; }
+  .short-line a { color: #F5C451; }
+  .note { text-align: center; color: #d8c49a; margin-top: 24px; font-size: 14px; line-height: 1.8; }
+  h2.sec { font-size: 22px; color: #F5C451; margin-bottom: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🔗 اختصار الروابط</h1>
+    <p class="sub">ضيف اللينك يطلع لك مختصر على موقعنا بعدّاد نقرات — زي هاي لينك، بس عندنا</p>
+  </header>
+
+  <form id="form">
+    <label>اللينك الطويل *</label>
+    <input id="url" type="url" placeholder="https://..." required>
+    <label>الاسم المختصر (اختياري — سيبه فاضي يتولد لوحده)</label>
+    <input id="slug" type="text" placeholder="مثال: aghani">
+    <label>عنوان اللينك (اختياري)</label>
+    <input id="title" type="text" placeholder="مثال: أغاني جنود الخفاء">
+    <label>كلمة السر *</label>
+    <input id="key" type="password" placeholder="كلمة سر الاختصار" required>
+    <button type="submit">✂️ اختصر اللينك</button>
+  </form>
+  <p class="err" id="err"></p>
+
+  <div class="result" id="result">
+    <div style="text-align:center">اللينك المختصر:</div>
+    <div class="short" id="short"></div>
+    <div class="row">
+      <button class="small" onclick="copyShort()">📋 نسخ اللينك</button>
+      <button class="small" onclick="openShort()">🔗 فتح اللينك</button>
+    </div>
+  </div>
+
+  <h2 class="sec">📊 الروابط المختصرة</h2>
+  <div class="cards" id="list"><p class="note">جارٍ تحميل الروابط…</p></div>
+  <p class="note">النقرات تُحسب من اللينكات المختصرة بتاعتنا — زيارات روبوتات فيسبوك للمعاينة لا تُحسب.<br>
+  لينك عايز له معاينة بصورة على فيسبوك؟ قول لجوليا تعمله صفحة تحويل خاصة زي سجل النشاط.</p>
+</div>
+<script>
+  // لو اتغير اسم الـ Worker بعد النشر، غيّر السطر ده بس
+  const WORKER_BASE = "https://jnoud-links.m-uons2002.workers.dev";
+  const DOMAIN_BASE = "https://muons2002.dpdns.org";
+  let lastShort = "";
+
+  function copyText(t) {
+    if (navigator.clipboard) navigator.clipboard.writeText(t);
+    else { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  }
+  function copyShort() { if (lastShort) copyText(lastShort); }
+  function openShort() { if (lastShort) window.open(lastShort, "_blank"); }
+
+  document.getElementById("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = document.getElementById("err");
+    const result = document.getElementById("result");
+    err.textContent = "";
+    result.style.display = "none";
+    const btn = e.target.querySelector("button[type=submit]");
+    btn.disabled = true; btn.textContent = "جارٍ الاختصار…";
+    try {
+      const res = await fetch(WORKER_BASE + "/api/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: document.getElementById("url").value.trim(),
+          slug: document.getElementById("slug").value.trim(),
+          title: document.getElementById("title").value.trim(),
+          key: document.getElementById("key").value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "حصل خطأ");
+      lastShort = data.short;
+      document.getElementById("short").textContent = data.short;
+      result.style.display = "block";
+      loadList();
+    } catch (ex) {
+      err.textContent = ex.message || "حصل خطأ — اتأكد من اللينك وكلمة السر";
+    } finally {
+      btn.disabled = false; btn.textContent = "✂️ اختصر اللينك";
+    }
+  });
+
+  async function loadList() {
+    const box = document.getElementById("list");
+    try {
+      const res = await fetch(WORKER_BASE + "/api/stats");
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      const slugs = Object.keys(data);
+      if (!slugs.length) { box.innerHTML = '<p class="note">لسه مفيش روابط مختصرة.</p>'; return; }
+      box.innerHTML = slugs.map(s => {
+        const d = data[s];
+        const short = DOMAIN_BASE + "/r/" + s;
+        return '<div class="card"><h2>' + d.title + '</h2>' +
+          '<div class="url">' + d.url + '</div>' +
+          '<div class="clicks">' + d.clicks.toLocaleString("ar-EG") + ' <small>نقرة</small></div>' +
+          '<div class="short-line">المختصر: <a href="' + short + '" target="_blank" rel="noopener">' + short + '</a> ' +
+          '<button class="small" onclick="copyText(\'' + short + '\')">نسخ</button></div></div>';
+      }).join("");
+    } catch (e) {
+      box.innerHTML = '<p class="err">العدّاد لسه متفعلش — الـ Worker لسه متنشرش على Cloudflare.</p>';
+    }
+  }
+  loadList();
+</script>
+</body>
+</html>

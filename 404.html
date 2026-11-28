@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جنود الخفاء — حب الخير للغير</title>
+<meta property="og:title" content="جنود الخفاء — حب الخير للغير">
+<meta property="og:description" content="روابط وملفات جنود الخفاء المجانية.">
+<meta property="og:image" content="https://muons2002.dpdns.org/royal-sharh.jpg">
+<meta property="og:type" content="website">
+<style>
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #171208; color: #f5e9c8; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+  .box { max-width: 520px; }
+  h1 { font-size: 30px; color: #F5C451; margin-bottom: 12px; }
+  p { color: #d8c49a; font-size: 17px; line-height: 1.9; }
+  a { color: #F5C451; }
+</style>
+<script>
+  // صفحة 404 شاملة: أي لينك مختصر /r/<slug> مش له ملف خاص بيتحوّل للـ Worker (بيعدّ وبعدين يحوّل للهدف)
+  var WORKER = "https://jnoud-links.m-uons2002.workers.dev";
+  var m = location.pathname.match(/^\/r\/([a-z0-9-]+)\/?$/);
+  if (m) { window.location.replace(WORKER + "/r/" + m[1]); }
+</script>
+</head>
+<body>
+<div class="box">
+  <h1 id="title">الصفحة مش موجودة</h1>
+  <p id="msg">اللينك ده مش موجود أو الصفحة اتنقلت.<br>ارجع لـ <a href="https://muons2002.dpdns.org/">بوابة جنود الخفاء</a> وكمّل من هناك ❤️</p>
+</div>
+<script>
+  if (m) {
+    document.getElementById("title").textContent = "جارٍ تحويلك…";
+    document.getElementById("msg").innerHTML = 'لو لم يتم التحويل، <a href="' + WORKER + "/r/" + m[1] + '">اضغط هنا</a>';
+  }
+</script>
+</body>
+</html>
