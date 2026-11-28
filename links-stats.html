@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إحصائيات الروابط — جنود الخفاء</title>
+<meta property="og:title" content="إحصائيات الروابط — جنود الخفاء">
+<meta property="og:description" content="كام واحد ضغط على كل لينك من لينكات جنود الخفاء؟">
+<meta property="og:image" content="https://muons2002.dpdns.org/royal-sharh.jpg">
+<meta property="og:url" content="https://muons2002.dpdns.org/links-stats.html">
+<meta property="og:type" content="website">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #171208; color: #f5e9c8; min-height: 100vh; padding: 20px 14px 40px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 26px; }
+  h1 { font-size: 30px; font-weight: 700; background: linear-gradient(90deg, #C9932B, #F5C451, #C9932B); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .sub { color: #d8c49a; font-size: 16px; line-height: 1.7; }
+  .cards { display: grid; gap: 14px; }
+  .card { background: linear-gradient(180deg, #241b0d, #1a1409); border: 1px solid #C9932B; border-radius: 14px; padding: 18px; }
+  .card h2 { font-size: 20px; color: #F5C451; margin-bottom: 6px; }
+  .card .url { color: #d8c49a; font-size: 13px; word-break: break-all; }
+  .clicks { font-size: 40px; font-weight: 800; color: #F5C451; margin-top: 10px; }
+  .clicks small { font-size: 16px; color: #d8c49a; font-weight: 400; }
+  .short { margin-top: 8px; font-size: 14px; }
+  .short a { color: #F5C451; }
+  .note { text-align: center; color: #d8c49a; margin-top: 24px; font-size: 14px; line-height: 1.8; }
+  .err { text-align: center; color: #e8a0a0; margin-top: 24px; line-height: 1.8; }
+  button { display: block; margin: 22px auto 0; background: linear-gradient(90deg, #C9932B, #F5C451); color: #171208; border: none; border-radius: 10px; padding: 12px 28px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📊 إحصائيات الروابط</h1>
+    <p class="sub">كام واحد ضغط على كل لينك من لينكات جنود الخفاء؟</p>
+  </header>
+  <div class="cards" id="list"><p class="note">جارٍ تحميل الإحصائيات…</p></div>
+  <button onclick="load()">🔄 تحديث</button>
+  <p class="note">النقرات تُحسب من اللينكات المختصرة بتاعتنا (go/…) — زيارات روبوتات فيسبوك للمعاينة لا تُحسب.</p>
+</div>
+<script>
+  // لو اتغير اسم الـ Worker بعد النشر، غيّر السطر ده بس
+  const WORKER_BASE = "https://jnoud-links.m-uons2002.workers.dev";
+  async function load() {
+    const box = document.getElementById("list");
+    try {
+      const res = await fetch(WORKER_BASE + "/api/stats");
+      if (!res.ok) throw new Error("bad status");
+      const data = await res.json();
+      const slugs = Object.keys(data);
+      if (!slugs.length) { box.innerHTML = '<p class="note">لسه مفيش روابط بعدّاد.</p>'; return; }
+      box.innerHTML = slugs.map(s => {
+        const d = data[s];
+        return '<div class="card"><h2>' + d.title + '</h2>' +
+          '<div class="url">' + d.url + '</div>' +
+          '<div class="clicks">' + d.clicks.toLocaleString("ar-EG") + ' <small>نقرة</small></div>' +
+          '<div class="short">اللينك المختصر: <a href="' + WORKER_BASE + '/r/' + s + '" target="_blank" rel="noopener">' + WORKER_BASE + '/r/' + s + '</a></div></div>';
+      }).join("");
+    } catch (e) {
+      box.innerHTML = '<p class="err">العدّاد لسه متفعلش — الـ Worker لسه متنشرش على Cloudflare.</p>';
+    }
+  }
+  load();
+</script>
+</body>
+</html>
