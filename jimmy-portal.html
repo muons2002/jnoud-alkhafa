@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جيمي — لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Cairo', sans-serif; background: #14100a; color: #f5eeda; padding: 18px; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header { text-align: center; padding: 26px 10px 18px; border-bottom: 2px solid #c9932b; margin-bottom: 18px; }
+  header h1 { font-size: 44px; font-weight: 900; background: linear-gradient(90deg, #f5c451, #c9932b, #f5c451); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header p { color: #d8c690; font-size: 17px; margin-top: 4px; }
+  .counts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
+  .count { background: #241c10; border: 1px solid #c9932b; border-radius: 12px; padding: 10px 16px; text-align: center; min-width: 110px; }
+  .count b { display: block; font-size: 26px; color: #f5c451; }
+  .count span { font-size: 13px; color: #d8c690; }
+  section { margin-bottom: 26px; }
+  section h2 { font-size: 21px; color: #f5c451; border-right: 4px solid #c9932b; padding-right: 10px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .card { background: #241c10; border: 1px solid #6b5518; border-radius: 14px; padding: 14px; }
+  .card h3 { font-size: 18px; margin-bottom: 4px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; }
+  .live { background: #1e5c2e; color: #bff0c8; }
+  .ready { background: #7a5b00; color: #ffe9a8; }
+  .waiting { background: #5b2a2a; color: #ffc9c9; }
+  .idea { background: #2a3a5b; color: #c8dcff; }
+  .card p { font-size: 14px; color: #e8dcbd; line-height: 1.7; }
+  .link { display: inline-block; margin-top: 10px; background: linear-gradient(90deg, #f5c451, #c9932b); color: #1a1408; font-weight: 700; text-decoration: none; padding: 6px 16px; border-radius: 20px; font-size: 14px; }
+  .notes { background: #241c10; border: 1px solid #c9932b; border-radius: 14px; padding: 16px; }
+  .notes h2 { border: none; padding: 0; }
+  .notes li { font-size: 14px; line-height: 1.9; color: #e8dcbd; margin-right: 18px; }
+  footer { text-align: center; color: #bfae7e; font-size: 13px; padding: 18px 0 8px; border-top: 1px solid #6b5518; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>جيمي</h1>
+    <p>لوحة تحكم مشاريع جيمي — كل مشروع في خانته، ومفيش حاجة تدخل في التانية</p>
+  </header>
+
+  <div class="counts">
+    <div class="count"><b>52</b><span>صفحة حية</span></div>
+    <div class="count"><b>16</b><span>مستني قرارك</span></div>
+    <div class="count"><b>8</b><span>نظام شغال لوحده</span></div>
+    <div class="count"><b>8</b><span>تطبيق وكود</span></div>
+    <div class="count"><b>8</b><span>اتلغى واتقفل</span></div>
+  </div>
+
+  <section>
+    <h2>✅ صفحات حية</h2>
+    <div class="grid">
+<div class="card"><span class="badge live">حي</span><h3>بوابة جنود الخفاء</h3><a class="link" href="https://muons2002.dpdns.org/" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>البوابة — نسخة تانية</h3><a class="link" href="https://muons2002.dpdns.org/jnoud-portal.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>كل الروابط — المجمع</h3><a class="link" href="https://muons2002.dpdns.org/majma3.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>HeyLink — كل المشاريع</h3><p>مجمّد إلا بأمر محمد</p><a class="link" href="https://heylink.me/InvisibleSoldiers" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>راديو جنود الخفاء</h3><p>68 محطة</p><a class="link" href="https://muons2002.dpdns.org/radio-jnoud.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>راديو قرآن كريم</h3><a class="link" href="https://muons2002.dpdns.org/radio-quran.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>تلفزيون جنود الخفاء</h3><p>376 قناة</p><a class="link" href="https://muons2002.dpdns.org/jnoud-tv.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>بوابة الشاشات</h3><a class="link" href="https://muons2002.dpdns.org/tv-hub.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>المباريات</h3><a class="link" href="https://muons2002.dpdns.org/matches.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>رادار المباريات</h3><a class="link" href="https://muons2002.dpdns.org/matches-radar.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>التوقعات</h3><p>قمم الأحد مفتوحة</p><a class="link" href="https://muons2002.dpdns.org/contest.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>البث المباشر</h3><p>تجريبي — الربط معلق</p><a class="link" href="https://muons2002.dpdns.org/sports-live.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>أغاني جنود الخفاء</h3><p>599 أغنية / 25 فنان — حسب تقرير جيمي</p><a class="link" href="https://muons2002.dpdns.org/aghani-zaman.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>تطبيق الأغاني — صفحة مقفولة</h3><p>تطبيق الأغاني v1.5 — صفحة مقفولة</p><a class="link" href="https://muons2002.dpdns.org/aghani-app.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>مشغل القرآن</h3><a class="link" href="https://muons2002.dpdns.org/quran.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>المصحف بالمتابعة</h3><p>مرفوع بس مش مربوط في البوابة ولا معلن — ملحوظة جوليا</p><a class="link" href="https://muons2002.dpdns.org/mushaf-follow.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>مواقيت الصلاة</h3><a class="link" href="https://muons2002.dpdns.org/prayer.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>مواقيت الشاشة</h3><a class="link" href="https://muons2002.dpdns.org/mawaqit-tv.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>التسبيح والأذكار</h3><a class="link" href="https://muons2002.dpdns.org/tasbih.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>ألف ليلة وليلة</h3><a class="link" href="https://muons2002.dpdns.org/alf-leila.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>مكتبة الشعراوي</h3><p>1,117 درس في 87 سورة</p><a class="link" href="https://muons2002.dpdns.org/shaarawy.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>البرامج الإذاعية القديمة</h3><p>أبلة فضيلة 70 حلقة</p><a class="link" href="https://muons2002.dpdns.org/old-radio.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>حكايات العروي</h3><p>84 حكاية</p><a class="link" href="https://muons2002.dpdns.org/hikayat-elaroui.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>كنوز التراث</h3><a class="link" href="https://muons2002.dpdns.org/konouz-elturath.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>سهرة جنود الخفاء</h3><p>من غير عدّاد</p><a class="link" href="https://muons2002.dpdns.org/sahra.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>أسعار الذهب</h3><p>تنبيهات كل ساعة من 7 نوفمبر — تصحيح جوليا</p><a class="link" href="https://muons2002.dpdns.org/gold-prices.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>النشرة الصباحية</h3><p>إنتاج يومي 06:30</p><a class="link" href="https://muons2002.dpdns.org/jnoud-nashra.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>كانفا برو للأعضاء</h3><p>دورة 2 شغالة</p><a class="link" href="https://muons2002.dpdns.org/canva-pro.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>شروحات وأكواد</h3><a class="link" href="https://muons2002.dpdns.org/sharh.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>صفحة كتابة الشروحات</h3><a class="link" href="https://muons2002.dpdns.org/sharh-admin.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>ريموتات الأجهزة</h3><p>اتنشرت 29 نوفمبر</p><a class="link" href="https://muons2002.dpdns.org/remotes.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>المكتب الذكي</h3><a class="link" href="https://muons2002.dpdns.org/jnoud-office.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>المسابقات</h3><a class="link" href="https://muons2002.dpdns.org/jnoud-quiz.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>بوابة الأكواد</h3><a class="link" href="https://muons2002.dpdns.org/jnoud-codes.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>فاحص القوائم</h3><a class="link" href="https://muons2002.dpdns.org/m3u-checker.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>استوديو القوائم</h3><a class="link" href="https://muons2002.dpdns.org/playlist-studio.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>دليل الترددات</h3><a class="link" href="https://muons2002.dpdns.org/sat-finder.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>قاعدة بيانات الأقمار</h3><a class="link" href="https://muons2002.dpdns.org/sat-db.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>صانع البوسترات</h3><a class="link" href="https://muons2002.dpdns.org/poster-maker.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>بطاقة العضوية</h3><a class="link" href="https://muons2002.dpdns.org/member-card.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>تطبيقات جنود الخفاء</h3><a class="link" href="https://muons2002.dpdns.org/jnoud-apps.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>مشغلات جنود الخفاء</h3><a class="link" href="https://muons2002.dpdns.org/jnoud-players.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>مشغل جنود الخفاء — صفحة</h3><a class="link" href="https://muons2002.dpdns.org/jnoud-player.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>غرفة الهندسة</h3><a class="link" href="https://muons2002.dpdns.org/my.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>لوحة التحكم</h3><a class="link" href="https://muons2002.dpdns.org/control.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>لوحة التوقعات</h3><a class="link" href="https://muons2002.dpdns.org/contest-admin.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>لوحة كانفا</h3><a class="link" href="https://muons2002.dpdns.org/canva-admin.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>محرر التصاميم</h3><a class="link" href="https://muons2002.dpdns.org/themes.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>صفحة ART</h3><p>كلها «قريباً»</p><a class="link" href="https://muons2002.dpdns.org/art-live.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>الترسانة القديمة</h3><a class="link" href="https://muons2002.dpdns.org/tarsana.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>الصفحة البديلة</h3><a class="link" href="https://muons2002.dpdns.org/app-stopped.html" target="_blank">افتح الصفحة</a></div>
+<div class="card"><span class="badge live">حي</span><h3>ربط المشغل</h3><a class="link" href="https://muons2002.dpdns.org/pair.html" target="_blank">افتح الصفحة</a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⏳ مستني قرارك</h2>
+    <div class="grid">
+<div class="card"><span class="badge ready">قرار</span><h3>اختيار ملصق المصحف ونشر الإعلان.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>نشر إعلان كانفا دورة 2.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>كارت الشروحات في البوابة وHeyLink.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>توحيد هيدر صفحة كتابة الشروحات.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>مزامنة app-projects-v2 بين الرئيسي والجسر.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>كروت وبلاطات ناقصة في البوابة والتطبيق.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>مصير صفحة ART.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>إكمال أغاني عبد الحليم المشهورة.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>ضغطة حذف المستخدم في الموبايل: نسيت / مش متأكد.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>تفعيل كارت البنك الأهلي لMeta Verified.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>إرجاع تحويل 1900 جنيه الغلط.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>بيانات الخطاب الورقي.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>إذن العضو لمنشور تحذير TV Box.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>نشر وتثبيت منشور المجمع.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>نص التحية اليومية كل يوم.</h3></div>
+<div class="card"><span class="badge ready">قرار</span><h3>إضافة لينك التوقعات لمنشورات النتائج: نسيت / مش متأكد.</h3></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚙️ الأنظمة الشغالة لوحدها</h2>
+    <div class="grid">
+<div class="card"><span class="badge live">نظام</span><h3>تنبيهات الذهب</h3><p>كل ساعة، 06:30–21:30 القاهرة — من 7 نوفمبر 2026.</p></div>
+<div class="card"><span class="badge live">نظام</span><h3>سجل الذهب اليومي</h3><p>21:45 القاهرة.</p></div>
+<div class="card"><span class="badge live">نظام</span><h3>النشرة الصباحية</h3><p>06:30 القاهرة.</p></div>
+<div class="card"><span class="badge live">نظام</span><h3>متابعة طلبات كانفا</h3><p>كل 30 دقيقة.</p></div>
+<div class="card"><span class="badge live">نظام</span><h3>متابعة اللينكات الخارجية</h3><p>09:36 القاهرة.</p></div>
+<div class="card"><span class="badge live">نظام</span><h3>متابعة اتساق الأسماء</h3><p>الاثنين حوالي 10:00.</p></div>
+<div class="card"><span class="badge live">نظام</span><h3>تذكير إلغاء كانفا</h3><p>23 ديسمبر 2026 الساعة 12.</p></div>
+<div class="card"><span class="badge live">نظام</span><h3>تذكير عداد المياه</h3><p>يوم 5 كل شهر الساعة 12.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📱 التطبيقات والأكواد</h2>
+    <div class="grid">
+<div class="card"><span class="badge live">تطبيق</span><h3>تطبيق الموبايل 2.5</h3><p>كود Downloader 2930655.</p></div>
+<div class="card"><span class="badge live">تطبيق</span><h3>مشغل جنود الخفاء 1.7</h3><p>كود 3766972.</p></div>
+<div class="card"><span class="badge live">تطبيق</span><h3>تطبيق الشاشات 2.1</h3><p>كود 9698862.</p></div>
+<div class="card"><span class="badge live">تطبيق</span><h3>بوابة الشاشات</h3><p>كود 6245831.</p></div>
+<div class="card"><span class="badge live">تطبيق</span><h3>HeyLink</h3><p>كود 6693930.</p></div>
+<div class="card"><span class="badge live">تطبيق</span><h3>تطبيق الأغاني 1.5</h3><p>النسخة الحية.</p></div>
+<div class="card"><span class="badge live">تطبيق</span><h3>تطبيق المصحف 1.1</h3></div>
+<div class="card"><span class="badge live">تطبيق</span><h3>الكود 9191790</h3><p>قديم ومتقاعد، ما يستخدمش.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔒 اتلغى واتقفل</h2>
+    <div class="grid">
+<div class="card"><span class="badge waiting">مقفول</span><h3>فكرة الريلز: ملغية كلها من 25 نوفمبر.</h3></div>
+<div class="card"><span class="badge waiting">مقفول</span><h3>منظف الموبايل: مقفول بقرار محمد.</h3></div>
+<div class="card"><span class="badge waiting">مقفول</span><h3>ملف FILEX: مقفول، ممنوع التذكير به.</h3></div>
+<div class="card"><span class="badge waiting">مقفول</span><h3>إعادة تسمية LXtream: مركونة.</h3></div>
+<div class="card"><span class="badge waiting">مقفول</span><h3>قسم الأحاديث: مرفوض، ما يتعرضش تاني.</h3></div>
+<div class="card"><span class="badge waiting">مقفول</span><h3>سماعات Oraimo OR6: اتلغت، ومحمد اشترى غيرها.</h3></div>
+<div class="card"><span class="badge waiting">مقفول</span><h3>مسابقة 27 نوفمبر: اتقفلت بأمر محمد ومش هتتفتح.</h3></div>
+<div class="card"><span class="badge waiting">مقفول</span><h3>بغداديون TV: اتقفل بأمر محمد 26 نوفمبر.</h3></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>💛 ملحوظات جوليا على التقرير</h2>
+    <ul>
+      <li>تنبيهات الذهب: الفحص <b>كل ساعة</b> والمتابعة شغالة <b>من 7 نوفمبر 2026</b> — مش كل 15 دقيقة ومن 14 نوفمبر.</li>
+      <li>المصحف: الملف مرفوع بس <b>مش مربوط في البوابة ولا معلن</b>، واختيار الملصق لسه معلق.</li>
+      <li>تطبيق الأغاني النسخة الحية هي <b>1.5</b>.</li>
+      <li>شغل ليلة 28–29 نوفمبر مش موجود في التقرير: سجل النشاط، اللينك المختصر، عدّاد النقرات، صفحة الاختصار، صندوق البريد، والنشر في الجروب.</li>
+    </ul>
+  </section>
+
+  <footer>
+    لوحة جيمي — مشاريع جيمي بس. مشاريع جوليا في لوحة «جوليا».<br>
+    المصدر: تقرير جيمي الكامل (7–29 نوفمبر 2026) + تصحيحات جوليا.
+  </footer>
+</div>
+</body>
+</html>
