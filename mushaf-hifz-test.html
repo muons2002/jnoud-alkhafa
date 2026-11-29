@@ -383,7 +383,7 @@ function restoreAyah(i){
 function markOk(n){
   var el=$('ay'+(S.ayah-1)); if(!el) return;
   var spans=el.querySelectorAll('.w');
-  for(var i=0;i<n&&i<spans.length;i++){ if(!spans[i].classList.contains('ok')){ if(spans[i].classList.contains('miss')) T.missCount--; spans[i].classList.add('ok'); spans[i].classList.remove('miss'); T.okCount++; } }
+  for(var i=0;i<n&&i<spans.length;i++){ if(!spans[i].classList.contains('ok')&&!spans[i].classList.contains('miss')){ spans[i].classList.add('ok'); T.okCount++; } }
 }
 function markMiss(n){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); if(spans[n]&&!spans[n].classList.contains('ok')&&!spans[n].classList.contains('miss')){ spans[n].classList.add('miss'); T.missCount++; } }
 
@@ -398,7 +398,7 @@ function tsim(a,b){
   var aa=a.replace(/^ال/,''), bb=b.replace(/^ال/,'');
   if(aa===bb) return true;
   if(aa.length>=4&&bb.length>=4&&Math.abs(aa.length-bb.length)<=1&&(aa.indexOf(bb)===0||bb.indexOf(aa)===0)) return true;
-  if(tskel(aa)===tskel(bb)&&tskel(aa).length>=3) return true;
+  if(tskel(aa)===tskel(bb)&&tskel(aa).length>=4&&aa.length>=4&&bb.length>=4) return true;
   if(aa.length>=5&&bb.length>=5){
     var d=0, i=0, j=0;
     while(i<aa.length&&j<bb.length){ if(aa[i]===bb[j]){i++;j++} else {d++; if(d>1) return false; if(aa.length>bb.length) i++; else if(bb.length>aa.length) j++; else {i++;j++} } }
@@ -427,7 +427,7 @@ function tmatch(tr,isFinal){
     else {
       var maxK=Math.min(T.words.length-1, T.idx+(toks[i].length>=4?8:2)); var found=-1;
       for(var k=T.idx+1;k<=maxK;k++){ if(toks[i]===T.words[k]){ found=k; break; } }
-      if(found>0&&(isFinal||toks[i].length>=4)){ if(isFinal){ for(var m=T.idx;m<found;m++) markMiss(m); } T.idx=found+1; T.failCount=0; }
+      if(found>0&&(isFinal||toks[i].length>=4)){ for(var m=T.idx;m<found;m++) markMiss(m); T.idx=found+1; T.failCount=0; }
       else if(isFinal&&toks[i].length>=3){ var bk=toks[i]+'@'+T.idx; if(T.badKey!==bk){ T.badKey=bk; markMiss(T.idx); } T.failCount=(T.failCount||0)+1; if(T.failCount>=3){ markMiss(T.idx); T.idx++; T.failCount=0; } }
     }
   }
