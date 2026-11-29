@@ -360,7 +360,7 @@ var sv0=load(); if(sv0&&sv0.f){ S.font=sv0.f; reader.style.fontSize=sv0.f+'px'; 
 S.qfont='quran';
 applyQFont();
 var T={on:false,rec:null,words:[],idx:0,hifz:false,okCount:0,missCount:0,badKey:''};
-function tnorm(s){return s.replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim()}
+function tnorm(s){return s.replace(/\u0648\u0670/g,'ا').replace(/\u0670/g,'ا').replace(/[\u064B-\u065F\u0640\u06D6-\u06ED]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim()}
 function buildWords(){
   var el=$('ay'+(S.ayah-1)); if(!el||!S.ayahs[S.ayah-1]) return;
   var txt=(S.ayahs[S.ayah-1].dispText||S.ayahs[S.ayah-1].text).replace(/\uFEFF/g,'');
@@ -398,7 +398,7 @@ function tsim(a,b){
   var aa=a.replace(/^ال/,''), bb=b.replace(/^ال/,'');
   if(aa===bb) return true;
   if(aa.length>=4&&bb.length>=4&&Math.abs(aa.length-bb.length)<=1&&(aa.indexOf(bb)===0||bb.indexOf(aa)===0)) return true;
-  if(aa.length>=6&&bb.length>=6&&tskel(aa)===tskel(bb)) return true;
+  if(tskel(aa)===tskel(bb)&&tskel(aa).length>=3) return true;
   if(aa.length>=5&&bb.length>=5){
     var d=0, i=0, j=0;
     while(i<aa.length&&j<bb.length){ if(aa[i]===bb[j]){i++;j++} else {d++; if(d>1) return false; if(aa.length>bb.length) i++; else if(bb.length>aa.length) j++; else {i++;j++} } }
@@ -449,6 +449,7 @@ function startNativeTasmee(){
   window.__jnoudSpeechError=function(code){ if(code==='permission'){ setStatus('الميكروفون مرفوض — اسمح به للتطبيق'); stopTasmee(); } else if(code==='unavailable'){ setStatus('التعرف على الصوت غير متاح على هذا الهاتف'); stopTasmee(); } };
   try{ JnoudSpeech.start(); setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…'); }catch(e){ setStatus('تعذر بدء التسميع'); stopTasmee(); }
 }
+function restartRec(){ if(!T.on||!T.rec) return; setTimeout(function(){ if(!T.on) return; try{T.rec.start()}catch(e){ restartRec(); } },350); }
 function startTasmee(){
   if(window.JnoudSpeech){ startNativeTasmee(); return; }
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -464,8 +465,8 @@ function startTasmee(){
     }
     keepAwake(true);
   };
-  T.rec.onerror=function(e){ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ setStatus('الميكروفون مرفوض — اسمح به من إعدادات المتصفح'); stopTasmee(); } };
-  T.rec.onend=function(){ if(T.on){ try{T.rec.start()}catch(e){} } };
+  T.rec.onerror=function(e){ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ setStatus('الميكروفون مرفوض — اسمح به من إعدادات المتصفح'); stopTasmee(); } else if(T.on){ restartRec(); } };
+  T.rec.onend=function(){ if(T.on) restartRec(); };
   try{T.rec.start()}catch(e){}
   setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…');
 }
