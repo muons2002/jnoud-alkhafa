@@ -36,10 +36,15 @@ button:hover,select:hover{border-color:#F5C451}
 #playBtn{background:linear-gradient(145deg,#0e5a75,#2FB9D8);font-weight:bold;min-width:104px}
 #tasmeeBtn{font-weight:bold}
 #reader .w.ok{color:#2ecc71;font-weight:bold}
-#reader .w.miss{color:#ffb347;text-decoration:underline wavy #ff6b6b;text-underline-offset:4px}
-#reader.hifz .w{filter:blur(7px);opacity:.35}
-#reader.hifz .w.ok,#reader.hifz .w.miss,#reader.hifz .w.peek{filter:none;opacity:1}
-#reader.hifz .w.peek{color:#F5C451}
+#reader .w.miss{color:#ff7b9c}
+#reader.hifz .w{color:transparent;border-bottom:2px dotted rgba(255,255,255,.5)}
+#reader.hifz .w.ok{color:#2ecc71;border-bottom-color:transparent}
+#reader.hifz .w.miss{color:#ff7b9c;border-bottom-color:transparent}
+#reader.hifz .w.peek{color:#F5C451;border-bottom-color:transparent}
+#reader.hifz .w.curw{border-bottom-color:#F5C451}
+#hifzBar{position:sticky;bottom:8px;max-width:860px;margin:10px auto;padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between;background:rgba(8,20,38,.92);border:1px solid rgba(47,185,216,.35);border-radius:16px}
+#hifzBar .chip{background:rgba(18,60,94,.8);border:1px solid rgba(245,196,81,.45);color:#fff;border-radius:999px;padding:5px 10px;font-size:13px}
+#bigMic{width:62px;height:62px;border-radius:50%;border:none;background:radial-gradient(circle at 35% 35%,#7dffb0,#1fbf6b);color:#062b18;font-size:24px;box-shadow:0 0 18px rgba(46,204,113,.55)}
 .status{width:100%;text-align:center;color:#F5C451;font-size:14px;margin-top:6px;min-height:18px}
 .panel{max-width:860px;margin:14px auto;padding:0 12px}
 #search{width:100%;font-family:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid rgba(47,185,216,.5);background:#0b2239;color:#fff;margin-bottom:10px}
@@ -134,6 +139,7 @@ footer{text-align:center;color:#7fb6c9;font-size:12px;padding:0 12px 26px}
 </div>
 
 <div id="reader" style="font-size:26px"><div class="hint">نص السورة يظهر هنا — دوس على أي آية لتبدأ التلاوة منها</div></div>
+<div id="hifzBar"><span class="chip" id="accChip">الدقة 100%</span><span class="chip" id="missChip">أخطاء 0</span><span class="chip" id="timeChip">00:00</span><button id="bigMic" title="بدء/إيقاف التسميع">🎙️</button></div>
 <div class="hint">التلاوة آية بآية من everyayah، والنص العثماني من api.alquran.cloud — يحتاج اتصالاً بالإنترنت</div>
 <footer>جنود الخفاء — حب الخير للغير · muons2002.dpdns.org</footer>
 
@@ -358,7 +364,7 @@ function buildWords(){
   el.innerHTML='';
   ws.forEach(function(w){var s=document.createElement('span');s.className='w';s.textContent=w+' ';el.appendChild(s)});
   var mk=document.createElement('span'); mk.className='mk'; mk.textContent=' ﴿'+S.ayahs[S.ayah-1].numberInSurah+'﴾ '; el.appendChild(mk);
-  T.words=ws.map(tnorm); T.idx=0; reader.classList.toggle('hifz', T.hifz);
+  T.words=ws.map(tnorm); T.idx=0; reader.classList.toggle('hifz', T.hifz); markCurWord(); updateHifzStats();
 }
 function restoreAyah(i){
   var el=$('ay'+i); if(!el||!S.ayahs[i]) return;
@@ -371,6 +377,12 @@ function markOk(n){
   for(var i=0;i<n&&i<spans.length;i++) spans[i].classList.add('ok');
 }
 function markMiss(n){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); if(spans[n]&&!spans[n].classList.contains('ok')) spans[n].classList.add('miss'); }
+
+function fmtTime(ms){ var s=Math.floor(ms/1000); var m=Math.floor(s/60); s=s%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+function updateHifzStats(){ var el=$('ay'+(S.ayah-1)); var ok=0,miss=0; if(el){ ok=el.querySelectorAll('.w.ok').length; miss=el.querySelectorAll('.w.miss').length; } var tot=ok+miss; var acc=tot?Math.round(ok/tot*100):100; var a=$('accChip'),mi=$('missChip'),ti=$('timeChip'); if(a)a.textContent='الدقة '+acc+'%'; if(mi)mi.textContent='أخطاء '+miss; if(ti)ti.textContent=T.start?fmtTime(Date.now()-T.start):'00:00'; }
+function markCurWord(){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); for(var i=0;i<spans.length;i++) spans[i].classList.toggle('curw', i===T.idx); }
+function beginHifzStats(){ T.start=Date.now(); if(T.timer) clearInterval(T.timer); T.timer=setInterval(updateHifzStats,1000); var b=$('bigMic'); if(b)b.textContent='⏹'; updateHifzStats(); }
+function endHifzStats(){ if(T.timer){ clearInterval(T.timer); T.timer=null; } var b=$('bigMic'); if(b)b.textContent='🎙️'; updateHifzStats(); }
 function tskel(s){ return s.replace(/^ال/,'').replace(/[اوي]/g,''); }
 function tsim(a,b){
   if(a===b) return true;
@@ -393,7 +405,7 @@ function tmatch(tr){
     else if(T.idx+1<T.words.length&&tsim(toks[i],T.words[T.idx+1])){ markMiss(T.idx); T.idx+=2; }
     else if(T.idx+2<T.words.length&&tsim(toks[i],T.words[T.idx+2])){ markMiss(T.idx); markMiss(T.idx+1); T.idx+=3; }
   }
-  markOk(T.idx);
+  markOk(T.idx); markCurWord(); updateHifzStats();
   if(T.words.length&&T.idx>=T.words.length){
     if(T.hifz){ for(var q=0;q<T.words.length;q++) markMiss(q); } else restoreAyah(S.ayah-1);
     if(S.ayah<S.ayahs.length){ S.onBas=false; S.ayah++; highlight(true); buildWords(); setStatus('أحسنت — الآية '+S.ayah); save(); }
@@ -411,7 +423,7 @@ function jumpTasmee(i){
 function startNativeTasmee(){
   if(!S.ayahs.length){ setStatus('اختر سورة أولاً ثم اضغط تسميع'); return; }
   au.pause(); S.playing=false; $('playBtn').textContent='▶ تشغيل';
-  T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true);
+  T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true); beginHifzStats();
   S.onBas=false; highlight(true); buildWords();
   window.__jnoudSpeechResult=function(txt){ if(T.on){ tmatch(txt); keepAwake(true); } };
   window.__jnoudSpeechError=function(code){ if(code==='permission'){ setStatus('الميكروفون مرفوض — اسمح به للتطبيق'); stopTasmee(); } else if(code==='unavailable'){ setStatus('التعرف على الصوت غير متاح على هذا الهاتف'); stopTasmee(); } };
@@ -423,7 +435,7 @@ function startTasmee(){
   if(!SR){ setStatus('التسميع غير مدعوم في هذا المتصفح — جرّب كروم'); return; }
   if(!S.ayahs.length){ setStatus('اختر سورة أولاً ثم اضغط تسميع'); return; }
   au.pause(); S.playing=false; $('playBtn').textContent='▶ تشغيل';
-  T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true);
+  T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true); beginHifzStats();
   S.onBas=false; highlight(true); buildWords();
   T.rec=new SR(); T.rec.lang='ar-SA'; T.rec.continuous=true; T.rec.interimResults=true; T.rec.maxAlternatives=3;
   T.rec.onresult=function(e){
@@ -438,7 +450,7 @@ function startTasmee(){
   setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…');
 }
 function stopTasmee(){
-  T.on=false; S.onBas=false; $('tasmeeBtn').textContent='🎙️ تسميع'; keepAwake(false);
+  T.on=false; S.onBas=false; $('tasmeeBtn').textContent='🎙️ تسميع'; keepAwake(false); endHifzStats();
   if(window.JnoudSpeech){ try{JnoudSpeech.stop()}catch(e){} }
   if(T.rec){ try{T.rec.stop()}catch(e){} T.rec=null; }
   restoreAyah(S.ayah-1);
@@ -458,6 +470,7 @@ document.addEventListener('visibilitychange',function(){ if(T.on&&document.visib
 $('hifzBtn').onclick=function(){ T.hifz=!T.hifz; reader.classList.toggle('hifz', T.hifz); $('hifzBtn').textContent=T.hifz?'👀 إظهار':'🙈 حفظ'; setStatus(T.hifz?'وضع الحفظ شغال — الكلمات هتظهر مع قراءتك':'وضع الحفظ مقفول'); };
 $('peekBtn').onclick=function(){ if(!T.on){ setStatus('شغّل التسميع الأول'); return; } var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); var sp=spans[T.idx]; if(!sp) return; sp.classList.add('peek'); setTimeout(function(){ sp.classList.remove('peek'); }, 1800); };
 $('tasmeeBtn').onclick=function(){ T.on?stopTasmee():startTasmee(); };
+$('bigMic').onclick=function(){ T.on?stopTasmee():startTasmee(); };
 
 loadMeta();
 </script>
