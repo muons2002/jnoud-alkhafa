@@ -357,7 +357,7 @@ $('q').addEventListener('keydown', function(e){ if(e.key==='Enter') doQSearch();
 var sv0=load(); if(sv0&&sv0.f){ S.font=sv0.f; reader.style.fontSize=sv0.f+'px'; }
 if(sv0&&sv0.qf){ S.qfont=sv0.qf; }
 applyQFont();
-var T={on:false,rec:null,words:[],idx:0,hifz:false};
+var T={on:false,rec:null,words:[],idx:0,hifz:false,okCount:0,missCount:0,badKey:''};
 function tnorm(s){return s.replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim()}
 function buildWords(){
   var el=$('ay'+(S.ayah-1)); if(!el||!S.ayahs[S.ayah-1]) return;
@@ -376,14 +376,14 @@ function restoreAyah(i){
 function markOk(n){
   var el=$('ay'+(S.ayah-1)); if(!el) return;
   var spans=el.querySelectorAll('.w');
-  for(var i=0;i<n&&i<spans.length;i++) spans[i].classList.add('ok');
+  for(var i=0;i<n&&i<spans.length;i++){ if(!spans[i].classList.contains('ok')){ spans[i].classList.add('ok'); spans[i].classList.remove('miss'); T.okCount++; } }
 }
-function markMiss(n){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); if(spans[n]&&!spans[n].classList.contains('ok')) spans[n].classList.add('miss'); }
+function markMiss(n){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); if(spans[n]&&!spans[n].classList.contains('ok')&&!spans[n].classList.contains('miss')){ spans[n].classList.add('miss'); T.missCount++; } }
 
 function fmtTime(ms){ var s=Math.floor(ms/1000); var m=Math.floor(s/60); s=s%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
-function updateHifzStats(){ var el=$('ay'+(S.ayah-1)); var ok=0,miss=0; if(el){ ok=el.querySelectorAll('.w.ok').length; miss=el.querySelectorAll('.w.miss').length; } var tot=ok+miss; var acc=tot?Math.round(ok/tot*100):100; var a=$('accChip'),mi=$('missChip'),ti=$('timeChip'); if(a)a.textContent='الدقة '+acc+'%'; if(mi)mi.textContent='أخطاء '+miss; if(ti)ti.textContent=T.start?fmtTime(Date.now()-T.start):'00:00'; }
+function updateHifzStats(){ var ok=T.okCount||0,miss=T.missCount||0; var tot=ok+miss; var acc=tot?Math.round(ok/tot*100):100; var a=$('accChip'),mi=$('missChip'),ti=$('timeChip'); if(a)a.textContent='الدقة '+acc+'%'; if(mi)mi.textContent='أخطاء '+miss; if(ti)ti.textContent=T.start?fmtTime(Date.now()-T.start):'00:00'; }
 function markCurWord(){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); for(var i=0;i<spans.length;i++) spans[i].classList.toggle('curw', i===T.idx); }
-function beginHifzStats(){ T.start=Date.now(); if(T.timer) clearInterval(T.timer); T.timer=setInterval(updateHifzStats,1000); var b=$('bigMic'); if(b)b.textContent='⏹'; updateHifzStats(); }
+function beginHifzStats(){ T.okCount=0; T.missCount=0; T.badKey=''; T.start=Date.now(); if(T.timer) clearInterval(T.timer); T.timer=setInterval(updateHifzStats,1000); var b=$('bigMic'); if(b)b.textContent='⏹'; updateHifzStats(); }
 function endHifzStats(){ if(T.timer){ clearInterval(T.timer); T.timer=null; } var b=$('bigMic'); if(b)b.textContent='🎙️'; updateHifzStats(); }
 function tskel(s){ return s.replace(/^ال/,'').replace(/[اوي]/g,''); }
 function tsim(a,b){
@@ -406,6 +406,7 @@ function tmatch(tr){
     if(tsim(toks[i],T.words[T.idx])) T.idx++;
     else if(T.idx+1<T.words.length&&tsim(toks[i],T.words[T.idx+1])){ markMiss(T.idx); T.idx+=2; }
     else if(T.idx+2<T.words.length&&tsim(toks[i],T.words[T.idx+2])){ markMiss(T.idx); markMiss(T.idx+1); T.idx+=3; }
+    else if(toks[i].length>=3){ var bk=toks[i]+'@'+T.idx; if(T.badKey!==bk){ T.badKey=bk; markMiss(T.idx); T.idx++; } }
   }
   markOk(T.idx); markCurWord(); updateHifzStats();
   if(T.words.length&&T.idx>=T.words.length){
