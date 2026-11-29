@@ -250,7 +250,7 @@ function startTasmee(){
   if(!SR){ setStatus('التسميع غير مدعوم في هذا المتصفح — جرّب كروم'); return; }
   if(!S.ayahs.length){ setStatus('اختر سورة أولاً ثم اضغط تسميع'); return; }
   au.pause(); S.playing=false; $('playBtn').textContent='▶ تشغيل';
-  T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع';
+  T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true);
   buildWords();
   T.rec=new SR(); T.rec.lang='ar-SA'; T.rec.continuous=true; T.rec.interimResults=true;
   T.rec.onresult=function(e){
@@ -264,10 +264,16 @@ function startTasmee(){
   setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…');
 }
 function stopTasmee(){
-  T.on=false; $('tasmeeBtn').textContent='🎙️ تسميع';
+  T.on=false; $('tasmeeBtn').textContent='🎙️ تسميع'; keepAwake(false);
   if(T.rec){ try{T.rec.stop()}catch(e){} T.rec=null; }
   restoreAyah(S.ayah-1);
 }
+
+function keepAwake(on){
+  if(on&&navigator.wakeLock){ navigator.wakeLock.request('screen').then(function(w){T.wl=w}).catch(function(){}); }
+  else if(T.wl){ try{T.wl.release()}catch(e){} T.wl=null; }
+}
+document.addEventListener('visibilitychange',function(){ if(T.on&&document.visibilityState==='visible') keepAwake(true); });
 $('tasmeeBtn').onclick=function(){ T.on?stopTasmee():startTasmee(); };
 
 loadMeta();
