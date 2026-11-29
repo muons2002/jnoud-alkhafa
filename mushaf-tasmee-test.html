@@ -220,12 +220,23 @@ function markOk(n){
   var spans=el.querySelectorAll('.w');
   for(var i=0;i<n&&i<spans.length;i++) spans[i].classList.add('ok');
 }
+function tsim(a,b){
+  if(a===b) return true;
+  if(a.length>=3&&b.length>=3&&(a.indexOf(b)===0||b.indexOf(a)===0)) return true;
+  if(a.length>=4&&b.length>=4){
+    var d=0, i=0, j=0;
+    while(i<a.length&&j<b.length){ if(a[i]===b[j]){i++;j++} else {d++; if(d>1) return false; if(a.length>b.length) i++; else if(b.length>a.length) j++; else {i++;j++} } }
+    return d+Math.abs(a.length-b.length)<=1;
+  }
+  return false;
+}
 function tmatch(tr){
   var toks=tnorm(tr).split(' ').filter(function(x){return x});
   for(var i=0;i<toks.length;i++){
     if(T.idx>=T.words.length) break;
-    if(toks[i]===T.words[T.idx]) T.idx++;
-    else if(T.idx+1<T.words.length&&toks[i]===T.words[T.idx+1]) T.idx+=2;
+    if(tsim(toks[i],T.words[T.idx])) T.idx++;
+    else if(T.idx+1<T.words.length&&tsim(toks[i],T.words[T.idx+1])) T.idx+=2;
+    else if(T.idx+2<T.words.length&&tsim(toks[i],T.words[T.idx+2])) T.idx+=3;
   }
   markOk(T.idx);
   if(T.words.length&&T.idx>=T.words.length){
