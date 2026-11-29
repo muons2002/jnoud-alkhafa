@@ -406,12 +406,18 @@ function tsim(a,b){
   }
   return false;
 }
-function tmatch(tr){
+function completeAyah(){
+  T.lockUntil=Date.now()+900;
+  if(T.hifz){ for(var q=0;q<T.words.length;q++) markMiss(q); } else restoreAyah(S.ayah-1);
+  if(S.ayah<S.ayahs.length){ S.onBas=false; S.ayah++; highlight(true); buildWords(); setStatus('أحسنت — الآية '+S.ayah); save(); }
+  else { stopTasmee(); setStatus('تمّت السورة — تقبل الله'); }
+}
+function tmatch(tr,isFinal){
   var allToks=tnorm(tr).split(' ').filter(function(x){return x});
   var last=T.lastToks||[]; var cp=0;
   while(cp<allToks.length&&cp<last.length&&allToks[cp]===last[cp]) cp++;
   var toks=allToks.slice(cp); T.lastToks=allToks;
-  if(!toks.length) return;
+  if(!toks.length){ if(isFinal&&T.words.length&&T.idx>=T.words.length) completeAyah(); return; }
   if(T.lockUntil&&Date.now()<T.lockUntil) return;
   for(var i=0;i<toks.length;i++){
     if(T.idx>=T.words.length) break;
@@ -424,12 +430,7 @@ function tmatch(tr){
     }
   }
   markOk(T.idx); markCurWord(); updateHifzStats();
-  if(T.words.length&&T.idx>=T.words.length){
-    T.lockUntil=Date.now()+900;
-    if(T.hifz){ for(var q=0;q<T.words.length;q++) markMiss(q); } else restoreAyah(S.ayah-1);
-    if(S.ayah<S.ayahs.length){ S.onBas=false; S.ayah++; highlight(true); buildWords(); setStatus('أحسنت — الآية '+S.ayah); save(); }
-    else { stopTasmee(); setStatus('تمّت السورة — تقبل الله'); }
-  }
+  if(isFinal&&T.words.length&&T.idx>=T.words.length) completeAyah();
 }
 
 function jumpTasmee(i){
@@ -444,7 +445,7 @@ function startNativeTasmee(){
   au.pause(); S.playing=false; $('playBtn').textContent='▶ تشغيل';
   T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true); beginHifzStats();
   S.onBas=false; highlight(true); buildWords();
-  window.__jnoudSpeechResult=function(txt){ if(T.on){ tmatch(txt); keepAwake(true); } };
+  window.__jnoudSpeechResult=function(txt,fin){ if(T.on){ tmatch(txt, fin===true); keepAwake(true); } };
   window.__jnoudSpeechError=function(code){ if(code==='permission'){ setStatus('الميكروفون مرفوض — اسمح به للتطبيق'); stopTasmee(); } else if(code==='unavailable'){ setStatus('التعرف على الصوت غير متاح على هذا الهاتف'); stopTasmee(); } };
   try{ JnoudSpeech.start(); setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…'); }catch(e){ setStatus('تعذر بدء التسميع'); stopTasmee(); }
 }
@@ -459,7 +460,7 @@ function startTasmee(){
   T.rec=new SR(); T.rec.lang='ar-SA'; T.rec.continuous=true; T.rec.interimResults=true; T.rec.maxAlternatives=3;
   T.rec.onresult=function(e){
     for(var i=e.resultIndex;i<e.results.length;i++){
-      tmatch(e.results[i][0].transcript);
+      tmatch(e.results[i][0].transcript, e.results[i].isFinal);
     }
     keepAwake(true);
   };
