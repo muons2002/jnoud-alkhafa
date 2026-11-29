@@ -376,7 +376,7 @@ function restoreAyah(i){
 function markOk(n){
   var el=$('ay'+(S.ayah-1)); if(!el) return;
   var spans=el.querySelectorAll('.w');
-  for(var i=0;i<n&&i<spans.length;i++){ if(!spans[i].classList.contains('ok')){ spans[i].classList.add('ok'); spans[i].classList.remove('miss'); T.okCount++; } }
+  for(var i=0;i<n&&i<spans.length;i++){ if(!spans[i].classList.contains('ok')){ if(spans[i].classList.contains('miss')) T.missCount--; spans[i].classList.add('ok'); spans[i].classList.remove('miss'); T.okCount++; } }
 }
 function markMiss(n){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); if(spans[n]&&!spans[n].classList.contains('ok')&&!spans[n].classList.contains('miss')){ spans[n].classList.add('miss'); T.missCount++; } }
 
@@ -400,16 +400,19 @@ function tsim(a,b){
   return false;
 }
 function tmatch(tr){
+  if(T.lockUntil&&Date.now()<T.lockUntil) return;
+  var nowT=Date.now(); if(T.lastTr===tr&&nowT-(T.lastTrAt||0)<400) return; T.lastTr=tr; T.lastTrAt=nowT;
   var toks=tnorm(tr).split(' ').filter(function(x){return x});
   for(var i=0;i<toks.length;i++){
     if(T.idx>=T.words.length) break;
     if(tsim(toks[i],T.words[T.idx])) T.idx++;
     else if(T.idx+1<T.words.length&&tsim(toks[i],T.words[T.idx+1])){ markMiss(T.idx); T.idx+=2; }
     else if(T.idx+2<T.words.length&&tsim(toks[i],T.words[T.idx+2])){ markMiss(T.idx); markMiss(T.idx+1); T.idx+=3; }
-    else if(toks[i].length>=3){ var bk=toks[i]+'@'+T.idx; if(T.badKey!==bk){ T.badKey=bk; markMiss(T.idx); T.idx++; } }
+    else if(toks[i].length>=3){ var bk=toks[i]+'@'+T.idx; if(T.badKey!==bk){ T.badKey=bk; markMiss(T.idx); } }
   }
   markOk(T.idx); markCurWord(); updateHifzStats();
   if(T.words.length&&T.idx>=T.words.length){
+    T.lockUntil=Date.now()+900;
     if(T.hifz){ for(var q=0;q<T.words.length;q++) markMiss(q); } else restoreAyah(S.ayah-1);
     if(S.ayah<S.ayahs.length){ S.onBas=false; S.ayah++; highlight(true); buildWords(); setStatus('أحسنت — الآية '+S.ayah); save(); }
     else { stopTasmee(); setStatus('تمّت السورة — تقبل الله'); }
