@@ -220,13 +220,17 @@ function markOk(n){
   var spans=el.querySelectorAll('.w');
   for(var i=0;i<n&&i<spans.length;i++) spans[i].classList.add('ok');
 }
+function tskel(s){ return s.replace(/^ال/,'').replace(/[اوي]/g,''); }
 function tsim(a,b){
   if(a===b) return true;
-  if(a.length>=3&&b.length>=3&&(a.indexOf(b)===0||b.indexOf(a)===0)) return true;
-  if(a.length>=4&&b.length>=4){
+  var aa=a.replace(/^ال/,''), bb=b.replace(/^ال/,'');
+  if(aa===bb) return true;
+  if(aa.length>=3&&bb.length>=3&&(aa.indexOf(bb)===0||bb.indexOf(aa)===0)) return true;
+  if(aa.length>=5&&bb.length>=5&&tskel(aa)===tskel(bb)) return true;
+  if(aa.length>=4&&bb.length>=4){
     var d=0, i=0, j=0;
-    while(i<a.length&&j<b.length){ if(a[i]===b[j]){i++;j++} else {d++; if(d>1) return false; if(a.length>b.length) i++; else if(b.length>a.length) j++; else {i++;j++} } }
-    return d+Math.abs(a.length-b.length)<=1;
+    while(i<aa.length&&j<bb.length){ if(aa[i]===bb[j]){i++;j++} else {d++; if(d>1) return false; if(aa.length>bb.length) i++; else if(bb.length>aa.length) j++; else {i++;j++} } }
+    return d+Math.abs(aa.length-bb.length)<=1;
   }
   return false;
 }
@@ -252,11 +256,12 @@ function startTasmee(){
   au.pause(); S.playing=false; $('playBtn').textContent='▶ تشغيل';
   T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true);
   buildWords();
-  T.rec=new SR(); T.rec.lang='ar-SA'; T.rec.continuous=true; T.rec.interimResults=true;
+  T.rec=new SR(); T.rec.lang='ar-SA'; T.rec.continuous=true; T.rec.interimResults=true; T.rec.maxAlternatives=3;
   T.rec.onresult=function(e){
-    var tr='';
-    for(var i=e.resultIndex;i<e.results.length;i++) tr+=e.results[i][0].transcript+' ';
-    tmatch(tr);
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      for(var j=0;j<e.results[i].length;j++) tmatch(e.results[i][j].transcript);
+    }
+    keepAwake(true);
   };
   T.rec.onerror=function(e){ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ setStatus('الميكروفون مرفوض — اسمح به من إعدادات المتصفح'); stopTasmee(); } };
   T.rec.onend=function(){ if(T.on){ try{T.rec.start()}catch(e){} } };
@@ -270,8 +275,13 @@ function stopTasmee(){
 }
 
 function keepAwake(on){
-  if(on&&navigator.wakeLock){ navigator.wakeLock.request('screen').then(function(w){T.wl=w}).catch(function(){}); }
-  else if(T.wl){ try{T.wl.release()}catch(e){} T.wl=null; }
+  if(on){
+    if(navigator.wakeLock){ navigator.wakeLock.request('screen').then(function(w){T.wl=w}).catch(function(){}); }
+    if(!T.nsv){ try{ var c=document.createElement('canvas'); c.width=c.height=2; var v=document.createElement('video'); v.muted=true; v.playsInline=true; v.srcObject=c.captureStream(1); v.play().catch(function(){}); T.nsv=v; }catch(e){} }
+  } else {
+    if(T.wl){ try{T.wl.release()}catch(e){} T.wl=null; }
+    if(T.nsv){ try{T.nsv.pause(); T.nsv.srcObject=null;}catch(e){} T.nsv=null; }
+  }
 }
 document.addEventListener('visibilitychange',function(){ if(T.on&&document.visibilityState==='visible') keepAwake(true); });
 $('tasmeeBtn').onclick=function(){ T.on?stopTasmee():startTasmee(); };
