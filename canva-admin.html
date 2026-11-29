@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة متابعة طلبات كانفا — جنود الخفاء</title>
-
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Changa:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,Arial,sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif; }
   body { background:linear-gradient(170deg,#081426,#0D2B45 60%,#0A3A56); color:#F5F7FA; min-height:100vh; padding:20px 14px 40px; }
   .wrap { max-width:900px; margin:0 auto; }
   .head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-  .title { font-family:'Segoe UI',Tahoma,Arial,sans-serif; font-size:28px; font-weight:800; }
+  .title { font-family:"Changa","Cairo",sans-serif; font-size:28px; font-weight:800; }
   .title small { display:block; font-size:15px; color:#2FB9D8; font-weight:800; margin-top:2px; }
   .cycle { font-size:15px; font-weight:900; color:#081426; background:linear-gradient(90deg,#FFD257,#F5C542); padding:8px 18px; border-radius:999px; }
   .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px; }
@@ -43,8 +43,6 @@
   a.postlink { color:#4FD2F2; font-size:13px; font-weight:700; }
   @media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr);} th:nth-child(4), td:nth-child(4){display:none;} }
 </style>
-<link rel="icon" type="image/png" sizes="32x32" href="https://muons2002.dpdns.org/fav-portal-32.png">
-<link rel="apple-touch-icon" href="https://muons2002.dpdns.org/fav-portal-180.png">
 </head>
 <body>
 <div class="wrap">
@@ -60,12 +58,12 @@
   <div id="board" style="display:none">
     <div class="head">
       <div class="title">🛡️ لوحة متابعة طلبات كانفا برو<small>جنود الخفاء — إدارة الخدمة</small></div>
-      <div class="cycle">الدورة الحالية تنتهي 27 نوفمبر 2026</div>
+      <div class="cycle">الدورة الحالية تنتهي 27 ديسمبر 2026</div>
     </div>
     <div class="stats">
       <div class="stat s1"><div class="n" id="nNew">0</div><div class="l">🟡 طلبات جديدة منتظرة</div></div>
       <div class="stat s2"><div class="n" id="nSent">0</div><div class="l">📩 اتبعتت دعواتهم</div></div>
-      <div class="stat s3" style="display:none"><div class="n" id="nCred">0</div><div class="l">مصداقية (أُلغيت)</div></div>
+      <div class="stat s3"><div class="n" id="nCred">0</div><div class="l">📝 بانتظار تأكيد المصداقية</div></div>
       <div class="stat s4"><div class="n" id="nDone">0</div><div class="l">✅ كاملين</div></div>
     </div>
     <div class="toolbar">
@@ -84,7 +82,7 @@
   var ST = {
     "new":  { t: "جديد — منتظر", c: "c-new" },
     "sent": { t: "اتبعتت الدعوة", c: "c-sent" },
-    "cred": { t: "اتبعتت الدعوة", c: "c-sent" },
+    "cred": { t: "أرسل رابط المصداقية", c: "c-cred" },
     "done": { t: "كامل ✅", c: "c-done" }
   };
   function fmtDate(ts) {
@@ -110,7 +108,7 @@
     var counts = { "new": 0, "sent": 0, "cred": 0, "done": 0 };
     ITEMS.forEach(function (it) { if (counts[it.status] !== undefined) counts[it.status]++; });
     document.getElementById("nNew").textContent = counts["new"];
-    document.getElementById("nSent").textContent = counts["sent"] + counts["cred"];
+    document.getElementById("nSent").textContent = counts["sent"];
     document.getElementById("nCred").textContent = counts["cred"];
     document.getElementById("nDone").textContent = counts["done"];
     var w = document.getElementById("tableWrap");
