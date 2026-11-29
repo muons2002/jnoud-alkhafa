@@ -37,10 +37,14 @@ button:hover,select:hover{border-color:#F5C451}
 #tasmeeBtn{font-weight:bold}
 #reader .w.ok{color:#2ecc71;font-weight:bold}
 #reader .w.miss{color:#ff7b9c}
-#reader.hifz .ayah.nexthide{color:transparent}
-#reader.hifz .ayah.nexthide .mk{color:#9fd8e8}
-#reader.hifz .ayah.nexthide .w{color:transparent;border-bottom:2px dotted rgba(255,255,255,.5)}
-#reader.hifz .w.peek{color:#F5C451}
+#reader.hifz .ayah.curhide .w{color:transparent;border-bottom:2px dotted rgba(255,255,255,.5)}
+#reader.hifz .ayah.curhide .w.ok{color:#2ecc71;border-bottom-color:transparent}
+#reader.hifz .ayah.curhide .w.miss{color:#ff7b9c;border-bottom-color:transparent}
+#reader.hifz .ayah.curhide .w.peek{color:#F5C451;border-bottom-color:transparent}
+#reader.hifz .ayah.curhide .w.curw{border-bottom-color:#F5C451}
+#reader.hifz .ayah.futurehide{color:transparent}
+#reader.hifz .ayah.futurehide .mk{color:#9fd8e8}
+#reader.hifz .ayah.futurehide .w{color:transparent;border-bottom:2px dotted rgba(255,255,255,.5)}
 #reader .w.curw{border-bottom:2px solid #F5C451}
 #hifzBar{position:sticky;bottom:8px;max-width:860px;margin:10px auto;padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between;background:rgba(8,20,38,.92);border:1px solid rgba(47,185,216,.35);border-radius:16px}
 #hifzBar .chip{background:rgba(18,60,94,.8);border:1px solid rgba(245,196,81,.45);color:#fff;border-radius:999px;padding:5px 10px;font-size:13px}
@@ -361,20 +365,15 @@ function buildWords(){
   var el=$('ay'+(S.ayah-1)); if(!el||!S.ayahs[S.ayah-1]) return;
   var txt=(S.ayahs[S.ayah-1].dispText||S.ayahs[S.ayah-1].text).replace(/\uFEFF/g,'');
   var ws=txt.split(/\s+/).filter(function(x){return x});
-  el.innerHTML=''; el.classList.remove('nexthide');
+  el.innerHTML=''; el.classList.remove('nexthide','futurehide','curhide');
   ws.forEach(function(w){var s=document.createElement('span');s.className='w';s.textContent=w+' ';el.appendChild(s)});
   var mk=document.createElement('span'); mk.className='mk'; mk.textContent=' ﴿'+S.ayahs[S.ayah-1].numberInSurah+'﴾ '; el.appendChild(mk);
-  T.words=ws.map(tnorm); T.idx=0; reader.classList.toggle('hifz', T.hifz); buildNextHidden(); markCurWord(); updateHifzStats();
+  T.words=ws.map(tnorm); T.idx=0; reader.classList.toggle('hifz', T.hifz); buildNextHidden(); if(T.hifz) el.classList.add('curhide'); markCurWord(); updateHifzStats();
 }
 function buildNextHidden(){
-  var all=reader.querySelectorAll('.ayah.nexthide'); for(var i=0;i<all.length;i++) all[i].classList.remove('nexthide');
+  var all=reader.querySelectorAll('.ayah'); for(var i=0;i<all.length;i++) all[i].classList.remove('nexthide','futurehide','curhide');
   if(!T.hifz) return;
-  var ni=S.ayah; if(ni>=S.ayahs.length) return; var el=$('ay'+ni); if(!el||!S.ayahs[ni]) return;
-  var txt=(S.ayahs[ni].dispText||S.ayahs[ni].text).replace(/\uFEFF/g,'');
-  var ws=txt.split(/\s+/).filter(function(x){return x});
-  el.innerHTML=''; ws.forEach(function(w){var s=document.createElement('span');s.className='w';s.textContent=w+' ';el.appendChild(s)});
-  var mk=document.createElement('span'); mk.className='mk'; mk.textContent=' ﴿'+S.ayahs[ni].numberInSurah+'﴾ '; el.appendChild(mk);
-  el.classList.add('nexthide');
+  for(var ni=S.ayah;ni<S.ayahs.length;ni++){ var el=$('ay'+ni); if(el) el.classList.add('futurehide'); }
 }
 function restoreAyah(i){
   var el=$('ay'+i); if(!el||!S.ayahs[i]) return;
@@ -417,9 +416,12 @@ function tmatch(tr){
   for(var i=0;i<toks.length;i++){
     if(T.idx>=T.words.length) break;
     if(tsim(toks[i],T.words[T.idx])) T.idx++;
-    else if(T.idx+1<T.words.length&&toks[i]===T.words[T.idx+1]){ markMiss(T.idx); T.idx+=2; }
-    else if(T.idx+2<T.words.length&&toks[i]===T.words[T.idx+2]){ markMiss(T.idx); markMiss(T.idx+1); T.idx+=3; }
-    else if(toks[i].length>=3){ var bk=toks[i]+'@'+T.idx; if(T.badKey!==bk){ T.badKey=bk; markMiss(T.idx); } }
+    else {
+      var maxK=Math.min(T.words.length-1, T.idx+(toks[i].length>=4?8:2)); var found=-1;
+      for(var k=T.idx+1;k<=maxK;k++){ if(toks[i]===T.words[k]){ found=k; break; } }
+      if(found>0){ for(var m=T.idx;m<found;m++) markMiss(m); T.idx=found+1; }
+      else if(toks[i].length>=3){ var bk=toks[i]+'@'+T.idx; if(T.badKey!==bk){ T.badKey=bk; markMiss(T.idx); } }
+    }
   }
   markOk(T.idx); markCurWord(); updateHifzStats();
   if(T.words.length&&T.idx>=T.words.length){
@@ -484,7 +486,7 @@ function keepAwake(on){
 }
 document.addEventListener('visibilitychange',function(){ if(T.on&&document.visibilityState==='visible') keepAwake(true); });
 
-$('hifzBtn').onclick=function(){ T.hifz=!T.hifz; reader.classList.toggle('hifz', T.hifz); $('hifzBtn').textContent=T.hifz?'👀 إظهار':'🙈 حفظ'; if(T.hifz) buildWords(); else restoreAyah(S.ayah); setStatus(T.hifz?'وضع الحفظ شغال — الآية الجاية مخفية':'وضع الحفظ مقفول'); };
+$('hifzBtn').onclick=function(){ T.hifz=!T.hifz; reader.classList.toggle('hifz', T.hifz); $('hifzBtn').textContent=T.hifz?'👀 إظهار':'🙈 حفظ'; if(T.hifz) buildWords(); else restoreAyah(S.ayah); setStatus(T.hifz?'وضع الحفظ شغال — سمّع والكلمات هتظهر':'وضع الحفظ مقفول'); };
 $('peekBtn').onclick=function(){ if(!T.on){ setStatus('شغّل التسميع الأول'); return; } var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); var sp=spans[T.idx]; if(!sp) return; sp.classList.add('peek'); setTimeout(function(){ sp.classList.remove('peek'); }, 1800); };
 $('tasmeeBtn').onclick=function(){ T.on?stopTasmee():startTasmee(); };
 $('bigMic').onclick=function(){ T.on?stopTasmee():startTasmee(); };
