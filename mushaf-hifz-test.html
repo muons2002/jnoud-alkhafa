@@ -412,6 +412,7 @@ function completeAyah(){
   if(S.ayah<S.ayahs.length){ S.onBas=false; S.ayah++; highlight(true); buildWords(); setStatus('أحسنت — الآية '+S.ayah); save(); }
   else { stopTasmee(); setStatus('تمّت السورة — تقبل الله'); }
 }
+function scoreAlt(tr){ var toks=tnorm(tr).split(' ').filter(Boolean); var cp=0; while(cp<toks.length&&cp<T.lastToks.length&&toks[cp]===T.lastToks[cp]) cp++; toks=toks.slice(cp); var sim=T.idx,score=0; for(var i=0;i<toks.length&&sim<T.words.length;i++){ if(tsim(toks[i],T.words[sim])){ sim++; score++; } else { var f=-1; for(var k=sim+1;k<=Math.min(T.words.length-1,sim+8);k++){ if(toks[i]===T.words[k]){ f=k; break; } } if(f>0){ sim=f+1; score++; } } } return score; }
 function tmatch(tr,isFinal){
   var allToks=tnorm(tr).split(' ').filter(function(x){return x});
   var last=T.lastToks||[]; var cp=0;
@@ -457,7 +458,7 @@ function makeRec(){
   rec.onresult=function(e){
     if(T.rec!==rec) return;
     for(var i=e.resultIndex;i<e.results.length;i++){
-      T.lastResultAt=Date.now(); tmatch(e.results[i][0].transcript, e.results[i].isFinal);
+      T.lastResultAt=Date.now(); var best=e.results[i][0].transcript,bs=-1; for(var a=0;a<e.results[i].length;a++){ var sc=scoreAlt(e.results[i][a].transcript); if(sc>bs){ bs=sc; best=e.results[i][a].transcript; } } tmatch(best, e.results[i].isFinal);
     }
     keepAwake(true);
   };
