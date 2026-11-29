@@ -388,7 +388,7 @@ function markOk(n){
 function markMiss(n){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); if(spans[n]&&!spans[n].classList.contains('ok')&&!spans[n].classList.contains('miss')){ spans[n].classList.add('miss'); T.missCount++; } }
 
 function fmtTime(ms){ var s=Math.floor(ms/1000); var m=Math.floor(s/60); s=s%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
-function updateHifzStats(){ if(T.on&&T.rec&&Date.now()-(T.lastResultAt||0)>5000){ T.lastResultAt=Date.now(); try{T.rec.stop()}catch(e){} } var ok=T.okCount||0,miss=T.missCount||0; var tot=ok+miss; var acc=tot?Math.round(ok/tot*100):100; var a=$('accChip'),mi=$('missChip'),ti=$('timeChip'); if(a)a.textContent='الدقة '+acc+'%'; if(mi)mi.textContent='أخطاء '+miss; if(ti)ti.textContent=T.start?fmtTime(Date.now()-T.start):'00:00'; }
+function updateHifzStats(){ if(T.on&&T.rec&&Date.now()-(T.lastResultAt||0)>4000){ T.lastResultAt=Date.now(); restartRec(); } var ok=T.okCount||0,miss=T.missCount||0; var tot=ok+miss; var acc=tot?Math.round(ok/tot*100):100; var a=$('accChip'),mi=$('missChip'),ti=$('timeChip'); if(a)a.textContent='الدقة '+acc+'%'; if(mi)mi.textContent='أخطاء '+miss; if(ti)ti.textContent=T.start?fmtTime(Date.now()-T.start):'00:00'; }
 function markCurWord(){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); for(var i=0;i<spans.length;i++) spans[i].classList.toggle('curw', i===T.idx); }
 function beginHifzStats(){ T.okCount=0; T.missCount=0; T.badKey=''; T.lastToks=[]; T.lockUntil=0; T.failCount=0; T.lastResultAt=Date.now(); T.start=Date.now(); if(T.timer) clearInterval(T.timer); T.timer=setInterval(updateHifzStats,1000); var b=$('bigMic'); if(b)b.textContent='⏹'; updateHifzStats(); }
 function endHifzStats(){ if(T.timer){ clearInterval(T.timer); T.timer=null; } var b=$('bigMic'); if(b)b.textContent='🎙️'; updateHifzStats(); }
@@ -451,7 +451,21 @@ function startNativeTasmee(){
   window.__jnoudSpeechError=function(code){ if(code==='permission'){ setStatus('الميكروفون مرفوض — اسمح به للتطبيق'); stopTasmee(); } else if(code==='unavailable'){ setStatus('التعرف على الصوت غير متاح على هذا الهاتف'); stopTasmee(); } };
   try{ JnoudSpeech.start(); setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…'); }catch(e){ setStatus('تعذر بدء التسميع'); stopTasmee(); }
 }
-function restartRec(){ if(!T.on||!T.rec) return; setTimeout(function(){ if(!T.on) return; try{T.rec.start()}catch(e){ restartRec(); } },50); }
+function makeRec(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var rec=new SR(); rec.lang='ar-SA'; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=3;
+  rec.onresult=function(e){
+    if(T.rec!==rec) return;
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      T.lastResultAt=Date.now(); tmatch(e.results[i][0].transcript, e.results[i].isFinal);
+    }
+    keepAwake(true);
+  };
+  rec.onerror=function(e){ if(T.rec!==rec) return; if(e.error==='not-allowed'||e.error==='service-not-allowed'){ setStatus('الميكروفون مرفوض — اسمح به من إعدادات المتصفح'); stopTasmee(); } else if(T.on){ restartRec(); } };
+  rec.onend=function(){ if(T.rec===rec&&T.on) restartRec(); };
+  T.rec=rec; return rec;
+}
+function restartRec(){ if(!T.on) return; setTimeout(function(){ if(!T.on) return; try{T.rec&&T.rec.stop()}catch(e){} var rec=makeRec(); T.lastResultAt=Date.now(); try{rec.start()}catch(e){ restartRec(); } },80); }
 function startTasmee(){
   if(window.JnoudSpeech){ startNativeTasmee(); return; }
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -460,16 +474,8 @@ function startTasmee(){
   au.pause(); S.playing=false; $('playBtn').textContent='▶ تشغيل';
   T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true); beginHifzStats();
   S.onBas=false; highlight(true); buildWords();
-  T.rec=new SR(); T.rec.lang='ar-SA'; T.rec.continuous=true; T.rec.interimResults=true; T.rec.maxAlternatives=3;
-  T.rec.onresult=function(e){
-    for(var i=e.resultIndex;i<e.results.length;i++){
-      T.lastResultAt=Date.now(); tmatch(e.results[i][0].transcript, e.results[i].isFinal);
-    }
-    keepAwake(true);
-  };
-  T.rec.onerror=function(e){ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ setStatus('الميكروفون مرفوض — اسمح به من إعدادات المتصفح'); stopTasmee(); } else if(T.on){ restartRec(); } };
-  T.rec.onend=function(){ if(T.on) restartRec(); };
-  try{T.rec.start()}catch(e){}
+  var rec=makeRec(); T.lastResultAt=Date.now();
+  try{rec.start()}catch(e){}
   setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…');
 }
 function stopTasmee(){
