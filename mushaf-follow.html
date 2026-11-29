@@ -400,7 +400,18 @@ function jumpTasmee(i){
   S.onBas=false; S.ayah=i+1; highlight(true); buildWords();
   setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…'); save();
 }
+
+function startNativeTasmee(){
+  if(!S.ayahs.length){ setStatus('اختر سورة أولاً ثم اضغط تسميع'); return; }
+  au.pause(); S.playing=false; $('playBtn').textContent='▶ تشغيل';
+  T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true);
+  S.onBas=false; highlight(true); buildWords();
+  window.__jnoudSpeechResult=function(txt){ if(T.on){ tmatch(txt); keepAwake(true); } };
+  window.__jnoudSpeechError=function(code){ if(code==='permission'){ setStatus('الميكروفون مرفوض — اسمح به للتطبيق'); stopTasmee(); } else if(code==='unavailable'){ setStatus('التعرف على الصوت غير متاح على هذا الهاتف'); stopTasmee(); } };
+  try{ JnoudSpeech.start(); setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…'); }catch(e){ setStatus('تعذر بدء التسميع'); stopTasmee(); }
+}
 function startTasmee(){
+  if(window.JnoudSpeech){ startNativeTasmee(); return; }
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){ setStatus('التسميع غير مدعوم في هذا المتصفح — جرّب كروم'); return; }
   if(!S.ayahs.length){ setStatus('اختر سورة أولاً ثم اضغط تسميع'); return; }
@@ -421,6 +432,7 @@ function startTasmee(){
 }
 function stopTasmee(){
   T.on=false; S.onBas=false; $('tasmeeBtn').textContent='🎙️ تسميع'; keepAwake(false);
+  if(window.JnoudSpeech){ try{JnoudSpeech.stop()}catch(e){} }
   if(T.rec){ try{T.rec.stop()}catch(e){} T.rec=null; }
   restoreAyah(S.ayah-1);
 }
