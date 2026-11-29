@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جوليا — لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Cairo', sans-serif; background: #14100a; color: #f5eeda; padding: 18px; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header { text-align: center; padding: 26px 10px 18px; border-bottom: 2px solid #c9932b; margin-bottom: 18px; }
+  header h1 { font-size: 44px; font-weight: 900; background: linear-gradient(90deg, #f5c451, #c9932b, #f5c451); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header p { color: #d8c690; font-size: 17px; margin-top: 4px; }
+  .counts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
+  .count { background: #241c10; border: 1px solid #c9932b; border-radius: 12px; padding: 10px 16px; text-align: center; min-width: 110px; }
+  .count b { display: block; font-size: 26px; color: #f5c451; }
+  .count span { font-size: 13px; color: #d8c690; }
+  section { margin-bottom: 26px; }
+  section h2 { font-size: 21px; color: #f5c451; border-right: 4px solid #c9932b; padding-right: 10px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .card { background: #241c10; border: 1px solid #6b5518; border-radius: 14px; padding: 14px; }
+  .card h3 { font-size: 18px; margin-bottom: 4px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; }
+  .live { background: #1e5c2e; color: #bff0c8; }
+  .ready { background: #7a5b00; color: #ffe9a8; }
+  .waiting { background: #5b2a2a; color: #ffc9c9; }
+  .idea { background: #2a3a5b; color: #c8dcff; }
+  .card p { font-size: 14px; color: #e8dcbd; line-height: 1.7; }
+  .need { font-size: 13px; color: #f5c451; margin-top: 8px; }
+  .link { display: inline-block; margin-top: 10px; background: linear-gradient(90deg, #f5c451, #c9932b); color: #1a1408; font-weight: 700; text-decoration: none; padding: 6px 16px; border-radius: 20px; font-size: 14px; }
+  .local { display: inline-block; margin-top: 10px; font-size: 13px; color: #bfae7e; border: 1px dashed #6b5518; padding: 5px 12px; border-radius: 20px; }
+  .secret { font-size: 12px; color: #ff9d9d; margin-top: 8px; }
+  footer { text-align: center; color: #bfae7e; font-size: 13px; padding: 18px 0 8px; border-top: 1px solid #6b5518; }
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;background:#14100a;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="text-align:center;max-width:340px;width:100%;">
+    <div style="font-size:40px;font-weight:900;background:linear-gradient(90deg,#f5c451,#c9932b,#f5c451);-webkit-background-clip:text;background-clip:text;color:transparent;">جوليا</div>
+    <p style="color:#d8c690;margin:8px 0 18px;">بوابة خاصة — بكلمة سر</p>
+    <input id="gate-pass" type="password" placeholder="كلمة السر" style="width:100%;padding:12px;border-radius:10px;border:1px solid #c9932b;background:#241c10;color:#f5eeda;font-family:'Cairo',sans-serif;font-size:16px;text-align:center;">
+    <button onclick="unlockJulia()" style="width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:linear-gradient(90deg,#f5c451,#c9932b);color:#1a1408;font-weight:700;font-family:'Cairo',sans-serif;font-size:16px;cursor:pointer;">ادخل</button>
+    <p id="gate-err" style="color:#ff9d9d;font-size:13px;margin-top:10px;display:none;">كلمة السر غلط — اسأل جوليا</p>
+  </div>
+</div>
+<div class="wrap">
+  <header>
+    <h1>جوليا</h1>
+    <p>لوحة تحكم مشاريعنا — كل مشروع في خانته، ومفيش حاجة تدخل في التانية</p>
+  </header>
+
+  <div class="counts">
+    <div class="count"><b>6</b><span>شغال وحي</span></div>
+    <div class="count"><b>9</b><span>جاهز — مستني كلمتك</span></div>
+    <div class="count"><b>1</b><span>مستني بيانات منك</span></div>
+    <div class="count"><b>5</b><span>أفكار للنقاش</span></div>
+  </div>
+
+  <section>
+    <h2>✅ شغال وحي</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge live">حي</span>
+        <h3>رياضه فقط — beIN Sports</h3>
+        <p>صفحة قنوات beIN + تطبيق APK. القناة 10 «beIN Sports 1 HD (بديل)» شغالة وبتفتح تلقائياً، والقنوات 1–9 «قريباً».</p>
+        <p class="secret">🔒 سرّي عن جيمي تماماً</p>
+        <p class="need">مستني منك: تجربة القناة 10 على موبايلك + قرار الباسوورد (معلّق: حالياً لاء).</p>
+        <a class="link" href="https://muons2002.dpdns.org/bein-sports.html" target="_blank">افتح الصفحة</a>
+      </div>
+      <div class="card">
+        <span class="badge live">حي</span>
+        <h3>سجل النشاط</h3>
+        <p>أكتر الأعضاء تفاعلاً في الجروب (20–26 نوفمبر 2026) من ملفات Insights الحقيقية. اتنشر في الجروب — 27 نقرة.</p>
+        <p class="need">مستني منك: ولا حاجة — شغال وبيتابع.</p>
+        <a class="link" href="https://muons2002.dpdns.org/r/activity-log" target="_blank">افتح السجل</a>
+      </div>
+      <div class="card">
+        <span class="badge live">حي</span>
+        <h3>عدّاد النقرات + صفحة الإحصائيات</h3>
+        <p>عدّاد زي هاي لينك: كل لينك بيتعد نقراته من الـ Worker، وصفحة إحصائيات بتعرضها.</p>
+        <p class="need">مستني منك: أي لينكات تانية عايز تضيفها للعدّاد؟</p>
+        <a class="link" href="https://muons2002.dpdns.org/links-stats.html" target="_blank">افتح الإحصائيات</a>
+      </div>
+      <div class="card">
+        <span class="badge live">حي</span>
+        <h3>صفحة اختصار الروابط</h3>
+        <p>صفحة خاصة بينا: تدخل لينك طويل يطلع مختصر على دومينك، بكلمة سر. شغالة بعد ما جيمي فعّل الـ Worker.</p>
+        <p class="need">مستني منك: ولا حاجة — جرّبها في أي وقت.</p>
+        <a class="link" href="https://muons2002.dpdns.org/shortener.html" target="_blank">افتح صفحة الاختصار</a>
+      </div>
+      <div class="card">
+        <span class="badge live">حي</span>
+        <h3>سحب جنود الخفاء</h3>
+        <p>تطبيق السحب المجاني — أول تعويض عن باقة النت.</p>
+        <p class="need">مستني منك: تقولي لو عايز سحب جديد.</p>
+        <span class="local">اللينك عند جوليا — اسألها</span>
+      </div>
+      <div class="card">
+        <span class="badge live">حي</span>
+        <h3>مشغل Xtream للكمبيوتر v5.0</h3>
+        <p>مشغل الكمبيوتر — 1336 قناة — شغال عند حضرتك.</p>
+        <p class="secret">🔒 سرّي عن جيمي تماماً — جيمي هو اللي قفله، وجوليا هي اللي عملتهولك.</p>
+        <span class="local">الملف على جهاز حضرتك</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⏳ جاهز — مستني كلمتك</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge ready">جاهز</span>
+        <h3>صفحة «كل الروابط»</h3>
+        <p>صفحة واحدة فيها كل لينكات البوابتين — 47 لينك. أي لينك جديد لينا بينضاف لها.</p>
+        <p class="secret">🔒 سرّية عن جيمي تماماً</p>
+        <p class="need">مستني منك: قرار النشر.</p>
+        <span class="local">ملف محلي — مش منشور</span>
+      </div>
+      <div class="card">
+        <span class="badge ready">جاهز</span>
+        <h3>دليل التفعيل بالصور</h3>
+        <p>6 أدلة × 4 خطوات (Xtream، رياضه فقط، الأغاني، نتفليكس، شاهد، ديزني+). الصور حالياً رسوم توضيحية.</p>
+        <p class="need">مستني منك: سكرينات حقيقية منك + كلمتك للنشر.</p>
+        <span class="local">ملف محلي — مش منشور</span>
+      </div>
+      <div class="card">
+        <span class="badge ready">جاهز</span>
+        <h3>مكتبة الملفات المجانية</h3>
+        <p>تطبيق الأغاني + رياضه فقط + مشغل Xtream. قسم قوائم التشغيل وملفات اللوحات فاضي.</p>
+        <p class="need">مستني منك: ملفات اللوحات وقوائم التشغيل.</p>
+        <span class="local">ملف محلي — مش منشور</span>
+      </div>
+      <div class="card">
+        <span class="badge ready">جاهز</span>
+        <h3>لوحة التفعيل</h3>
+        <p>نتفليكس، شاهد VIP، ديزني+، beIN — كلهم «متاح — اسأل محمد».</p>
+        <p class="need">مستني منك: كلمتك للنشر.</p>
+        <span class="local">ملف محلي — مش منشور</span>
+      </div>
+      <div class="card">
+        <span class="badge ready">جاهز</span>
+        <h3>لوحة اطلب ملفك</h3>
+        <p>قايمة الطلبات فاضية — الطلب في جروب التليجرام. عرض بس من غير فورم.</p>
+        <p class="need">مستني منك: أكتر الطلبات المتكررة.</p>
+        <span class="local">ملف محلي — مش منشور</span>
+      </div>
+      <div class="card">
+        <span class="badge ready">جاهز</span>
+        <h3>قائمة انتظار التفعيل</h3>
+        <p>الطابور فاضي — عرض بس من غير فورم.</p>
+        <p class="need">مستني منك: أول أسماء الطابور.</p>
+        <span class="local">ملف محلي — مش منشور</span>
+      </div>
+      <div class="card">
+        <span class="badge ready">جاهز</span>
+        <h3>لوحة شرف الأبطال — تصميم جوليا الملكي</h3>
+        <p>التصور الذهبي الملكي بخط Cairo — جاهز يحل محل صفحة جيمي الحية. الأول: محمد يونس 9,798.</p>
+        <p class="need">مستني منك: موافقتك عشان يحل محل الصفحة الحية.</p>
+        <span class="local">ملف محلي — مش منشور</span>
+      </div>
+      <div class="card">
+        <span class="badge ready">جاهز</span>
+        <h3>بوستر مباريات اليوم v3</h3>
+        <p>التصميم المعتمد («هي دي») — أوروبي فوق، ثم مصري، ثم الباقي، وكل مباراة بتوقيت القاهرة.</p>
+        <p class="need">مستني منك: أمر النشر.</p>
+        <span class="local">ملف محلي — مش منشور</span>
+      </div>
+      <div class="card">
+        <span class="badge ready">جاهز</span>
+        <h3>غرفة محمد</h3>
+        <p>المسودة التانية عجبتك («حلوة الغرفه») — تعديلات معلّقة.</p>
+        <p class="need">مستني منك: التعديلات اللي عايزها.</p>
+        <span class="local">ملف محلي — مش منشور</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📩 مستني بيانات منك</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge waiting">مؤجل</span>
+        <h3>تطبيق الدروس — أولى وتالتة إعدادي</h3>
+        <p>لياسين: 5 مواد × 3 دروس لكل صف. متبنيش على منهج قديم — لازم كتاب 2026–2027.</p>
+        <p class="need">مستني منك: صفحات الكتاب الجديد.</p>
+        <span class="local">ملف محلي — مؤجل</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>💡 أفكار للنقاش — لسه متبنتش</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge idea">فكرة</span>
+        <h3>التطبيق الجامع</h3>
+        <p>تطبيق واحد يفتح كل المشاريع والأغاني والرياضة.</p>
+        <span class="local">محفوظة للنقاش</span>
+      </div>
+      <div class="card">
+        <span class="badge idea">فكرة</span>
+        <h3>باقات جاهزة</h3>
+        <p>ملفات حسب الاهتمام — رياضة / أفلام / أطفال / منوعات — بضغطة واحدة.</p>
+        <span class="local">محفوظة للنقاش</span>
+      </div>
+      <div class="card">
+        <span class="badge idea">فكرة</span>
+        <h3>دليل المشغلات والأجهزة</h3>
+        <p>موبايل / تلفزيون / TV Box — خطوة بخطوة.</p>
+        <span class="local">محفوظة للنقاش</span>
+      </div>
+      <div class="card">
+        <span class="badge idea">فكرة</span>
+        <h3>الأسئلة الشائعة</h3>
+        <p>الملف مش شغال / التفعيل خلص / إزاي أطلب.</p>
+        <span class="local">محفوظة للنقاش</span>
+      </div>
+      <div class="card">
+        <span class="badge idea">فكرة</span>
+        <h3>سجل العطاء</h3>
+        <p>لوحة شفافية: كام تفعيل وملف اتوزعوا مجاناً الشهر ده.</p>
+        <span class="local">محفوظة للنقاش</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    لوحة جوليا الخاصة — مش في المستودع العام، وجيمي ميعرفش عنها حاجة 💛<br>
+    أي حاجة هنا تتنشر على الموقع العام بكلمة بابا بس.<br>
+    <a href="https://muons2002.dpdns.org/jimmy-portal.html" style="color:#f5c451;">بوابة جيمي ←</a>
+  </footer>
+</div>
+<script>
+  var JULIA_PASS = 'julia-baba-2026';
+  if (sessionStorage.getItem('julia-portal-auth') === '1') {
+    document.getElementById('gate').style.display = 'none';
+  }
+  function unlockJulia() {
+    var v = document.getElementById('gate-pass').value;
+    if (v === JULIA_PASS) {
+      sessionStorage.setItem('julia-portal-auth', '1');
+      document.getElementById('gate').style.display = 'none';
+    } else {
+      document.getElementById('gate-err').style.display = 'block';
+    }
+  }
+  document.getElementById('gate-pass').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') unlockJulia();
+  });
+</script>
+</body>
+</html>
