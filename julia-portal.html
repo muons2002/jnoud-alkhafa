@@ -41,6 +41,7 @@
     <p style="color:#d8c690;margin:8px 0 18px;">بوابة خاصة — بكلمة سر</p>
     <input id="gate-pass" type="password" placeholder="كلمة السر" style="width:100%;padding:12px;border-radius:10px;border:1px solid #c9932b;background:#241c10;color:#f5eeda;font-family:'Cairo',sans-serif;font-size:16px;text-align:center;">
     <button onclick="unlockJulia()" style="width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:linear-gradient(90deg,#f5c451,#c9932b);color:#1a1408;font-weight:700;font-family:'Cairo',sans-serif;font-size:16px;cursor:pointer;">ادخل</button>
+    <label style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:14px;color:#d8c690;cursor:pointer;"><input id="gate-remember" type="checkbox" style="width:16px;height:16px;accent-color:#c9932b;"> تذكرني على هذا الجهاز</label>
     <p id="gate-err" style="color:#ff9d9d;font-size:13px;margin-top:10px;display:none;">كلمة السر غلط — اسأل جوليا</p>
   </div>
 </div>
@@ -306,22 +307,43 @@
   <footer>
     لوحة جوليا الخاصة — مش في المستودع العام، وجيمي ميعرفش عنها حاجة 💛<br>
     أي حاجة هنا تتنشر على الموقع العام بكلمة بابا بس.<br>
-    <a href="https://muons2002.dpdns.org/jimmy-portal.html" style="color:#f5c451;">بوابة جيمي ←</a>
+    <a href="https://muons2002.dpdns.org/jimmy-portal.html" style="color:#f5c451;">بوابة جيمي ←</a><br>
+    <a href="#" onclick="forgetJuliaPass();return false;" style="color:#bfae7e;font-size:12px;">تسجيل الخروج ونسيان كلمة السر المحفوظة</a>
   </footer>
 </div>
 <script>
   var JULIA_PASS = 'julia-baba-2026';
+  var REMEMBER_KEY = 'julia-portal-remember';
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function openGate() { document.getElementById('gate').style.display = 'none'; }
   if (sessionStorage.getItem('julia-portal-auth') === '1') {
-    document.getElementById('gate').style.display = 'none';
+    openGate();
+  } else if (lsGet(REMEMBER_KEY) === JULIA_PASS) {
+    sessionStorage.setItem('julia-portal-auth', '1');
+    openGate();
+  } else if (lsGet(REMEMBER_KEY)) {
+    document.getElementById('gate-remember').checked = true;
   }
   function unlockJulia() {
     var v = document.getElementById('gate-pass').value;
     if (v === JULIA_PASS) {
       sessionStorage.setItem('julia-portal-auth', '1');
-      document.getElementById('gate').style.display = 'none';
+      if (document.getElementById('gate-remember').checked) {
+        lsSet(REMEMBER_KEY, JULIA_PASS);
+      } else {
+        lsDel(REMEMBER_KEY);
+      }
+      openGate();
     } else {
       document.getElementById('gate-err').style.display = 'block';
     }
+  }
+  function forgetJuliaPass() {
+    lsDel(REMEMBER_KEY);
+    sessionStorage.removeItem('julia-portal-auth');
+    location.reload();
   }
   document.getElementById('gate-pass').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') unlockJulia();
