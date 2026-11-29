@@ -388,9 +388,9 @@ function markOk(n){
 function markMiss(n){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); if(spans[n]&&!spans[n].classList.contains('ok')&&!spans[n].classList.contains('miss')){ spans[n].classList.add('miss'); T.missCount++; } }
 
 function fmtTime(ms){ var s=Math.floor(ms/1000); var m=Math.floor(s/60); s=s%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
-function updateHifzStats(){ var ok=T.okCount||0,miss=T.missCount||0; var tot=ok+miss; var acc=tot?Math.round(ok/tot*100):100; var a=$('accChip'),mi=$('missChip'),ti=$('timeChip'); if(a)a.textContent='الدقة '+acc+'%'; if(mi)mi.textContent='أخطاء '+miss; if(ti)ti.textContent=T.start?fmtTime(Date.now()-T.start):'00:00'; }
+function updateHifzStats(){ if(T.on&&T.rec&&Date.now()-(T.lastResultAt||0)>5000){ T.lastResultAt=Date.now(); try{T.rec.stop()}catch(e){} } var ok=T.okCount||0,miss=T.missCount||0; var tot=ok+miss; var acc=tot?Math.round(ok/tot*100):100; var a=$('accChip'),mi=$('missChip'),ti=$('timeChip'); if(a)a.textContent='الدقة '+acc+'%'; if(mi)mi.textContent='أخطاء '+miss; if(ti)ti.textContent=T.start?fmtTime(Date.now()-T.start):'00:00'; }
 function markCurWord(){ var el=$('ay'+(S.ayah-1)); if(!el) return; var spans=el.querySelectorAll('.w'); for(var i=0;i<spans.length;i++) spans[i].classList.toggle('curw', i===T.idx); }
-function beginHifzStats(){ T.okCount=0; T.missCount=0; T.badKey=''; T.lastToks=[]; T.lockUntil=0; T.start=Date.now(); if(T.timer) clearInterval(T.timer); T.timer=setInterval(updateHifzStats,1000); var b=$('bigMic'); if(b)b.textContent='⏹'; updateHifzStats(); }
+function beginHifzStats(){ T.okCount=0; T.missCount=0; T.badKey=''; T.lastToks=[]; T.lockUntil=0; T.failCount=0; T.lastResultAt=Date.now(); T.start=Date.now(); if(T.timer) clearInterval(T.timer); T.timer=setInterval(updateHifzStats,1000); var b=$('bigMic'); if(b)b.textContent='⏹'; updateHifzStats(); }
 function endHifzStats(){ if(T.timer){ clearInterval(T.timer); T.timer=null; } var b=$('bigMic'); if(b)b.textContent='🎙️'; updateHifzStats(); }
 function tskel(s){ return s.replace(/^ال/,'').replace(/[اوي]/g,''); }
 function tsim(a,b){
@@ -421,12 +421,14 @@ function tmatch(tr,isFinal){
   if(T.lockUntil&&Date.now()<T.lockUntil) return;
   for(var i=0;i<toks.length;i++){
     if(T.idx>=T.words.length) break;
-    if(tsim(toks[i],T.words[T.idx])) T.idx++;
+    var exp=T.words[T.idx];
+    if(exp&&exp.length>=2&&toks[i].length>exp.length&&toks[i].indexOf(exp)===0){ toks.splice(i,1,exp,toks[i].slice(exp.length)); }
+    if(tsim(toks[i],T.words[T.idx])){ T.idx++; T.failCount=0; }
     else {
       var maxK=Math.min(T.words.length-1, T.idx+(toks[i].length>=4?8:2)); var found=-1;
       for(var k=T.idx+1;k<=maxK;k++){ if(toks[i]===T.words[k]){ found=k; break; } }
-      if(isFinal&&found>0){ for(var m=T.idx;m<found;m++) markMiss(m); T.idx=found+1; }
-      else if(isFinal&&toks[i].length>=3){ var bk=toks[i]+'@'+T.idx; if(T.badKey!==bk){ T.badKey=bk; markMiss(T.idx); } }
+      if(found>0&&(isFinal||toks[i].length>=4)){ if(isFinal){ for(var m=T.idx;m<found;m++) markMiss(m); } T.idx=found+1; T.failCount=0; }
+      else if(isFinal&&toks[i].length>=3){ var bk=toks[i]+'@'+T.idx; if(T.badKey!==bk){ T.badKey=bk; markMiss(T.idx); } T.failCount=(T.failCount||0)+1; if(T.failCount>=3){ markMiss(T.idx); T.idx++; T.failCount=0; } }
     }
   }
   markOk(T.idx); markCurWord(); updateHifzStats();
@@ -449,7 +451,7 @@ function startNativeTasmee(){
   window.__jnoudSpeechError=function(code){ if(code==='permission'){ setStatus('الميكروفون مرفوض — اسمح به للتطبيق'); stopTasmee(); } else if(code==='unavailable'){ setStatus('التعرف على الصوت غير متاح على هذا الهاتف'); stopTasmee(); } };
   try{ JnoudSpeech.start(); setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…'); }catch(e){ setStatus('تعذر بدء التسميع'); stopTasmee(); }
 }
-function restartRec(){ if(!T.on||!T.rec) return; setTimeout(function(){ if(!T.on) return; try{T.rec.start()}catch(e){ restartRec(); } },350); }
+function restartRec(){ if(!T.on||!T.rec) return; setTimeout(function(){ if(!T.on) return; try{T.rec.start()}catch(e){ restartRec(); } },50); }
 function startTasmee(){
   if(window.JnoudSpeech){ startNativeTasmee(); return; }
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -461,7 +463,7 @@ function startTasmee(){
   T.rec=new SR(); T.rec.lang='ar-SA'; T.rec.continuous=true; T.rec.interimResults=true; T.rec.maxAlternatives=3;
   T.rec.onresult=function(e){
     for(var i=e.resultIndex;i<e.results.length;i++){
-      tmatch(e.results[i][0].transcript, e.results[i].isFinal);
+      T.lastResultAt=Date.now(); tmatch(e.results[i][0].transcript, e.results[i].isFinal);
     }
     keepAwake(true);
   };
