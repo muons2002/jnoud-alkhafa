@@ -32,6 +32,10 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid rgba(25
 #winners{margin-top:12px;text-align:right}
 #winners div{background:rgba(47,185,216,.12);border:1px solid rgba(47,185,216,.4);border-radius:10px;padding:8px 12px;margin-top:6px;font-weight:700}
 .foot{color:#8fb4cc;font-size:13px;margin-top:26px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+#winner.show{animation:pop .45s ease}
+.mute{background:transparent;color:#bcd7ea;font-size:15px;margin-top:10px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -40,7 +44,9 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid rgba(25
 <p class="sub">حب الخير للغير</p>
 <div class="wheelbox"><div class="pointer">▼</div><canvas id="wheel" width="920" height="920"></canvas></div>
 <button id="spinBtn">لفّ العجلة</button>
+<div><button class="mute" id="muteBtn">🔊 الصوت شغال</button></div>
 <div id="winner"></div>
+<canvas id="confetti"></canvas>
 <div class="panel">
 <label for="names">الأسماء (كل اسم في سطر):</label>
 <textarea id="names">محمد
@@ -61,6 +67,35 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid rgba(25
 var COLORS=['#0D2B45','#2FB9D8','#C9A227','#0A3A56','#1E7FA8','#7A5A00'];
 var names=[],rot=0,spinning=false,winners=[];
 var cv=document.getElementById('wheel'),ctx=cv.getContext('2d');
+var AC=null,muted=false;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,t0,dur,type,vol){
+ if(muted||!audio())return;
+ var o=AC.createOscillator(),g=AC.createGain();
+ o.type=type||'sine';o.frequency.value=f;
+ g.gain.setValueAtTime(0.0001,t0);
+ g.gain.exponentialRampToValueAtTime(vol||0.15,t0+0.02);
+ g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+ o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+dur+0.05);
+}
+function tick(){if(!audio())return;tone(1250,AC.currentTime,0.05,'square',0.05);}
+function fanfare(){
+ if(!audio())return;var t=AC.currentTime;
+ [523,659,784,1047].forEach(function(f,i){tone(f,t+i*0.13,0.35,'triangle',0.18);});
+ tone(1319,t+0.55,0.6,'triangle',0.2);tone(1568,t+0.7,0.8,'sine',0.16);
+}
+function celebrate(){
+ var c=document.getElementById('confetti'),x=c.getContext('2d');
+ c.width=innerWidth;c.height=innerHeight;
+ var cols=['#E8C766','#2FB9D8','#ffffff','#C9A227','#7ee0f5'],ps=[];
+ for(var i=0;i<160;i++)ps.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.4,w:6+Math.random()*7,h:8+Math.random()*10,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*Math.PI,vr:-0.1+Math.random()*0.2,col:cols[i%cols.length]});
+ var t0=performance.now();
+ (function frame(t){
+  x.clearRect(0,0,c.width,c.height);
+  ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+  if(t-t0<3200)requestAnimationFrame(frame);else x.clearRect(0,0,c.width,c.height);
+ })(t0);
+}
 function readNames(){names=document.getElementById('names').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);draw();}
 function draw(){
  var n=Math.max(names.length,1),cx=460,cy=460,r=440,seg=2*Math.PI/n;
@@ -83,13 +118,16 @@ function spin(){
  if(spinning||names.length<2)return;
  spinning=true;document.getElementById('spinBtn').disabled=true;
  document.getElementById('winner').style.display='none';
+ audio();
  var n=names.length,seg=2*Math.PI/n;
  var win=Math.floor(Math.random()*n);
  var target=(Math.PI*2*6)+((Math.PI*2)-(win*seg+seg/2))-(rot%(Math.PI*2));
- var start=rot,t0=performance.now(),dur=5200;
+ var start=rot,t0=performance.now(),dur=5200,lastSeg=Math.floor(rot/seg);
  function step(t){
   var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
   rot=start+target*e;draw();
+  var cs=Math.floor(rot/seg);
+  if(cs!==lastSeg){lastSeg=cs;tick();}
   if(p<1){requestAnimationFrame(step);}else{finish(win);}
  }
  requestAnimationFrame(step);
@@ -98,7 +136,8 @@ function finish(win){
  spinning=false;document.getElementById('spinBtn').disabled=false;
  var w=names[win];winners.push(w);
  var box=document.getElementById('winner');
- box.textContent='🎉 الفائز: '+w;box.style.display='block';
+ box.textContent='🎉 الفائز: '+w;box.style.display='block';box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
+ fanfare();celebrate();
  var list=document.getElementById('winners');
  list.innerHTML=winners.map(function(x,i){return '<div>'+(i+1)+'. '+x+'</div>'}).join('');
  if(document.getElementById('removeChk').checked&&names.length>2){
@@ -108,6 +147,7 @@ function finish(win){
  draw();
 }
 document.getElementById('spinBtn').addEventListener('click',spin);
+document.getElementById('muteBtn').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇 الصوت مقفول':'🔊 الصوت شغال';});
 document.getElementById('applyBtn').addEventListener('click',readNames);
 readNames();
 </script>
