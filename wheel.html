@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عجلة حظ جنود الخفاء</title>
+<meta property="og:title" content="عجلة حظ جنود الخفاء">
+<meta property="og:description" content="عجلة الحظ الرسمية لجنود الخفاء — حب الخير للغير">
+<meta property="og:image" content="https://muons2002.dpdns.org/og-wheel.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="fav-wheel-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="fav-wheel-180.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#081426,#0D2B45 55%,#0A3A56);color:#fff;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 40px;text-align:center}
+h1{font-size:30px;margin:10px 0 4px}
+h1 .c{color:#2FB9D8}
+.sub{color:#bcd7ea;margin:0 0 16px}
+.wheelbox{position:relative;width:min(88vw,460px);margin:0 auto}
+canvas{width:100%;height:auto;display:block}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:34px;color:#E8C766;text-shadow:0 2px 6px rgba(0,0,0,.5);z-index:2}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:14px}
+#spinBtn{background:linear-gradient(180deg,#E8C766,#C9A227);color:#231a00;font-size:22px;font-weight:800;padding:14px 44px;margin-top:18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#spinBtn:disabled{opacity:.5;cursor:default}
+#winner{display:none;margin:18px auto 0;max-width:520px;background:rgba(232,199,102,.14);border:2px solid #E8C766;border-radius:16px;padding:14px;font-size:24px;font-weight:800;color:#ffe9a8}
+.panel{margin:22px auto 0;max-width:560px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;text-align:right}
+.panel label{font-weight:700;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;padding:10px;font-family:inherit;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.small{background:#123a5c;color:#fff;padding:10px 16px;font-size:15px;font-weight:700}
+.chk{display:flex;gap:6px;align-items:center;font-size:15px}
+#winners{margin-top:12px;text-align:right}
+#winners div{background:rgba(47,185,216,.12);border:1px solid rgba(47,185,216,.4);border-radius:10px;padding:8px 12px;margin-top:6px;font-weight:700}
+.foot{color:#8fb4cc;font-size:13px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🎡 عجلة حظ <span class="c">جنود الخفاء</span></h1>
+<p class="sub">حب الخير للغير</p>
+<div class="wheelbox"><div class="pointer">▼</div><canvas id="wheel" width="920" height="920"></canvas></div>
+<button id="spinBtn">لفّ العجلة</button>
+<div id="winner"></div>
+<div class="panel">
+<label for="names">الأسماء (كل اسم في سطر):</label>
+<textarea id="names">محمد
+أحمد
+سارة
+خالد
+نور
+عمر</textarea>
+<div class="row">
+<button class="small" id="applyBtn">تحديث العجلة</button>
+<label class="chk"><input type="checkbox" id="removeChk" checked> شيل الفائز من العجلة بعد فوزه</label>
+</div>
+<div id="winners"></div>
+</div>
+<p class="foot">جنود الخفاء — حب الخير للغير</p>
+</div>
+<script>
+var COLORS=['#0D2B45','#2FB9D8','#C9A227','#0A3A56','#1E7FA8','#7A5A00'];
+var names=[],rot=0,spinning=false,winners=[];
+var cv=document.getElementById('wheel'),ctx=cv.getContext('2d');
+function readNames(){names=document.getElementById('names').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);draw();}
+function draw(){
+ var n=Math.max(names.length,1),cx=460,cy=460,r=440,seg=2*Math.PI/n;
+ ctx.clearRect(0,0,920,920);
+ for(var i=0;i<n;i++){
+  var a0=rot+i*seg-Math.PI/2,a1=a0+seg;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a0,a1);ctx.closePath();
+  ctx.fillStyle=COLORS[i%COLORS.length];ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=3;ctx.stroke();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(a0+seg/2);
+  ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='700 34px Tahoma,Arial';
+  ctx.fillText(names[i]||'',r-24,12);ctx.restore();
+ }
+ ctx.beginPath();ctx.arc(cx,cy,92,0,2*Math.PI);ctx.fillStyle='#081426';ctx.fill();
+ ctx.strokeStyle='#E8C766';ctx.lineWidth=6;ctx.stroke();
+ ctx.fillStyle='#E8C766';ctx.font='800 40px Tahoma,Arial';ctx.textAlign='center';
+ ctx.fillText('GS',cx,cy+14);
+}
+function spin(){
+ if(spinning||names.length<2)return;
+ spinning=true;document.getElementById('spinBtn').disabled=true;
+ document.getElementById('winner').style.display='none';
+ var n=names.length,seg=2*Math.PI/n;
+ var win=Math.floor(Math.random()*n);
+ var target=(Math.PI*2*6)+((Math.PI*2)-(win*seg+seg/2))-(rot%(Math.PI*2));
+ var start=rot,t0=performance.now(),dur=5200;
+ function step(t){
+  var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
+  rot=start+target*e;draw();
+  if(p<1){requestAnimationFrame(step);}else{finish(win);}
+ }
+ requestAnimationFrame(step);
+}
+function finish(win){
+ spinning=false;document.getElementById('spinBtn').disabled=false;
+ var w=names[win];winners.push(w);
+ var box=document.getElementById('winner');
+ box.textContent='🎉 الفائز: '+w;box.style.display='block';
+ var list=document.getElementById('winners');
+ list.innerHTML=winners.map(function(x,i){return '<div>'+(i+1)+'. '+x+'</div>'}).join('');
+ if(document.getElementById('removeChk').checked&&names.length>2){
+  names.splice(win,1);
+  document.getElementById('names').value=names.join('\n');
+ }
+ draw();
+}
+document.getElementById('spinBtn').addEventListener('click',spin);
+document.getElementById('applyBtn').addEventListener('click',readNames);
+readNames();
+</script>
+</body>
+</html>
