@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>لوحة تحكم مسابقة التوقعات — جنود الخفاء</title>
+<title>لوحة تحكم توقعات المباريات — جنود الخفاء</title>
 <link rel="icon" type="image/png" sizes="32x32" href="fav-contest-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="fav-contest-180.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none !important}
@@ -94,7 +93,7 @@ button.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
 <div id="gate">
   <div class="gbox">
     <div style="font-size:44px">🔒</div>
-    <h2>لوحة تحكم المسابقة</h2>
+    <h2>لوحة تحكم التوقعات</h2>
     <p>الصفحة دي خاصة بالإدارة — اكتب مفتاح اللوحة عشان تدخل</p>
     <input id="gateKey" type="password" placeholder="🔑 مفتاح اللوحة" autocomplete="off">
     <button id="gateBtn" type="button">دخول</button>
@@ -103,12 +102,12 @@ button.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
 </div>
 
 <div class="wrap">
-  <h1>🎛️ لوحة تحكم مسابقة التوقعات</h1>
-  <div class="sub">إنشاء المسابقات، فتح وقفل التوقعات، اعتماد النتائج، وسجل الأعضاء — جنود الخفاء</div>
+  <h1>🎛️ لوحة تحكم توقعات المباريات</h1>
+  <div class="sub">إنشاء التوقعات، فتح وقفل التوقعات، اعتماد النتائج، وسجل الأعضاء — جنود الخفاء</div>
 
   <div id="previewBox" hidden></div>
   <div class="card gold" id="summaryCard">
-    <h2>📋 المسابقة الحالية</h2>
+    <h2>📋 التوقعات الحالية</h2>
     <div id="summary"><div class="empty">جارٍ التحميل…</div></div>
     <div class="btnrow">
       <button class="ghost" id="refreshBtn" type="button">🔄 حدّث الحالة</button>
@@ -116,18 +115,18 @@ button.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
   </div>
 
   <div class="card">
-    <h2>🆕 إنشاء مسابقة جديدة</h2>
-    <label>اسم المسابقة</label>
-    <input type="text" id="cTitle" maxlength="60" placeholder="مثال: مسابقة التوقعات — ليلة الأبطال">
+    <h2>🆕 إنشاء توقعات جديدة</h2>
+    <label>اسم التوقعات</label>
+    <input type="text" id="cTitle" maxlength="60" placeholder="مثال: توقعات المباريات — ليلة الأبطال">
     <label>سطر تعريفي (اختياري)</label>
     <input type="text" id="cSub" maxlength="80" placeholder="مثال: دوري أبطال أوروبا — الجولة الخامسة">
     <div id="matchRows"></div>
     <div class="btnrow">
-      <button class="ghost" id="addMatchBtn" type="button">➕ ضيف مسابقة تانية</button>
+      <button class="ghost" id="addMatchBtn" type="button">➕ ضيف ماتش تاني</button>
       <button class="ghost" id="previewBtn" type="button">👁️ معاينة قبل النشر</button>
-      <button class="gold" id="createBtn" type="button">إنشاء المسابقة وفتح التوقعات 🏆</button>
+      <button class="gold" id="createBtn" type="button">إنشاء التوقعات وفتحها 🏆</button>
     </div>
-    <div class="warn">⚠️ إنشاء مسابقة جديدة بيمسح توقعات ونتائج المسابقة الحالية (السجل والأرشيف محفوظين في لوحة الشرف والمسابقات السابقة).</div>
+    <div class="warn">⚠️ إنشاء توقعات جديدة بيمسح توقعات ونتائج التوقعات الحالية (السجل والأرشيف محفوظين في لوحة الشرف والتوقعات السابقة).</div>
     <div class="msg" id="createMsg"></div>
   </div>
 
@@ -147,7 +146,7 @@ button.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
     <div class="btnrow">
       <button class="gold" id="resultsBtn" type="button">اعتمد النتيجة واحسب الفائزين 🏆</button>
     </div>
-    <div class="warn">⚠️ الاعتماد بيتحسب مرة واحدة بس: بيحدّث سجل الأعضاء والأرشيف ولوحة الشرف، وبيقفل المسابقة.</div>
+    <div class="warn">⚠️ الاعتماد بيتحسب مرة واحدة بس: بيحدّث سجل الأعضاء والأرشيف ولوحة الشرف، وبيقفل التوقعات.</div>
     <div class="msg" id="resultsMsg"></div>
     <div id="winnersBox"></div>
     <div id="announceBox" hidden>
@@ -161,20 +160,20 @@ button.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
   </div>
 
   <div class="card">
-    <h2>🗂️ ترحيل مسابقة ٢٣ نوفمبر</h2>
-    <div class="meta">ترحيل لمرة واحدة: بيضيف نتائج وتوقعات مسابقة الجونة × الزمالك والأهلي × بيراميدز (٢٣ نوفمبر) إلى سجل الأعضاء ولوحة الشرف والأرشيف.</div>
+    <h2>🗂️ ترحيل توقعات ٢٣ نوفمبر</h2>
+    <div class="meta">ترحيل لمرة واحدة: بيضيف نتائج وتوقعات الجونة × الزمالك والأهلي × بيراميدز (٢٣ نوفمبر) إلى سجل الأعضاء ولوحة الشرف والأرشيف.</div>
     <div class="btnrow">
-      <button id="migrateBtn" type="button">رحّل مسابقة ٢٣ نوفمبر</button>
+      <button id="migrateBtn" type="button">رحّل توقعات ٢٣ نوفمبر</button>
     </div>
     <div class="msg" id="migrateMsg"></div>
   </div>
 
   <div class="card">
-    <h2>🏅 لوحة الشرف والمسابقات السابقة</h2>
+    <h2>🏅 لوحة الشرف والتوقعات السابقة</h2>
     <div id="hallHist"><div class="empty">جارٍ التحميل…</div></div>
   </div>
 
-  <div class="foot">لوحة تحكم مسابقة التوقعات v3 — جنود الخفاء</div>
+  <div class="foot">لوحة تحكم توقعات المباريات v3 — جنود الخفاء</div>
 </div>
 
 <script>
@@ -214,12 +213,12 @@ async function load() {
   }
 }
 
-/* ---------- ملخص المسابقة الحالية ---------- */
+/* ---------- ملخص التوقعات الحالية ---------- */
 function renderSummary() {
   const cfg = STATE && STATE.cfg;
   if (!cfg) {
-    $('summary').innerHTML = '<div class="empty">مفيش مسابقة معمولة دلوقتي — اعمل واحدة من نموذج الإنشاء تحت 👇</div>';
-    $('toggleState').textContent = 'مفيش مسابقة حالية';
+    $('summary').innerHTML = '<div class="empty">مفيش توقعات معمولة دلوقتي — اعمل واحدة من نموذج الإنشاء تحت 👇</div>';
+    $('toggleState').textContent = 'مفيش توقعات حالية';
     return;
   }
   let h = '<div style="font-size:17px;font-weight:800">' + esc(cfg.title) +
@@ -236,11 +235,11 @@ function renderSummary() {
   }
   $('summary').innerHTML = h;
   $('toggleState').textContent = cfg.scored
-    ? 'المسابقة خلصت واتسجلت نتائجها — التوقعات مقفولة نهائياً'
+    ? 'التوقعات خلصت واتسجلت نتائجها — التوقعات مقفولة نهائياً'
     : (cfg.open ? 'الحالة دلوقتي: 🟢 التوقعات مفتوحة' : 'الحالة دلوقتي: 🔴 التوقعات مقفولة');
 }
 
-/* ---------- إنشاء مسابقة ---------- */
+/* ---------- إنشاء توقعات ---------- */
 function matchRowHTML() {
   return '<div class="mrow">' +
     '<div class="mhead"><b>⚽ ماتش</b><button type="button" class="ghost small" data-rm>🗑️ شيل الماتش</button></div>' +
@@ -289,13 +288,13 @@ async function createContest() {
   msg.className = 'msg'; msg.textContent = 'جارٍ الإنشاء…';
   try {
     const { j } = await api('/admin/create', {
-      title: $('cTitle').value.trim() || 'مسابقة التوقعات',
+      title: $('cTitle').value.trim() || 'توقعات المباريات',
       sub: $('cSub').value.trim(),
       matches: matches
     });
     if (j.ok) {
       msg.className = 'msg ok';
-      msg.textContent = 'اتعملت المسابقة والتوقعات اتفتحت ✅';
+      msg.textContent = 'اتعملت التوقعات واتفتحت ✅';
       await load();
     } else {
       msg.className = 'msg err';
@@ -319,7 +318,7 @@ async function toggle(open) {
       await load();
     } else {
       msg.className = 'msg err';
-      msg.textContent = 'مفيش مسابقة حالية أصلاً';
+      msg.textContent = 'مفيش توقعات حالية أصلاً';
     }
   } catch (e) {
     if (e.message !== 'auth') { msg.className = 'msg err'; msg.textContent = 'مشكلة في الاتصال — حاول تاني'; }
@@ -330,7 +329,7 @@ async function toggle(open) {
 function renderResultsForm() {
   const cfg = STATE && STATE.cfg;
   if (!cfg) {
-    $('resultsForm').innerHTML = '<div class="empty">مفيش مسابقة حالية</div>';
+    $('resultsForm').innerHTML = '<div class="empty">مفيش توقعات حالية</div>';
     $('resultsBtn').disabled = true;
     return;
   }
@@ -355,7 +354,7 @@ function buildAnnouncement(cfg, results, winners, champs) {
   lines.push('');
   lines.push('السلام عليكم ورحمة الله وبركاته يا جنود الخفاء');
   lines.push('');
-  lines.push('خلصت ماتشات المسابقة، ودي النتائج والفائزين:');
+  lines.push('خلصت الماتشات، ودي النتائج والفائزين:');
   lines.push('');
   for (const m of cfg.matches) {
     const R = results[m.k];
@@ -450,10 +449,10 @@ async function migrate() {
     const { j } = await api('/admin/migrate', {});
     if (j.ok && j.already) {
       msg.className = 'msg ok';
-      msg.textContent = 'مسابقة ٢٣ نوفمبر اترحلت قبل كده ✅';
+      msg.textContent = 'توقعات ٢٣ نوفمبر اترحلت قبل كده ✅';
     } else if (j.ok) {
       msg.className = 'msg ok';
-      msg.textContent = 'تم ترحيل مسابقة ٢٣ نوفمبر إلى السجل والأرشيف ✅';
+      msg.textContent = 'تم ترحيل توقعات ٢٣ نوفمبر إلى السجل والأرشيف ✅';
       await load();
     } else {
       msg.className = 'msg err';
@@ -508,7 +507,7 @@ function renderHallHist() {
     }
     h += '</div>';
   }
-  $('hallHist').innerHTML = h || '<div class="empty">لسه مفيش سجل — أول مسابقة تتحسب هتظهر هنا</div>';
+  $('hallHist').innerHTML = h || '<div class="empty">لسه مفيش سجل — أول توقعات تتحسب هتظهر هنا</div>';
 }
 
 /* ---------- البوابة ---------- */
@@ -548,7 +547,7 @@ $('gateKey').addEventListener('keydown', e => { if (e.key === 'Enter') tryKey();
 $('refreshBtn').addEventListener('click', load);
 function renderPreview() {
   const box = $('previewBox');
-  const title = $('cTitle').value.trim() || 'عنوان المسابقة';
+  const title = $('cTitle').value.trim() || 'عنوان التوقعات';
   const sub = $('cSub').value.trim();
   let cards = '';
   let n = 0;
