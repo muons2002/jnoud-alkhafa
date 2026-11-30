@@ -78,7 +78,7 @@ function tone(f,t0,dur,type,vol){
  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
  o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+dur+0.05);
 }
-function tick(){if(!audio())return;var t=AC.currentTime;tone(1400,t,0.04,'square',0.045);tone(95,t,0.14,'sine',0.16);}
+function tick(p){if(!audio())return;p=p||0;var t=AC.currentTime;tone(1700-800*p,t,0.04,'square',0.04+0.03*p);tone(95-25*p,t,0.14,'sine',0.13+0.14*p);}
 var riser=null;
 function startRiser(dur){
  if(muted||!audio())return;stopRiser();
@@ -140,7 +140,7 @@ function spin(){
   var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
   rot=start+target*e;draw();
   var cs=Math.floor(rot/seg);
-  if(cs!==lastSeg){lastSeg=cs;tick();}
+  if(cs!==lastSeg){lastSeg=cs;tick(p);}
   if(p<1){requestAnimationFrame(step);}else{finish(win);}
  }
  requestAnimationFrame(step);
