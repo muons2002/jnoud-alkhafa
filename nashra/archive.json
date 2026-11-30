@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-11-29",
+  "label": "الأحد 29 نوفمبر 2026",
+  "files": {
+   "dz": "nashra/2026-11-29-dz.mp3",
+   "eg": "nashra/2026-11-29-eg.mp3",
+   "general": "nashra/2026-11-29-general.mp3",
+   "maghreb": "nashra/2026-11-29-maghreb.mp3"
+  }
+ },
+ {
   "date": "2026-11-28",
   "label": "السبت 28 نوفمبر 2026",
   "files": {
