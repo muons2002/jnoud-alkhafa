@@ -78,7 +78,20 @@ function tone(f,t0,dur,type,vol){
  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
  o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+dur+0.05);
 }
-function tick(){if(!audio())return;tone(1250,AC.currentTime,0.05,'square',0.05);}
+function tick(){if(!audio())return;var t=AC.currentTime;tone(1400,t,0.04,'square',0.045);tone(95,t,0.14,'sine',0.16);}
+var riser=null;
+function startRiser(dur){
+ if(muted||!audio())return;stopRiser();
+ var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),lfo=AC.createOscillator(),lg=AC.createGain();
+ o.type='sawtooth';o.frequency.setValueAtTime(160,t);
+ o.frequency.exponentialRampToValueAtTime(920,t+dur/1000);
+ lfo.frequency.value=7;lg.gain.value=0.02;lfo.connect(lg);lg.connect(g.gain);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.045,t+dur/1000*0.7);
+ o.connect(g);g.connect(AC.destination);o.start(t);lfo.start(t);
+ riser={o:o,g:g,lfo:lfo};
+}
+function stopRiser(){if(riser){try{riser.o.stop();riser.lfo.stop();}catch(e){}riser=null;}}
+function heartbeat(){if(!audio())return;var t=AC.currentTime;tone(70,t,0.18,'sine',0.3);tone(60,t+0.22,0.16,'sine',0.24);}
 function fanfare(){
  if(!audio())return;var t=AC.currentTime;
  [523,659,784,1047].forEach(function(f,i){tone(f,t+i*0.13,0.35,'triangle',0.18);});
@@ -118,7 +131,7 @@ function spin(){
  if(spinning||names.length<2)return;
  spinning=true;document.getElementById('spinBtn').disabled=true;
  document.getElementById('winner').style.display='none';
- audio();
+ audio();startRiser(5200);
  var n=names.length,seg=2*Math.PI/n;
  var win=Math.floor(Math.random()*n);
  var target=(Math.PI*2*6)+((Math.PI*2)-(win*seg+seg/2))-(rot%(Math.PI*2));
@@ -134,10 +147,11 @@ function spin(){
 }
 function finish(win){
  spinning=false;document.getElementById('spinBtn').disabled=false;
+ stopRiser();heartbeat();
  var w=names[win];winners.push(w);
  var box=document.getElementById('winner');
  box.textContent='🎉 الفائز: '+w;box.style.display='block';box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
- fanfare();celebrate();
+ setTimeout(function(){fanfare();celebrate();},380);
  var list=document.getElementById('winners');
  list.innerHTML=winners.map(function(x,i){return '<div>'+(i+1)+'. '+x+'</div>'}).join('');
  if(document.getElementById('removeChk').checked&&names.length>2){
