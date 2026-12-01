@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كل روابط جنود الخفاء</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+    background: linear-gradient(180deg, #0e2238 0%, #071120 100%);
+    background-attachment: fixed;
+    color: #fff; min-height: 100vh; padding: 28px 18px 60px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    text-align: center; border: 3px solid #c9932b; border-radius: 24px;
+    padding: 30px 20px 26px; margin-bottom: 26px;
+    background: rgba(7, 17, 32, 0.6);
+  }
+  .emblem {
+    width: 64px; height: 64px; margin: 0 auto 10px;
+    border: 3px solid #f5c451; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: #f5c451;
+    font-size: 26px;
+  }
+  h1 {
+    color: #f5c451; font-size: 46px; font-weight: 700; line-height: 1.25;
+    background: linear-gradient(90deg, #c9932b, #f5c451, #c9932b);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .subtitle { color: #d9c08a; font-size: 20px; margin-top: 6px; }
+  .searchbox { margin: 24px auto 0; max-width: 560px; position: relative; }
+  .searchbox input {
+    width: 100%; padding: 14px 20px; font-size: 19px; font-family: inherit;
+    border: 2px solid #c9932b; border-radius: 30px; outline: none;
+    background: #0e2238; color: #fff; text-align: center;
+  }
+  .searchbox input::placeholder { color: #8fa3b8; }
+  .searchbox input:focus { border-color: #f5c451; box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.25); }
+  .count { margin-top: 14px; color: #b8c4d0; font-size: 17px; }
+  .count b { color: #f5c451; }
+  section.group { margin-top: 34px; }
+  section.group > h2 {
+    color: #f5c451; font-size: 30px; font-weight: 700;
+    border-bottom: 2px solid #c9932b; padding-bottom: 8px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  section.group > h2 .n {
+    font-size: 16px; color: #0e2238; background: #f5c451;
+    border-radius: 20px; padding: 2px 12px; font-weight: 700;
+  }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card {
+    border: 2px solid #c9932b; border-radius: 16px; padding: 16px 18px;
+    background: rgba(14, 34, 56, 0.75); transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #f5c451; box-shadow: 0 6px 22px rgba(245, 196, 81, 0.25); }
+  .card a.card-link { text-decoration: none; color: inherit; display: block; }
+  .card h3 { color: #fff; font-size: 22px; font-weight: 700; line-height: 1.35; }
+  .card .url {
+    display: block; direction: ltr; text-align: right; color: #f5c451;
+    font-size: 14.5px; word-break: break-all; margin-top: 4px; line-height: 1.5;
+  }
+  .card .copy {
+    align-self: flex-start; font-family: inherit; font-size: 15px; font-weight: 700;
+    color: #0e2238; background: #f5c451; border: none; border-radius: 20px;
+    padding: 7px 18px; cursor: pointer; margin-top: 4px;
+  }
+  .card .copy:hover { background: #ffd97a; }
+  .hidden { display: none !important; }
+  .empty {
+    text-align: center; color: #b8c4d0; font-size: 20px; padding: 40px 0; display: none;
+  }
+  .empty.show { display: block; }
+  footer { text-align: center; color: #8fa3b8; font-size: 15px; margin-top: 44px; }
+  footer b { color: #d9c08a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="emblem">◆</div>
+    <h1>كل روابط جنود الخفاء</h1>
+    <div class="subtitle">كل لينكات البوابتين في مكان واحد — اضغط على أي كارت يفتح في تبويب جديد</div>
+    <div class="searchbox">
+      <input type="text" id="search" placeholder="ابحث عن مشروع… (مثال: ذهب، مباريات، قرآن)">
+    </div>
+    <div class="count"><b id="count">50</b> رابط</div>
+  </header>
+
+  <section class="group" id="g-portals">
+    <h2>البوابتان <span class="n">3</span></h2>
+    <div class="cards">
+      <article class="card" data-name="البوابة الحيّة شريط الأخبار" data-url="https://muons2002.dpdns.org/live-portal.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/live-portal.html" target="_blank" rel="noopener">
+          <h3>البوابة الحيّة — شريط الأخبار</h3>
+          <span class="url">https://muons2002.dpdns.org/live-portal.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/live-portal.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="بوابة جنود الخفاء الموقع" data-url="https://muons2002.dpdns.org/">
+        <a class="card-link" href="https://muons2002.dpdns.org/" target="_blank" rel="noopener">
+          <h3>بوابة جنود الخفاء — الموقع</h3>
+          <span class="url">https://muons2002.dpdns.org/</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="بوابة جنود الخفاء هاي لينك" data-url="https://heylink.me/InvisibleSoldiers">
+        <a class="card-link" href="https://heylink.me/InvisibleSoldiers" target="_blank" rel="noopener">
+          <h3>بوابة جنود الخفاء — HeyLink</h3>
+          <span class="url">https://heylink.me/InvisibleSoldiers</span>
+        </a>
+        <button class="copy" data-url="https://heylink.me/InvisibleSoldiers">نسخ اللينك</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="g-islam">
+    <h2>🕌 إسلاميات <span class="n">5</span></h2>
+    <div class="cards">
+      <article class="card" data-name="التسبيح والأذكار" data-url="https://muons2002.dpdns.org/tasbih.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/tasbih.html" target="_blank" rel="noopener">
+          <h3>التسبيح والأذكار</h3>
+          <span class="url">https://muons2002.dpdns.org/tasbih.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/tasbih.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="مواقيت الصلاة والأذكار" data-url="https://muons2002.dpdns.org/prayer.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/prayer.html" target="_blank" rel="noopener">
+          <h3>مواقيت الصلاة والأذكار</h3>
+          <span class="url">https://muons2002.dpdns.org/prayer.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/prayer.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="القرآن الكريم" data-url="https://muons2002.dpdns.org/quran.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/quran.html" target="_blank" rel="noopener">
+          <h3>القرآن الكريم</h3>
+          <span class="url">https://muons2002.dpdns.org/quran.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/quran.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="مكتبة الشيخ الشعراوي" data-url="https://muons2002.github.io/radio-station/shaarawy.html">
+        <a class="card-link" href="https://muons2002.github.io/radio-station/shaarawy.html" target="_blank" rel="noopener">
+          <h3>مكتبة الشيخ الشعراوي</h3>
+          <span class="url">https://muons2002.github.io/radio-station/shaarawy.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.github.io/radio-station/shaarawy.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="راديو قرآن كريم" data-url="https://muons2002.dpdns.org/radio-quran.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/radio-quran.html" target="_blank" rel="noopener">
+          <h3>راديو قرآن كريم</h3>
+          <span class="url">https://muons2002.dpdns.org/radio-quran.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/radio-quran.html">نسخ اللينك</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="g-sports">
+    <h2>⚽ رياضة <span class="n">5</span></h2>
+    <div class="cards">
+      <article class="card" data-name="قنوات رياضية مباشر" data-url="https://muons2002.dpdns.org/sports-live.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/sports-live.html" target="_blank" rel="noopener">
+          <h3>قنوات رياضية مباشر</h3>
+          <span class="url">https://muons2002.dpdns.org/sports-live.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/sports-live.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="مباريات اليوم" data-url="https://muons2002.dpdns.org/matches.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/matches.html" target="_blank" rel="noopener">
+          <h3>مباريات اليوم</h3>
+          <span class="url">https://muons2002.dpdns.org/matches.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/matches.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="مسابقة التوقعات" data-url="https://muons2002.dpdns.org/contest.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/contest.html" target="_blank" rel="noopener">
+          <h3>مسابقة التوقعات</h3>
+          <span class="url">https://muons2002.dpdns.org/contest.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/contest.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="رادار كرة القدم" data-url="https://muons2002.dpdns.org/matches-radar.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/matches-radar.html" target="_blank" rel="noopener">
+          <h3>رادار كرة القدم</h3>
+          <span class="url">https://muons2002.dpdns.org/matches-radar.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/matches-radar.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="قنوات beIN Sports رياضه فقط" data-url="https://muons2002.dpdns.org/bein-sports.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/bein-sports.html" target="_blank" rel="noopener">
+          <h3>قنوات beIN Sports «رياضه فقط»</h3>
+          <span class="url">https://muons2002.dpdns.org/bein-sports.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/bein-sports.html">نسخ اللينك</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="g-audio">
+    <h2>📻 صوتيات وتراث <span class="n">12</span></h2>
+    <div class="cards">
+      <article class="card" data-name="سهرة جنود الخفاء" data-url="https://muons2002.dpdns.org/sahra.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/sahra.html" target="_blank" rel="noopener">
+          <h3>سهرة جنود الخفاء</h3>
+          <span class="url">https://muons2002.dpdns.org/sahra.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/sahra.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="إذاعة جنود الخفاء" data-url="https://muons2002.dpdns.org/radio-jnoud.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/radio-jnoud.html" target="_blank" rel="noopener">
+          <h3>إذاعة جنود الخفاء</h3>
+          <span class="url">https://muons2002.dpdns.org/radio-jnoud.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/radio-jnoud.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="تلفزيون جنود الخفاء" data-url="https://muons2002.dpdns.org/jnoud-tv.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/jnoud-tv.html" target="_blank" rel="noopener">
+          <h3>تلفزيون جنود الخفاء</h3>
+          <span class="url">https://muons2002.dpdns.org/jnoud-tv.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/jnoud-tv.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="أغاني الزمن الجميل" data-url="https://muons2002.dpdns.org/aghani-zaman.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/aghani-zaman.html" target="_blank" rel="noopener">
+          <h3>أغاني الزمن الجميل</h3>
+          <span class="url">https://muons2002.dpdns.org/aghani-zaman.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/aghani-zaman.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="أغاني جنود الخفاء" data-url="https://muons2002.dpdns.org/aghani-app.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/aghani-app.html" target="_blank" rel="noopener">
+          <h3>أغاني جنود الخفاء</h3>
+          <span class="url">https://muons2002.dpdns.org/aghani-app.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/aghani-app.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="ألف ليلة وليلة" data-url="https://muons2002.github.io/alf-leila/">
+        <a class="card-link" href="https://muons2002.github.io/alf-leila/" target="_blank" rel="noopener">
+          <h3>ألف ليلة وليلة</h3>
+          <span class="url">https://muons2002.github.io/alf-leila/</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.github.io/alf-leila/">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="حكايات عبد العزيز العروي" data-url="https://muons2002.github.io/radio-station/hikayat-elaroui.html">
+        <a class="card-link" href="https://muons2002.github.io/radio-station/hikayat-elaroui.html" target="_blank" rel="noopener">
+          <h3>حكايات عبد العزيز العروي</h3>
+          <span class="url">https://muons2002.github.io/radio-station/hikayat-elaroui.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.github.io/radio-station/hikayat-elaroui.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="البرامج الإذاعية القديمة" data-url="https://muons2002.dpdns.org/old-radio.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/old-radio.html" target="_blank" rel="noopener">
+          <h3>البرامج الإذاعية القديمة</h3>
+          <span class="url">https://muons2002.dpdns.org/old-radio.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/old-radio.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="روائع أم كلثوم" data-url="https://muons2002.github.io/oum-kulthum/">
+        <a class="card-link" href="https://muons2002.github.io/oum-kulthum/" target="_blank" rel="noopener">
+          <h3>روائع أم كلثوم</h3>
+          <span class="url">https://muons2002.github.io/oum-kulthum/</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.github.io/oum-kulthum/">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="رعب على القهوة" data-url="https://muons2002.github.io/horror-player/">
+        <a class="card-link" href="https://muons2002.github.io/horror-player/" target="_blank" rel="noopener">
+          <h3>رعب على القهوة</h3>
+          <span class="url">https://muons2002.github.io/horror-player/</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.github.io/horror-player/">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="السيرة الهلالية" data-url="https://muons2002.github.io/hilaliyya-player/">
+        <a class="card-link" href="https://muons2002.github.io/hilaliyya-player/" target="_blank" rel="noopener">
+          <h3>السيرة الهلالية</h3>
+          <span class="url">https://muons2002.github.io/hilaliyya-player/</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.github.io/hilaliyya-player/">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="كنوز التراث المصري الأصيل" data-url="https://muons2002.dpdns.org/konouz-elturath.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/konouz-elturath.html" target="_blank" rel="noopener">
+          <h3>كنوز التراث المصري الأصيل</h3>
+          <span class="url">https://muons2002.dpdns.org/konouz-elturath.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/konouz-elturath.html">نسخ اللينك</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="g-apps">
+    <h2>📲 تطبيقات ومشغلات <span class="n">4</span></h2>
+    <div class="cards">
+      <article class="card" data-name="مشغلات جنود الخفاء" data-url="https://muons2002.dpdns.org/jnoud-players.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/jnoud-players.html" target="_blank" rel="noopener">
+          <h3>مشغلات جنود الخفاء</h3>
+          <span class="url">https://muons2002.dpdns.org/jnoud-players.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/jnoud-players.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="مشغل جنود الخفاء تطبيق" data-url="https://muons2002.dpdns.org/JnoudPlayer.apk">
+        <a class="card-link" href="https://muons2002.dpdns.org/JnoudPlayer.apk" target="_blank" rel="noopener">
+          <h3>مشغّل جنود الخفاء (تطبيق APK)</h3>
+          <span class="url">https://muons2002.dpdns.org/JnoudPlayer.apk</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/JnoudPlayer.apk">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="تطبيق الموبايل" data-url="https://muons2002.dpdns.org/InvisibleSoldiers.apk">
+        <a class="card-link" href="https://muons2002.dpdns.org/InvisibleSoldiers.apk" target="_blank" rel="noopener">
+          <h3>تطبيق الموبايل (APK)</h3>
+          <span class="url">https://muons2002.dpdns.org/InvisibleSoldiers.apk</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/InvisibleSoldiers.apk">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="جنود الخفاء على الشاشات" data-url="https://muons2002.dpdns.org/tv-hub.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/tv-hub.html" target="_blank" rel="noopener">
+          <h3>جنود الخفاء على الشاشات</h3>
+          <span class="url">https://muons2002.dpdns.org/tv-hub.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/tv-hub.html">نسخ اللينك</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="g-tools">
+    <h2>🛠️ خدمات وأدوات <span class="n">14</span></h2>
+    <div class="cards">
+      <article class="card" data-name="نشرة جنود الخفاء الصباحية" data-url="https://muons2002.dpdns.org/jnoud-nashra.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/jnoud-nashra.html" target="_blank" rel="noopener">
+          <h3>نشرة جنود الخفاء الصباحية</h3>
+          <span class="url">https://muons2002.dpdns.org/jnoud-nashra.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/jnoud-nashra.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="مكتب جنود الخفاء الافتراضي" data-url="https://muons2002.dpdns.org/jnoud-office.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/jnoud-office.html" target="_blank" rel="noopener">
+          <h3>مكتب جنود الخفاء الافتراضي</h3>
+          <span class="url">https://muons2002.dpdns.org/jnoud-office.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/jnoud-office.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="أسعار الذهب في مصر" data-url="https://muons2002.dpdns.org/gold-prices.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/gold-prices.html" target="_blank" rel="noopener">
+          <h3>أسعار الذهب في مصر</h3>
+          <span class="url">https://muons2002.dpdns.org/gold-prices.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/gold-prices.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="مسابقات جنود الخفاء" data-url="https://muons2002.dpdns.org/jnoud-quiz.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/jnoud-quiz.html" target="_blank" rel="noopener">
+          <h3>مسابقات جنود الخفاء</h3>
+          <span class="url">https://muons2002.dpdns.org/jnoud-quiz.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/jnoud-quiz.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="صانع بوسترات بالاسم" data-url="https://muons2002.dpdns.org/poster-maker.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/poster-maker.html" target="_blank" rel="noopener">
+          <h3>صانع بوسترات بالاسم</h3>
+          <span class="url">https://muons2002.dpdns.org/poster-maker.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/poster-maker.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="كانفا برو للأعضاء" data-url="https://muons2002.dpdns.org/canva-pro.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/canva-pro.html" target="_blank" rel="noopener">
+          <h3>كانفا برو للأعضاء</h3>
+          <span class="url">https://muons2002.dpdns.org/canva-pro.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/canva-pro.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="بوابة جنود الخفاء التقنية أكواد داونلودر" data-url="https://muons2002.dpdns.org/jnoud-codes.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/jnoud-codes.html" target="_blank" rel="noopener">
+          <h3>بوابة جنود الخفاء التقنية (أكواد داونلودر)</h3>
+          <span class="url">https://muons2002.dpdns.org/jnoud-codes.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/jnoud-codes.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="بطاقة عضوية جنود الخفاء" data-url="https://muons2002.dpdns.org/member-card.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/member-card.html" target="_blank" rel="noopener">
+          <h3>بطاقة عضوية جنود الخفاء</h3>
+          <span class="url">https://muons2002.dpdns.org/member-card.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/member-card.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="دليل الترددات وموجه الطبق" data-url="https://muons2002.dpdns.org/sat-finder.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/sat-finder.html" target="_blank" rel="noopener">
+          <h3>دليل الترددات وموجه الطبق</h3>
+          <span class="url">https://muons2002.dpdns.org/sat-finder.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/sat-finder.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="فاحص ملفات القنوات" data-url="https://muons2002.dpdns.org/m3u-checker.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/m3u-checker.html" target="_blank" rel="noopener">
+          <h3>فاحص ملفات القنوات</h3>
+          <span class="url">https://muons2002.dpdns.org/m3u-checker.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/m3u-checker.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="سجل النشاط أكتر الأعضاء تفاعلاً" data-url="https://muons2002.dpdns.org/activity-log.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/activity-log.html" target="_blank" rel="noopener">
+          <h3>سجل النشاط — أكتر الأعضاء تفاعلاً</h3>
+          <span class="url">https://muons2002.dpdns.org/activity-log.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/activity-log.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="إحصائيات الروابط كام واحد ضغط على كل لينك" data-url="https://muons2002.dpdns.org/links-stats.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/links-stats.html" target="_blank" rel="noopener">
+          <h3>إحصائيات الروابط — كام واحد ضغط على كل لينك</h3>
+          <span class="url">https://muons2002.dpdns.org/links-stats.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/links-stats.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="بوابة جيمي لوحة تحكم مشاريع جيمي" data-url="https://muons2002.dpdns.org/jimmy-portal.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/jimmy-portal.html" target="_blank" rel="noopener">
+          <h3>بوابة جيمي — لوحة تحكم مشاريع جيمي</h3>
+          <span class="url">https://muons2002.dpdns.org/jimmy-portal.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/jimmy-portal.html">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="بوابة جوليا لوحة تحكم مشاريع جوليا بكلمة سر" data-url="https://muons2002.dpdns.org/julia-portal.html">
+        <a class="card-link" href="https://muons2002.dpdns.org/julia-portal.html" target="_blank" rel="noopener">
+          <h3>بوابة جوليا — لوحة تحكم مشاريع جوليا (بكلمة سر)</h3>
+          <span class="url">https://muons2002.dpdns.org/julia-portal.html</span>
+        </a>
+        <button class="copy" data-url="https://muons2002.dpdns.org/julia-portal.html">نسخ اللينك</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="g-contact">
+    <h2>📲 تواصل <span class="n">7</span></h2>
+    <div class="cards">
+      <article class="card" data-name="قناة جنود الخفاء على تليجرام" data-url="https://t.me/m_uons_1972">
+        <a class="card-link" href="https://t.me/m_uons_1972" target="_blank" rel="noopener">
+          <h3>قناة جنود الخفاء على تليجرام</h3>
+          <span class="url">https://t.me/m_uons_1972</span>
+        </a>
+        <button class="copy" data-url="https://t.me/m_uons_1972">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="جروب جنود الخفاء على تليجرام" data-url="https://t.me/m_uons1972">
+        <a class="card-link" href="https://t.me/m_uons1972" target="_blank" rel="noopener">
+          <h3>جروب جنود الخفاء على تليجرام</h3>
+          <span class="url">https://t.me/m_uons1972</span>
+        </a>
+        <button class="copy" data-url="https://t.me/m_uons1972">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="جروب جنود الخفاء حب الخير للغير فيسبوك" data-url="https://www.facebook.com/groups/180356758799085">
+        <a class="card-link" href="https://www.facebook.com/groups/180356758799085" target="_blank" rel="noopener">
+          <h3>جروب جنود الخفاء (حب الخير للغير) — فيسبوك</h3>
+          <span class="url">https://www.facebook.com/groups/180356758799085</span>
+        </a>
+        <button class="copy" data-url="https://www.facebook.com/groups/180356758799085">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="جروب جنود الخفاء محمد يونس فيسبوك" data-url="https://www.facebook.com/groups/433645620358627">
+        <a class="card-link" href="https://www.facebook.com/groups/433645620358627" target="_blank" rel="noopener">
+          <h3>جروب جنود الخفاء محمد يونس — فيسبوك</h3>
+          <span class="url">https://www.facebook.com/groups/433645620358627</span>
+        </a>
+        <button class="copy" data-url="https://www.facebook.com/groups/433645620358627">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="جروب القط الأسود VIP فيسبوك" data-url="https://www.facebook.com/groups/blackcatvip/">
+        <a class="card-link" href="https://www.facebook.com/groups/blackcatvip/" target="_blank" rel="noopener">
+          <h3>🐾 القط الأسود | VIP 👑 — فيسبوك</h3>
+          <span class="url">https://www.facebook.com/groups/blackcatvip/</span>
+        </a>
+        <button class="copy" data-url="https://www.facebook.com/groups/blackcatvip/">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="جروب محبي الخير للغير فيسبوك" data-url="https://www.facebook.com/groups/khair.lelgheir/">
+        <a class="card-link" href="https://www.facebook.com/groups/khair.lelgheir/" target="_blank" rel="noopener">
+          <h3>محبي الخير للغير — فيسبوك</h3>
+          <span class="url">https://www.facebook.com/groups/khair.lelgheir/</span>
+        </a>
+        <button class="copy" data-url="https://www.facebook.com/groups/khair.lelgheir/">نسخ اللينك</button>
+      </article>
+      <article class="card" data-name="جروب الجنود الخفية فيسبوك" data-url="https://www.facebook.com/groups/1581146792776955/">
+        <a class="card-link" href="https://www.facebook.com/groups/1581146792776955/" target="_blank" rel="noopener">
+          <h3>الجنود الخفية — فيسبوك</h3>
+          <span class="url">https://www.facebook.com/groups/1581146792776955/</span>
+        </a>
+        <button class="copy" data-url="https://www.facebook.com/groups/1581146792776955/">نسخ اللينك</button>
+      </article>
+    </div>
+  </section>
+
+  <div class="empty" id="empty">لا توجد نتائج مطابقة — جرّب كلمة بحث مختلفة</div>
+
+  <footer>جنود الخفاء — <b>حب الخير للغير</b> 🛡️</footer>
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('search');
+  var countEl = document.getElementById('count');
+  var emptyEl = document.getElementById('empty');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('section.group'));
+
+  function applyFilter() {
+    var q = input.value.trim();
+    var qLower = q.toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var name = card.getAttribute('data-name') || '';
+      var url = card.getAttribute('data-url') || '';
+      var show = !q || name.indexOf(q) !== -1 || url.toLowerCase().indexOf(qLower) !== -1;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    groups.forEach(function (sec) {
+      var anyVisible = sec.querySelector('.card:not(.hidden)') !== null;
+      sec.classList.toggle('hidden', !anyVisible);
+    });
+    countEl.textContent = visible;
+    emptyEl.classList.toggle('show', visible === 0);
+  }
+
+  input.addEventListener('input', applyFilter);
+
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var url = btn.getAttribute('data-url');
+      var done = function (ok) {
+        btn.textContent = ok ? 'تم النسخ ✓' : 'انسخ يدوياً';
+        setTimeout(function () { btn.textContent = 'نسخ اللينك'; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(fallbackCopy(url)); });
+      } else {
+        done(fallbackCopy(url));
+      }
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (err) { return false; }
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
