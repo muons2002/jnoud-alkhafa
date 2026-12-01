@@ -83,17 +83,6 @@ h1{font-size:42px;font-weight:900;color:#f5c451;line-height:1.2}
 <div class="section">✦ أحدث منشوراتنا ✦</div><div class="rule"></div>
 <div class="cards" id="cards" style="margin-top:18px"></div>
 <div class="pinrow" id="pinrow"></div>
-<section class="attend" id="attend">
-<h3>✦ سجل حضورك اليوم بكلمة ✦</h3>
-<div class="count" id="attendCount">حضر اليوم: … عضو</div>
-<form id="attendForm">
-<input id="attendName" maxlength="40" placeholder="اسمك">
-<input id="attendWord" maxlength="40" placeholder="جملة قصيرة">
-<button type="submit">سجل حضورك</button>
-</form>
-<div class="msg">جملة قصيرة لحد 5 كلمات، حروف فقط</div><div class="msg" id="attendMsg"></div>
-<div class="wall" id="attendWall"></div>
-</section>
 <div class="layout">
 <aside class="side"><h3>متابعة لحظية:</h3><span class="flow"><span class="move2" id="side"></span></span></aside>
 </div>
@@ -197,11 +186,3 @@ document.querySelectorAll('.countries button').forEach(b=>b.addEventListener('cl
 render();
 fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});
 setInterval(()=>{fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});},60000);
-
-const ATTEND_API='https://jnoud-notes.m-uons2002.workers.dev';
-function loadAttend(){ fetch(ATTEND_API+'/attend/today').then(r=>r.ok?r.json():null).then(d=>{ if(!d) return; document.getElementById('attendCount').textContent='حضر اليوم: '+d.count+' عضو'; document.getElementById('attendWall').innerHTML=d.words.map(w=>`<span><b>${esc(w.name)}</b>: ${esc(w.word)}</span>`).join('')||'<span>لسه مفيش كلمات اليوم</span>'; }).catch(()=>{}); }
-document.getElementById('attendForm').addEventListener('submit',function(e){ e.preventDefault(); const name=document.getElementById('attendName').value.trim(); const word=document.getElementById('attendWord').value.trim(); const msg=document.getElementById('attendMsg'); if(name.length<2){msg.textContent='اكتب اسمك الأول';return;} const wc=word.split(' ').filter(Boolean).length; if(word.length>40||wc>5||!/^[\p{L} ]+$/u.test(word)){msg.textContent='جملة قصيرة لحد 5 كلمات، حروف فقط';return;} msg.textContent='بيتبعت…'; fetch(ATTEND_API+'/attend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,word:word})}).then(r=>r.json().then(d=>({ok:r.ok,d:d}))).then(x=>{ msg.textContent=x.ok?'وصلت كلمتك، هتظهر في الحيطة بعد موافقة الأدمن':(x.d.error||'حصلت مشكلة، جرب تاني'); if(x.ok){document.getElementById('attendWord').value='';} }).catch(()=>{msg.textContent='حصلت مشكلة في الاتصال، جرب تاني';}); });
-loadAttend(); setInterval(loadAttend,60000);
-</script>
-</body>
-</html>
