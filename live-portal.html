@@ -31,7 +31,10 @@ h1{font-size:42px;font-weight:900;color:#f5c451;line-height:1.2}
 .ticker{margin-top:16px;background:linear-gradient(90deg,#b9821e,#f5c451,#ffe9a8,#f5c451);color:#10233f;border-radius:14px;display:flex;align-items:center;overflow:hidden}
 .ticker .tag{background:#b91c1c;color:#fff;padding:10px 18px;font-size:20px;font-weight:900;border-radius:10px;margin:7px;white-space:nowrap}
 .track{overflow:hidden;white-space:nowrap;flex:1}
-.move{display:inline-block;font-size:18px;font-weight:900;animation:tick 38s linear infinite}
+.move{display:inline-block;font-size:18px;font-weight:900;animation:tick 60s linear infinite}
+.move a{color:#10233f;text-decoration:none}
+.move a:hover{text-decoration:underline}
+.track:hover .move{animation-play-state:paused}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .section{margin-top:26px;font-size:30px;font-weight:900;text-align:center}
 .rule{width:280px;height:3px;background:linear-gradient(90deg,transparent,#f5c451,transparent);margin:8px auto 0}
@@ -71,11 +74,11 @@ h1{font-size:42px;font-weight:900;color:#f5c451;line-height:1.2}
 <div><h1>بوابة جنود الخفاء الحية</h1><div class="sub">حب الخير للغير — منشوراتنا والأخبار أول بأول</div></div>
 <div class="live">مباشر الآن</div>
 </header>
-<div class="gold" id="gold"></div>
-<div class="ticker"><div class="tag">عاجل</div><div class="track"><div class="move" id="ticker"></div></div></div>
 <div class="section">✦ أحدث منشوراتنا ✦</div><div class="rule"></div>
+<div class="cards" id="cards" style="margin-top:18px"></div>
+<div class="ticker"><div class="tag">عاجل</div><div class="track"><div class="move" id="ticker"></div></div></div>
+<div class="gold" id="gold"></div>
 <div class="layout">
-<div class="cards" id="cards"></div>
 <aside class="side"><h3>متابعة لحظية</h3><div id="side"></div></aside>
 </div>
 <nav class="tabs">
@@ -151,8 +154,9 @@ let DATA=FALLBACK;
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(){
  document.getElementById('gold').innerHTML=`<div><span>عيار 18</span><b>${DATA.gold.g18}</b></div><div><span>عيار 21</span><b>${DATA.gold.g21}</b></div><div><span>عيار 24</span><b>${DATA.gold.g24}</b></div>`;
- const heads=[...DATA.posts.map(p=>p.title),...DATA.news.map(n=>n.title),`عيار 21 عند ${DATA.gold.g21} جنيه`];
- const line=heads.join(' &nbsp;•&nbsp; ')+' &nbsp;•&nbsp; ';
+ const proj=[['بوابة جنود الخفاء','https://muons2002.dpdns.org'],['القرآن الكريم','https://muons2002.dpdns.org/quran.html'],['إذاعة جنود الخفاء','https://muons2002.dpdns.org/radio-jnoud.html'],['تلفزيون جنود الخفاء','https://muons2002.dpdns.org/jnoud-tv.html'],['توقعات المباريات','https://muons2002.dpdns.org/contest.html'],['أغاني الزمن الجميل','https://muons2002.dpdns.org/aghani-zaman.html'],['أسعار الذهب','https://muons2002.dpdns.org/gold-prices.html'],['عجلة حظ جنود الخفاء','https://muons2002.dpdns.org/wheel.html'],['مكتبة الشيخ الشعراوي','https://muons2002.dpdns.org/shaarawy.html'],['شروحات وأكواد','https://muons2002.dpdns.org/sharh.html']];
+ const items=[...DATA.posts.map(p=>[p.title,p.url]),...DATA.news.map(n=>[n.title,n.url]),...proj,[`عيار 21 عند ${DATA.gold.g21} جنيه`,'https://muons2002.dpdns.org/gold-prices.html']];
+ const line=items.map(([t,u])=>`<a target="_blank" rel="noopener" href="${esc(u)}">${esc(t)}</a>`).join(' &nbsp;•&nbsp; ')+' &nbsp;•&nbsp; ';
  document.getElementById('ticker').innerHTML=line+line;
  document.getElementById('cards').innerHTML=DATA.posts.slice(0,3).map(p=>`<article class="card"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="when">${esc(p.time)}</div><a class="open" target="_blank" rel="noopener" href="${esc(p.url)}">افتح المنشور</a></article>`).join('');
  const next=DATA.matches[0];
