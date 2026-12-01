@@ -178,7 +178,7 @@ function renderList(key){
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderList(b.dataset.tab);}));
 render();
 fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});
-setInterval(()=>{fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});},300000);
+setInterval(()=>{fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});},60000);
 </script>
 </body>
 </html>
