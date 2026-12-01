@@ -69,7 +69,7 @@ h1{font-size:42px;font-weight:900;color:#f5c451;line-height:1.2}
 .updated{text-align:center;color:#a9c8dc;font-size:13px;font-weight:700;margin-top:6px}
 .proj h3{text-align:center}.chips{justify-content:center}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}h1{font-size:30px}.emblem{width:70px;height:70px}.emblem img{width:56px;height:56px}}
-</style>
+.hijribar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center;margin:10px 0 2px;color:#f3d27a;font-weight:700}.hijribar .dua{color:#dbe7f5;font-weight:600}.hijribar .share{display:flex;gap:8px}.hijribar .share a{border:1px solid #d9a93f;color:#f3d27a;border-radius:999px;padding:4px 12px;text-decoration:none;font-size:13px}</style>
 </head>
 <body>
 <div class="frame"><div class="wrap">
@@ -78,6 +78,8 @@ h1{font-size:42px;font-weight:900;color:#f5c451;line-height:1.2}
 <div><h1>بوابة جنود الخفاء الحية</h1><div class="sub">حب الخير للغير — منشوراتنا والأخبار أول بأول</div></div>
 <div class="emblem"><img src="emblem-alpha-light.png" alt="شعار جنود الخفاء"></div>
 </header>
+<div class="hijribar"><span id="hijri"></span><span class="dua" id="dua"></span><span class="share"><a target="_blank" rel="noopener" href="https://wa.me/?text=%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%AC%D9%86%D9%88%D8%AF%20%D8%A7%D9%84%D8%AE%D9%81%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A9%20https%3A%2F%2Fmuons2002.dpdns.org%2Flive-portal.html">شارك واتساب</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Fmuons2002.dpdns.org%2Flive-portal.html&text=%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%AC%D9%86%D9%88%D8%AF%20%D8%A7%D9%84%D8%AE%D9%81%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A9">شارك تليجرام</a></span></div>
+
 <div class="ticker"><div class="tag">عاجل</div><div class="track"><div class="move" id="ticker"></div></div></div>
 <a href="https://muons2002.dpdns.org/contest.html" target="_blank" rel="noopener" style="display:block;margin-top:14px;text-align:center;background:linear-gradient(90deg,#8a5a12,#d9a93f,#f3d27a);color:#081426;font-weight:900;font-size:20px;padding:14px;border-radius:14px;text-decoration:none;border:2px solid #ffd76a">🏆 توقعات المباريات — صوّت هنا مباشرة</a>
 <div class="section">✦ أحدث منشوراتنا ✦</div><div class="rule"></div>
@@ -186,6 +188,10 @@ document.querySelectorAll('.countries button').forEach(b=>b.addEventListener('cl
 render();
 fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});
 setInterval(()=>{fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});},60000);
+var DUAS=['اللهم اجعل يومنا هذا خيراً وبركة','اللهم ارزقنا من حيث لا نحتسب','اللهم اشرح صدورنا ويسر أمورنا','اللهم احفظ أهلنا وأحبابنا من كل سوء','اللهم اجعلنا من أهل الخير للغير','اللهم بارك لنا في أرزاقنا وأعمارنا','اللهم اغفر لنا ولوالدينا','اللهم اجعل هذا اليوم فرجاً لكل مهموم','اللهم اشفِ مرضانا ومرضى المسلمين','اللهم اجعل قلوبنا مطمئنة بذكرك','اللهم وفق أبناءنا لما تحب وترضى','اللهم اجعلنا سبباً في جبر خاطر غيرنا','اللهم ارزقنا حسن الخاتمة','اللهم اجعل أيامنا كلها خيراً ورزقاً'];
+(function(){try{var h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());document.getElementById('hijri').textContent=h;}catch(e){}
+var d=new Date();var start=new Date(d.getFullYear(),0,0);var doy=Math.floor((d-start)/86400000);
+document.getElementById('dua').textContent='🤲 '+DUAS[doy%DUAS.length];})();
 </script>
 </body>
 </html>
