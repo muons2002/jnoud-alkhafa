@@ -40,9 +40,9 @@ h1{font-size:42px;font-weight:900;color:#f5c451;line-height:1.2}
 .rule{width:280px;height:3px;background:linear-gradient(90deg,transparent,#f5c451,transparent);margin:8px auto 0}
 .layout{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:20px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:rgba(8,30,58,.85);border:1.5px solid rgba(217,169,63,.6);border-radius:16px;padding:18px}
-.card h3{font-size:22px;font-weight:900;color:#ffe9a8;line-height:1.5}
-.card p{font-size:16px;line-height:1.8;color:#dbe9f5;margin-top:8px}
+.card{background:linear-gradient(180deg,#10294a,#0a1c33);border:1px solid #2a4a6b;border-radius:12px;padding:10px 12px;position:relative;overflow:hidden}
+.card h3{margin:0 0 5px;font-size:15px;color:#ffd76a}
+.card p{margin:0 0 7px;color:#cfe3f5;line-height:1.55;font-size:13px}
 .when{color:#a9c8dc;font-size:14px;font-weight:800;margin-top:12px}
 .open{display:inline-block;margin-top:12px;background:#f5c451;color:#10233f;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:900;text-decoration:none}
 .side{background:rgba(8,30,58,.85);border:1.5px solid rgba(217,169,63,.6);border-radius:16px;padding:18px;height:fit-content}
@@ -158,7 +158,8 @@ function render(){
  const items=[...DATA.posts.map(p=>[p.title,p.url]),...DATA.news.map(n=>[n.title,n.url]),...proj,[`عيار 21 عند ${DATA.gold.g21} جنيه`,'https://muons2002.dpdns.org/gold-prices.html']];
  const line=items.map(([t,u])=>`<a target="_blank" rel="noopener" href="${esc(u)}">${esc(t)}</a>`).join(' &nbsp;•&nbsp; ')+' &nbsp;•&nbsp; ';
  document.getElementById('ticker').innerHTML=line+line;
- document.getElementById('cards').innerHTML=DATA.posts.slice(0,3).map(p=>`<article class="card"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="when">${esc(p.time)}</div><a class="open" target="_blank" rel="noopener" href="${esc(p.url)}">افتح المنشور</a></article>`).join('');
+ const PINNED=[{title:"📌 المجمع — كل جنود الخفاء في مكان واحد",summary:"مجمع لينكات جنود الخفاء — كل مشروعاتنا ولينكاتنا في مكان واحد.",time:"منشور مثبت",url:"https://muons2002.dpdns.org"},{title:"📌 خدمة كانفا برو للأعضاء — المنشور الرسمي",summary:"سجّل طلبك، اقبل الدعوة، واعمل منشور مصداقية بعد استلام عضويتك.",time:"منشور مثبت",url:"https://muons2002.dpdns.org/canva-pro.html"}];
+ document.getElementById('cards').innerHTML=[...PINNED,...DATA.posts].slice(0,3).map(p=>`<article class="card"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="when">${esc(p.time)}</div><a class="open" target="_blank" rel="noopener" href="${esc(p.url)}">افتح المنشور</a></article>`).join('');
  const next=DATA.matches[0];
  document.getElementById('side').innerHTML=`<div class="item">الذهب الآن: عيار 21 <b>${DATA.gold.g21} جنيه</b></div><div class="item">الماتش القادم: ${esc(next.title)} <b>${esc(next.time)}</b></div>`+DATA.prayer.map(p=>`<div class="item">${esc(p.name)} <b>${esc(p.time)}</b></div>`).join('');
  renderList('ours');
