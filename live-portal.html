@@ -74,9 +74,9 @@ h1{font-size:42px;font-weight:900;color:#f5c451;line-height:1.2}
 <div><h1>بوابة جنود الخفاء الحية</h1><div class="sub">حب الخير للغير — منشوراتنا والأخبار أول بأول</div></div>
 <div class="live">مباشر الآن</div>
 </header>
+<div class="ticker"><div class="tag">عاجل</div><div class="track"><div class="move" id="ticker"></div></div></div>
 <div class="section">✦ أحدث منشوراتنا ✦</div><div class="rule"></div>
 <div class="cards" id="cards" style="margin-top:18px"></div>
-<div class="ticker"><div class="tag">عاجل</div><div class="track"><div class="move" id="ticker"></div></div></div>
 <div class="gold" id="gold"></div>
 <div class="layout">
 <aside class="side"><h3>متابعة لحظية</h3><div id="side"></div></aside>
@@ -159,7 +159,7 @@ function render(){
  const line=items.map(([t,u])=>`<a target="_blank" rel="noopener" href="${esc(u)}">${esc(t)}</a>`).join(' &nbsp;•&nbsp; ')+' &nbsp;•&nbsp; ';
  document.getElementById('ticker').innerHTML=line+line;
  const PINNED=[{title:"📌 المجمع — كل جنود الخفاء في مكان واحد",summary:"مجمع لينكات جنود الخفاء — كل مشروعاتنا ولينكاتنا في مكان واحد.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3665005867000806/"},{title:"📌 خدمة كانفا برو للأعضاء — المنشور الرسمي",summary:"سجّل طلبك، اقبل الدعوة، واعمل منشور مصداقية بعد استلام عضويتك.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3499644183536976/"},{title:"📌 بشرى لأهلنا أصحاب الشاشات",summary:"بشرى لأصحاب الشاشات من جنود الخفاء.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3648047125363347/"},{title:"📌 وأخيراً… تطبيق «جنود الخفاء» وصل",summary:"تطبيق جنود الخفاء الرسمي وصل.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3643560489145344/"},{title:"📌 ليلة كبيرة يا جنود الخفاء",summary:"ليلة كبيرة لأعضاء جنود الخفاء.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3642526932582033/"},{title:"📌 هدية خاصة لأسرة جنود الخفاء",summary:"هدية خاصة وحصرية لأسرة جنود الخفاء.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3632755923559134/"}];
- document.getElementById('cards').innerHTML=PINNED.map(p=>`<article class="card"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="when">${esc(p.time)}</div><a class="open" target="_blank" rel="noopener" href="${esc(p.url)}">افتح المنشور</a></article>`).join('');
+ document.getElementById('cards').innerHTML=PINNED.slice(0,3).map(p=>`<article class="card"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="when">${esc(p.time)}</div><a class="open" target="_blank" rel="noopener" href="${esc(p.url)}">افتح المنشور</a></article>`).join('');
  const next=DATA.matches[0];
  document.getElementById('side').innerHTML=`<div class="item">الذهب الآن: عيار 21 <b>${DATA.gold.g21} جنيه</b></div><div class="item">الماتش القادم: ${esc(next.title)} <b>${esc(next.time)}</b></div>`+DATA.prayer.map(p=>`<div class="item">${esc(p.name)} <b>${esc(p.time)}</b></div>`).join('');
  renderList('ours');
