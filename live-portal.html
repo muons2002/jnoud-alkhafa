@@ -141,7 +141,7 @@ h1{font-size:42px;font-weight:900;color:#f5c451;line-height:1.2}
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/member-card.html">بطاقة عضوية جنود الخفاء</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/sat-finder.html">دليل الترددات وموجه الطبق</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/m3u-checker.html">فاحص ملفات القنوات</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/sharh.html">شروحات وأكواد</a>
+<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/sharh.html?id=mwv0r0d">شروحات وأكواد</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/remotes.html">ريموتات الأجهزة</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/sat-db.html">منصة الستالايت والسوفت وير</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/playlist-studio.html">استوديو قوائم البث</a>
@@ -157,7 +157,7 @@ const FALLBACK={"gold":{"g18":4967,"g21":5795,"g24":6623},"matches":[{"note":"ك
 let DATA=FALLBACK;
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(){
- const proj=[['بوابة جنود الخفاء','https://muons2002.dpdns.org'],['القرآن الكريم','https://muons2002.dpdns.org/quran.html'],['إذاعة جنود الخفاء','https://muons2002.dpdns.org/radio-jnoud.html'],['تلفزيون جنود الخفاء','https://muons2002.dpdns.org/jnoud-tv.html'],['توقعات المباريات','https://muons2002.dpdns.org/contest.html'],['أغاني الزمن الجميل','https://muons2002.dpdns.org/aghani-zaman.html'],['أسعار الذهب','https://muons2002.dpdns.org/gold-prices.html'],['عجلة حظ جنود الخفاء','https://muons2002.dpdns.org/wheel.html'],['مكتبة الشيخ الشعراوي','https://muons2002.dpdns.org/shaarawy.html'],['شروحات وأكواد','https://muons2002.dpdns.org/sharh.html']];
+ const proj=[['بوابة جنود الخفاء','https://muons2002.dpdns.org'],['القرآن الكريم','https://muons2002.dpdns.org/quran.html'],['إذاعة جنود الخفاء','https://muons2002.dpdns.org/radio-jnoud.html'],['تلفزيون جنود الخفاء','https://muons2002.dpdns.org/jnoud-tv.html'],['توقعات المباريات','https://muons2002.dpdns.org/contest.html'],['أغاني الزمن الجميل','https://muons2002.dpdns.org/aghani-zaman.html'],['أسعار الذهب','https://muons2002.dpdns.org/gold-prices.html'],['عجلة حظ جنود الخفاء','https://muons2002.dpdns.org/wheel.html'],['مكتبة الشيخ الشعراوي','https://muons2002.dpdns.org/shaarawy.html'],['شروحات وأكواد','https://muons2002.dpdns.org/sharh.html?id=mwv0r0d']];
  const items=[...DATA.posts.map(p=>[p.title,p.url]),...DATA.news.map(n=>[n.title,n.url]),...proj,[`عيار 21 عند ${DATA.gold.g21} جنيه`,'https://muons2002.dpdns.org/gold-prices.html']];
  const line=items.map(([t,u])=>`<a target="_blank" rel="noopener" href="${esc(u)}">${esc(t)}</a>`).join(' &nbsp;•&nbsp; ')+' &nbsp;•&nbsp; ';
  document.getElementById('ticker').innerHTML=line+line;
