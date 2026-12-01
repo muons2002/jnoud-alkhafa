@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موافقة حضور اليوم — جنود الخفاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050b18;color:#eaf6fb;font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 14px 40px}
+h1{text-align:center;color:#f3d27a;font-size:24px}
+.box{background:#0a1c33;border:1px solid #d9a93f;border-radius:14px;padding:16px;margin:14px 0}
+input{background:#081426;border:1px solid #2a4a6b;color:#eaf6fb;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;width:100%}
+button{background:linear-gradient(90deg,#8a5a12,#d9a93f,#f3d27a);color:#081426;font-weight:900;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-family:inherit}
+button.no{background:#5b1a1a;color:#ffd9d9}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#081426;border:1px solid #234;border-radius:12px;padding:10px;margin:8px 0;flex-wrap:wrap}
+.msg{color:#9fd8ea;min-height:20px}
+h2{color:#ffd76a;font-size:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>موافقة كلمات حضور اليوم</h1>
+<div class="box" id="gate">
+<input id="key" type="password" placeholder="كلمة سر اللوحة">
+<div style="height:10px"></div>
+<button id="enter">دخول</button>
+<div class="msg" id="gateMsg"></div>
+</div>
+<div id="panel" style="display:none">
+<div class="box">
+<h2>قائمة الانتظار</h2>
+<div id="pending"></div>
+</div>
+<div class="box">
+<h2>كلمات اليوم المنشورة</h2>
+<div id="today"></div>
+</div>
+<button id="refresh">تحديث</button>
+<div class="msg" id="msg"></div>
+</div>
+</div>
+<script>
+const API='https://jnoud-notes.m-uons2002.workers.dev';
+let KEY=sessionStorage.getItem('attendKey')||'';
+function esc(s){const d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+function call(path,method,body){return fetch(API+path,{method:method||'GET',headers:{'Content-Type':'application/json','X-Key':KEY},body:body?JSON.stringify(body):undefined}).then(r=>r.json().then(d=>({ok:r.ok,d:d})))}
+function load(){
+ call('/admin/attend/pending').then(x=>{
+  if(!x.ok){document.getElementById('gateMsg').textContent='كلمة السر غير صحيحة';return;}
+  document.getElementById('gate').style.display='none';document.getElementById('panel').style.display='block';
+  const items=x.d.items||[];
+  document.getElementById('pending').innerHTML=items.length?items.map(i=>`<div class="row"><span><b>${esc(i.name)}</b>: ${esc(i.word)} <small>${esc(i.day)}</small></span><span><button data-approve="${esc(i.id)}" data-day="${esc(i.day)}">موافقة</button> <button class="no" data-reject="${esc(i.id)}" data-day="${esc(i.day)}">رفض</button></span></div>`).join(''):'<div class="row"><span>لا كلمات في الانتظار</span></div>';
+ });
+ call('/admin/attend/today').then(x=>{
+  if(!x.ok)return;
+  const items=x.d.items||[];
+  document.getElementById('today').innerHTML=items.length?items.map(i=>`<div class="row"><span><b>${esc(i.name)}</b>: ${esc(i.word)}</span><button class="no" data-remove="${esc(i.id)}" data-day="${esc(i.day)}">حذف من الحيطة</button></div>`).join(''):'<div class="row"><span>لا كلمات منشورة اليوم</span></div>';
+ });
+}
+document.getElementById('enter').addEventListener('click',()=>{KEY=document.getElementById('key').value.trim();sessionStorage.setItem('attendKey',KEY);load();});
+document.getElementById('refresh').addEventListener('click',load);
+document.addEventListener('click',e=>{
+ const a=e.target.dataset.approve,r=e.target.dataset.reject,rm=e.target.dataset.remove,day=e.target.dataset.day;
+ if(a)call('/admin/attend/approve','POST',{id:a,day:day}).then(()=>load());
+ if(r)call('/admin/attend/reject','POST',{id:r,day:day}).then(()=>load());
+ if(rm)call('/admin/attend/remove','POST',{id:rm,day:day}).then(()=>load());
+});
+if(KEY)load();
+</script>
+</body>
+</html>
