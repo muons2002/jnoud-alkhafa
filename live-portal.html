@@ -55,7 +55,7 @@ h1{font-size:42px;font-weight:900;color:#f5c451;line-height:1.2}
 .item b{color:#2fb9d8}
 .tabs{display:flex;gap:9px;margin-top:22px}
 .tabs button{flex:1;border:1px solid rgba(217,169,63,.6);background:#0a2748;color:#ffe9a8;border-radius:999px;padding:11px 6px;font-size:17px;font-weight:900;cursor:pointer}
-.tabs button.active{background:#f5c451;color:#10233f}
+.countries{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.countries button{background:#081426;border:1px solid #d9a93f;color:#f3d27a;padding:7px 14px;border-radius:999px;font-weight:900;cursor:pointer;font-family:inherit}.countries button.active{background:#d9a93f;color:#081426}.tabs button.active{background:#f5c451;color:#10233f}
 .list{margin-top:14px;background:rgba(8,30,58,.72);border:1.5px solid rgba(217,169,63,.5);border-radius:16px;padding:8px 20px}
 .row{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid rgba(169,200,220,.22);font-size:17px;font-weight:800;line-height:1.7}
 .row:last-child{border-bottom:none}
@@ -90,7 +90,7 @@ h1{font-size:42px;font-weight:900;color:#f5c451;line-height:1.2}
 <button data-tab="news">أخبار</button>
 <button data-tab="sports">رياضة</button>
 </nav>
-<section class="list" id="list"></section>
+<div class="countries" id="countries" style="display:none"><button class="active" data-country="الكل">الكل</button><button data-country="الجزائر">الجزائر</button><button data-country="مصر">مصر</button><button data-country="المغرب">المغرب</button><button data-country="تونس">تونس</button><button data-country="ليبيا">ليبيا</button></div><section class="list" id="list"></section>
 <section class="proj">
 <div class="section">✦ لفة مشروعاتنا ✦</div><div class="rule"></div>
 <h3>الرئيسية</h3><div class="chips">
@@ -169,13 +169,18 @@ function render(){
  renderList('ours');
  document.getElementById('updated').textContent='آخر تحديث: '+new Date(DATA.updated).toLocaleString('ar-EG',{timeZone:'Africa/Cairo'});
 }
+let COUNTRY='الكل',TAB='ours';
+function byCountry(n){return COUNTRY==='الكل'||(n.country||'مصر')===COUNTRY}
+function newsRow(n){return `<div class="row"><a target="_blank" rel="noopener" href="${esc(n.url)}">• ${esc(n.title)}</a><span>${esc(n.country||'مصر')} • ${esc(n.source)}</span></div>`}
 function renderList(key){
- const el=document.getElementById('list');
+ TAB=key; const el=document.getElementById('list');
+ document.getElementById('countries').style.display=(key==='news'||key==='sports')?'flex':'none';
  if(key==='ours') el.innerHTML=DATA.posts.slice(0,3).map(p=>`<div class="row"><a target="_blank" rel="noopener" href="${esc(p.url)}">• ${esc(p.title)}</a><span>${esc(p.time)}</span></div>`).join('');
- else if(key==='news') el.innerHTML=DATA.news.map(n=>`<div class="row"><a target="_blank" rel="noopener" href="${esc(n.url)}">• ${esc(n.title)}</a><span>${esc(n.source)}</span></div>`).join('');
- else el.innerHTML=DATA.matches.map(m=>`<div class="row"><span>• ${esc(m.title)} — ${esc(m.note)}</span><span>${esc(m.time)}</span></div>`).join('');
+ else if(key==='news'){ const items=DATA.news.filter(n=>(n.kind||'أخبار')!=='رياضة'&&byCountry(n)); el.innerHTML=items.length?items.map(newsRow).join(''):'<div class="row"><span>لا أخبار كبيرة الآن</span></div>'; }
+ else { const items=DATA.news.filter(n=>n.kind==='رياضة'&&byCountry(n)); el.innerHTML=items.map(newsRow).join('')+DATA.matches.map(m=>`<div class="row"><span>• ${esc(m.title)} — ${esc(m.note||'')}</span><span>${esc(m.time)}</span></div>`).join(''); }
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderList(b.dataset.tab);}));
+document.querySelectorAll('.countries button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.countries button').forEach(x=>x.classList.remove('active'));b.classList.add('active');COUNTRY=b.dataset.country;renderList(TAB);}));
 render();
 fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});
 setInterval(()=>{fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});},60000);
