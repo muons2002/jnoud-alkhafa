@@ -72,11 +72,17 @@ h1{font-size:32px;font-weight:900;color:var(--gold-text);line-height:1.2}
 .updated{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margin-top:6px}
 .proj h3{text-align:center}.chips{justify-content:center}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}h1{font-size:24px}.emblem{width:48px;height:48px}.emblem img{width:36px;height:36px}}
-.hijribar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center;margin:8px 0 2px;color:var(--gold-light);font-weight:700}.hijribar .dua{color:var(--ink2);font-weight:600}.share{display:flex;gap:8px}.sharebottom{display:flex;justify-content:center;margin-top:18px}.share a{border:1px solid var(--gold-deep);color:var(--gold-light);border-radius:999px;padding:4px 12px;text-decoration:none;font-size:13px}.themebtn{border:1px solid var(--gold-deep);background:transparent;color:var(--gold-light);border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700}.tileblock{margin-top:18px}
-.tilehead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.tilehead .tic{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;flex:0 0 auto}
-.tilehead .tic.green{background:#22c55e}.tilehead .tic.red{background:#ef4444}.tilehead .tic.teal{background:#14b8a6}.tilehead .tic.blue{background:#3b82f6}
-.tilehead h3{font-size:24px;font-weight:900;color:var(--gold-text);margin:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.tile{background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--gold-deep);border-radius:14px;padding:16px}
+.tile .thead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.tile .tic{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;flex:0 0 auto}
+.tile .tic.green{background:#22c55e}.tile .tic.red{background:#ef4444}.tile .tic.teal{background:#14b8a6}.tile .tic.blue{background:#3b82f6}
+.tile h3{font-size:20px;font-weight:900;color:var(--gold-text);margin:0}
+.tile .subs{display:flex;flex-wrap:wrap;gap:8px}
+.tile .subs a{background:var(--panel);border:1px solid rgba(217,169,63,.55);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:800;text-decoration:none}
+.tile .subs a:hover{background:var(--gold);color:var(--navy)}
+.tile .more{display:block;text-align:center;margin-top:12px;color:var(--gold-light);font-weight:700;text-decoration:none;font-size:14px}
+@media(max-width:820px){.tiles{grid-template-columns:1fr}}
 </style>
 <script>try{if(localStorage.getItem('jnoud-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 </head>
@@ -109,55 +115,32 @@ h1{font-size:32px;font-weight:900;color:var(--gold-text);line-height:1.2}
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/tv-hub.html">جنود الخفاء على الشاشات</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/jnoud-apps.html">تطبيقاتنا</a>
 </div>
-<div class="tileblock"><div class="tilehead"><span class="tic green">📖</span><h3>الإسلاميات</h3></div><div class="chips">
+<div class="tiles">
+<div class="tile"><div class="thead"><span class="tic green">📖</span><h3>الإسلاميات</h3></div><div class="subs">
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/quran.html">القرآن الكريم</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/mushaf-follow.html">المصحف بالمتابعة الصوتية</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/shaarawy.html">مكتبة الشيخ الشعراوي</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/prayer.html">مواقيت الصلاة والأذكار</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/tasbih.html">التسبيح والأذكار</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/radio-quran.html">راديو قرآن كريم</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/mawaqit-tv.html">شاشة مواقيت الصلاة</a>
-</div></div>
-<div class="tileblock"><div class="tilehead"><span class="tic red">📻</span><h3>الصوتيات والتراث</h3></div><div class="chips">
+</div><a class="more" target="_blank" rel="noopener" href="https://muons2002.dpdns.org">شوف الكل في البوابة الرئيسية ←</a></div>
+<div class="tile"><div class="thead"><span class="tic red">📻</span><h3>الصوتيات والتراث</h3></div><div class="subs">
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/radio-jnoud.html">إذاعة جنود الخفاء</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/jnoud-tv.html">تلفزيون جنود الخفاء</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/art-live.html">قنوات ART</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/aghani-zaman.html">أغاني الزمن الجميل</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/alf-leila.html">ألف ليلة وليلة</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/hikayat-elaroui.html">حكايات عبد العزيز العروي</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/old-radio.html">البرامج الإذاعية القديمة</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/konouz-elturath.html">كنوز التراث</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/sahra.html">سهرة جنود الخفاء</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/aghani-app.html">تطبيق أغاني جنود الخفاء</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/jnoud-player.html">مشغل جنود الخفاء</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/jnoud-players.html">مشغلاتنا</a>
-</div></div>
-<div class="tileblock"><div class="tilehead"><span class="tic teal">⚽</span><h3>الرياضة والترفيه</h3></div><div class="chips">
+</div><a class="more" target="_blank" rel="noopener" href="https://muons2002.dpdns.org">شوف الكل في البوابة الرئيسية ←</a></div>
+<div class="tile"><div class="thead"><span class="tic teal">⚽</span><h3>الرياضة والترفيه</h3></div><div class="subs">
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/contest.html">توقعات المباريات</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/matches.html">مباريات اليوم</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/matches-radar.html">رادار كرة القدم</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/sports-live.html">قنوات رياضية مباشر</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/wheel.html">عجلة حظ جنود الخفاء</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/bein-sports.html">قنوات رياضية عالمية</a>
-</div></div>
-<div class="tileblock"><div class="tilehead"><span class="tic blue">🧰</span><h3>الأدوات</h3></div><div class="chips">
+</div><a class="more" target="_blank" rel="noopener" href="https://muons2002.dpdns.org">شوف الكل في البوابة الرئيسية ←</a></div>
+<div class="tile"><div class="thead"><span class="tic blue">🧰</span><h3>الأدوات</h3></div><div class="subs">
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/jnoud-nashra.html">نشرة جنود الخفاء الصباحية</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/jnoud-office.html">مكتب جنود الخفاء الافتراضي</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/gold-prices.html">أسعار الذهب في مصر</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/jnoud-quiz.html">مسابقات جنود الخفاء</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/poster-maker.html">صانع بوسترات بالاسم</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/canva-pro.html">كانفا برو للأعضاء</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/jnoud-codes.html">بوابة جنود الخفاء التقنية</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/member-card.html">بطاقة عضوية جنود الخفاء</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/sat-finder.html">دليل الترددات وموجه الطبق</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/m3u-checker.html">فاحص ملفات القنوات</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/sharh.html?id=mwv0r0dt1a2j">شروحات وأكواد</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/remotes.html">ريموتات الأجهزة</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/sat-db.html">منصة الستالايت والسوفت وير</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/playlist-studio.html">استوديو قوائم البث</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/tarsana.html">ترسانة جنود الخفاء</a>
-<a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/top-contributors.html">لوحة أبرز المساهمين</a>
-</div></div>
+</div><a class="more" target="_blank" rel="noopener" href="https://muons2002.dpdns.org">شوف الكل في البوابة الرئيسية ←</a></div>
+</div>
 <h3>جروباتنا</h3><div class="chips">
 <a target="_blank" rel="noopener" href="https://www.facebook.com/groups/180356758799085/">جنود الخفاء (حب الخير للغير)</a>
 <a target="_blank" rel="noopener" href="https://www.facebook.com/groups/433645620358627/">جنود الخفاء محمد يونس</a>
