@@ -85,6 +85,9 @@ body{padding-bottom:176px}
 .panel{display:none}
 .panel.open{display:block}
 #reader{margin-top:12px;padding:26px 22px 30px;line-height:2.25}
+#reader .ayah{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px}
+#reader .ayah.cur{background-color:transparent;background-image:linear-gradient(to bottom,transparent 80%,rgba(245,196,81,.55) 80%,rgba(245,196,81,.55) 89%,transparent 89%);box-shadow:none;border-radius:0;padding:0 2px;color:#ffe9a8;text-shadow:0 0 14px rgba(245,196,81,.45)}
+#reader .ayah.cur .mk{color:#ffe9a8}
 .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(8,20,38,.97);border-top:1px solid rgba(245,196,81,.35);padding:10px 12px 12px;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
 .bottombar .playrow{display:flex;align-items:center;justify-content:center;gap:14px;max-width:860px;margin:0 auto}
 .bottombar .round{width:48px;height:48px;border-radius:50%;padding:0;font-size:20px}
@@ -201,6 +204,10 @@ function loadMeta(){
       var nm=(S.meta[sv.s-1]||{}).name||'';
       b.textContent='⏪ متابعة: '+nm.replace('سُورَةُ ','سورة ')+' — آية '+sv.a;
       b.onclick=function(){if(sv.r)$('reciter').value=sv.r; if(sv.f){S.font=sv.f; reader.style.fontSize=sv.f+'px'} loadSurah(sv.s, sv.a, true)};
+      if(sv.r)$('reciter').value=sv.r;
+      loadSurah(sv.s, sv.a||1, false);
+    } else {
+      loadSurah(1,1,false);
     }
   }).catch(function(){ $('grid').innerHTML='<div class="err">تعذّر تحميل فهرس السور — تأكد من الإنترنت وحاول مجدداً</div>' });
 }
