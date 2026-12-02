@@ -117,9 +117,9 @@ html.light .hero{background:linear-gradient(160deg,#fff8e6,#fffdf6 55%,#f7ecd2)}
 <div><h1>بوابة جنود الخفاء الحية</h1><div class="sub">حب الخير للغير — منشوراتنا والأخبار أول بأول</div></div>
 <div class="emblem"><img src="emblem-alpha-light.png" alt="شعار جنود الخفاء"></div>
 </header>
-<div class="hijribar"><span id="hijri"></span><span class="dua" id="dua"></span><button id="themeBtn" class="themebtn" type="button">☀️ نهاري</button></div>
+<div class="hijribar"><span class="dua" id="dua"></span><button id="themeBtn" class="themebtn" type="button">☀️ نهاري</button></div>
 
-<div class="ticker"><div class="tag">عاجل</div><div class="track"><div class="move" id="ticker"></div></div></div><section class="hero" id="hero"><span class="testbadge">نسخة تجريبية</span><div class="kicker">✦ الآن في جنود الخفاء ✦</div><h2 id="heroTitle">ليلة القمم الإسبانية</h2><p id="heroText">أهم حاجة دلوقتي تظهر هنا أول ما تفتح البوابة.</p><div class="timebar" id="heroTime">—</div><a class="btn" target="_blank" rel="noopener" href="https://muons2002.dpdns.org/contest.html">🏆 توقعات المباريات — صوّت هنا</a><div class="chips"><div class="chip">الذهب عيار ٢١<b id="heroGold">—</b></div><div class="chip">طقس القاهرة<b id="heroWeather">—</b></div></div></section>
+<div class="ticker"><div class="tag">عاجل</div><div class="track"><div class="move" id="ticker"></div></div></div><section class="hero" id="hero"><span class="testbadge">نسخة تجريبية</span><div class="kicker">✦ الآن في جنود الخفاء ✦</div><div class="timebar" id="heroTime">—</div><a class="btn" target="_blank" rel="noopener" href="https://muons2002.dpdns.org/contest.html">🏆 توقعات المباريات — صوّت هنا</a></section>
 <div class="section">✦ أحدث منشوراتنا ✦</div><div class="rule"></div>
 <div class="cards" id="cards" style="margin-top:12px"></div>
 <div class="pinrow" id="pinrow"></div>
@@ -203,10 +203,7 @@ function render(){
  const nowM=nowC.getHours()*60+nowC.getMinutes();
  const toMin=s=>{const m=String(s||'').match(/(\d{1,2}):(\d{2})/);if(!m)return null;let h=+m[1]%12;if(/مساء|ليل/.test(s))h+=12;return h*60+(+m[2]);};
  const hm=pool.find(m=>{const t=toMin(m.time);return t!==null&&nowM>=t&&nowM<t+150;})||pool.find(m=>{const t=toMin(m.time);return t!==null&&t>nowM;})||pool[0]||DATA.matches[0];
- document.getElementById('heroTitle').textContent=hp?hp.title:'بوابة جنود الخفاء الحية';
- document.getElementById('heroText').textContent=hp?(hp.summary||''):'أهم حاجة دلوقتي تظهر هنا أول ما تفتح البوابة.';
  document.getElementById('heroTime').textContent=hm?(`${hm.title} · ${hm.time}`):'—';
- document.getElementById('heroGold').textContent=`${DATA.gold.g21} جنيه`;
 
  const PINNED=[{title:"📌 المجمع — كل جنود الخفاء في مكان واحد",summary:"مجمع لينكات جنود الخفاء — كل مشروعاتنا ولينكاتنا في مكان واحد.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3665005867000806/"},{title:"📌 خدمة كانفا برو للأعضاء — المنشور الرسمي",summary:"سجّل طلبك، اقبل الدعوة، واعمل منشور مصداقية بعد استلام عضويتك.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3499644183536976/"},{title:"📌 بشرى لأهلنا أصحاب الشاشات",summary:"بشرى لأصحاب الشاشات من جنود الخفاء.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3648047125363347/"},{title:"📌 وأخيراً… تطبيق «جنود الخفاء» وصل",summary:"تطبيق جنود الخفاء الرسمي وصل.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3643560489145344/"},{title:"📌 ليلة كبيرة يا جنود الخفاء",summary:"ليلة كبيرة لأعضاء جنود الخفاء.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3642526932582033/"},{title:"📌 هدية خاصة لأسرة جنود الخفاء",summary:"هدية خاصة وحصرية لأسرة جنود الخفاء.",time:"منشور مثبت",url:"https://www.facebook.com/groups/180356758799085/permalink/3632755923559134/"}];
  document.getElementById('cards').innerHTML=DATA.posts.slice(0,3).map(p=>`<article class="card"><h3>${esc(p.title)}</h3><p>${esc(p.summary||'')}</p><div class="cardfoot"><a class="open" target="_blank" rel="noopener" href="${esc(p.url)}">افتح المنشور</a><span class="time">${esc(p.time||'')}</span></div></article>`).join('');
@@ -232,12 +229,9 @@ document.querySelectorAll('.countries button').forEach(b=>b.addEventListener('cl
 render();
 fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});
 setInterval(()=>{fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});},60000);
-const WCODE={0:'صافي',1:'صافي غالباً',2:'غيوم جزئية',3:'غائم',45:'ضباب',48:'ضباب',51:'رذاذ خفيف',53:'رذاذ',55:'رذاذ',61:'مطر خفيف',63:'مطر',65:'مطر غزير',80:'زخات مطر',81:'زخات مطر',82:'زخات غزيرة',95:'عواصف رعدية'};
-function loadWeather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=30.0444&longitude=31.2357&current=temperature_2m,weather_code&timezone=Africa%2FCairo').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.current){const el=document.getElementById('heroWeather');if(el)el.textContent=Math.round(d.current.temperature_2m)+'° '+(WCODE[d.current.weather_code]||'');}}).catch(()=>{});}
-loadWeather();setInterval(loadWeather,1800000);
 var DUAS=['اللهم اجعل يومنا هذا خيراً وبركة','اللهم ارزقنا من حيث لا نحتسب','اللهم اشرح صدورنا ويسر أمورنا','اللهم احفظ أهلنا وأحبابنا من كل سوء','اللهم اجعلنا من أهل الخير للغير','اللهم بارك لنا في أرزاقنا وأعمارنا','اللهم اغفر لنا ولوالدينا','اللهم اجعل هذا اليوم فرجاً لكل مهموم','اللهم اشفِ مرضانا ومرضى المسلمين','اللهم اجعل قلوبنا مطمئنة بذكرك','اللهم وفق أبناءنا لما تحب وترضى','اللهم اجعلنا سبباً في جبر خاطر غيرنا','اللهم ارزقنا حسن الخاتمة','اللهم اجعل أيامنا كلها خيراً ورزقاً'];
-(function(){try{var h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());document.getElementById('hijri').textContent=h;}catch(e){}
-function updGreg(){var n=new Date();var d=document.getElementById('topDate');if(d)d.textContent=n.toLocaleDateString('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',year:'numeric'});var t=document.getElementById('topTime');if(t)t.textContent='القاهرة '+n.toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'});}updGreg();setInterval(updGreg,30000);
+(function(){try{var h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());var td=document.getElementById('topDate');if(td)td.textContent=h;}catch(e){}
+function updGreg(){var n=new Date();var t=document.getElementById('topTime');if(t)t.textContent=n.toLocaleDateString('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · القاهرة '+n.toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'});}updGreg();setInterval(updGreg,30000);
 var d=new Date();var start=new Date(d.getFullYear(),0,0);var doy=Math.floor((d-start)/86400000);
 document.getElementById('dua').textContent='🤲 '+DUAS[doy%DUAS.length];})();
 var themeBtn=document.getElementById('themeBtn');

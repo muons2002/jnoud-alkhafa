@@ -84,6 +84,10 @@ h1{font-size:32px;font-weight:900;color:var(--gold-text);line-height:1.2}
 .tile .more{display:block;text-align:center;margin-top:12px;color:var(--gold-light);font-weight:700;text-decoration:none;font-size:14px}
 @media(max-width:820px){.tiles{grid-template-columns:1fr}}
 
+.head{position:relative}
+.cornerdate{position:absolute;top:2px;inset-inline-start:2px;color:var(--gold-light);font-weight:800;font-size:13px}
+.cornertime{position:absolute;top:2px;inset-inline-end:2px;color:var(--gold-light);font-weight:800;font-size:13px}
+@media(max-width:700px){.cornerdate,.cornertime{position:static;display:block;text-align:center}}
 .hijribar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center;margin:8px 0 2px;color:var(--gold-light);font-weight:700}
 .hijribar .dua{color:var(--ink2);font-weight:600}
 .share{display:flex;gap:8px}
@@ -95,12 +99,12 @@ h1{font-size:32px;font-weight:900;color:var(--gold-text);line-height:1.2}
 </head>
 <body>
 <div class="frame"><div class="wrap">
-<header class="head">
+<header class="head"><span class="cornerdate" id="topDate"></span><span class="cornertime" id="topTime"></span>
 <div class="emblem"><img src="emblem-alpha-light.png" alt="شعار جنود الخفاء"></div>
 <div><h1>بوابة جنود الخفاء الحية</h1><div class="sub">حب الخير للغير — منشوراتنا والأخبار أول بأول</div></div>
 <div class="emblem"><img src="emblem-alpha-light.png" alt="شعار جنود الخفاء"></div>
 </header>
-<div class="hijribar"><span id="hijri"></span><span class="dua" id="dua"></span><button id="themeBtn" class="themebtn" type="button">☀️ نهاري</button></div>
+<div class="hijribar"><span class="dua" id="dua"></span><button id="themeBtn" class="themebtn" type="button">☀️ نهاري</button></div>
 
 <div class="ticker"><div class="tag">عاجل</div><div class="track"><div class="move" id="ticker"></div></div></div>
 <a href="https://muons2002.dpdns.org/contest.html" target="_blank" rel="noopener" style="display:block;margin-top:8px;text-align:center;background:linear-gradient(90deg,#b9821e,#f5c451,#ffe9a8,#f5c451);color:#10233f;font-weight:900;font-size:15px;padding:7px;border-radius:14px;text-decoration:none">🏆 توقعات المباريات — صوّت هنا مباشرة</a>
@@ -204,7 +208,7 @@ render();
 fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});
 setInterval(()=>{fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});},60000);
 var DUAS=['اللهم اجعل يومنا هذا خيراً وبركة','اللهم ارزقنا من حيث لا نحتسب','اللهم اشرح صدورنا ويسر أمورنا','اللهم احفظ أهلنا وأحبابنا من كل سوء','اللهم اجعلنا من أهل الخير للغير','اللهم بارك لنا في أرزاقنا وأعمارنا','اللهم اغفر لنا ولوالدينا','اللهم اجعل هذا اليوم فرجاً لكل مهموم','اللهم اشفِ مرضانا ومرضى المسلمين','اللهم اجعل قلوبنا مطمئنة بذكرك','اللهم وفق أبناءنا لما تحب وترضى','اللهم اجعلنا سبباً في جبر خاطر غيرنا','اللهم ارزقنا حسن الخاتمة','اللهم اجعل أيامنا كلها خيراً ورزقاً'];
-(function(){try{var h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());document.getElementById('hijri').textContent=h;}catch(e){}
+(function(){try{var h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());var td=document.getElementById('topDate');if(td)td.textContent=h;function updGreg(){var n=new Date();var t=document.getElementById('topTime');if(t)t.textContent=n.toLocaleDateString('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · القاهرة '+n.toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'});}updGreg();setInterval(updGreg,30000);}catch(e){}
 var d=new Date();var start=new Date(d.getFullYear(),0,0);var doy=Math.floor((d-start)/86400000);
 document.getElementById('dua').textContent='🤲 '+DUAS[doy%DUAS.length];})();
 var themeBtn=document.getElementById('themeBtn');
