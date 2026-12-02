@@ -34,6 +34,8 @@ h1{font-size:24px;margin-top:10px;color:#fff}
 button,select{font-family:inherit;font-size:14px;color:#EAF4F9;background:#123c5e;border:1px solid rgba(47,185,216,.5);border-radius:10px;padding:8px 12px;cursor:pointer}
 button:hover,select:hover{border-color:#F5C451}
 #playBtn{background:linear-gradient(145deg,#0e5a75,#2FB9D8);font-weight:bold;min-width:104px}
+#tasmeeBtn{font-weight:bold}
+#reader .w.ok{color:#2ecc71;font-weight:bold}
 .status{width:100%;text-align:center;color:#F5C451;font-size:14px;margin-top:6px;min-height:18px}
 .panel{max-width:860px;margin:14px auto;padding:0 12px}
 #search{width:100%;font-family:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid rgba(47,185,216,.5);background:#0b2239;color:#fff;margin-bottom:10px}
@@ -88,10 +90,11 @@ body{padding-bottom:176px}
 .bottombar .round{width:48px;height:48px;border-radius:50%;padding:0;font-size:20px}
 .bottombar #playBtn{min-width:118px;border-radius:999px;padding:11px 18px;font-size:16px}
 .bottombar .ctlrow{display:flex;align-items:center;justify-content:center;gap:8px;max-width:860px;margin:9px auto 0;flex-wrap:wrap}
-.bottombar select{border-radius:999px;padding:8px 12px;max-width:44vw}
+.bottombar select{border-radius:999px;padding:8px 12px;max-width:42vw}
+.bottombar #tasmeeBtn{border-radius:999px;padding:8px 14px;font-weight:800}
 .settings{display:none;position:fixed;left:12px;right:12px;bottom:138px;z-index:41;max-width:640px;margin:0 auto;background:rgba(11,34,57,.98);border:1px solid rgba(245,196,81,.4);border-radius:18px;padding:12px;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 18px 45px rgba(0,0,0,.45)}
 .settings.open{display:flex}
-@media (max-width:520px){.hero h1{font-size:29px}.brand{width:104px}.brand-logo{width:48px;height:48px}.actions{padding-top:8px}.chipbtn{padding:7px 12px;font-size:13px}#reader{padding:22px 16px 26px}.bottombar select{max-width:42vw;font-size:13px}}
+@media (max-width:520px){.hero h1{font-size:29px}.brand{width:104px}.brand-logo{width:48px;height:48px}.actions{padding-top:8px}.chipbtn{padding:7px 12px;font-size:13px}#reader{padding:22px 16px 26px}.bottombar select{max-width:40vw;font-size:13px}.bottombar #tasmeeBtn{font-size:13px;padding:7px 11px}}
 </style>
 </head>
 <body>
@@ -161,6 +164,7 @@ body{padding-bottom:176px}
       <option value="5">تكرار ×٥</option>
       <option value="0">تكرار مستمر ∞</option>
     </select>
+    <button id="tasmeeBtn" type="button" title="التسميع بالصوت">🎙️ تسميع</button>
     <button id="settingsBtn" class="chipbtn" type="button">إعدادات</button>
   </div>
 </div>
@@ -201,6 +205,7 @@ function loadMeta(){
   }).catch(function(){ $('grid').innerHTML='<div class="err">تعذّر تحميل فهرس السور — تأكد من الإنترنت وحاول مجدداً</div>' });
 }
 function loadSurah(n, startAyah, autoplay){
+  if(T.on) stopTasmee();
   S.surah=n; S.ayah=startAyah||1; setHero(n); S.repLeft=parseInt($('repeat').value,10);
   setStatus('جارٍ تحميل السورة…');
   fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani').then(function(r){return r.json()}).then(function(j){
@@ -214,7 +219,7 @@ function loadSurah(n, startAyah, autoplay){
     if(S.hasBas){
       var bd=document.createElement('div'); bd.className='basmala'; bd.id='basmala';
       bd.textContent='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
-      bd.onclick=function(){ startAt(0); };
+      bd.onclick=function(){ if(T.on) jumpTasmee(0); else startAt(0); };
       reader.appendChild(bd);
     }
     S.ayahs.forEach(function(a,i){
@@ -222,7 +227,7 @@ function loadSurah(n, startAyah, autoplay){
       sp.textContent=(a.dispText||a.text).replace(/\uFEFF/g,'');
       var mk=document.createElement('span'); mk.className='mk'; mk.textContent=' ﴿'+a.numberInSurah+'﴾ ';
       sp.appendChild(mk);
-      sp.onclick=function(){startAt(i)};
+      sp.onclick=function(){ if(T.on) jumpTasmee(i); else startAt(i); };
       reader.appendChild(sp);
     });
     buildGrid(S.meta.length?filterMeta():[]);
@@ -269,7 +274,7 @@ function playBasmala(){
   setStatus(nm.replace('سُورَةُ ','سورة ')+' — البسملة');
   save();
 }
-function startAt(i){ if(i===0&&S.hasBas) playBasmala(); else playFrom(i); }
+function startAt(i){ if(T.on) stopTasmee(); if(i===0&&S.hasBas) playBasmala(); else playFrom(i); }
 function ayahUrl(){ return 'https://everyayah.com/data/'+$('reciter').value+'/'+pad(S.surah)+pad(S.ayah)+'.mp3' }
 function playFrom(i){
   if(!S.ayahs.length) return;
@@ -304,13 +309,14 @@ au.addEventListener('error', function(){
   else if(S.ayah<S.ayahs.length){ playFrom(S.ayah); }
 });
 $('playBtn').onclick=function(){
+  if(T.on) stopTasmee();
   if(!S.ayahs.length){ if(S.meta.length) loadSurah(1,1,true); return; }
   if(S.playing){ au.pause(); S.playing=false; $('playBtn').textContent='▶ تشغيل'; }
   else if(au.src){ au.play(); S.playing=true; $('playBtn').textContent='⏸ إيقاف'; }
   else startAt(S.ayah-1);
 };
-$('prevBtn').onclick=function(){ if(S.onBas) return; if(S.ayah===1&&S.hasBas) playBasmala(); else if(S.ayah>1) startAt(S.ayah-2); };
-$('nextBtn').onclick=function(){ if(S.onBas){ S.onBas=false; playFrom(0); } else if(S.ayah<S.ayahs.length) playFrom(S.ayah); };
+$('prevBtn').onclick=function(){ if(T.on){ if(S.ayah>1) jumpTasmee(S.ayah-2); return; } if(S.onBas) return; if(S.ayah===1&&S.hasBas) playBasmala(); else if(S.ayah>1) startAt(S.ayah-2); };
+$('nextBtn').onclick=function(){ if(T.on){ if(S.ayah<S.ayahs.length) jumpTasmee(S.ayah); return; } if(S.onBas){ S.onBas=false; playFrom(0); } else if(S.ayah<S.ayahs.length) playFrom(S.ayah); };
 $('reciter').onchange=function(){ save(); if(S.onBas) playBasmala(); else if(S.playing) playFrom(S.ayah-1); };
 $('repeat').onchange=function(){ S.repLeft=parseInt($('repeat').value,10); };
 $('fontPlus').onclick=function(){ S.font=Math.min(42,S.font+2); reader.style.fontSize=S.font+'px'; save(); };
@@ -382,6 +388,112 @@ $('q').addEventListener('keydown', function(e){ if(e.key==='Enter') doQSearch();
 var sv0=load(); if(sv0&&sv0.f){ S.font=sv0.f; reader.style.fontSize=sv0.f+'px'; }
 if(sv0&&sv0.qf){ S.qfont=sv0.qf; }
 applyQFont();
+var T={on:false,rec:null,words:[],idx:0};
+function tnorm(s){return s.replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim()}
+function buildWords(){
+  var el=$('ay'+(S.ayah-1)); if(!el||!S.ayahs[S.ayah-1]) return;
+  var txt=(S.ayahs[S.ayah-1].dispText||S.ayahs[S.ayah-1].text).replace(/\uFEFF/g,'');
+  var ws=txt.split(/\s+/).filter(function(x){return x});
+  el.innerHTML='';
+  ws.forEach(function(w){var s=document.createElement('span');s.className='w';s.textContent=w+' ';el.appendChild(s)});
+  var mk=document.createElement('span'); mk.className='mk'; mk.textContent=' ﴿'+S.ayahs[S.ayah-1].numberInSurah+'﴾ '; el.appendChild(mk);
+  T.words=ws.map(tnorm); T.idx=0;
+}
+function restoreAyah(i){
+  var el=$('ay'+i); if(!el||!S.ayahs[i]) return;
+  el.textContent=(S.ayahs[i].dispText||S.ayahs[i].text).replace(/\uFEFF/g,'');
+  var mk=document.createElement('span'); mk.className='mk'; mk.textContent=' ﴿'+S.ayahs[i].numberInSurah+'﴾ '; el.appendChild(mk);
+}
+function markOk(n){
+  var el=$('ay'+(S.ayah-1)); if(!el) return;
+  var spans=el.querySelectorAll('.w');
+  for(var i=0;i<n&&i<spans.length;i++) spans[i].classList.add('ok');
+}
+function tskel(s){ return s.replace(/^ال/,'').replace(/[اوي]/g,''); }
+function tsim(a,b){
+  if(a===b) return true;
+  var aa=a.replace(/^ال/,''), bb=b.replace(/^ال/,'');
+  if(aa===bb) return true;
+  if(aa.length>=3&&bb.length>=3&&(aa.indexOf(bb)===0||bb.indexOf(aa)===0)) return true;
+  if(aa.length>=5&&bb.length>=5&&tskel(aa)===tskel(bb)) return true;
+  if(aa.length>=4&&bb.length>=4){
+    var d=0, i=0, j=0;
+    while(i<aa.length&&j<bb.length){ if(aa[i]===bb[j]){i++;j++} else {d++; if(d>1) return false; if(aa.length>bb.length) i++; else if(bb.length>aa.length) j++; else {i++;j++} } }
+    return d+Math.abs(aa.length-bb.length)<=1;
+  }
+  return false;
+}
+function tmatch(tr){
+  var toks=tnorm(tr).split(' ').filter(function(x){return x});
+  for(var i=0;i<toks.length;i++){
+    if(T.idx>=T.words.length) break;
+    if(tsim(toks[i],T.words[T.idx])) T.idx++;
+    else if(T.idx+1<T.words.length&&tsim(toks[i],T.words[T.idx+1])) T.idx+=2;
+    else if(T.idx+2<T.words.length&&tsim(toks[i],T.words[T.idx+2])) T.idx+=3;
+  }
+  markOk(T.idx);
+  if(T.words.length&&T.idx>=T.words.length){
+    restoreAyah(S.ayah-1);
+    if(S.ayah<S.ayahs.length){ S.onBas=false; S.ayah++; highlight(true); buildWords(); setStatus('أحسنت — الآية '+S.ayah); save(); }
+    else { stopTasmee(); setStatus('تمّت السورة — تقبل الله'); }
+  }
+}
+
+function jumpTasmee(i){
+  if(!S.ayahs.length||i<0||i>=S.ayahs.length) return;
+  restoreAyah(S.ayah-1);
+  S.onBas=false; S.ayah=i+1; highlight(true); buildWords();
+  setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…'); save();
+}
+
+function startNativeTasmee(){
+  if(!S.ayahs.length){ setStatus('اختر سورة أولاً ثم اضغط تسميع'); return; }
+  au.pause(); S.playing=false; $('playBtn').textContent='▶ تشغيل';
+  T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true);
+  S.onBas=false; highlight(true); buildWords();
+  window.__jnoudSpeechResult=function(txt){ if(T.on){ tmatch(txt); keepAwake(true); } };
+  window.__jnoudSpeechError=function(code){ if(code==='permission'){ setStatus('الميكروفون مرفوض — اسمح به للتطبيق'); stopTasmee(); } else if(code==='unavailable'){ setStatus('التعرف على الصوت غير متاح على هذا الهاتف'); stopTasmee(); } };
+  try{ JnoudSpeech.start(); setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…'); }catch(e){ setStatus('تعذر بدء التسميع'); stopTasmee(); }
+}
+function startTasmee(){
+  if(window.JnoudSpeech){ startNativeTasmee(); return; }
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ setStatus('التسميع غير مدعوم في هذا المتصفح — جرّب كروم'); return; }
+  if(!S.ayahs.length){ setStatus('اختر سورة أولاً ثم اضغط تسميع'); return; }
+  au.pause(); S.playing=false; $('playBtn').textContent='▶ تشغيل';
+  T.on=true; $('tasmeeBtn').textContent='⏹ إيقاف التسميع'; keepAwake(true);
+  S.onBas=false; highlight(true); buildWords();
+  T.rec=new SR(); T.rec.lang='ar-SA'; T.rec.continuous=true; T.rec.interimResults=true; T.rec.maxAlternatives=3;
+  T.rec.onresult=function(e){
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      for(var j=0;j<e.results[i].length;j++) tmatch(e.results[i][j].transcript);
+    }
+    keepAwake(true);
+  };
+  T.rec.onerror=function(e){ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ setStatus('الميكروفون مرفوض — اسمح به من إعدادات المتصفح'); stopTasmee(); } };
+  T.rec.onend=function(){ if(T.on){ try{T.rec.start()}catch(e){} } };
+  try{T.rec.start()}catch(e){}
+  setStatus('🎙️ اقرأ الآية '+S.ayah+' بصوتك…');
+}
+function stopTasmee(){
+  T.on=false; S.onBas=false; $('tasmeeBtn').textContent='🎙️ تسميع'; keepAwake(false);
+  if(window.JnoudSpeech){ try{JnoudSpeech.stop()}catch(e){} }
+  if(T.rec){ try{T.rec.stop()}catch(e){} T.rec=null; }
+  restoreAyah(S.ayah-1);
+}
+
+function keepAwake(on){
+  if(on){
+    if(navigator.wakeLock){ navigator.wakeLock.request('screen').then(function(w){T.wl=w}).catch(function(){}); }
+    if(!T.nsv){ try{ var c=document.createElement('canvas'); c.width=c.height=2; var v=document.createElement('video'); v.muted=true; v.playsInline=true; v.srcObject=c.captureStream(1); v.play().catch(function(){}); T.nsv=v; }catch(e){} }
+  } else {
+    if(T.wl){ try{T.wl.release()}catch(e){} T.wl=null; }
+    if(T.nsv){ try{T.nsv.pause(); T.nsv.srcObject=null;}catch(e){} T.nsv=null; }
+  }
+}
+document.addEventListener('visibilitychange',function(){ if(T.on&&document.visibilityState==='visible') keepAwake(true); });
+$('tasmeeBtn').onclick=function(){ T.on?stopTasmee():startTasmee(); };
+
 loadMeta();
 </script>
 </body>
