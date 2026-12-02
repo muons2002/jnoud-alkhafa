@@ -113,7 +113,7 @@ html.light .hero{background:linear-gradient(160deg,#fff8e6,#fffdf6 55%,#f7ecd2)}
 <div><h1>بوابة جنود الخفاء الحية</h1><div class="sub">حب الخير للغير — منشوراتنا والأخبار أول بأول</div></div>
 <div class="emblem"><img src="emblem-alpha-light.png" alt="شعار جنود الخفاء"></div>
 </header>
-<div class="hijribar"><span id="hijri"></span><span class="dua" id="dua"></span><button id="themeBtn" class="themebtn" type="button">☀️ نهاري</button></div>
+<div class="hijribar"><span id="greg"></span><span id="hijri"></span><span class="dua" id="dua"></span><button id="themeBtn" class="themebtn" type="button">☀️ نهاري</button></div>
 
 <div class="ticker"><div class="tag">عاجل</div><div class="track"><div class="move" id="ticker"></div></div></div><section class="hero" id="hero"><span class="testbadge">نسخة تجريبية</span><div class="kicker">✦ الآن في جنود الخفاء ✦</div><div id="heroClock" style="color:#ffe9a8;font-weight:800;margin:2px 0 6px">بتوقيت القاهرة الآن —</div><h2 id="heroTitle">ليلة القمم الإسبانية</h2><p id="heroText">أهم حاجة دلوقتي تظهر هنا أول ما تفتح البوابة.</p><div class="timebar" id="heroTime">—</div><a class="btn" target="_blank" rel="noopener" href="https://muons2002.dpdns.org/contest.html">🏆 توقعات المباريات — صوّت هنا</a><div class="chips"><div class="chip">الذهب عيار ٢١<b id="heroGold">—</b></div><div class="chip">أحدث منشور<b id="heroPost">—</b></div><div class="chip">الماتش القادم<b id="heroMatch">—</b></div><div class="chip">طقس القاهرة<b id="heroWeather">—</b></div></div></section>
 <a href="https://muons2002.dpdns.org/contest.html" target="_blank" rel="noopener" style="display:block;margin-top:8px;text-align:center;background:linear-gradient(90deg,#b9821e,#f5c451,#ffe9a8,#f5c451);color:#10233f;font-weight:900;font-size:15px;padding:7px;border-radius:14px;text-decoration:none">🏆 توقعات المباريات — صوّت هنا مباشرة</a>
@@ -238,6 +238,7 @@ function loadWeather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=30
 loadWeather();setInterval(loadWeather,1800000);
 var DUAS=['اللهم اجعل يومنا هذا خيراً وبركة','اللهم ارزقنا من حيث لا نحتسب','اللهم اشرح صدورنا ويسر أمورنا','اللهم احفظ أهلنا وأحبابنا من كل سوء','اللهم اجعلنا من أهل الخير للغير','اللهم بارك لنا في أرزاقنا وأعمارنا','اللهم اغفر لنا ولوالدينا','اللهم اجعل هذا اليوم فرجاً لكل مهموم','اللهم اشفِ مرضانا ومرضى المسلمين','اللهم اجعل قلوبنا مطمئنة بذكرك','اللهم وفق أبناءنا لما تحب وترضى','اللهم اجعلنا سبباً في جبر خاطر غيرنا','اللهم ارزقنا حسن الخاتمة','اللهم اجعل أيامنا كلها خيراً ورزقاً'];
 (function(){try{var h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());document.getElementById('hijri').textContent=h;}catch(e){}
+function updGreg(){var n=new Date();var g=document.getElementById('greg');if(g)g.textContent=n.toLocaleDateString('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+n.toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'});}updGreg();setInterval(updGreg,30000);
 var d=new Date();var start=new Date(d.getFullYear(),0,0);var doy=Math.floor((d-start)/86400000);
 document.getElementById('dua').textContent='🤲 '+DUAS[doy%DUAS.length];})();
 var themeBtn=document.getElementById('themeBtn');
