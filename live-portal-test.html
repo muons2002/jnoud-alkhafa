@@ -192,7 +192,9 @@ function render(){
  const items=[...DATA.posts.map(p=>['منشوراتنا',p.title,p.url]),...DATA.news.map(n=>[(n.kind==='رياضة'?'خبر رياضة من ':'خبر من ')+(n.country||'مصر'),n.title,n.url]),...proj.map(([t,u])=>['مشروعاتنا',t,u]),['خبر الذهب من مصر',`عيار 21 عند ${DATA.gold.g21} جنيه`,'https://muons2002.dpdns.org/gold-prices.html']];
  const line=items.map(([g,t,u])=>`<span class="tgroup">${esc(g)}</span><a target="_blank" rel="noopener" href="${esc(u)}">${esc(t)}</a>`).join('<span class="tsep">✦</span>')+'<span class="tsep">✦</span>';
  document.getElementById('ticker').innerHTML=line+line;
- const hp=DATA.posts[0]; const hm=DATA.matches[0];
+ const hp=DATA.posts[0];
+ const htxt=((hp?hp.title:'')+' '+(hp?hp.summary||'':''));
+ const hm=DATA.matches.find(m=>m.title.split('×').some(t=>htxt.includes(t.trim())))||DATA.matches[0];
  document.getElementById('heroTitle').textContent=hp?hp.title:'بوابة جنود الخفاء الحية';
  document.getElementById('heroText').textContent=hp?(hp.summary||''):'أهم حاجة دلوقتي تظهر هنا أول ما تفتح البوابة.';
  document.getElementById('heroTime').textContent=hm?(`${hm.title} · ${hm.time}`):'—';
