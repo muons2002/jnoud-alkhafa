@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-02",
+  "label": "الأربعاء 2 ديسمبر 2026",
+  "files": {
+   "dz": "nashra/2026-12-02-dz.mp3",
+   "eg": "nashra/2026-12-02-eg.mp3",
+   "maghreb": "nashra/2026-12-02-maghreb.mp3",
+   "general": "nashra/2026-12-02-general.mp3"
+  }
+ },
+ {
   "date": "2026-12-01",
   "label": "الثلاثاء 1 ديسمبر 2026",
   "files": {
