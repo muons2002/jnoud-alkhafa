@@ -116,12 +116,41 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
 <script>
 (function(){
   var API='https://jnoud-notes.m-uons2002.workers.dev';
-  var PAGE='https://muons2002.dpdns.org/sharh.html?id=';
+  var PAGE='https://jnoud-notes.m-uons2002.workers.dev/share?id=';
   function key(){try{return localStorage.getItem('jnoud_board_key')||''}catch(e){return''}}
   function api(path,body){
     return fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json','X-Key':key()},body:JSON.stringify(body||{})}).then(function(r){return r.json()});
   }
   function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+  function wrapLines(x,text,maxW,maxLines){
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' '),lines=[],cur='';
+    for(var i=0;i<words.length;i++){var t=cur?cur+' '+words[i]:words[i];
+      if(x.measureText(t).width>maxW && cur){lines.push(cur);cur=words[i];if(lines.length>=maxLines)break}else cur=t;}
+    if(cur && lines.length<maxLines)lines.push(cur);
+    return lines;
+  }
+  function makeOg(id,title,body){
+    try{
+      var c=document.createElement('canvas');c.width=1200;c.height=630;var x=c.getContext('2d');
+      var g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,'#081426');g.addColorStop(.55,'#0D2B45');g.addColorStop(1,'#0A3A56');
+      x.fillStyle=g;x.fillRect(0,0,1200,630);
+      x.strokeStyle='#C9932B';x.lineWidth=6;x.strokeRect(26,26,1148,578);
+      x.strokeStyle='rgba(245,196,81,.5)';x.lineWidth=2;x.strokeRect(42,42,1116,546);
+      x.textAlign='center';x.direction='rtl';
+      x.fillStyle='#F5C451';x.font='700 34px Cairo, Tahoma, Arial';
+      x.fillText('جنود الخفاء — شروحات وأكواد',600,110);
+      x.fillStyle='#FFEFAE';x.font='900 58px Cairo, Tahoma, Arial';
+      var tl=wrapLines(x,title||'منشور جديد',1000,2);
+      tl.forEach(function(l,i){x.fillText(l,600,200+i*74)});
+      x.fillStyle='rgba(230,243,250,.92)';x.font='400 36px Cairo, Tahoma, Arial';
+      var bl=wrapLines(x,body,980,3);
+      bl.forEach(function(l,i){x.fillText(l,600,200+tl.length*74+30+i*52)});
+      x.fillStyle='#F5C451';x.font='700 30px Cairo, Tahoma, Arial';
+      x.fillText('حب الخير للغير',600,560);
+      var b64=c.toDataURL('image/jpeg',0.85).split(',')[1];
+      if(b64) api('/admin/og',{id:id,img:b64}).catch(function(){});
+    }catch(e){}
+  }
   function fmt(ts){var d=new Date(ts);return d.toLocaleDateString('ar-EG')}
   var lastLink='';
   document.getElementById('pubBtn').addEventListener('click',function(){
@@ -135,6 +164,7 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
       if(d.ok && d.item){
         msg.textContent='';
         lastLink=PAGE+d.item.id;
+        makeOg(d.item.id,d.item.title,d.item.body);
         document.getElementById('doneLink').textContent=lastLink;
         document.getElementById('done').style.display='block';
         document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
@@ -169,6 +199,7 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
         function done(){b.textContent='✅ اتنسخ'; setTimeout(function(){b.textContent='🔗 اللينك'},1600)}
         if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done).catch(function(){})}else{var ta=document.createElement('textarea');ta.value=link;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
       })});
+      items.forEach(function(it){if(!it.hasOg)makeOg(it.id,it.title,it.body)});
       box.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){
         if(!confirm('حذف المنشور ده نهائياً؟ اللينك بتاعه هيقف.'))return;
         api('/admin/del',{id:b.getAttribute('data-del')}).then(loadItems);
