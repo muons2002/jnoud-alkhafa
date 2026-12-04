@@ -45,6 +45,8 @@
       sub_loading: 'جارٍ التحميل...',
       failed_title: 'القناة لا تعمل', failed_try_next: 'القناة التالية', failed_dismiss: 'إخفاء الرسالة',
       toast_updated: 'تم تحديث الواجهة أونلاين ✓',
+      err_fs: 'تعذّر ملء الشاشة في هذا المتصفح — جرّب من تطبيق ويندوز.',
+      err_fs_disabled: 'ملء الشاشة غير مفعّل في هذا المتصفح.',
       err_connect: 'تعذّر الاتصال — تحقّق من البيانات وحاول مجدداً.',
       err_no_channels: 'لم يتم العثور على قنوات في هذه القائمة.',
       err_play: 'تعذّر تشغيل هذه القناة.',
@@ -95,6 +97,8 @@
       sub_loading: 'Loading...',
       failed_title: 'Channel not working', failed_try_next: 'Next channel', failed_dismiss: 'Dismiss',
       toast_updated: 'Interface updated online ✓',
+      err_fs: 'Fullscreen failed in this browser — try the Windows app.',
+      err_fs_disabled: 'Fullscreen is not enabled in this browser.',
       err_connect: 'Could not connect — check your details and try again.',
       err_no_channels: 'No channels found in this list.',
       err_play: 'Could not play this channel.',
@@ -130,7 +134,7 @@
     if (!acc) return '';
     if (acc.type === 'xtream') return acc.username || 'Xtream';
     if (acc.url) { try { return new URL(acc.url).hostname; } catch (e) { return 'M3U'; } }
-    return acc.fileName || 'M3U';
+    return acc.fileName || 'ملف M3U';
   }
 
   var t = function (key) { return (I18N[settings.lang] || I18N.ar)[key] || key; };
@@ -155,6 +159,7 @@
     el.classList.toggle('err', !!isErr);
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.style.display = 'none'; }, ms || 2600);
   }
+  function hideToast() { clearTimeout(toastTimer); $('toast').style.display = 'none'; }
   function fmtTime(epochSec) {
     var d = new Date(epochSec * 1000);
     var h = d.getHours(), m = d.getMinutes();
@@ -357,6 +362,7 @@
         .then(parseM3U);
     }
     p.then(function () {
+      hideToast();
       if (!channels.length) { toast(t('err_no_channels')); return; }
       channels.sort(function (a, b) { return a.num - b.num; });
       renderCats(); renderList();
@@ -682,8 +688,11 @@
   /* ملء الشاشة */
   function toggleFs() {
     var w = $('video-wrap');
-    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
-    else w.requestFullscreen().catch(function () {});
+    if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); return; }
+    if (!document.fullscreenEnabled) { toast(t('err_fs_disabled'), 4000, true); return; }
+    var p;
+    try { p = w.requestFullscreen(); } catch (e) { toast(t('err_fs') + ' (' + (e && e.message ? e.message : '') + ')', 4000, true); return; }
+    if (p && p.catch) p.catch(function (err) { toast(t('err_fs') + (err && err.message ? ' (' + err.message + ')' : ''), 4000, true); });
   }
   $('btn-fs').addEventListener('click', toggleFs);
 
