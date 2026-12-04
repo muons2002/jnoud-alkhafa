@@ -1,9 +1,9 @@
 #EXTM3U
-#EXTINF:-1 tvg-name="Big Buck Bunny (test)" group-title="تجريبي",Big Buck Bunny — تجريبي
+#EXTINF:-1 tvg-name="Big Buck Bunny (test)" group-title="أغاني",Big Buck Bunny — تجريبي
 https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
-#EXTINF:-1 tvg-name="Tears of Steel (test)" group-title="تجريبي",Tears of Steel — تجريبي
+#EXTINF:-1 tvg-name="Tears of Steel (test)" group-title="أغاني",Tears of Steel — تجريبي
 https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8
-#EXTINF:-1 tvg-name="Apple Test Stream" group-title="تجريبي",Apple Test Stream — تجريبي
+#EXTINF:-1 tvg-name="Apple Test Stream" group-title="قرآن",Apple Test Stream — تجريبي
 https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8
 #EXTINF:-1 tvg-id="dead" tvg-name="قناة ميتة للاختبار" group-title="تجريبي",قناة ميتة للاختبار
 https://invalid.invalid/dead.m3u8
