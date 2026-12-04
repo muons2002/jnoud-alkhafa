@@ -31,6 +31,7 @@
       card_settings: 'الإعدادات', card_settings_s: 'جودة وخط ولغة',
       kbd_hint: 'لوحة المفاتيح: ↑ ↓ للتنقل • Enter للتشغيل • مسافة إيقاف/تشغيل • F ملء الشاشة • M كتم • N / P القناة التالية/السابقة',
       channels: 'القنوات', all: 'الكل',
+      back: '← رجوع', all_channels: 'كل القنوات', search_results: 'نتائج البحث',
       s_quality: 'جودة التشغيل', q_auto: 'تلقائي',
       s_font: 'حجم الخط', font_small: 'صغير', font_medium: 'متوسط', font_large: 'كبير',
       s_lang: 'لغة الواجهة', s_account: 'الحساب الحالي', logout: 'تغيير الحساب',
@@ -83,6 +84,7 @@
       card_settings: 'Settings', card_settings_s: 'Quality, font, language',
       kbd_hint: 'Keyboard: ↑ ↓ navigate • Enter play • Space pause • F fullscreen • M mute • N / P next/previous channel',
       channels: 'Channels', all: 'All',
+      back: '← Back', all_channels: 'All channels', search_results: 'Search results',
       s_quality: 'Playback quality', q_auto: 'Auto',
       s_font: 'Font size', font_small: 'Small', font_medium: 'Medium', font_large: 'Large',
       s_lang: 'Interface language', s_account: 'Current account', logout: 'Change account',
@@ -143,8 +145,8 @@
   /* ================= الحالة ================= */
   var channels = [];        // {id,num,name,cat,url,icon,epgId}
   var categories = [];      // [{id,name}]
-  var activeCat = 'all';
-  var favOnly = false;
+  var level = { type: 'packages' };   // packages | channels | favs — التنقل في قائمة واحدة (ملاحظة 11)
+  var displayedRows = [];             // صفوف المستوى الحالي للتنقل بالكيبورد: {kind:'pkg'|'ch', ...}
   var query = '';
   var current = null;       // القناة المشغلة حالياً
   var focusedIdx = -1;
@@ -184,7 +186,7 @@
     $('set-quality').value = settings.quality;
     $('set-font').value = settings.font;
     $('set-lang').value = settings.lang;
-    renderCats(); renderList(); updateEpgBar(null); updatePlayBtn(); updateMuteBtn(); updateFsUI();
+    renderSideHeader(); renderList(); updateEpgBar(null); updatePlayBtn(); updateMuteBtn(); updateFsUI();
     if ($('account-screen').style.display === 'flex') renderAccounts();
   }
 
@@ -365,7 +367,7 @@
       hideToast();
       if (!channels.length) { toast(t('err_no_channels')); return; }
       channels.sort(function (a, b) { return a.num - b.num; });
-      renderCats(); renderList();
+      renderSideHeader(); renderList();
       var lastId = lsGet(K.last, null);
       var last = lastId ? channels.find(function (c) { return c.id === lastId; }) : null;
       if (last) playChannel(last, true);
@@ -451,72 +453,118 @@
   });
 
   /* ================= العرض: الفئات والقائمة ================= */
+  /* ================= العرض: باقات وقنوات في قائمة واحدة (ملاحظة 11) ================= */
+  function searchMatches() {
+    var q = query.toLowerCase();
+    return channels.filter(function (c) { return c.name.toLowerCase().indexOf(q) !== -1 || String(c.num).indexOf(q) !== -1; });
+  }
   function visibleChannels() {
-    return channels.filter(function (c) {
-      if (favOnly && !favorites.has(c.id)) return false;
-      if (activeCat !== 'all' && c.cat !== activeCat) return false;
-      if (query) {
-        var q = query.toLowerCase();
-        if (c.name.toLowerCase().indexOf(q) === -1 && String(c.num).indexOf(q) === -1) return false;
-      }
-      return true;
+    // القنوات القابلة للتشغيل/التنقل في السياق الحالي (التالي/السابق والتشغيل الأول)
+    if (query) return searchMatches();
+    if (level.type === 'channels') return level.cat === 'all' ? channels.slice() : channels.filter(function (c) { return c.cat === level.cat; });
+    if (level.type === 'favs') return channels.filter(function (c) { return favorites.has(c.id); });
+    return channels.slice();
+  }
+  function catCount(id) { return id === 'all' ? channels.length : channels.filter(function (c) { return c.cat === id; }).length; }
+  function categoryName(id) {
+    var found = null;
+    categories.forEach(function (cat) { if (cat.id === id) found = cat.name; });
+    return found;
+  }
+  function renderSideHeader() {
+    var title = $('side-title'), back = $('btn-back');
+    if (query) { title.textContent = t('search_results'); back.classList.add('show'); return; }
+    if (level.type === 'channels') {
+      title.textContent = level.cat === 'all' ? t('all_channels') : (categoryName(level.cat) || t('channels'));
+      back.classList.add('show'); return;
+    }
+    if (level.type === 'favs') { title.textContent = t('card_fav'); back.classList.add('show'); return; }
+    title.textContent = t('channels');
+    back.classList.remove('show');
+  }
+  function drillInto(r) {
+    if (!r) return;
+    focusedIdx = -1;
+    level = r.id === '__fav' ? { type: 'favs' } : { type: 'channels', cat: r.id };
+    renderSideHeader(); renderList();
+  }
+  function goBack() {
+    if (query) { query = ''; $('search').value = ''; }
+    focusedIdx = -1;
+    level = { type: 'packages' };
+    renderSideHeader(); renderList();
+  }
+  function activateRow(r) {
+    if (!r) return;
+    if (r.kind === 'pkg') drillInto(r);
+    else playChannel(r.ch);
+  }
+  function emptyBox(box, msg) {
+    var d = document.createElement('div');
+    d.className = 'ch-empty'; d.textContent = msg; box.appendChild(d);
+  }
+  function packageRow(name, count, idx) {
+    var row = document.createElement('button');
+    row.className = 'pkg-row' + (idx === focusedIdx ? ' focused' : '');
+    var nm = document.createElement('span'); nm.className = 'pkg-name'; nm.textContent = name;
+    var ct = document.createElement('span'); ct.className = 'pkg-count'; ct.textContent = '(' + count + ')';
+    var ar = document.createElement('span'); ar.className = 'pkg-arrow'; ar.textContent = settings.lang === 'ar' ? '‹' : '›';
+    row.appendChild(nm); row.appendChild(ct); row.appendChild(ar);
+    row.addEventListener('click', function () { focusedIdx = idx; drillInto(displayedRows[idx]); });
+    return row;
+  }
+  function channelRow(c, i) {
+    var row = document.createElement('button');
+    row.className = 'ch-row' + (current && current.id === c.id ? ' active' : '') + (i === focusedIdx ? ' focused' : '');
+    row.dataset.id = c.id;
+    var star = document.createElement('span');
+    star.className = 'ch-star' + (favorites.has(c.id) ? ' fav' : '');
+    star.textContent = favorites.has(c.id) ? '★' : '☆';
+    star.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (favorites.has(c.id)) { favorites.delete(c.id); toast(t('toast_fav_del')); }
+      else { favorites.add(c.id); toast(t('toast_fav_add')); }
+      lsSet(K.fav, Array.from(favorites));
+      renderList();
     });
-  }
-
-  function clearFavFilter() {
-    favOnly = false;
-    $('card-fav').style.borderColor = '';
-  }
-
-  function renderCats() {
-    var box = $('cats'); box.innerHTML = '';
-    var all = document.createElement('button');
-    all.className = 'cat' + (activeCat === 'all' ? ' active' : '');
-    all.textContent = t('all');
-    all.addEventListener('click', function () { clearFavFilter(); activeCat = 'all'; renderCats(); renderList(); });
-    box.appendChild(all);
-    categories.slice(0, 14).forEach(function (cat) {
-      var b = document.createElement('button');
-      b.className = 'cat' + (activeCat === cat.id ? ' active' : '');
-      b.textContent = cat.name;
-      b.addEventListener('click', function () { clearFavFilter(); activeCat = cat.id; renderCats(); renderList(); });
-      box.appendChild(b);
+    var num = document.createElement('span'); num.className = 'ch-num'; num.textContent = c.num;
+    var nm = document.createElement('span'); nm.className = 'ch-name'; nm.textContent = c.name;
+    row.appendChild(star); row.appendChild(num); row.appendChild(nm);
+    row.addEventListener('click', function () {
+      focusedIdx = i; playChannel(c);
+      $('side').classList.remove('open');
     });
+    row.addEventListener('dblclick', function () { playChannel(c); });
+    return row;
   }
-
   function renderList() {
     var box = $('ch-list'); box.innerHTML = '';
-    var list = visibleChannels();
-    if (!list.length) {
-      var d = document.createElement('div');
-      d.className = 'ch-empty';
-      d.textContent = favOnly ? t('fav_empty') : t('no_results');
-      box.appendChild(d); return;
+    displayedRows = [];
+    if (query) {
+      var res = searchMatches();
+      if (!res.length) { emptyBox(box, t('no_results')); return; }
+      res.forEach(function (c, i) { displayedRows.push({ kind: 'ch', ch: c }); box.appendChild(channelRow(c, i)); });
+      return;
     }
-    list.forEach(function (c, i) {
-      var row = document.createElement('button');
-      row.className = 'ch-row' + (current && current.id === c.id ? ' active' : '') + (i === focusedIdx ? ' focused' : '');
-      row.dataset.id = c.id;
-      var star = document.createElement('span');
-      star.className = 'ch-star' + (favorites.has(c.id) ? ' fav' : '');
-      star.textContent = favorites.has(c.id) ? '★' : '☆';
-      star.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        if (favorites.has(c.id)) { favorites.delete(c.id); toast(t('toast_fav_del')); }
-        else { favorites.add(c.id); toast(t('toast_fav_add')); }
-        lsSet(K.fav, Array.from(favorites));
-        renderList();
+    if (level.type === 'packages') {
+      displayedRows.push({ kind: 'pkg', id: 'all', name: t('all_channels') });
+      box.appendChild(packageRow(t('all_channels'), channels.length, 0));
+      categories.forEach(function (cat) {
+        var n = catCount(cat.id);
+        if (!n) return;
+        displayedRows.push({ kind: 'pkg', id: cat.id, name: cat.name });
+        box.appendChild(packageRow(cat.name, n, displayedRows.length - 1));
       });
-      var num = document.createElement('span'); num.className = 'ch-num'; num.textContent = c.num;
-      var nm = document.createElement('span'); nm.className = 'ch-name'; nm.textContent = c.name;
-      row.appendChild(star); row.appendChild(num); row.appendChild(nm);
-      row.addEventListener('click', function () {
-        focusedIdx = i; playChannel(c);
-        $('side').classList.remove('open');
-      });
-      row.addEventListener('dblclick', function () { playChannel(c); });
-      box.appendChild(row);
-    });
+      var favs = channels.filter(function (c) { return favorites.has(c.id); }).length;
+      if (favs) {
+        displayedRows.push({ kind: 'pkg', id: '__fav', name: t('card_fav') });
+        box.appendChild(packageRow(t('card_fav'), favs, displayedRows.length - 1));
+      }
+      return;
+    }
+    var list = visibleChannels();
+    if (!list.length) { emptyBox(box, level.type === 'favs' ? t('fav_empty') : t('no_results')); return; }
+    list.forEach(function (c, i) { displayedRows.push({ kind: 'ch', ch: c }); box.appendChild(channelRow(c, i)); });
   }
 
   /* ================= المشغّل ================= */
@@ -611,7 +659,18 @@
   video.addEventListener('play', updatePlayBtn);
   video.addEventListener('pause', updatePlayBtn);
   video.addEventListener('playing', function () { clearTimeout(playTimeout); hideFailure(); updatePlayBtn(); });
-  video.addEventListener('click', function () { togglePlay(); });
+  var clickTimer = null;
+  function videoAreaClick() {
+    // كليك واحد = إيقاف/تشغيل، بمهلة عشان الدبل كليك ما يشغّلهوش مرتين (ملاحظة 12)
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(function () { togglePlay(); }, 250);
+  }
+  function videoAreaDblClick() {
+    clearTimeout(clickTimer);
+    toggleFs();
+  }
+  video.addEventListener('click', videoAreaClick);
+  video.addEventListener('dblclick', videoAreaDblClick);
   $('btn-play').addEventListener('click', function () { togglePlay(); });
   $('vo-play').addEventListener('click', function () { togglePlay(); });
   $('btn-big-play').addEventListener('click', function () {
@@ -647,7 +706,10 @@
   $('video-wrap').addEventListener('mousemove', function () { showOverlay(); });
   $('video-wrap').addEventListener('mouseleave', function () { if (!document.fullscreenElement) hideOverlay(); });
   $('video-overlay').addEventListener('click', function (ev) {
-    if (ev.target === this) togglePlay();
+    if (ev.target === this) videoAreaClick();
+  });
+  $('video-overlay').addEventListener('dblclick', function (ev) {
+    if (ev.target === this) videoAreaDblClick();
   });
   document.addEventListener('fullscreenchange', function () { updateFsUI(); });
   function updateFsUI() {
@@ -736,15 +798,15 @@
   $('search').addEventListener('input', function () {
     query = $('search').value.trim();
     focusedIdx = -1;
-    renderList();
+    renderSideHeader(); renderList();
   });
 
   /* ================= البطاقات السفلية ================= */
   $('card-search').addEventListener('click', function () { $('search').focus(); });
   $('card-fav').addEventListener('click', function () {
-    favOnly = !favOnly;
-    $('card-fav').style.borderColor = favOnly ? 'var(--gold)' : '';
-    renderList();
+    query = ''; $('search').value = '';
+    level = { type: 'favs' };
+    renderSideHeader(); renderList();
   });
   $('card-epg').addEventListener('click', openEpgModal);
   $('card-settings').addEventListener('click', function () { $('settings-modal').classList.add('open'); });
@@ -810,6 +872,7 @@
   /* القائمة الجانبية في النوافذ الضيقة */
   $('btn-channels').addEventListener('click', function () { $('side').classList.add('open'); });
   $('btn-side-close').addEventListener('click', function () { $('side').classList.remove('open'); });
+  $('btn-back').addEventListener('click', function () { goBack(); });
 
   /* ================= لوحة المفاتيح ================= */
   document.addEventListener('keydown', function (ev) {
@@ -824,19 +887,19 @@
       ev.preventDefault(); $('search').focus(); return;
     }
     if (typing) { if (ev.key === 'Escape') ev.target.blur(); return; }
-    var list = visibleChannels();
+    var rows = displayedRows;
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
       ev.preventDefault();
-      if (!list.length) return;
+      if (!rows.length) return;
       focusedIdx = ev.key === 'ArrowDown'
-        ? Math.min(list.length - 1, focusedIdx + 1)
+        ? Math.min(rows.length - 1, focusedIdx + 1)
         : Math.max(0, focusedIdx - 1);
       renderList();
-      var rows = document.querySelectorAll('.ch-row');
-      if (rows[focusedIdx]) rows[focusedIdx].scrollIntoView({ block: 'nearest' });
+      var els = document.querySelectorAll('.ch-row, .pkg-row');
+      if (els[focusedIdx]) els[focusedIdx].scrollIntoView({ block: 'nearest' });
     } else if (ev.key === 'Enter') {
-      if (focusedIdx >= 0 && list[focusedIdx]) playChannel(list[focusedIdx]);
-      else if (list[0]) playChannel(list[0]);
+      if (focusedIdx >= 0 && rows[focusedIdx]) activateRow(rows[focusedIdx]);
+      else if (rows[0]) activateRow(rows[0]);
     } else if (ev.key === ' ') {
       ev.preventDefault();
       togglePlay();
