@@ -280,15 +280,21 @@
     var all = document.createElement('button');
     all.className = 'cat' + (activeCat === 'all' ? ' active' : '');
     all.textContent = t('all');
-    all.addEventListener('click', function () { activeCat = 'all'; renderCats(); renderList(); });
+    all.addEventListener('click', function () { clearFavFilter(); activeCat = 'all'; renderCats(); renderList(); });
     box.appendChild(all);
     categories.slice(0, 14).forEach(function (cat) {
       var b = document.createElement('button');
       b.className = 'cat' + (activeCat === cat.id ? ' active' : '');
       b.textContent = cat.name;
-      b.addEventListener('click', function () { activeCat = cat.id; renderCats(); renderList(); });
+      b.addEventListener('click', function () { clearFavFilter(); activeCat = cat.id; renderCats(); renderList(); });
       box.appendChild(b);
     });
+  }
+
+  // اختيار أي فئة يلغي فلتر المفضلة حتى لا تظهر القائمة ناقصة بلا سبب واضح
+  function clearFavFilter() {
+    favOnly = false;
+    $('card-fav').style.borderColor = '';
   }
 
   function renderList() {
@@ -533,6 +539,11 @@
 
   /* ================= لوحة المفاتيح ================= */
   document.addEventListener('keydown', function (ev) {
+    // Escape يخرج من ملء الشاشة صراحةً (بعض المتصفحات لا تفعله تلقائياً)
+    if (ev.key === 'Escape' && document.fullscreenElement) {
+      document.exitFullscreen().catch(function () {});
+      return;
+    }
     var tag = (ev.target && ev.target.tagName) || '';
     var typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
     if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'k' || ev.key === 'K' || ev.key === 'f' || ev.key === 'F')) {
