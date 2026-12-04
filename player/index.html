@@ -85,7 +85,7 @@ header .titles p{color:var(--muted);font-size:.85rem}
 #btn-channels{display:none}
 
 main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
-.player-col{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.player-col{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0;overflow-y:auto}
 .video-wrap{position:relative;flex:1;min-height:220px;background:#000;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
 .video-wrap video{width:100%;height:100%;display:block;background:#000}
 .video-wrap:fullscreen{border-radius:0;border:none}
@@ -181,6 +181,8 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
   .side.open{transform:none}
   main{padding:12px}
   .cards{grid-template-columns:repeat(2,1fr)}
+  .ch-name{white-space:normal;line-height:1.35}
+  .ch-row{align-items:flex-start}
 }
 </style>
 </head>
