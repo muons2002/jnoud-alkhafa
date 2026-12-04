@@ -763,6 +763,20 @@
    ]
   },
   {
+   "key": "hamza",
+   "name": "أحمد حمزة",
+   "emoji": "🎵",
+   "color1": "#14532d",
+   "color2": "#d9a93f",
+   "section": "⭐ عمالقة الطرب",
+   "tracks": [
+    {
+     "t": "جاري يا حمودة",
+     "u": "https://jnoud-audio.m-uons2002.workers.dev/oIOtStLGMcQ.mp3"
+    }
+   ]
+  },
+  {
    "key": "najah",
    "name": "نجاح سلام",
    "emoji": "🌺",
