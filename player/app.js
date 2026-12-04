@@ -10,6 +10,7 @@
       login_title: 'مشغّل جنود الخفاء', login_sub: 'تطبيق ويندوز خفيف وسريع لتشغيل القنوات',
       tab_xtream: 'اشتراك Xtream', tab_m3u: 'قائمة M3U',
       f_server: 'الخادم', f_user: 'اسم المستخدم', f_pass: 'كلمة المرور', btn_login: 'دخول',
+      f_name: 'اسم الاشتراك (اختياري)', f_name_ph: 'مثلاً: اشتراك محمد', acc_rename: 'تغيير الاسم',
       f_m3u_url: 'رابط القائمة', btn_load_list: 'تحميل القائمة', or_file: 'أو اختر ملفاً من جهازك',
       choose_file: 'اختيار ملف M3U',
       login_note: 'بياناتك تبقى على جهازك فقط ولا تُرسل لأي خادم خارجي.',
@@ -63,6 +64,7 @@
       login_title: 'Jnoud Al Khafa Player', login_sub: 'A light, fast Windows app for channels',
       tab_xtream: 'Xtream Account', tab_m3u: 'M3U Playlist',
       f_server: 'Server', f_user: 'Username', f_pass: 'Password', btn_login: 'Sign in',
+      f_name: 'Subscription name (optional)', f_name_ph: "e.g. Mohamed's subscription", acc_rename: 'Rename',
       f_m3u_url: 'Playlist URL', btn_load_list: 'Load playlist', or_file: 'Or pick a file from your device',
       choose_file: 'Choose M3U file',
       login_note: 'Your data stays on your device only and is never sent to any outside server.',
@@ -197,7 +199,7 @@
     if (which === 'app') $('app').classList.add('ready'); else $('app').classList.remove('ready');
     if (which === 'login') $('btn-back-acc').style.display = accounts.length ? 'block' : 'none';
   }
-  function showLoginScreen() { hideLoginError(); showOnly('login'); }
+  function showLoginScreen() { hideLoginError(); $('in-name').value = ''; showOnly('login'); }
   function showAccountScreen() {
     if (!accounts.length) { showLoginScreen(); return; }
     renderAccounts();
@@ -223,7 +225,7 @@
       account = found;
     } else {
       acc.id = 'acc-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
-      acc.name = accountNameFor(acc);
+      acc.name = acc.name || accountNameFor(acc);
       accounts.push(acc);
       account = acc;
     }
@@ -238,6 +240,22 @@
       var av = document.createElement('div'); av.className = 'acc-avatar'; av.textContent = '👤';
       var nm = document.createElement('div'); nm.className = 'acc-name'; nm.textContent = acc.name || accountNameFor(acc);
       var tp = document.createElement('div'); tp.className = 'acc-type'; tp.textContent = acc.type === 'xtream' ? t('acc_type_xtream') : t('acc_type_m3u');
+      var edit = document.createElement('button'); edit.className = 'acc-edit'; edit.textContent = '✎'; edit.setAttribute('aria-label', t('acc_rename'));
+      edit.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var inp = document.createElement('input');
+        inp.className = 'acc-name-edit'; inp.type = 'text'; inp.value = acc.name || accountNameFor(acc);
+        inp.addEventListener('click', function (e) { e.stopPropagation(); });
+        nm.replaceWith(inp); inp.focus(); inp.select();
+        var done = false;
+        function commit(save) {
+          if (done) return; done = true;
+          if (save) { var v = inp.value.trim(); if (v) { acc.name = v; lsSet(K.accounts, accounts); } }
+          renderAccounts();
+        }
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') commit(true); else if (e.key === 'Escape') commit(false); });
+        inp.addEventListener('blur', function () { commit(true); });
+      });
       var del = document.createElement('button'); del.className = 'acc-del'; del.textContent = '✕'; del.setAttribute('aria-label', 'حذف');
       del.addEventListener('click', function (ev) {
         ev.stopPropagation();
@@ -247,7 +265,7 @@
         if (account && account.id === acc.id) { account = null; lsDel(K.acc); }
         if (!accounts.length) showLoginScreen(); else renderAccounts();
       });
-      card.appendChild(del); card.appendChild(av); card.appendChild(nm); card.appendChild(tp);
+      card.appendChild(del); card.appendChild(edit); card.appendChild(av); card.appendChild(nm); card.appendChild(tp);
       card.addEventListener('click', function () { pickAccount(acc); });
       grid.appendChild(card);
     });
@@ -296,6 +314,7 @@
     if (!/^https?:\/\//i.test(server)) server = 'http://' + server;
     hideLoginError();
     var acc = { type: 'xtream', server: server, username: user, password: pass };
+    var nm = $('in-name').value.trim(); if (nm) acc.name = nm;
     saveAccount(acc);
     toast(t('toast_loading'));
     startApp();
@@ -305,7 +324,9 @@
     var url = $('in-m3u').value.trim();
     if (!url) { $('login-error').textContent = t('err_m3u'); $('login-error').style.display = 'block'; return; }
     hideLoginError();
-    saveAccount({ type: 'm3u', url: url });
+    var accM = { type: 'm3u', url: url };
+    var nm2 = $('in-name').value.trim(); if (nm2) accM.name = nm2;
+    saveAccount(accM);
     startApp();
   });
 
@@ -316,7 +337,8 @@
     rd.onload = function () {
       var acc = { type: 'm3u', text: String(rd.result || ''), fileName: f.name };
       // ملفات M3U الكبيرة قد تتجاوز حد التخزين — تُستخدم للجلسة فقط عندها
-      var accObj = Object.assign({ id: 'acc-' + Date.now(), name: f.name }, acc);
+      var nm3 = $('in-name').value.trim();
+      var accObj = Object.assign({ id: 'acc-' + Date.now(), name: nm3 || f.name }, acc);
       if (lsSet(K.accounts, accounts.concat([accObj]))) accounts.push(accObj);
       account = acc;
       lsSet(K.acc, { type: 'm3u', fileName: f.name });
