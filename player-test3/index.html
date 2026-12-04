@@ -65,6 +65,9 @@ input,select{font-family:inherit}
 .acc-type{color:var(--muted);font-size:.85rem;margin-top:2px}
 .acc-del{position:absolute;top:6px;inset-inline-end:6px;background:none;border:none;color:var(--muted);font-size:1.15rem;padding:4px 8px;line-height:1}
 .acc-del:hover{color:var(--danger)}
+.acc-edit{position:absolute;top:6px;inset-inline-start:6px;background:none;border:none;color:var(--muted);font-size:1.05rem;padding:4px 8px;line-height:1}
+.acc-edit:hover{color:var(--gold)}
+.acc-name-edit{width:90%;margin-top:10px;text-align:center;background:var(--navy2);border:1px solid var(--cyan);border-radius:8px;color:var(--text);padding:6px 8px;font:inherit;font-weight:800}
 .acc-add{border-style:dashed;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:130px;font-weight:800;font-size:1.05rem}
 .acc-add:hover{color:var(--text);border-color:var(--cyan)}
 
@@ -209,6 +212,8 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
     <img class="login-logo" src="assets/gs-emblem.png" alt="جنود الخفاء">
     <div class="login-title" data-i18n="login_title">مشغّل جنود الخفاء</div>
     <div class="login-sub" data-i18n="login_sub">تطبيق ويندوز خفيف وسريع لتشغيل القنوات</div>
+
+    <div class="field"><label data-i18n="f_name">اسم الاشتراك (اختياري)</label><input id="in-name" type="text" autocomplete="off" data-i18n-ph="f_name_ph" placeholder="مثلاً: اشتراك محمد"></div>
 
     <div class="login-tabs">
       <button class="login-tab active" id="tab-xtream" data-i18n="tab_xtream">اشتراك Xtream</button>
