@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشغّل جنود الخفاء</title>
+<style>
+@font-face{font-family:'Cairo';src:url('vendor/fonts/cairo-arabic.woff2') format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo';src:url('vendor/fonts/cairo-latin.woff2') format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --navy:#081226; --navy2:#0b1c38; --panel:#0e2242; --panel2:#12294e;
+  --cyan:#22c8f5; --cyan-dim:#1599c4; --gold:#f5c451; --gold-dim:#c9932b;
+  --text:#eaf2ff; --muted:#9db4d6; --line:#1d3a63; --danger:#ff6b6b;
+  --fs:17px; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--fs)}
+body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);height:100vh;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#24467c;border-radius:6px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- شاشة الدخول واختيار الحساب ---------- */
+#login-screen,#account-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#10294f 0%,var(--navy) 70%);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px;overflow:auto}
+#account-screen{display:none}
+.login-card{width:100%;max-width:480px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px 28px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.login-card.wide{max-width:660px}
+.login-logo{display:block;width:110px;height:110px;margin:0 auto 8px;object-fit:contain}
+.login-title{text-align:center;font-size:1.7rem;font-weight:900;color:var(--text)}
+.login-sub{text-align:center;color:var(--muted);margin-bottom:22px}
+.login-tabs{display:flex;gap:8px;margin-bottom:18px}
+.login-tab{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--navy2);color:var(--muted);font-size:1rem;font-weight:700}
+.login-tab.active{background:var(--cyan);border-color:var(--cyan);color:#04222e}
+.field{margin-bottom:14px}
+.field label{display:block;margin-bottom:6px;color:var(--muted);font-weight:700}
+.field input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--navy);color:var(--text);font-size:1rem}
+.field input:focus{border-color:var(--cyan);outline:none}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-inline-end:48px}
+.eye-btn{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:1.25rem;padding:6px 8px;line-height:1}
+.eye-btn:hover{color:var(--text)}
+.btn{border:none;border-radius:10px;padding:13px 22px;font-size:1.05rem;font-weight:800}
+.btn-primary{background:var(--gold);color:#241a02;width:100%}
+.btn-primary:hover{background:#ffd97a}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.login-error{display:none;background:rgba(255,107,107,.12);border:1px solid var(--danger);color:#ffb3b3;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-weight:700}
+.login-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:16px;line-height:1.7}
+.login-note b{color:var(--gold)}
+.file-row{display:flex;gap:8px}
+.file-row input[type=file]{display:none}
+.file-row label{flex:1;text-align:center;padding:13px;border-radius:10px;border:1px dashed var(--line);color:var(--muted);cursor:pointer;font-weight:700}
+.file-row label:hover{border-color:var(--cyan);color:var(--text)}
+.back-acc{margin-top:14px;width:100%}
+
+/* بطاقات الحسابات */
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:8px}
+.acc-card{background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:22px 10px 16px;text-align:center;cursor:pointer;position:relative;color:var(--text)}
+.acc-card:hover{border-color:var(--cyan)}
+.acc-avatar{font-size:2.6rem;line-height:1}
+.acc-name{font-weight:800;margin-top:10px;word-break:break-word}
+.acc-type{color:var(--muted);font-size:.85rem;margin-top:2px}
+.acc-del{position:absolute;top:6px;inset-inline-end:6px;background:none;border:none;color:var(--muted);font-size:1.15rem;padding:4px 8px;line-height:1}
+.acc-del:hover{color:var(--danger)}
+.acc-add{border-style:dashed;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:130px;font-weight:800;font-size:1.05rem}
+.acc-add:hover{color:var(--text);border-color:var(--cyan)}
+
+/* ---------- التطبيق ---------- */
+#app{display:none;height:100vh;flex-direction:column}
+#app.ready{display:flex}
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--navy2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header .logo{width:52px;height:52px;object-fit:contain;flex:none}
+header .titles{flex:none}
+header .titles h1{font-size:1.35rem;font-weight:900;line-height:1.2}
+header .titles p{color:var(--muted);font-size:.85rem}
+.search-box{flex:1 1 220px;min-width:160px;max-width:420px;margin-inline-start:auto}
+.search-box input{width:100%;padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:var(--navy);color:var(--text);font-size:1rem}
+.search-box input:focus{border-color:var(--cyan);outline:none}
+.hbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 16px;font-weight:700;font-size:.95rem}
+.hbtn:hover{border-color:var(--cyan)}
+.hbtn.gold{background:var(--gold);border-color:var(--gold);color:#241a02}
+#btn-channels{display:none}
+
+main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
+.player-col{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.video-wrap{position:relative;flex:1;min-height:220px;background:#000;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.video-wrap video{width:100%;height:100%;display:block;background:#000}
+.video-wrap:fullscreen{border-radius:0;border:none}
+.video-wrap:fullscreen.hide-cursor{cursor:none}
+.video-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);background:radial-gradient(ellipse at 50% 45%,#0d2a52 0%,#050d1d 75%);z-index:2}
+.video-empty .play-big{width:96px;height:96px;border-radius:50%;background:var(--cyan);color:#04222e;font-size:2.2rem;display:flex;align-items:center;justify-content:center;border:none;box-shadow:0 0 40px rgba(34,200,245,.45)}
+.video-empty h2{font-size:1.4rem;color:var(--text)}
+
+/* شريط التحكم العائم فوق الفيديو (ملء الشاشة + التحويم) */
+.video-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;opacity:0;transition:opacity .25s;z-index:5;background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 28%,transparent 68%,rgba(0,0,0,.7))}
+.video-overlay.visible{opacity:1;pointer-events:auto}
+.vo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.vo-title{font-weight:800;font-size:1.1rem;text-shadow:0 1px 5px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vo-x{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:9px;padding:7px 13px;font-weight:800;font-size:1rem}
+.vo-bottom{display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap}
+.vo-btn{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:10px 15px;font-weight:800;font-size:1rem}
+.vo-btn.play{background:var(--gold);border-color:var(--gold);color:#241a02;min-width:120px}
+.vo-vol{flex:1 1 160px;display:flex;align-items:center;gap:8px;min-width:0}
+.vo-vol input{flex:1;min-width:50px;accent-color:var(--cyan)}
+
+/* أيقونة التشغيل/الإيقاف الكبيرة في نص الفيديو */
+.video-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:6}
+.video-center span{font-size:3.4rem;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.video-center.show span{opacity:1}
+
+/* حالة فشل القناة */
+#video-failed{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(5,10,25,.88);z-index:7;text-align:center;padding:20px}
+#video-failed.show{display:flex}
+#video-failed .fail-icon{font-size:2.6rem}
+#video-failed h2{font-size:1.35rem}
+#video-failed p{color:var(--muted)}
+#video-failed .fail-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+.epg-bar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.epg-now{font-weight:800;font-size:1.05rem}
+.epg-time{color:var(--muted);font-size:.92rem}
+.epg-progress{height:6px;background:var(--navy);border-radius:4px;margin-top:8px;overflow:hidden}
+.epg-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));width:0%}
+.epg-next{color:var(--muted);font-size:.9rem;margin-top:6px}
+.controls{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;flex-wrap:wrap}
+.cbtn{background:var(--navy2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 18px;font-weight:800;font-size:1rem;min-width:52px}
+.cbtn:hover{border-color:var(--cyan)}
+.cbtn.play{background:var(--gold);border-color:var(--gold);color:#241a02;min-width:130px}
+.vol{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex:1 1 220px;min-width:0}
+.vol input[type=range]{flex:1;min-width:60px;accent-color:var(--cyan)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;cursor:pointer}
+.card:hover{border-color:var(--cyan)}
+.card b{display:block;font-size:1.02rem}
+.card span{color:var(--muted);font-size:.88rem}
+
+/* ---------- القائمة الجانبية ---------- */
+.side{width:400px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+.side h2{padding:14px 16px 8px;font-size:1.15rem;display:flex;align-items:center;justify-content:space-between}
+#btn-side-close{display:none;background:none;border:none;color:var(--muted);font-size:1.3rem;padding:2px 8px}
+.cats{display:flex;gap:8px;padding:0 14px 10px;flex-wrap:wrap}
+.cat{border:1px solid var(--line);background:var(--navy2);color:var(--muted);border-radius:20px;padding:7px 14px;font-weight:700;font-size:.92rem}
+.cat.active{background:var(--cyan);border-color:var(--cyan);color:#04222e}
+.fav-only{margin-inline-start:auto}
+#ch-list{flex:1;overflow-y:auto;padding:0 10px 12px}
+.ch-row{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:transparent;border:1px solid transparent;border-radius:10px;padding:14px 12px;color:var(--text);font-size:1.12rem}
+.ch-row:hover{background:var(--panel2)}
+.ch-row.active{background:var(--panel2);border-color:var(--gold)}
+.ch-row.focused{border-color:var(--cyan)}
+.ch-num{color:var(--gold);font-weight:900;min-width:48px}
+.ch-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-star{background:none;border:none;color:#5b7398;font-size:1.4rem;padding:2px 6px}
+.ch-star.fav{color:var(--gold)}
+.ch-empty{color:var(--muted);text-align:center;padding:30px 10px;line-height:1.8}
+
+/* ---------- النوافذ المنبثقة ---------- */
+.modal{position:fixed;inset:0;background:rgba(3,8,20,.7);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.modal.open{display:flex}
+.modal-box{width:100%;max-width:520px;max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.modal-box h2{margin-bottom:16px;font-size:1.3rem}
+.modal-box .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.modal-box .row label{font-weight:700}
+.modal-box .row .val{font-weight:800;color:var(--gold);text-align:end}
+.modal-box select{padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--navy);color:var(--text);font-size:1rem}
+.modal-close{margin-top:18px;width:100%}
+.epg-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.epg-item b{display:block;font-size:1.05rem}
+.epg-item span{color:var(--muted);font-size:.92rem}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--cyan);color:var(--text);padding:12px 22px;border-radius:12px;font-weight:700;z-index:80;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+#toast.err{border-color:var(--danger)}
+.kbd-hint{color:var(--muted);font-size:.82rem;text-align:center;padding:6px 0 0}
+@media (max-width:1100px){.side{width:340px}}
+@media (max-width:900px){.side{width:300px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  #btn-channels{display:inline-block}
+  #btn-side-close{display:inline-block}
+  .side{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(340px,86vw);z-index:40;transform:translateX(-110%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.6);border-radius:0}
+  .side.open{transform:none}
+  main{padding:12px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ======== اختيار الحساب ======== -->
+<div id="account-screen">
+  <div class="login-card wide">
+    <img class="login-logo" src="assets/gs-emblem.png" alt="جنود الخفاء">
+    <div class="login-title" data-i18n="acc_title">بأي حساب تبدأ؟</div>
+    <div class="login-sub" data-i18n="acc_sub">اختر حساباً للبدء، أو أضف حساباً جديداً</div>
+    <div class="acc-grid" id="acc-grid"></div>
+  </div>
+</div>
+
+<!-- ======== شاشة الدخول ======== -->
+<div id="login-screen">
+  <div class="login-card">
+    <img class="login-logo" src="assets/gs-emblem.png" alt="جنود الخفاء">
+    <div class="login-title" data-i18n="login_title">مشغّل جنود الخفاء</div>
+    <div class="login-sub" data-i18n="login_sub">تطبيق ويندوز خفيف وسريع لتشغيل القنوات</div>
+
+    <div class="login-tabs">
+      <button class="login-tab active" id="tab-xtream" data-i18n="tab_xtream">اشتراك Xtream</button>
+      <button class="login-tab" id="tab-m3u" data-i18n="tab_m3u">قائمة M3U</button>
+    </div>
+
+    <div class="login-error" id="login-error"></div>
+
+    <div id="form-xtream">
+      <div class="field"><label data-i18n="f_server">الخادم</label><input id="in-server" type="text" dir="ltr" autocomplete="off"></div>
+      <div class="field"><label data-i18n="f_user">اسم المستخدم</label><input id="in-user" type="text" autocomplete="off"></div>
+      <div class="field"><label data-i18n="f_pass">كلمة المرور</label>
+        <div class="pass-wrap"><input id="in-pass" type="password" autocomplete="off"><button type="button" class="eye-btn" id="btn-eye" aria-label="إظهار كلمة المرور">👁</button></div>
+      </div>
+      <button class="btn btn-primary" id="btn-login" data-i18n="btn_login">دخول</button>
+    </div>
+
+    <div id="form-m3u" style="display:none">
+      <div class="field"><label data-i18n="f_m3u_url">رابط القائمة</label><input id="in-m3u" type="text" dir="ltr" autocomplete="off"></div>
+      <button class="btn btn-primary" id="btn-m3u" data-i18n="btn_load_list">تحميل القائمة</button>
+      <div style="text-align:center;color:var(--muted);margin:14px 0" data-i18n="or_file">أو اختر ملفاً من جهازك</div>
+      <div class="file-row"><label for="in-m3u-file" data-i18n="choose_file">اختيار ملف M3U</label><input id="in-m3u-file" type="file" accept=".m3u,.m3u8,.txt"></div>
+    </div>
+
+    <button class="btn btn-ghost back-acc" id="btn-back-acc" style="display:none" data-i18n="back_acc">← الحسابات</button>
+
+    <div class="login-note"><span data-i18n="login_note">بياناتك تبقى على جهازك فقط ولا تُرسل لأي خادم خارجي.</span><br><b data-i18n="login_note2">لا تتبع ولا إعلانات ولا جمع بيانات.</b></div>
+  </div>
+</div>
+
+<!-- ======== التطبيق ======== -->
+<div id="app">
+  <header>
+    <img class="logo" src="assets/gs-emblem.png" alt="GS">
+    <div class="titles"><h1 data-i18n="app_title">مشغّل جنود الخفاء للكمبيوتر</h1><p data-i18n="app_sub">تصور واجهة خفيفة وسريعة</p></div>
+    <div class="search-box"><input id="search" type="text" data-i18n-ph="search_ph" placeholder="بحث في القنوات..."></div>
+    <button class="hbtn" id="btn-account" data-i18n="account">حسابي</button>
+    <button class="hbtn gold" id="btn-settings" data-i18n="settings">الإعدادات</button>
+    <button class="hbtn" id="btn-channels" data-i18n="channels_btn">القنوات</button>
+    <button class="hbtn" id="btn-sub" data-i18n="subscription">الاشتراك</button>
+  </header>
+
+  <main>
+    <section class="player-col">
+      <div class="video-wrap" id="video-wrap">
+        <video id="video" playsinline></video>
+        <div class="video-empty" id="video-empty">
+          <button class="play-big" id="btn-big-play" aria-label="تشغيل">▶</button>
+          <h2 data-i18n="no_channel">القناة المختارة</h2>
+          <div id="empty-epg" data-i18n="empty_epg">اختر قناة من القائمة لبدء المشاهدة</div>
+        </div>
+        <div class="video-overlay" id="video-overlay">
+          <div class="vo-top">
+            <span class="vo-title" id="vo-title"></span>
+            <button class="vo-x" id="vo-x" aria-label="تصغير ملء الشاشة">✕</button>
+          </div>
+          <div class="vo-bottom">
+            <button class="vo-btn play" id="vo-play">▶ تشغيل</button>
+            <button class="vo-btn" id="vo-prev" data-i18n="prev">السابق</button>
+            <button class="vo-btn" id="vo-next" data-i18n="next">التالي</button>
+            <div class="vo-vol">
+              <button class="vo-btn" id="vo-mute" data-i18n="sound">الصوت</button>
+              <input type="range" id="vo-vol" min="0" max="100" value="80" aria-label="مستوى الصوت">
+            </div>
+            <button class="vo-btn" id="vo-fs" data-i18n="fullscreen">ملء الشاشة</button>
+          </div>
+        </div>
+        <div class="video-center" id="video-center"><span id="center-icon">▶</span></div>
+        <div id="video-failed">
+          <div class="fail-icon">⚠</div>
+          <h2 data-i18n="failed_title">القناة لا تعمل</h2>
+          <p id="failed-name"></p>
+          <div class="fail-btns">
+            <button class="btn btn-primary" id="btn-failed-next" data-i18n="failed_try_next">القناة التالية</button>
+            <button class="btn btn-ghost" id="btn-failed-close" data-i18n="failed_dismiss">إخفاء الرسالة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="epg-bar">
+        <div class="epg-now" id="epg-now" data-i18n="epg_none">لا يوجد برنامج حالي</div>
+        <div class="epg-time" id="epg-time"></div>
+        <div class="epg-progress"><i id="epg-prog"></i></div>
+        <div class="epg-next" id="epg-next"></div>
+      </div>
+
+      <div class="controls">
+        <button class="cbtn play" id="btn-play" data-i18n="play">▶ تشغيل</button>
+        <button class="cbtn" id="btn-prev" data-i18n="prev">السابق</button>
+        <button class="cbtn" id="btn-next" data-i18n="next">التالي</button>
+        <div class="vol">
+          <button class="cbtn" id="btn-mute" data-i18n="sound">الصوت</button>
+          <input type="range" id="vol" min="0" max="100" value="80" aria-label="مستوى الصوت">
+          <button class="cbtn" id="btn-fs" data-i18n="fullscreen">ملء الشاشة</button>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card" id="card-search"><b data-i18n="card_search">بحث فوري</b><span data-i18n="card_search_s">بالاسم أو الرقم</span></div>
+        <div class="card" id="card-epg"><b data-i18n="card_epg">دليل البرامج</b><span data-i18n="card_epg_s">الآن والتالي</span></div>
+        <div class="card" id="card-fav"><b data-i18n="card_fav">المفضلة</b><span data-i18n="card_fav_s">وصول فوري</span></div>
+        <div class="card" id="card-settings"><b data-i18n="card_settings">الإعدادات</b><span data-i18n="card_settings_s">جودة وخط ولغة</span></div>
+      </div>
+      <div class="kbd-hint" data-i18n="kbd_hint">لوحة المفاتيح: ↑ ↓ للتنقل • Enter للتشغيل • مسافة إيقاف/تشغيل • F ملء الشاشة • M كتم • N / P القناة التالية/السابقة</div>
+    </section>
+
+    <aside class="side" id="side">
+      <h2><span data-i18n="channels">القنوات</span><button id="btn-side-close" aria-label="إغلاق القائمة">✕</button></h2>
+      <div class="cats" id="cats"></div>
+      <div id="ch-list"></div>
+    </aside>
+  </main>
+</div>
+
+<!-- ======== الإعدادات ======== -->
+<div class="modal" id="settings-modal">
+  <div class="modal-box">
+    <h2 data-i18n="settings">الإعدادات</h2>
+    <div class="row"><label data-i18n="s_quality">جودة التشغيل</label>
+      <select id="set-quality"><option value="auto" data-i18n="q_auto">تلقائي</option><option value="1080">1080</option><option value="720">720</option><option value="480">480</option><option value="360">360</option></select></div>
+    <div class="row"><label data-i18n="s_font">حجم الخط</label>
+      <select id="set-font"><option value="small" data-i18n="font_small">صغير</option><option value="medium" selected data-i18n="font_medium">متوسط</option><option value="large" data-i18n="font_large">كبير</option></select></div>
+    <div class="row"><label data-i18n="s_lang">لغة الواجهة</label>
+      <select id="set-lang"><option value="ar" selected>العربية</option><option value="en">English</option></select></div>
+    <div class="row"><label data-i18n="s_account">الحساب الحالي</label>
+      <button class="btn btn-ghost" id="btn-logout" data-i18n="logout">تغيير الحساب</button></div>
+    <div class="row"><label data-i18n="s_data">البيانات المحلية</label>
+      <button class="btn btn-ghost" id="btn-clear" data-i18n="clear_data">مسح البيانات المحلية</button></div>
+    <button class="btn btn-primary modal-close" id="btn-settings-close" data-i18n="close">إغلاق</button>
+  </div>
+</div>
+
+<!-- ======== الاشتراك ======== -->
+<div class="modal" id="sub-modal">
+  <div class="modal-box">
+    <h2 data-i18n="sub_title">الاشتراك</h2>
+    <div id="sub-body">
+      <div class="row"><label data-i18n="sub_user">اسم المستخدم</label><span class="val" id="sub-user">—</span></div>
+      <div class="row"><label data-i18n="sub_status">الحالة</label><span class="val" id="sub-status">—</span></div>
+      <div class="row"><label data-i18n="sub_active">المتصلون الآن</label><span class="val" id="sub-active">—</span></div>
+      <div class="row"><label data-i18n="sub_max">الحد الأقصى للاتصالات</label><span class="val" id="sub-max">—</span></div>
+      <div class="row"><label data-i18n="sub_exp">تاريخ الانتهاء</label><span class="val" id="sub-exp">—</span></div>
+    </div>
+    <div id="sub-none" style="display:none;color:var(--muted);line-height:1.8" data-i18n="sub_none">لا يوجد اشتراك — هذه قائمة M3U وليست اشتراك Xtream.</div>
+    <button class="btn btn-primary modal-close" id="btn-sub-refresh" data-i18n="sub_refresh">تحديث البيانات</button>
+    <button class="btn btn-ghost modal-close" id="btn-sub-close" data-i18n="close" style="width:100%;margin-top:10px">إغلاق</button>
+  </div>
+</div>
+
+<!-- ======== دليل البرامج ======== -->
+<div class="modal" id="epg-modal">
+  <div class="modal-box">
+    <h2 id="epg-modal-title" data-i18n="epg_title">دليل البرامج</h2>
+    <div id="epg-modal-body"></div>
+    <button class="btn btn-primary modal-close" id="btn-epg-close" data-i18n="close">إغلاق</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="vendor/hls.min.js"></script>
+<script src="vendor/mpegts.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
