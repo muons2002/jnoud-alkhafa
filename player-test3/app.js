@@ -1,0 +1,856 @@
+// مشغّل جنود الخفاء — منطق التطبيق كاملاً (v1.1)
+// الخصوصية: كل البيانات في localStorage على الجهاز فقط. لا تُسجَّل بيانات الدخول
+// في أي سجل أو رسالة خطأ، ولا تُرسل لأي خادم خارجي.
+(function () {
+  'use strict';
+
+  /* ================= اللغة ================= */
+  var I18N = {
+    ar: {
+      login_title: 'مشغّل جنود الخفاء', login_sub: 'تطبيق ويندوز خفيف وسريع لتشغيل القنوات',
+      tab_xtream: 'اشتراك Xtream', tab_m3u: 'قائمة M3U',
+      f_server: 'الخادم', f_user: 'اسم المستخدم', f_pass: 'كلمة المرور', btn_login: 'دخول',
+      f_m3u_url: 'رابط القائمة', btn_load_list: 'تحميل القائمة', or_file: 'أو اختر ملفاً من جهازك',
+      choose_file: 'اختيار ملف M3U',
+      login_note: 'بياناتك تبقى على جهازك فقط ولا تُرسل لأي خادم خارجي.',
+      login_note2: 'لا تتبع ولا إعلانات ولا جمع بيانات.',
+      back_acc: '← الحسابات',
+      acc_title: 'بأي حساب تبدأ؟', acc_sub: 'اختر حساباً للبدء، أو أضف حساباً جديداً',
+      acc_add: 'إضافة حساب جديد', acc_type_xtream: 'اشتراك Xtream', acc_type_m3u: 'قائمة M3U',
+      acc_delete_confirm: 'حذف هذا الحساب من القائمة؟',
+      app_title: 'مشغّل جنود الخفاء للكمبيوتر', app_sub: 'تصور واجهة خفيفة وسريعة',
+      search_ph: 'بحث في القنوات...', account: 'حسابي', settings: 'الإعدادات',
+      subscription: 'الاشتراك', channels_btn: 'القنوات',
+      no_channel: 'القناة المختارة', empty_epg: 'اختر قناة من القائمة لبدء المشاهدة',
+      epg_none: 'لا يوجد برنامج حالي', play: '▶ تشغيل', pause: '⏸ إيقاف مؤقت',
+      prev: 'السابق', next: 'التالي', sound: 'الصوت', mute: 'كتم', fullscreen: 'ملء الشاشة',
+      exit_fs: 'تصغير',
+      card_search: 'بحث فوري', card_search_s: 'بالاسم أو الرقم',
+      card_epg: 'دليل البرامج', card_epg_s: 'الآن والتالي',
+      card_fav: 'المفضلة', card_fav_s: 'وصول فوري',
+      card_settings: 'الإعدادات', card_settings_s: 'جودة وخط ولغة',
+      kbd_hint: 'لوحة المفاتيح: ↑ ↓ للتنقل • Enter للتشغيل • مسافة إيقاف/تشغيل • F ملء الشاشة • M كتم • N / P القناة التالية/السابقة',
+      channels: 'القنوات', all: 'الكل',
+      s_quality: 'جودة التشغيل', q_auto: 'تلقائي',
+      s_font: 'حجم الخط', font_small: 'صغير', font_medium: 'متوسط', font_large: 'كبير',
+      s_lang: 'لغة الواجهة', s_account: 'الحساب الحالي', logout: 'تغيير الحساب',
+      s_data: 'البيانات المحلية', clear_data: 'مسح البيانات المحلية', close: 'إغلاق',
+      epg_title: 'دليل البرامج', epg_now: 'الآن', epg_next: 'التالى',
+      epg_unavailable: 'لا يوجد دليل برامج متاح لهذه القناة.',
+      sub_title: 'الاشتراك', sub_user: 'اسم المستخدم', sub_status: 'الحالة',
+      sub_active: 'المتصلون الآن', sub_max: 'الحد الأقصى للاتصالات', sub_exp: 'تاريخ الانتهاء',
+      sub_refresh: 'تحديث البيانات',
+      sub_none: 'لا يوجد اشتراك — هذه قائمة M3U وليست اشتراك Xtream.',
+      sub_no_exp: 'غير محدد', sub_active_status: 'نشط', sub_expired: 'منتهي',
+      sub_loading: 'جارٍ التحميل...',
+      failed_title: 'القناة لا تعمل', failed_try_next: 'القناة التالية', failed_dismiss: 'إخفاء الرسالة',
+      toast_updated: 'تم تحديث الواجهة أونلاين ✓',
+      err_connect: 'تعذّر الاتصال — تحقّق من البيانات وحاول مجدداً.',
+      err_no_channels: 'لم يتم العثور على قنوات في هذه القائمة.',
+      err_play: 'تعذّر تشغيل هذه القناة.',
+      err_m3u: 'تعذّر تحميل القائمة — تحقّق من الرابط أو الملف.',
+      toast_saved: 'تم الحفظ', toast_cleared: 'تم مسح البيانات المحلية.',
+      toast_fav_add: 'أُضيفت إلى المفضلة', toast_fav_del: 'أُزيلت من المفضلة',
+      toast_loading: 'جارٍ تحميل القنوات...', toast_playing: 'جارٍ التشغيل...',
+      confirm_clear: 'سيتم مسح كل البيانات المحلية (الحساب والمفضلة والإعدادات). متابعة؟',
+      program_now: 'البرنامج الحالي', program_next: 'البرنامج التالي',
+      no_results: 'لا توجد نتائج مطابقة.', fav_empty: 'لا توجد قنوات مفضلة بعد — اضغط النجمة بجانب أي قناة.'
+    },
+    en: {
+      login_title: 'Jnoud Al Khafa Player', login_sub: 'A light, fast Windows app for channels',
+      tab_xtream: 'Xtream Account', tab_m3u: 'M3U Playlist',
+      f_server: 'Server', f_user: 'Username', f_pass: 'Password', btn_login: 'Sign in',
+      f_m3u_url: 'Playlist URL', btn_load_list: 'Load playlist', or_file: 'Or pick a file from your device',
+      choose_file: 'Choose M3U file',
+      login_note: 'Your data stays on your device only and is never sent to any outside server.',
+      login_note2: 'No tracking, no ads, no usage data.',
+      back_acc: '← Accounts',
+      acc_title: 'Which account to start with?', acc_sub: 'Pick an account to start, or add a new one',
+      acc_add: 'Add a new account', acc_type_xtream: 'Xtream account', acc_type_m3u: 'M3U playlist',
+      acc_delete_confirm: 'Remove this account from the list?',
+      app_title: 'Jnoud Al Khafa Player for PC', app_sub: 'Light and fast interface',
+      search_ph: 'Search channels...', account: 'Account', settings: 'Settings',
+      subscription: 'Subscription', channels_btn: 'Channels',
+      no_channel: 'Selected channel', empty_epg: 'Pick a channel from the list to start watching',
+      epg_none: 'No current program', play: '▶ Play', pause: '⏸ Pause',
+      prev: 'Previous', next: 'Next', sound: 'Sound', mute: 'Muted', fullscreen: 'Fullscreen',
+      exit_fs: 'Exit fullscreen',
+      card_search: 'Instant search', card_search_s: 'By name or number',
+      card_epg: 'Program guide', card_epg_s: 'Now and next',
+      card_fav: 'Favourites', card_fav_s: 'Quick access',
+      card_settings: 'Settings', card_settings_s: 'Quality, font, language',
+      kbd_hint: 'Keyboard: ↑ ↓ navigate • Enter play • Space pause • F fullscreen • M mute • N / P next/previous channel',
+      channels: 'Channels', all: 'All',
+      s_quality: 'Playback quality', q_auto: 'Auto',
+      s_font: 'Font size', font_small: 'Small', font_medium: 'Medium', font_large: 'Large',
+      s_lang: 'Interface language', s_account: 'Current account', logout: 'Change account',
+      s_data: 'Local data', clear_data: 'Clear local data', close: 'Close',
+      epg_title: 'Program guide', epg_now: 'Now', epg_next: 'Next',
+      epg_unavailable: 'No program guide available for this channel.',
+      sub_title: 'Subscription', sub_user: 'Username', sub_status: 'Status',
+      sub_active: 'Connected now', sub_max: 'Max connections', sub_exp: 'Expiry date',
+      sub_refresh: 'Refresh',
+      sub_none: 'No subscription — this is an M3U list, not an Xtream account.',
+      sub_no_exp: 'Not set', sub_active_status: 'Active', sub_expired: 'Expired',
+      sub_loading: 'Loading...',
+      failed_title: 'Channel not working', failed_try_next: 'Next channel', failed_dismiss: 'Dismiss',
+      toast_updated: 'Interface updated online ✓',
+      err_connect: 'Could not connect — check your details and try again.',
+      err_no_channels: 'No channels found in this list.',
+      err_play: 'Could not play this channel.',
+      err_m3u: 'Could not load the playlist — check the link or file.',
+      toast_saved: 'Saved', toast_cleared: 'Local data cleared.',
+      toast_fav_add: 'Added to favourites', toast_fav_del: 'Removed from favourites',
+      toast_loading: 'Loading channels...', toast_playing: 'Playing...',
+      confirm_clear: 'This clears all local data (account, favourites, settings). Continue?',
+      program_now: 'Current program', program_next: 'Next program',
+      no_results: 'No matching results.', fav_empty: 'No favourites yet — tap the star next to any channel.'
+    }
+  };
+
+  /* ================= التخزين ================= */
+  var K = { acc: 'jnoud_account', accounts: 'jnoud_accounts', fav: 'jnoud_favs', last: 'jnoud_last', vol: 'jnoud_vol', set: 'jnoud_settings' };
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  var settings = Object.assign({ quality: 'auto', font: 'medium', lang: 'ar' }, lsGet(K.set, {}));
+  var favorites = new Set(lsGet(K.fav, []));
+  var account = lsGet(K.acc, null);
+  var accounts = lsGet(K.accounts, null);
+  // ترحيل الحساب الواحد القديم إلى قائمة الحسابات
+  if ((!accounts || !accounts.length) && account) {
+    accounts = [Object.assign({ id: 'acc-' + Date.now(), name: accountNameFor(account) }, account)];
+    lsSet(K.accounts, accounts);
+  }
+  if (!accounts) accounts = [];
+  var userInfo = null;
+
+  function accountNameFor(acc) {
+    if (!acc) return '';
+    if (acc.type === 'xtream') return acc.username || 'Xtream';
+    if (acc.url) { try { return new URL(acc.url).hostname; } catch (e) { return 'M3U'; } }
+    return acc.fileName || 'M3U';
+  }
+
+  var t = function (key) { return (I18N[settings.lang] || I18N.ar)[key] || key; };
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ================= الحالة ================= */
+  var channels = [];        // {id,num,name,cat,url,icon,epgId}
+  var categories = [];      // [{id,name}]
+  var activeCat = 'all';
+  var favOnly = false;
+  var query = '';
+  var current = null;       // القناة المشغلة حالياً
+  var focusedIdx = -1;
+  var hls = null, mpegtsPlayer = null;
+  var epgTimer = null;
+  var overlayTimer = null, playTimeout = null;
+
+  /* ================= أدوات ================= */
+  var toastTimer = null;
+  function toast(msg, ms, isErr) {
+    var el = $('toast'); el.textContent = msg; el.style.display = 'block';
+    el.classList.toggle('err', !!isErr);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.style.display = 'none'; }, ms || 2600);
+  }
+  function fmtTime(epochSec) {
+    var d = new Date(epochSec * 1000);
+    var h = d.getHours(), m = d.getMinutes();
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  function fmtDate(epochSec) {
+    if (!epochSec || Number(epochSec) <= 0) return t('sub_no_exp');
+    var d = new Date(Number(epochSec) * 1000);
+    try { return d.toLocaleDateString(settings.lang === 'ar' ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' }); }
+    catch (e) { return d.toLocaleDateString(); }
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ================= اللغة والخط ================= */
+  function applyI18n() {
+    document.documentElement.lang = settings.lang;
+    document.documentElement.dir = settings.lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    var fs = { small: '15px', medium: '17px', large: '20px' }[settings.font] || '17px';
+    document.documentElement.style.setProperty('--fs', fs);
+    $('set-quality').value = settings.quality;
+    $('set-font').value = settings.font;
+    $('set-lang').value = settings.lang;
+    renderCats(); renderList(); updateEpgBar(null); updatePlayBtn(); updateMuteBtn(); updateFsUI();
+    if ($('account-screen').style.display === 'flex') renderAccounts();
+  }
+
+  /* ================= شاشات: دخول / حسابات / تطبيق ================= */
+  function showOnly(which) {
+    $('login-screen').style.display = which === 'login' ? 'flex' : 'none';
+    $('account-screen').style.display = which === 'accounts' ? 'flex' : 'none';
+    if (which === 'app') $('app').classList.add('ready'); else $('app').classList.remove('ready');
+    if (which === 'login') $('btn-back-acc').style.display = accounts.length ? 'block' : 'none';
+  }
+  function showLoginScreen() { hideLoginError(); showOnly('login'); }
+  function showAccountScreen() {
+    if (!accounts.length) { showLoginScreen(); return; }
+    renderAccounts();
+    showOnly('accounts');
+  }
+  function startApp() {
+    showOnly('app');
+    loadChannels();
+  }
+
+  /* ================= الحسابات (ملاحظة 9) ================= */
+  function saveAccount(acc) {
+    var key = acc.type === 'xtream' ? acc.type + '|' + acc.server + '|' + acc.username
+      : acc.type === 'm3u' && acc.url ? 'm3u|' + acc.url : null;
+    var found = null;
+    if (key) found = accounts.find(function (a) {
+      if (a.type === 'xtream') return a.type + '|' + a.server + '|' + a.username === key;
+      if (a.type === 'm3u' && a.url) return 'm3u|' + a.url === key;
+      return false;
+    });
+    if (found) {
+      Object.assign(found, acc);
+      account = found;
+    } else {
+      acc.id = 'acc-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+      acc.name = accountNameFor(acc);
+      accounts.push(acc);
+      account = acc;
+    }
+    lsSet(K.accounts, accounts);
+    lsSet(K.acc, account);
+  }
+  function renderAccounts() {
+    var grid = $('acc-grid'); grid.innerHTML = '';
+    accounts.forEach(function (acc) {
+      var card = document.createElement('div');
+      card.className = 'acc-card';
+      var av = document.createElement('div'); av.className = 'acc-avatar'; av.textContent = '👤';
+      var nm = document.createElement('div'); nm.className = 'acc-name'; nm.textContent = acc.name || accountNameFor(acc);
+      var tp = document.createElement('div'); tp.className = 'acc-type'; tp.textContent = acc.type === 'xtream' ? t('acc_type_xtream') : t('acc_type_m3u');
+      var del = document.createElement('button'); del.className = 'acc-del'; del.textContent = '✕'; del.setAttribute('aria-label', 'حذف');
+      del.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (!confirm(t('acc_delete_confirm'))) return;
+        accounts = accounts.filter(function (a) { return a.id !== acc.id; });
+        lsSet(K.accounts, accounts);
+        if (account && account.id === acc.id) { account = null; lsDel(K.acc); }
+        if (!accounts.length) showLoginScreen(); else renderAccounts();
+      });
+      card.appendChild(del); card.appendChild(av); card.appendChild(nm); card.appendChild(tp);
+      card.addEventListener('click', function () { pickAccount(acc); });
+      grid.appendChild(card);
+    });
+    var add = document.createElement('div');
+    add.className = 'acc-card acc-add';
+    add.innerHTML = '<div style="font-size:2rem">＋</div><div></div>';
+    add.lastChild.textContent = t('acc_add');
+    add.addEventListener('click', function () { showLoginScreen(); });
+    grid.appendChild(add);
+  }
+  function pickAccount(acc) {
+    account = acc;
+    lsSet(K.acc, account);
+    userInfo = null;
+    startApp();
+  }
+  $('btn-back-acc').addEventListener('click', function () { showAccountScreen(); });
+
+  /* ================= الدخول ================= */
+  function showLoginError() { var e = $('login-error'); e.textContent = t('err_connect'); e.style.display = 'block'; }
+  function hideLoginError() { $('login-error').style.display = 'none'; }
+
+  $('tab-xtream').addEventListener('click', function () {
+    $('tab-xtream').classList.add('active'); $('tab-m3u').classList.remove('active');
+    $('form-xtream').style.display = 'block'; $('form-m3u').style.display = 'none'; hideLoginError();
+  });
+  $('tab-m3u').addEventListener('click', function () {
+    $('tab-m3u').classList.add('active'); $('tab-xtream').classList.remove('active');
+    $('form-m3u').style.display = 'block'; $('form-xtream').style.display = 'none'; hideLoginError();
+  });
+
+  // إظهار/إخفاء كلمة المرور (ملاحظة 6)
+  $('btn-eye').addEventListener('click', function () {
+    var inp = $('in-pass');
+    var show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    $('btn-eye').textContent = show ? '🙈' : '👁';
+    inp.focus();
+  });
+
+  $('btn-login').addEventListener('click', function () {
+    var server = $('in-server').value.trim().replace(/\/+$/, '');
+    var user = $('in-user').value.trim();
+    var pass = $('in-pass').value;
+    if (!server || !user || !pass) { showLoginError(); return; }
+    if (!/^https?:\/\//i.test(server)) server = 'http://' + server;
+    hideLoginError();
+    var acc = { type: 'xtream', server: server, username: user, password: pass };
+    saveAccount(acc);
+    toast(t('toast_loading'));
+    startApp();
+  });
+
+  $('btn-m3u').addEventListener('click', function () {
+    var url = $('in-m3u').value.trim();
+    if (!url) { $('login-error').textContent = t('err_m3u'); $('login-error').style.display = 'block'; return; }
+    hideLoginError();
+    saveAccount({ type: 'm3u', url: url });
+    startApp();
+  });
+
+  $('in-m3u-file').addEventListener('change', function (ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var acc = { type: 'm3u', text: String(rd.result || ''), fileName: f.name };
+      // ملفات M3U الكبيرة قد تتجاوز حد التخزين — تُستخدم للجلسة فقط عندها
+      var accObj = Object.assign({ id: 'acc-' + Date.now(), name: f.name }, acc);
+      if (lsSet(K.accounts, accounts.concat([accObj]))) accounts.push(accObj);
+      account = acc;
+      lsSet(K.acc, { type: 'm3u', fileName: f.name });
+      startApp();
+    };
+    rd.readAsText(f);
+  });
+
+  /* ================= تحميل القنوات ================= */
+  function xtreamApi(action, extra) {
+    var u = account.server + '/player_api.php?username=' + encodeURIComponent(account.username) +
+      '&password=' + encodeURIComponent(account.password) + '&action=' + action + (extra || '');
+    return fetch(u).then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); });
+  }
+  function streamUrl(ch) {
+    return account.server + '/live/' + encodeURIComponent(account.username) + '/' +
+      encodeURIComponent(account.password) + '/' + ch.id + '.m3u8';
+  }
+
+  function loadChannels() {
+    toast(t('toast_loading'));
+    var p;
+    if (account.type === 'xtream') {
+      p = Promise.all([
+        xtreamApi('get_live_categories').catch(function () { return []; }),
+        xtreamApi('get_live_streams').catch(function () { return null; })
+      ]).then(function (res) {
+        var cats = res[0] || [], streams = res[1];
+        if (!streams) throw new Error('no streams');
+        categories = cats.map(function (c) { return { id: String(c.category_id), name: c.category_name }; });
+        channels = streams.map(function (s, i) {
+          return {
+            id: String(s.stream_id), num: s.num ? Number(s.num) : i + 1,
+            name: s.name || ('قناة ' + (i + 1)), cat: String(s.category_id || ''),
+            url: streamUrl({ id: String(s.stream_id) }),
+            icon: s.stream_icon || '', epgId: String(s.stream_id)
+          };
+        });
+      });
+      fetchUserInfo();
+    } else if (account.text) {
+      p = Promise.resolve(parseM3U(account.text));
+    } else {
+      p = fetch(account.url).then(function (r) { if (!r.ok) throw new Error('http'); return r.text(); })
+        .then(parseM3U);
+    }
+    p.then(function () {
+      if (!channels.length) { toast(t('err_no_channels')); return; }
+      channels.sort(function (a, b) { return a.num - b.num; });
+      renderCats(); renderList();
+      var lastId = lsGet(K.last, null);
+      var last = lastId ? channels.find(function (c) { return c.id === lastId; }) : null;
+      if (last) playChannel(last, true);
+    }).catch(function () {
+      toast(t('err_connect'));
+      account = null; lsDel(K.acc);
+      showLoginScreen();
+      showLoginError();
+    });
+  }
+
+  function parseM3U(text) {
+    var lines = String(text || '').split(/\r?\n/);
+    var cats = {}, list = [], cur = null, n = 0;
+    lines.forEach(function (line) {
+      line = line.trim();
+      if (!line) return;
+      if (line.indexOf('#EXTINF') === 0) {
+        var name = line.split(',').slice(1).join(',').trim() || ('قناة ' + (n + 1));
+        var g = (line.match(/group-title="([^"]*)"/) || [])[1] || '';
+        var logo = (line.match(/tvg-logo="([^"]*)"/) || [])[1] || '';
+        var id = (line.match(/tvg-id="([^"]*)"/) || [])[1] || '';
+        cur = { name: name, cat: g, icon: logo, epgId: id };
+      } else if (line.charAt(0) !== '#') {
+        if (cur) {
+          n++;
+          if (cur.cat && !cats[cur.cat]) cats[cur.cat] = true;
+          list.push({ id: 'm3u-' + n, num: n, name: cur.name, cat: cur.cat, url: line, icon: cur.icon, epgId: cur.epgId });
+          cur = null;
+        }
+      }
+    });
+    categories = Object.keys(cats).map(function (c) { return { id: c, name: c }; });
+    channels = list;
+  }
+
+  /* ================= الاشتراك (ملاحظة 4) ================= */
+  function fetchUserInfo() {
+    if (!account || account.type !== 'xtream') { userInfo = null; updateSubButton(); return; }
+    var u = account.server + '/player_api.php?username=' + encodeURIComponent(account.username) +
+      '&password=' + encodeURIComponent(account.password);
+    fetch(u).then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) {
+        userInfo = (j && j.user_info) || null; updateSubButton();
+        if ($('sub-modal').classList.contains('open')) renderSubModal();
+      })
+      .catch(function () { userInfo = null; updateSubButton(); });
+  }
+  function updateSubButton() {
+    $('btn-sub').style.display = (account && account.type === 'xtream') ? '' : 'none';
+  }
+  function renderSubModal() {
+    var isXtream = account && account.type === 'xtream';
+    $('sub-body').style.display = isXtream ? '' : 'none';
+    $('sub-none').style.display = isXtream ? 'none' : 'block';
+    $('btn-sub-refresh').style.display = isXtream ? '' : 'none';
+    if (!isXtream || !userInfo) {
+      if (isXtream) {
+        $('sub-user').textContent = account.username;
+        $('sub-status').textContent = t('sub_loading');
+        $('sub-active').textContent = '—'; $('sub-max').textContent = '—'; $('sub-exp').textContent = '—';
+      }
+      return;
+    }
+    $('sub-user').textContent = userInfo.username || account.username || '—';
+    var exp = Number(userInfo.exp_date || 0);
+    var expired = exp > 0 && exp * 1000 < Date.now();
+    $('sub-status').textContent = expired ? t('sub_expired') : (userInfo.status || t('sub_active_status'));
+    $('sub-active').textContent = (userInfo.active_cons == null ? '—' : String(userInfo.active_cons));
+    $('sub-max').textContent = (userInfo.max_connections == null ? '—' : String(userInfo.max_connections));
+    $('sub-exp').textContent = fmtDate(exp);
+  }
+  $('btn-sub').addEventListener('click', function () {
+    renderSubModal();
+    $('sub-modal').classList.add('open');
+    if (account && account.type === 'xtream' && !userInfo) fetchUserInfo();
+  });
+  $('btn-sub-close').addEventListener('click', function () { $('sub-modal').classList.remove('open'); });
+  $('btn-sub-refresh').addEventListener('click', function () {
+    fetchUserInfo();
+    setTimeout(renderSubModal, 800);
+    toast(t('toast_loading'));
+  });
+
+  /* ================= العرض: الفئات والقائمة ================= */
+  function visibleChannels() {
+    return channels.filter(function (c) {
+      if (favOnly && !favorites.has(c.id)) return false;
+      if (activeCat !== 'all' && c.cat !== activeCat) return false;
+      if (query) {
+        var q = query.toLowerCase();
+        if (c.name.toLowerCase().indexOf(q) === -1 && String(c.num).indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function clearFavFilter() {
+    favOnly = false;
+    $('card-fav').style.borderColor = '';
+  }
+
+  function renderCats() {
+    var box = $('cats'); box.innerHTML = '';
+    var all = document.createElement('button');
+    all.className = 'cat' + (activeCat === 'all' ? ' active' : '');
+    all.textContent = t('all');
+    all.addEventListener('click', function () { clearFavFilter(); activeCat = 'all'; renderCats(); renderList(); });
+    box.appendChild(all);
+    categories.slice(0, 14).forEach(function (cat) {
+      var b = document.createElement('button');
+      b.className = 'cat' + (activeCat === cat.id ? ' active' : '');
+      b.textContent = cat.name;
+      b.addEventListener('click', function () { clearFavFilter(); activeCat = cat.id; renderCats(); renderList(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderList() {
+    var box = $('ch-list'); box.innerHTML = '';
+    var list = visibleChannels();
+    if (!list.length) {
+      var d = document.createElement('div');
+      d.className = 'ch-empty';
+      d.textContent = favOnly ? t('fav_empty') : t('no_results');
+      box.appendChild(d); return;
+    }
+    list.forEach(function (c, i) {
+      var row = document.createElement('button');
+      row.className = 'ch-row' + (current && current.id === c.id ? ' active' : '') + (i === focusedIdx ? ' focused' : '');
+      row.dataset.id = c.id;
+      var star = document.createElement('span');
+      star.className = 'ch-star' + (favorites.has(c.id) ? ' fav' : '');
+      star.textContent = favorites.has(c.id) ? '★' : '☆';
+      star.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (favorites.has(c.id)) { favorites.delete(c.id); toast(t('toast_fav_del')); }
+        else { favorites.add(c.id); toast(t('toast_fav_add')); }
+        lsSet(K.fav, Array.from(favorites));
+        renderList();
+      });
+      var num = document.createElement('span'); num.className = 'ch-num'; num.textContent = c.num;
+      var nm = document.createElement('span'); nm.className = 'ch-name'; nm.textContent = c.name;
+      row.appendChild(star); row.appendChild(num); row.appendChild(nm);
+      row.addEventListener('click', function () {
+        focusedIdx = i; playChannel(c);
+        $('side').classList.remove('open');
+      });
+      row.addEventListener('dblclick', function () { playChannel(c); });
+      box.appendChild(row);
+    });
+  }
+
+  /* ================= المشغّل ================= */
+  var video = $('video');
+  function destroyPlayer() {
+    clearTimeout(playTimeout);
+    try { if (hls) { hls.destroy(); hls = null; } } catch (e) {}
+    try { if (mpegtsPlayer) { mpegtsPlayer.destroy(); mpegtsPlayer = null; } } catch (e) {}
+    try { video.removeAttribute('src'); video.load(); } catch (e) {}
+  }
+
+  function applyQuality() {
+    if (!hls || !hls.levels || !hls.levels.length) return;
+    if (settings.quality === 'auto') { hls.currentLevel = -1; return; }
+    var target = Number(settings.quality);
+    var best = -1, bestDiff = 1e9;
+    hls.levels.forEach(function (lv, i) {
+      var diff = Math.abs((lv.height || 0) - target);
+      if (diff < bestDiff) { bestDiff = diff; best = i; }
+    });
+    if (best >= 0) hls.currentLevel = best;
+  }
+
+  // إشعار فشل القناة (ملاحظة 7)
+  function showFailure(ch) {
+    if (!ch) return;
+    clearTimeout(playTimeout);
+    $('failed-name').textContent = ch.name;
+    $('video-failed').classList.add('show');
+    hideOverlay();
+    toast(t('failed_title') + ' — ' + ch.name, 6000, true);
+  }
+  function hideFailure() { $('video-failed').classList.remove('show'); }
+
+  function playChannel(ch, silent) {
+    if (!ch) return;
+    current = ch;
+    lsSet(K.last, ch.id);
+    destroyPlayer();
+    hideFailure();
+    $('video-empty').style.display = 'none';
+    video.style.display = 'block';
+    var url = ch.url;
+    var vol = lsGet(K.vol, 80);
+    setVolume(vol, true);
+    updatePlayBtn();
+    $('vo-title').textContent = ch.name;
+    // مهلة: لو البث مبدأش خالص خلال 15 ثانية يُعتبر فشلاً
+    clearTimeout(playTimeout);
+    playTimeout = setTimeout(function () {
+      if (current && current.id === ch.id && !video.paused && video.currentTime === 0 && video.readyState < 3) showFailure(ch);
+    }, 15000);
+    if (/\.m3u8(\?|$)/i.test(url) && window.Hls && Hls.isSupported()) {
+      hls = new Hls({ maxBufferLength: 30, liveSyncDurationCount: 3 });
+      hls.loadSource(url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function () { applyQuality(); video.play().catch(function () {}); });
+      hls.on(Hls.Events.ERROR, function (_e, data) { if (data && data.fatal) showFailure(ch); });
+    } else if (/\.ts(\?|$)/i.test(url) && window.mpegts && mpegts.getFeatureList().mseLivePlayback) {
+      mpegtsPlayer = mpegts.createPlayer({ type: 'mse', isLive: true, url: url });
+      mpegtsPlayer.attachMediaElement(video);
+      mpegtsPlayer.load();
+      try { mpegtsPlayer.on(mpegts.Events.ERROR, function () { showFailure(ch); }); } catch (e) {}
+      mpegtsPlayer.play().catch(function () { showFailure(ch); });
+    } else {
+      video.src = url;
+      video.play().catch(function () {});
+      video.addEventListener('error', function () { showFailure(ch); }, { once: true });
+    }
+    renderList();
+    loadEpg(ch);
+    if (!silent) toast(t('toast_playing'));
+  }
+
+  function togglePlay() {
+    if (!current) { var first = visibleChannels()[0]; if (first) playChannel(first); return; }
+    if (video.paused) { video.play().catch(function () {}); flashCenter('▶'); }
+    else { video.pause(); flashCenter('⏸'); }
+  }
+  function flashCenter(icon) {
+    var c = $('center-icon');
+    c.textContent = icon;
+    $('video-center').classList.add('show');
+    setTimeout(function () { $('video-center').classList.remove('show'); }, 600);
+  }
+  function updatePlayBtn() {
+    var label = video.paused ? t('play') : t('pause');
+    $('btn-play').textContent = label;
+    $('vo-play').textContent = label;
+    if (current) $('vo-title').textContent = current.name;
+  }
+  video.addEventListener('play', updatePlayBtn);
+  video.addEventListener('pause', updatePlayBtn);
+  video.addEventListener('playing', function () { clearTimeout(playTimeout); hideFailure(); updatePlayBtn(); });
+  video.addEventListener('click', function () { togglePlay(); });
+  $('btn-play').addEventListener('click', function () { togglePlay(); });
+  $('vo-play').addEventListener('click', function () { togglePlay(); });
+  $('btn-big-play').addEventListener('click', function () {
+    var first = visibleChannels()[0]; if (first) playChannel(first);
+  });
+  $('btn-failed-next').addEventListener('click', function () { hideFailure(); stepChannel(1); });
+  $('btn-failed-close').addEventListener('click', function () { hideFailure(); });
+
+  function stepChannel(dir) {
+    if (!channels.length) return;
+    var list = visibleChannels().length ? visibleChannels() : channels;
+    var idx = current ? list.findIndex(function (c) { return c.id === current.id; }) : -1;
+    idx = (idx + dir + list.length) % list.length;
+    playChannel(list[idx]);
+  }
+  $('btn-next').addEventListener('click', function () { stepChannel(1); });
+  $('btn-prev').addEventListener('click', function () { stepChannel(-1); });
+  $('vo-next').addEventListener('click', function () { stepChannel(1); });
+  $('vo-prev').addEventListener('click', function () { stepChannel(-1); });
+
+  /* شريط التحكم العائم فوق الفيديو (ملاحظة 2) */
+  function showOverlay() {
+    var ov = $('video-overlay');
+    ov.classList.add('visible');
+    $('video-wrap').classList.remove('hide-cursor');
+    clearTimeout(overlayTimer);
+    if (document.fullscreenElement) overlayTimer = setTimeout(hideOverlay, 3000);
+  }
+  function hideOverlay() {
+    $('video-overlay').classList.remove('visible');
+    if (document.fullscreenElement) $('video-wrap').classList.add('hide-cursor');
+  }
+  $('video-wrap').addEventListener('mousemove', function () { showOverlay(); });
+  $('video-wrap').addEventListener('mouseleave', function () { if (!document.fullscreenElement) hideOverlay(); });
+  $('video-overlay').addEventListener('click', function (ev) {
+    if (ev.target === this) togglePlay();
+  });
+  document.addEventListener('fullscreenchange', function () { updateFsUI(); });
+  function updateFsUI() {
+    var fs = !!document.fullscreenElement;
+    $('btn-fs').textContent = fs ? t('exit_fs') : t('fullscreen');
+    $('vo-fs').textContent = fs ? t('exit_fs') : t('fullscreen');
+    $('vo-x').style.display = fs ? '' : 'none';
+    if (fs) showOverlay(); else hideOverlay();
+  }
+  $('vo-x').addEventListener('click', function () {
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  });
+  $('vo-fs').addEventListener('click', function () { toggleFs(); });
+
+  /* الصوت */
+  function setVolume(v, silent) {
+    v = Math.max(0, Math.min(100, Number(v) || 0));
+    video.volume = v / 100; video.muted = v === 0;
+    $('vol').value = v; $('vo-vol').value = v;
+    if (!silent) lsSet(K.vol, v);
+    updateMuteBtn();
+  }
+  $('vol').addEventListener('input', function () { setVolume(Number($('vol').value)); });
+  $('vo-vol').addEventListener('input', function () { setVolume(Number($('vo-vol').value)); });
+  function updateMuteBtn() {
+    var label = video.muted || video.volume === 0 ? t('mute') : t('sound');
+    $('btn-mute').textContent = label;
+    $('vo-mute').textContent = label;
+  }
+  function toggleMute() {
+    video.muted = !video.muted;
+    if (!video.muted && video.volume === 0) setVolume(80);
+    else { lsSet(K.vol, Math.round(video.volume * 100)); updateMuteBtn(); }
+  }
+  $('btn-mute').addEventListener('click', toggleMute);
+  $('vo-mute').addEventListener('click', toggleMute);
+
+  /* ملء الشاشة */
+  function toggleFs() {
+    var w = $('video-wrap');
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    else w.requestFullscreen().catch(function () {});
+  }
+  $('btn-fs').addEventListener('click', toggleFs);
+
+  /* ================= دليل البرامج ================= */
+  function updateEpgBar(epg) {
+    var nowEl = $('epg-now'), timeEl = $('epg-time'), progEl = $('epg-prog'), nextEl = $('epg-next');
+    if (!epg || !epg.length) {
+      nowEl.textContent = current ? current.name : t('epg_none');
+      timeEl.textContent = '';
+      progEl.style.width = '0%';
+      nextEl.textContent = current ? '' : t('epg_unavailable');
+      return;
+    }
+    var now = epg[0], sec = Math.floor(Date.now() / 1000);
+    nowEl.textContent = now.title;
+    timeEl.textContent = t('program_now') + '  ' + fmtTime(now.start) + ' — ' + fmtTime(now.end);
+    var pct = now.end > now.start ? Math.min(100, Math.max(0, (sec - now.start) / (now.end - now.start) * 100)) : 0;
+    progEl.style.width = pct + '%';
+    nextEl.textContent = epg[1] ? t('program_next') + ': ' + epg[1].title + '  ' + fmtTime(epg[1].start) + ' — ' + fmtTime(epg[1].end) : '';
+  }
+
+  function loadEpg(ch) {
+    clearInterval(epgTimer);
+    if (!ch) { updateEpgBar(null); return; }
+    if (account.type !== 'xtream') { updateEpgBar(null); return; }
+    var fetchEpg = function () {
+      xtreamApi('get_short_epg', '&stream_id=' + encodeURIComponent(ch.epgId || ch.id) + '&limit=2')
+        .then(function (j) {
+          var list = (j && j.epg_listings) || [];
+          updateEpgBar(list.map(function (e) {
+            return { title: e.title || '', start: Number(e.start_timestamp || e.start || 0), end: Number(e.stop_timestamp || e.stop || 0) };
+          }));
+        })
+        .catch(function () { updateEpgBar(null); });
+    };
+    fetchEpg();
+    epgTimer = setInterval(fetchEpg, 60000);
+  }
+
+  /* ================= البحث ================= */
+  $('search').addEventListener('input', function () {
+    query = $('search').value.trim();
+    focusedIdx = -1;
+    renderList();
+  });
+
+  /* ================= البطاقات السفلية ================= */
+  $('card-search').addEventListener('click', function () { $('search').focus(); });
+  $('card-fav').addEventListener('click', function () {
+    favOnly = !favOnly;
+    $('card-fav').style.borderColor = favOnly ? 'var(--gold)' : '';
+    renderList();
+  });
+  $('card-epg').addEventListener('click', openEpgModal);
+  $('card-settings').addEventListener('click', function () { $('settings-modal').classList.add('open'); });
+
+  function openEpgModal() {
+    var body = $('epg-modal-body'); body.innerHTML = '';
+    $('epg-modal-title').textContent = (current ? current.name + ' — ' : '') + t('epg_title');
+    if (account.type !== 'xtream' || !current) {
+      var d = document.createElement('div'); d.className = 'epg-item'; d.textContent = t('epg_unavailable');
+      body.appendChild(d);
+    } else {
+      xtreamApi('get_short_epg', '&stream_id=' + encodeURIComponent(current.epgId || current.id) + '&limit=4')
+        .then(function (j) {
+          var list = (j && j.epg_listings) || [];
+          if (!list.length) {
+            var d2 = document.createElement('div'); d2.className = 'epg-item'; d2.textContent = t('epg_unavailable');
+            body.appendChild(d2); return;
+          }
+          list.forEach(function (e, i) {
+            var item = document.createElement('div'); item.className = 'epg-item';
+            var b = document.createElement('b'); b.textContent = (i === 0 ? t('epg_now') + ': ' : t('epg_next') + ': ') + (e.title || '');
+            var s = document.createElement('span'); s.textContent = fmtTime(Number(e.start_timestamp || e.start || 0)) + ' — ' + fmtTime(Number(e.stop_timestamp || e.stop || 0));
+            item.appendChild(b); item.appendChild(s); body.appendChild(item);
+          });
+        })
+        .catch(function () {
+          var d3 = document.createElement('div'); d3.className = 'epg-item'; d3.textContent = t('epg_unavailable');
+          body.appendChild(d3);
+        });
+    }
+    $('epg-modal').classList.add('open');
+  }
+  $('btn-epg-close').addEventListener('click', function () { $('epg-modal').classList.remove('open'); });
+  document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (ev) { if (ev.target === m) m.classList.remove('open'); });
+  });
+
+  /* ================= الإعدادات ================= */
+  $('btn-settings').addEventListener('click', function () { $('settings-modal').classList.add('open'); });
+  $('btn-settings-close').addEventListener('click', function () { $('settings-modal').classList.remove('open'); });
+  $('set-quality').addEventListener('change', function () {
+    settings.quality = $('set-quality').value; lsSet(K.set, settings); applyQuality(); toast(t('toast_saved'));
+  });
+  $('set-font').addEventListener('change', function () {
+    settings.font = $('set-font').value; lsSet(K.set, settings); applyI18n(); toast(t('toast_saved'));
+  });
+  $('set-lang').addEventListener('change', function () {
+    settings.lang = $('set-lang').value; lsSet(K.set, settings); applyI18n(); updatePlayBtn(); updateMuteBtn(); toast(t('toast_saved'));
+  });
+  $('btn-logout').addEventListener('click', function () {
+    $('settings-modal').classList.remove('open');
+    current = null; destroyPlayer(); hideFailure();
+    showAccountScreen();
+  });
+  $('btn-clear').addEventListener('click', function () {
+    if (!confirm(t('confirm_clear'))) return;
+    Object.values(K).forEach(lsDel);
+    toast(t('toast_cleared'));
+    setTimeout(function () { location.reload(); }, 600);
+  });
+  $('btn-account').addEventListener('click', function () { $('settings-modal').classList.add('open'); });
+
+  /* القائمة الجانبية في النوافذ الضيقة */
+  $('btn-channels').addEventListener('click', function () { $('side').classList.add('open'); });
+  $('btn-side-close').addEventListener('click', function () { $('side').classList.remove('open'); });
+
+  /* ================= لوحة المفاتيح ================= */
+  document.addEventListener('keydown', function (ev) {
+    // Escape يخرج من ملء الشاشة صراحةً (بعض المتصفحات لا تفعله تلقائياً)
+    if (ev.key === 'Escape' && document.fullscreenElement) {
+      document.exitFullscreen().catch(function () {});
+      return;
+    }
+    var tag = (ev.target && ev.target.tagName) || '';
+    var typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'k' || ev.key === 'K' || ev.key === 'f' || ev.key === 'F')) {
+      ev.preventDefault(); $('search').focus(); return;
+    }
+    if (typing) { if (ev.key === 'Escape') ev.target.blur(); return; }
+    var list = visibleChannels();
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      if (!list.length) return;
+      focusedIdx = ev.key === 'ArrowDown'
+        ? Math.min(list.length - 1, focusedIdx + 1)
+        : Math.max(0, focusedIdx - 1);
+      renderList();
+      var rows = document.querySelectorAll('.ch-row');
+      if (rows[focusedIdx]) rows[focusedIdx].scrollIntoView({ block: 'nearest' });
+    } else if (ev.key === 'Enter') {
+      if (focusedIdx >= 0 && list[focusedIdx]) playChannel(list[focusedIdx]);
+      else if (list[0]) playChannel(list[0]);
+    } else if (ev.key === ' ') {
+      ev.preventDefault();
+      togglePlay();
+    } else if (ev.key === 'f' || ev.key === 'F') { toggleFs(); }
+    else if (ev.key === 'm' || ev.key === 'M') { toggleMute(); }
+    else if (ev.key === 'n' || ev.key === 'N') { stepChannel(1); }
+    else if (ev.key === 'p' || ev.key === 'P') { stepChannel(-1); }
+    else if (ev.key === 'ArrowRight') { setVolume(Math.round(video.volume * 100) + 5); }
+    else if (ev.key === 'ArrowLeft') { setVolume(Math.round(video.volume * 100) - 5); }
+  });
+
+  /* ================= بدء التشغيل ================= */
+  applyI18n();
+  updateMuteBtn();
+  updateSubButton();
+  if (new URLSearchParams(location.search).get('updated') === '1') {
+    setTimeout(function () { toast(t('toast_updated'), 4000); }, 600);
+  }
+  if (accounts.length) {
+    showAccountScreen();
+  } else if (account) {
+    showOnly('app');
+    loadChannels();
+  }
+  // غير ذلك: شاشة الدخول ظاهرة افتراضياً
+})();
