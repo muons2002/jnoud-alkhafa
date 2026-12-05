@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بث جنود الخفاء — المباريات المباشرة</title>
+<link rel="icon" type="image/png" sizes="32x32" href="fav-live-broadcast-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="fav-live-broadcast-180.png">
+<meta property="og:title" content="بث جنود الخفاء — المباريات المباشرة">
+<meta property="og:description" content="الماتشات وروابط المشاهدة في مكان واحد — جنود الخفاء">
+<meta property="og:image" content="https://muons2002.dpdns.org/og-live-broadcast.jpg">
+<meta property="og:url" content="https://muons2002.dpdns.org/live-broadcast.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#081426,#0d2b45 55%,#0a3a56);color:#eef7ff;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 34px}.hero{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(47,185,216,.35);border-radius:22px;padding:16px}
+.tile{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:34px;background:linear-gradient(145deg,#e11d48,#7c2d12);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+h1{font-size:26px;margin:0 0 4px}.sub{color:#bfe7f5;line-height:1.6}.live{color:#fb7185;font-weight:700}.updated{color:#8fd8ee;font-size:13px;margin-top:6px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px;margin-top:14px}.main{border-color:rgba(245,196,81,.55);background:linear-gradient(180deg,rgba(245,196,81,.12),rgba(255,255,255,.06))}
+.badge{display:inline-block;background:#e11d48;color:#fff;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700}.badge.soon{background:#f5c451;color:#231600}.time{color:#f5c451;font-weight:700}
+.teams{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0}.team{text-align:center;flex:1}.shirt{font-size:42px}.name{font-size:19px;font-weight:700;margin-top:4px}.vs{width:54px;height:54px;border-radius:50%;background:#f5c451;color:#231600;display:grid;place-items:center;font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border-radius:14px;padding:13px;text-align:center;font-weight:700;text-decoration:none}.watch{background:#2fb9d8;color:#042033}.alt{background:#12365a;color:#dff4ff}.note{color:#bfe7f5;line-height:1.7;font-size:14px;margin-top:12px}
+h2{font-size:20px;margin:18px 0 4px}.row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}.row:last-child{border-bottom:0}.small{color:#8fd8ee;font-size:13px}.empty{color:#bfe7f5;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><div class="tile">📺</div><div><h1>بث جنود الخفاء</h1><div class="sub">الماتشات وروابط المشاهدة في مكان واحد <span class="live">● مباشر</span></div><div id="updated" class="updated"></div></div></div>
+  <div id="main"></div>
+  <h2>ماتشات النهاردة</h2>
+  <div class="card" id="list"><div class="empty">جاري تحميل الماتشات...</div></div>
+  <div class="card"><h2 style="margin-top:0">روابط سريعة</h2><div class="btns">
+    <a class="btn alt" target="_blank" rel="noopener" href="sports-live.html">مواقع البث</a>
+    <a class="btn alt" target="_blank" rel="noopener" href="jnoud-tv.html">قنوات التلفزيون</a>
+    <a class="btn alt" target="_blank" rel="noopener" href="matches-radar.html">نتائج مباشرة</a>
+    <a class="btn alt" target="_blank" rel="noopener" href="contest.html">التوقعات</a>
+  </div></div>
+</div>
+<script>
+const FALLBACK=[{title:'تشيلسي × ليفربول',time:'2:30 ظهراً',note:'الدوري الإنجليزي'},{title:'باير ليفركوزن × بوروسيا مونشنجلادباخ',time:'4:30 عصراً',note:'الدوري الألماني'},{title:'فروسينوني × إنتر',time:'7:00 مساءً',note:'الدوري الإيطالي'},{title:'برشلونة × سيلتا فيجو',time:'10:00 مساءً',note:'الدوري الإسباني'},{title:'برينتفورد × مانشستر سيتي',time:'10:00 مساءً',note:'الدوري الإنجليزي'}];
+function parseTime(t){const m=String(t||'').match(/(\d{1,2}):(\d{2})/);if(!m)return null;let h=+m[1],min=+m[2];const s=String(t);if(/مساء|ليل/.test(s)&&h<12)h+=12;if(/ظهر|عصر/.test(s)&&h<12)h+=12;if(/صباح/.test(s)&&h===12)h=0;return h*60+min}
+function cairoMinutes(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const h=+parts.find(p=>p.type==='hour').value,m=+parts.find(p=>p.type==='minute').value;return h*60+m}
+function splitTeams(title){const p=String(title||'').split('×').map(x=>x.trim());return [p[0]||title,p[1]||'']}
+function render(matches,updated){
+  const now=cairoMinutes();
+  const items=matches.map(m=>({...m,mins:parseTime(m.time)})).filter(m=>m.mins!==null).sort((a,b)=>a.mins-b.mins);
+  const open=items.find(m=>now>=m.mins-30&&now<=m.mins+135);
+  const next=items.find(m=>m.mins>now);
+  const hero=open||next;
+  const main=document.getElementById('main');
+  if(hero){const [a,b]=splitTeams(hero.title);const isOpen=!!open;main.innerHTML='<div class="card main"><span class="badge'+(isOpen?'':' soon')+'">'+(isOpen?'المشاهدة مفتوحة':'يبدأ قريباً')+'</span> <span class="time"></span><div class="teams"><div class="team"><div class="shirt">⚽</div><div class="name"></div></div><div class="vs">VS</div><div class="team"><div class="shirt">⚽</div><div class="name"></div></div></div>'+(isOpen?'<div class="btns"><a class="btn watch" target="_blank" rel="noopener" href="sports-live.html">▶ شاهد البث</a><a class="btn alt" target="_blank" rel="noopener" href="jnoud-tv.html">قنوات بديلة</a></div>':'<div class="note">زر المشاهدة يفتح قبل الماتش بـ30 دقيقة.</div>')+'<div class="note">كارت المشاهدة يقفل بعد انتهاء الماتش.</div></div>';main.querySelector('.time').textContent=hero.time;const names=main.querySelectorAll('.name');names[0].textContent=a;names[1].textContent=b;}
+  else main.innerHTML='<div class="card"><div class="empty">لا توجد مباريات متاحة الآن</div></div>';
+  const list=document.getElementById('list');list.innerHTML='';
+  if(!items.length){list.innerHTML='<div class="empty">لا توجد مباريات اليوم</div>'}
+  items.forEach(m=>{const r=document.createElement('div');r.className='row';r.innerHTML='<div><div class="mt"></div><div class="small"></div></div><div class="time"></div>';r.querySelector('.mt').textContent=m.title;r.querySelector('.small').textContent=m.note||'';r.querySelector('.time').textContent=m.time;list.appendChild(r)});
+  document.getElementById('updated').textContent=updated?('آخر تحديث: '+new Date(updated).toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'})):'';
+}
+async function load(){try{const r=await fetch('live-data.json?ts='+Date.now());if(!r.ok)throw 0;const d=await r.json();render(d.matches||FALLBACK,d.updated)}catch(e){render(FALLBACK,'')}}
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
