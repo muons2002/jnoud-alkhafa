@@ -32,13 +32,14 @@
       card_search: 'بحث فوري', card_search_s: 'بالاسم أو الرقم',
       card_epg: 'دليل البرامج', card_epg_s: 'الآن والتالي',
       card_fav: 'المفضلة', card_fav_s: 'وصول فوري',
-      card_settings: 'الإعدادات', card_settings_s: 'جودة وخط ولغة',
+      card_settings: 'الإعدادات', card_settings_s: 'جودة وخط ولغة ومظهر',
       kbd_hint: 'لوحة المفاتيح: ↑ ↓ للتنقل • Enter للتشغيل • مسافة إيقاف/تشغيل • F ملء الشاشة • M كتم • N / P القناة التالية/السابقة',
       channels: 'القنوات', all: 'الكل',
       back: '← رجوع', all_channels: 'كل القنوات', search_results: 'نتائج البحث',
       s_quality: 'جودة التشغيل', q_auto: 'تلقائي',
       s_font: 'حجم الخط', font_small: 'صغير', font_medium: 'متوسط', font_large: 'كبير',
-      s_lang: 'لغة الواجهة', s_account: 'الحساب الحالي', logout: 'تغيير الحساب',
+      s_lang: 'لغة الواجهة', s_theme: 'المظهر', theme_gold: 'ذهبي كحلي', theme_light: 'فاتح', theme_burgundy: 'نبيتي',
+      s_account: 'الحساب الحالي', logout: 'تغيير الحساب',
       s_data: 'البيانات المحلية', clear_data: 'مسح البيانات المحلية', close: 'إغلاق',
       epg_title: 'دليل البرامج', epg_now: 'الآن', epg_next: 'التالى',
       epg_unavailable: 'لا يوجد دليل برامج متاح لهذه القناة.',
@@ -89,13 +90,14 @@
       card_search: 'Instant search', card_search_s: 'By name or number',
       card_epg: 'Program guide', card_epg_s: 'Now and next',
       card_fav: 'Favourites', card_fav_s: 'Quick access',
-      card_settings: 'Settings', card_settings_s: 'Quality, font, language',
+      card_settings: 'Settings', card_settings_s: 'Quality, font, language, theme',
       kbd_hint: 'Keyboard: ↑ ↓ navigate • Enter play • Space pause • F fullscreen • M mute • N / P next/previous channel',
       channels: 'Channels', all: 'All',
       back: '← Back', all_channels: 'All channels', search_results: 'Search results',
       s_quality: 'Playback quality', q_auto: 'Auto',
       s_font: 'Font size', font_small: 'Small', font_medium: 'Medium', font_large: 'Large',
-      s_lang: 'Interface language', s_account: 'Current account', logout: 'Change account',
+      s_lang: 'Interface language', s_theme: 'Appearance', theme_gold: 'Gold navy', theme_light: 'Light', theme_burgundy: 'Burgundy',
+      s_account: 'Current account', logout: 'Change account',
       s_data: 'Local data', clear_data: 'Clear local data', close: 'Close',
       epg_title: 'Program guide', epg_now: 'Now', epg_next: 'Next',
       epg_unavailable: 'No program guide available for this channel.',
@@ -128,7 +130,7 @@
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
-  var settings = Object.assign({ quality: 'auto', font: 'medium', lang: 'ar' }, lsGet(K.set, {}));
+  var settings = Object.assign({ quality: 'auto', font: 'medium', lang: 'ar', theme: 'gold' }, lsGet(K.set, {}));
   var favorites = new Set(lsGet(K.fav, []));
   var account = lsGet(K.acc, null);
   var accounts = lsGet(K.accounts, null);
@@ -194,8 +196,17 @@
     $('set-quality').value = settings.quality;
     $('set-font').value = settings.font;
     $('set-lang').value = settings.lang;
+    applyTheme();
     renderSideHeader(); renderList(); updateEpgBar(null); updatePlayBtn(); updateMuteBtn(); updateFsUI();
     if ($('account-screen').style.display === 'flex') renderAccounts();
+  }
+
+  /* ================= المظهر (الثيمات) ================= */
+  function applyTheme() {
+    var th = (settings.theme === 'light' || settings.theme === 'burgundy') ? settings.theme : 'gold';
+    if (th === 'gold') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', th);
+    var sel = $('set-theme'); if (sel) sel.value = th;
   }
 
   /* ================= شاشات: دخول / حسابات / تطبيق ================= */
@@ -305,7 +316,8 @@
       card.className = 'acc-card';
       var av = document.createElement('div'); av.className = 'acc-avatar';
       var nm0 = (acc.name || accountNameFor(acc) || '؟').trim();
-      av.textContent = nm0.charAt(0);
+      var letter = document.createElement('span'); letter.textContent = nm0.charAt(0);
+      av.appendChild(letter);
       var nm = document.createElement('div'); nm.className = 'acc-name'; nm.textContent = acc.name || accountNameFor(acc);
       var tp = document.createElement('div'); tp.className = 'acc-type'; tp.textContent = acc.type === 'xtream' ? t('acc_type_xtream') : t('acc_type_m3u');
       var edit = document.createElement('button'); edit.className = 'acc-edit'; edit.textContent = '✎'; edit.setAttribute('aria-label', t('acc_rename'));
@@ -342,7 +354,7 @@
           if (!accounts.length) showLoginScreen(); else renderAccounts();
         });
       });
-      card.appendChild(del); card.appendChild(edit); if (srv) card.appendChild(srv); card.appendChild(av); card.appendChild(nm); card.appendChild(tp);
+      card.appendChild(del); if (!srv) card.appendChild(edit); if (srv) card.appendChild(srv); card.appendChild(av); card.appendChild(nm); card.appendChild(tp);
       card.addEventListener('click', function () { pickAccount(acc); });
       grid.appendChild(card);
     });
@@ -961,6 +973,9 @@
   $('set-lang').addEventListener('change', function () {
     settings.lang = $('set-lang').value; lsSet(K.set, settings); applyI18n(); updatePlayBtn(); updateMuteBtn(); toast(t('toast_saved'));
   });
+  $('set-theme').addEventListener('change', function () {
+    settings.theme = $('set-theme').value; lsSet(K.set, settings); applyTheme(); toast(t('toast_saved'));
+  });
   $('btn-logout').addEventListener('click', function () {
     $('settings-modal').classList.remove('open');
     current = null; destroyPlayer(); hideFailure();
@@ -976,6 +991,10 @@
     });
   });
   $('btn-account').addEventListener('click', function () { $('settings-modal').classList.add('open'); });
+  $('btn-back-home').addEventListener('click', function () {
+    current = null; destroyPlayer(); hideFailure();
+    showAccountScreen();
+  });
 
   /* القائمة الجانبية في النوافذ الضيقة */
   $('btn-channels').addEventListener('click', function () { $('side').classList.add('open'); });
