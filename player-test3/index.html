@@ -69,7 +69,9 @@ input,select{font-family:inherit}
 .acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:8px}
 .acc-card{background:linear-gradient(180deg,var(--panel2),var(--navy2));border:1px solid var(--line);border-radius:18px;padding:26px 10px 18px;text-align:center;cursor:pointer;position:relative;color:var(--text);box-shadow:var(--shadow-soft);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .acc-card:hover{border-color:var(--gold);box-shadow:var(--shadow-lift),0 0 0 1px rgba(245,196,81,.35);transform:translateY(-3px)}
-.acc-avatar{width:64px;height:64px;margin:0 auto;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 50% 30%,rgba(245,196,81,.22),rgba(245,196,81,.06));color:var(--gold);font-size:1.7rem;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(245,196,81,.08),0 6px 16px rgba(0,0,0,.3)}
+.acc-avatar{width:64px;height:64px;margin:0 auto;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 50% 30%,rgba(245,196,81,.22),rgba(245,196,81,.06));color:var(--gold);font-size:1.7rem;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(245,196,81,.08),0 6px 16px rgba(0,0,0,.3);position:relative;overflow:hidden}
+.acc-avatar::before{content:'';position:absolute;inset:0;background:url('assets/gs-emblem.png') center/82% no-repeat;opacity:.3}
+.acc-avatar span{position:relative;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.65)}
 .acc-name{font-weight:800;margin-top:12px;word-break:break-word}
 .acc-type{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:rgba(34,200,245,.12);border:1px solid rgba(34,200,245,.35);color:var(--cyan);font-size:.82rem;font-weight:700}
 .acc-del{position:absolute;top:6px;inset-inline-end:6px;background:none;border:none;color:var(--muted);font-size:1.15rem;padding:4px 8px;line-height:1}
