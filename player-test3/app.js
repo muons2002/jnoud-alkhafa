@@ -303,7 +303,9 @@
     accounts.forEach(function (acc) {
       var card = document.createElement('div');
       card.className = 'acc-card';
-      var av = document.createElement('div'); av.className = 'acc-avatar'; av.textContent = '👤';
+      var av = document.createElement('div'); av.className = 'acc-avatar';
+      var nm0 = (acc.name || accountNameFor(acc) || '؟').trim();
+      av.textContent = nm0.charAt(0);
       var nm = document.createElement('div'); nm.className = 'acc-name'; nm.textContent = acc.name || accountNameFor(acc);
       var tp = document.createElement('div'); tp.className = 'acc-type'; tp.textContent = acc.type === 'xtream' ? t('acc_type_xtream') : t('acc_type_m3u');
       var edit = document.createElement('button'); edit.className = 'acc-edit'; edit.textContent = '✎'; edit.setAttribute('aria-label', t('acc_rename'));
