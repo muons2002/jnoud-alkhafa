@@ -20,16 +20,6 @@
 ::selection{background:rgba(245,196,81,.35);color:#fff}
 ::placeholder{color:#6d84a8}
 
-/* ===== الثيم الفاتح — كريمي هادئ مثل صفحة قراءة مريحة ===== */
-html[data-theme="light"]{
-  --navy:#f6f1e5; --navy2:#fffdf7; --panel:#fffdf6; --panel2:#f3ead6;
-  --cyan:#0e8bb5; --cyan-dim:#0b6e8f; --gold:#b8860b; --gold-dim:#8a6508;
-  --text:#1d2b45; --muted:#5d6b82; --line:#ddd2b8; --danger:#c0392b;
-  --grad-gold:linear-gradient(180deg,#e8b64c,#c9932b);
-  --grad-panel:linear-gradient(180deg,#fffdf6,var(--panel) 55%,#f3ead6 100%);
-  --shadow-soft:0 6px 18px rgba(90,70,20,.12);
-  --shadow-lift:0 14px 32px rgba(90,70,20,.18);
-}
 /* ===== الثيم الأسود الملكي — أسود فحمي مع ذهبي ===== */
 html[data-theme="black"]{
   --navy:#050505; --navy2:#0d0d0d; --panel:#111111; --panel2:#181818;
@@ -40,47 +30,6 @@ html[data-theme="black"]{
   --shadow-soft:0 6px 18px rgba(0,0,0,.5);
   --shadow-lift:0 14px 32px rgba(0,0,0,.6);
 }
-/* ===== تجاوزات الثيم الفاتح ===== */
-html[data-theme="light"] #login-screen,
-html[data-theme="light"] #account-screen{background:radial-gradient(ellipse at 50% 30%,#fffdf6 0%,var(--navy) 70%)}
-html[data-theme="light"] header{background:linear-gradient(180deg,#fffdf6,var(--navy2));box-shadow:0 1px 0 rgba(166,124,0,.25),0 8px 24px rgba(90,70,20,.12)}
-html[data-theme="light"] .modal-box{background:linear-gradient(180deg,#fffdf6,var(--panel) 40%)}
-html[data-theme="light"] .modal{background:rgba(40,25,5,.45)}
-html[data-theme="light"] .login-card{box-shadow:0 16px 40px rgba(90,70,20,.16)}
-html[data-theme="light"] .modal-box{box-shadow:0 20px 50px rgba(90,70,20,.22)}
-html[data-theme="light"] .acc-card{box-shadow:0 6px 16px rgba(90,70,20,.10)}
-html[data-theme="light"] .acc-card:hover{box-shadow:0 12px 26px rgba(90,70,20,.16),0 0 0 1px rgba(166,124,0,.4)}
-html[data-theme="light"] .side{box-shadow:0 10px 24px rgba(90,70,20,.12)}
-html[data-theme="light"] .video-wrap{box-shadow:0 14px 36px rgba(0,0,0,.35)}
-html[data-theme="light"] .login-logo,
-html[data-theme="light"] header .logo{filter:drop-shadow(0 4px 12px rgba(166,124,0,.25))}
-html[data-theme="light"] .login-title{text-shadow:none}
-html[data-theme="light"] .btn-primary,
-html[data-theme="light"] .hbtn.gold,
-html[data-theme="light"] .cbtn.play,
-html[data-theme="light"] .vo-btn.play{box-shadow:0 4px 14px rgba(166,124,0,.28)}
-html[data-theme="light"] .btn-primary:hover{box-shadow:0 8px 20px rgba(166,124,0,.32)}
-html[data-theme="light"] .login-tab.active{box-shadow:0 4px 12px rgba(166,124,0,.25)}
-html[data-theme="light"] .acc-avatar{box-shadow:0 0 0 4px rgba(166,124,0,.12),0 6px 14px rgba(90,70,20,.14)}
-html[data-theme="light"] .acc-avatar::before{opacity:.18}
-html[data-theme="light"] .acc-avatar span{text-shadow:0 1px 4px rgba(255,255,255,.6)}
-html[data-theme="light"] .confirm-icon{background:rgba(166,124,0,.10)}
-html[data-theme="light"] .field input,
-html[data-theme="light"] .search-box input,
-html[data-theme="light"] .modal-box select{background:#fffdf7}
-html[data-theme="light"] .epg-progress{background:#e5dcc4}
-html[data-theme="light"] .login-error{color:#a93226}
-html[data-theme="light"] .ch-star{color:#b0a284}
-html[data-theme="light"] ::-webkit-scrollbar-thumb{background:#c9b98f}
-html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:#b3a075}
-html[data-theme="light"] ::selection{background:rgba(245,196,81,.5);color:#241a02}
-html[data-theme="light"] ::placeholder{color:#8a97a8}
-/* منطقة الفيديو سوداء دائماً — نصوصها الفاتحة لا تتبع متغيرات الثيم الفاتح */
-html[data-theme="light"] .video-empty{color:#9db4d6}
-html[data-theme="light"] .video-empty h2{color:#eaf2ff}
-html[data-theme="light"] #video-failed h2{color:#eaf2ff}
-html[data-theme="light"] #video-failed p{color:#9db4d6}
-html[data-theme="light"] .vo-title{color:#fff}
 /* ===== تجاوزات الثيم الأسود الملكي ===== */
 html[data-theme="black"] #login-screen,
 html[data-theme="black"] #account-screen{background:radial-gradient(ellipse at 50% 30%,#1a1a1a 0%,var(--navy) 70%)}
@@ -90,6 +39,25 @@ html[data-theme="black"] ::-webkit-scrollbar-thumb{background:#333}
 html[data-theme="black"] ::-webkit-scrollbar-thumb:hover{background:#444}
 html[data-theme="black"] .ch-star{color:#6b6b6b}
 html[data-theme="black"] ::placeholder{color:#777}
+/* ===== الثيم الأزرق الملكي — كحلي ملكي عميق مع ذهبي ===== */
+html[data-theme="royalblue"]{
+  --navy:#0a1a4d; --navy2:#0e2560; --panel:#122c6b; --panel2:#16337d;
+  --cyan:#22c8f5; --cyan-dim:#1599c4; --gold:#f5c451; --gold-dim:#c9932b;
+  --text:#eaf2ff; --muted:#a9bde8; --line:#24418f; --danger:#ff6b6b;
+  --grad-gold:linear-gradient(180deg,#ffd97a,#f5c451);
+  --grad-panel:linear-gradient(180deg,#16337d,var(--panel) 55%,#0a1a4d 100%);
+  --shadow-soft:0 6px 18px rgba(0,0,0,.35);
+  --shadow-lift:0 14px 32px rgba(0,0,0,.45);
+}
+/* ===== تجاوزات الثيم الأزرق الملكي ===== */
+html[data-theme="royalblue"] #login-screen,
+html[data-theme="royalblue"] #account-screen{background:radial-gradient(ellipse at 50% 30%,#16337d 0%,var(--navy) 70%)}
+html[data-theme="royalblue"] header{background:linear-gradient(180deg,#0e2560,var(--navy2))}
+html[data-theme="royalblue"] .modal-box{background:linear-gradient(180deg,#16337d,var(--panel) 40%)}
+html[data-theme="royalblue"] ::-webkit-scrollbar-thumb{background:#2a4a9e}
+html[data-theme="royalblue"] ::-webkit-scrollbar-thumb:hover{background:#355cb8}
+html[data-theme="royalblue"] .ch-star{color:#5a76c4}
+html[data-theme="royalblue"] ::placeholder{color:#7c93c9}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:var(--fs)}
 body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);height:100vh;overflow:hidden}
@@ -437,7 +405,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
     <div class="row"><label data-i18n="s_lang">لغة الواجهة</label>
       <select id="set-lang"><option value="ar" selected>العربية</option><option value="en">English</option></select></div>
     <div class="row"><label data-i18n="s_theme">المظهر</label>
-      <select id="set-theme"><option value="gold" data-i18n="theme_gold">ذهبي كحلي</option><option value="light" data-i18n="theme_light">فاتح</option><option value="black" data-i18n="theme_black">أسود ملكي</option></select></div>
+      <select id="set-theme"><option value="gold" data-i18n="theme_gold">ذهبي كحلي</option><option value="black" data-i18n="theme_black">أسود ملكي</option><option value="royalblue" data-i18n="theme_royalblue">أزرق ملكي</option></select></div>
     <div class="row"><label data-i18n="s_account">الحساب الحالي</label>
       <button class="btn btn-ghost" id="btn-logout" data-i18n="logout">تغيير الحساب</button></div>
     <div class="row"><label data-i18n="s_data">البيانات المحلية</label>
