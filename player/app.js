@@ -10,7 +10,9 @@
       login_title: 'مشغّل جنود الخفاء', login_sub: 'تطبيق ويندوز خفيف وسريع لتشغيل القنوات',
       tab_xtream: 'اشتراك Xtream', tab_m3u: 'قائمة M3U',
       f_server: 'الخادم', f_user: 'اسم المستخدم', f_pass: 'كلمة المرور', btn_login: 'دخول',
+      btn_save_edit: 'حفظ التعديلات',
       f_name: 'اسم الاشتراك (اختياري)', f_name_ph: 'مثلاً: اشتراك محمد', acc_rename: 'تغيير الاسم',
+      acc_edit_server: 'تعديل بيانات السيرفر',
       f_m3u_url: 'رابط القائمة', btn_load_list: 'تحميل القائمة', or_file: 'أو اختر ملفاً من جهازك',
       choose_file: 'اختيار ملف M3U',
       login_note: 'بياناتك تبقى على جهازك فقط ولا تُرسل لأي خادم خارجي.',
@@ -53,7 +55,7 @@
       err_no_channels: 'لم يتم العثور على قنوات في هذه القائمة.',
       err_play: 'تعذّر تشغيل هذه القناة.',
       err_m3u: 'تعذّر تحميل القائمة — تحقّق من الرابط أو الملف.',
-      toast_saved: 'تم الحفظ', toast_cleared: 'تم مسح البيانات المحلية.',
+      toast_saved: 'تم الحفظ', toast_edit_saved: 'تم حفظ تعديلات الحساب ✓', toast_cleared: 'تم مسح البيانات المحلية.',
       toast_fav_add: 'أُضيفت إلى المفضلة', toast_fav_del: 'أُزيلت من المفضلة',
       toast_loading: 'جارٍ تحميل القنوات...', toast_playing: 'جارٍ التشغيل...',
       confirm_clear: 'سيتم مسح كل البيانات المحلية (الحساب والمفضلة والإعدادات). متابعة؟',
@@ -64,7 +66,9 @@
       login_title: 'Jnoud Al Khafa Player', login_sub: 'A light, fast Windows app for channels',
       tab_xtream: 'Xtream Account', tab_m3u: 'M3U Playlist',
       f_server: 'Server', f_user: 'Username', f_pass: 'Password', btn_login: 'Sign in',
+      btn_save_edit: 'Save changes',
       f_name: 'Subscription name (optional)', f_name_ph: "e.g. Mohamed's subscription", acc_rename: 'Rename',
+      acc_edit_server: 'Edit server details',
       f_m3u_url: 'Playlist URL', btn_load_list: 'Load playlist', or_file: 'Or pick a file from your device',
       choose_file: 'Choose M3U file',
       login_note: 'Your data stays on your device only and is never sent to any outside server.',
@@ -107,7 +111,7 @@
       err_no_channels: 'No channels found in this list.',
       err_play: 'Could not play this channel.',
       err_m3u: 'Could not load the playlist — check the link or file.',
-      toast_saved: 'Saved', toast_cleared: 'Local data cleared.',
+      toast_saved: 'Saved', toast_edit_saved: 'Account updated ✓', toast_cleared: 'Local data cleared.',
       toast_fav_add: 'Added to favourites', toast_fav_del: 'Removed from favourites',
       toast_loading: 'Loading channels...', toast_playing: 'Playing...',
       confirm_clear: 'This clears all local data (account, favourites, settings). Continue?',
@@ -199,7 +203,7 @@
     if (which === 'app') $('app').classList.add('ready'); else $('app').classList.remove('ready');
     if (which === 'login') $('btn-back-acc').style.display = accounts.length ? 'block' : 'none';
   }
-  function showLoginScreen() { hideLoginError(); $('in-name').value = ''; showOnly('login'); }
+  function showLoginScreen() { cancelEdit(); hideLoginError(); $('in-name').value = ''; showOnly('login'); }
   function showAccountScreen() {
     if (!accounts.length) { showLoginScreen(); return; }
     renderAccounts();
@@ -211,6 +215,45 @@
   }
 
   /* ================= الحسابات (ملاحظة 9) ================= */
+  var editingId = null; // id الحساب الجاري تعديل بيانات سيرفره (ملاحظة 14)
+  function cancelEdit() {
+    editingId = null;
+    $('btn-login').textContent = t('btn_login');
+    $('btn-m3u').textContent = t('btn_load_list');
+  }
+  function startEditAccount(acc) {
+    editingId = acc.id;
+    hideLoginError();
+    $('in-name').value = acc.name || '';
+    if (acc.type === 'xtream') {
+      $('tab-xtream').click();
+      $('in-server').value = acc.server || '';
+      $('in-user').value = acc.username || '';
+      $('in-pass').value = acc.password || '';
+      $('in-pass').type = 'password'; $('btn-eye').textContent = '👁';
+    } else {
+      $('tab-m3u').click();
+      $('in-m3u').value = acc.url || '';
+    }
+    $('btn-login').textContent = t('btn_save_edit');
+    $('btn-m3u').textContent = t('btn_save_edit');
+    showOnly('login');
+    $('btn-back-acc').style.display = 'block';
+  }
+  function finishEdit(acc) {
+    // يحدّث الحساب نفسه بالـid حتى لو تغيّر الخادم/المستخدم — فلا ينشئ نسخة جديدة
+    if (!acc.name) delete acc.name;
+    var found = accounts.find(function (a) { return a.id === editingId; });
+    if (found) {
+      Object.assign(found, acc);
+      if (account && account.id === editingId) { Object.assign(account, acc); lsSet(K.acc, account); }
+    }
+    lsSet(K.accounts, accounts);
+    editingId = null;
+    cancelEdit();
+    toast(t('toast_edit_saved'));
+    showAccountScreen();
+  }
   function saveAccount(acc) {
     var key = acc.type === 'xtream' ? acc.type + '|' + acc.server + '|' + acc.username
       : acc.type === 'm3u' && acc.url ? 'm3u|' + acc.url : null;
@@ -256,6 +299,13 @@
         inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') commit(true); else if (e.key === 'Escape') commit(false); });
         inp.addEventListener('blur', function () { commit(true); });
       });
+      // زرار تعديل بيانات السيرفر (ملاحظة 14) — يظهر للحسابات ذات البيانات القابلة للتعديل فقط
+      var srv = null;
+      if (acc.type === 'xtream' || (acc.type === 'm3u' && acc.url)) {
+        srv = document.createElement('button'); srv.className = 'acc-server-edit'; srv.textContent = '⚙';
+        srv.setAttribute('aria-label', t('acc_edit_server')); srv.title = t('acc_edit_server');
+        srv.addEventListener('click', function (ev) { ev.stopPropagation(); startEditAccount(acc); });
+      }
       var del = document.createElement('button'); del.className = 'acc-del'; del.textContent = '✕'; del.setAttribute('aria-label', 'حذف');
       del.addEventListener('click', function (ev) {
         ev.stopPropagation();
@@ -265,7 +315,7 @@
         if (account && account.id === acc.id) { account = null; lsDel(K.acc); }
         if (!accounts.length) showLoginScreen(); else renderAccounts();
       });
-      card.appendChild(del); card.appendChild(edit); card.appendChild(av); card.appendChild(nm); card.appendChild(tp);
+      card.appendChild(del); card.appendChild(edit); if (srv) card.appendChild(srv); card.appendChild(av); card.appendChild(nm); card.appendChild(tp);
       card.addEventListener('click', function () { pickAccount(acc); });
       grid.appendChild(card);
     });
@@ -273,7 +323,11 @@
     add.className = 'acc-card acc-add';
     add.innerHTML = '<div style="font-size:2rem">＋</div><div></div>';
     add.lastChild.textContent = t('acc_add');
-    add.addEventListener('click', function () { showLoginScreen(); });
+    add.addEventListener('click', function () {
+      // نموذج إضافة جديد يفتح فارغاً تماماً (لا يحتفظ ببيانات آخر حساب اتعدّل)
+      $('in-server').value = ''; $('in-user').value = ''; $('in-pass').value = ''; $('in-m3u').value = '';
+      showLoginScreen();
+    });
     grid.appendChild(add);
   }
   function pickAccount(acc) {
@@ -282,7 +336,7 @@
     userInfo = null;
     startApp();
   }
-  $('btn-back-acc').addEventListener('click', function () { showAccountScreen(); });
+  $('btn-back-acc').addEventListener('click', function () { cancelEdit(); showAccountScreen(); });
 
   /* ================= الدخول ================= */
   function showLoginError() { var e = $('login-error'); e.textContent = t('err_connect'); e.style.display = 'block'; }
@@ -315,6 +369,7 @@
     hideLoginError();
     var acc = { type: 'xtream', server: server, username: user, password: pass };
     var nm = $('in-name').value.trim(); if (nm) acc.name = nm;
+    if (editingId) { finishEdit(acc); return; }
     saveAccount(acc);
     toast(t('toast_loading'));
     startApp();
@@ -326,6 +381,7 @@
     hideLoginError();
     var accM = { type: 'm3u', url: url };
     var nm2 = $('in-name').value.trim(); if (nm2) accM.name = nm2;
+    if (editingId) { finishEdit(accM); return; }
     saveAccount(accM);
     startApp();
   });
