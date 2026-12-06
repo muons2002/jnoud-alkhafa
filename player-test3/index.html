@@ -30,15 +30,15 @@ html[data-theme="light"]{
   --shadow-soft:0 6px 18px rgba(90,70,20,.12);
   --shadow-lift:0 14px 32px rgba(90,70,20,.18);
 }
-/* ===== الثيم النبيتي — عنابي داكن مع ذهبي ===== */
-html[data-theme="burgundy"]{
-  --navy:#22060f; --navy2:#2e0a16; --panel:#3a0e1d; --panel2:#471224;
+/* ===== الثيم الأسود الملكي — أسود فحمي مع ذهبي ===== */
+html[data-theme="black"]{
+  --navy:#050505; --navy2:#0d0d0d; --panel:#111111; --panel2:#181818;
   --cyan:#22c8f5; --cyan-dim:#1599c4; --gold:#f5c451; --gold-dim:#c9932b;
-  --text:#f7e9ee; --muted:#cf9db2; --line:#5c1f31; --danger:#ff6b6b;
+  --text:#f2f2f2; --muted:#a8a8a8; --line:#262626; --danger:#ff6b6b;
   --grad-gold:linear-gradient(180deg,#ffd97a,#f5c451);
-  --grad-panel:linear-gradient(180deg,#471224,var(--panel) 55%,#2a0813 100%);
-  --shadow-soft:0 6px 18px rgba(0,0,0,.35);
-  --shadow-lift:0 14px 32px rgba(0,0,0,.45);
+  --grad-panel:linear-gradient(180deg,#161616,var(--panel) 55%,#080808 100%);
+  --shadow-soft:0 6px 18px rgba(0,0,0,.5);
+  --shadow-lift:0 14px 32px rgba(0,0,0,.6);
 }
 /* ===== تجاوزات الثيم الفاتح ===== */
 html[data-theme="light"] #login-screen,
@@ -81,15 +81,15 @@ html[data-theme="light"] .video-empty h2{color:#eaf2ff}
 html[data-theme="light"] #video-failed h2{color:#eaf2ff}
 html[data-theme="light"] #video-failed p{color:#9db4d6}
 html[data-theme="light"] .vo-title{color:#fff}
-/* ===== تجاوزات الثيم النبيتي ===== */
-html[data-theme="burgundy"] #login-screen,
-html[data-theme="burgundy"] #account-screen{background:radial-gradient(ellipse at 50% 30%,#471224 0%,var(--navy) 70%)}
-html[data-theme="burgundy"] header{background:linear-gradient(180deg,#3a0e1d,var(--navy2))}
-html[data-theme="burgundy"] .modal-box{background:linear-gradient(180deg,#471224,var(--panel) 40%)}
-html[data-theme="burgundy"] ::-webkit-scrollbar-thumb{background:#6e2a40}
-html[data-theme="burgundy"] ::-webkit-scrollbar-thumb:hover{background:#8a3650}
-html[data-theme="burgundy"] .ch-star{color:#8a5a6b}
-html[data-theme="burgundy"] ::placeholder{color:#a67c8e}
+/* ===== تجاوزات الثيم الأسود الملكي ===== */
+html[data-theme="black"] #login-screen,
+html[data-theme="black"] #account-screen{background:radial-gradient(ellipse at 50% 30%,#1a1a1a 0%,var(--navy) 70%)}
+html[data-theme="black"] header{background:linear-gradient(180deg,#0d0d0d,var(--navy2))}
+html[data-theme="black"] .modal-box{background:linear-gradient(180deg,#1a1a1a,var(--panel) 40%)}
+html[data-theme="black"] ::-webkit-scrollbar-thumb{background:#333}
+html[data-theme="black"] ::-webkit-scrollbar-thumb:hover{background:#444}
+html[data-theme="black"] .ch-star{color:#6b6b6b}
+html[data-theme="black"] ::placeholder{color:#777}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:var(--fs)}
 body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);height:100vh;overflow:hidden}
@@ -437,7 +437,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
     <div class="row"><label data-i18n="s_lang">لغة الواجهة</label>
       <select id="set-lang"><option value="ar" selected>العربية</option><option value="en">English</option></select></div>
     <div class="row"><label data-i18n="s_theme">المظهر</label>
-      <select id="set-theme"><option value="gold" data-i18n="theme_gold">ذهبي كحلي</option><option value="light" data-i18n="theme_light">فاتح</option><option value="burgundy" data-i18n="theme_burgundy">نبيتي</option></select></div>
+      <select id="set-theme"><option value="gold" data-i18n="theme_gold">ذهبي كحلي</option><option value="light" data-i18n="theme_light">فاتح</option><option value="black" data-i18n="theme_black">أسود ملكي</option></select></div>
     <div class="row"><label data-i18n="s_account">الحساب الحالي</label>
       <button class="btn btn-ghost" id="btn-logout" data-i18n="logout">تغيير الحساب</button></div>
     <div class="row"><label data-i18n="s_data">البيانات المحلية</label>
