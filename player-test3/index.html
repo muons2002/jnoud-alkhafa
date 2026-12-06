@@ -373,6 +373,18 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
   </div>
 </div>
 
+<!-- ======== تأكيد داخل التطبيق (ملاحظة 16) ======== -->
+<div class="modal" id="confirm-modal">
+  <div class="modal-box" style="max-width:420px">
+    <h2 data-i18n="confirm_title">تأكيد</h2>
+    <p id="confirm-msg" style="color:var(--muted);line-height:1.8;margin-bottom:6px"></p>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn btn-primary" id="btn-confirm-ok" style="flex:1" data-i18n="confirm_ok">موافق</button>
+      <button class="btn btn-ghost" id="btn-confirm-cancel" style="flex:1" data-i18n="confirm_cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script src="vendor/hls.min.js"></script>
