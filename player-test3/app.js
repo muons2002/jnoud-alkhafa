@@ -38,7 +38,7 @@
       back: '← رجوع', all_channels: 'كل القنوات', search_results: 'نتائج البحث',
       s_quality: 'جودة التشغيل', q_auto: 'تلقائي',
       s_font: 'حجم الخط', font_small: 'صغير', font_medium: 'متوسط', font_large: 'كبير',
-      s_lang: 'لغة الواجهة', s_theme: 'المظهر', theme_gold: 'ذهبي كحلي', theme_light: 'فاتح', theme_burgundy: 'نبيتي',
+      s_lang: 'لغة الواجهة', s_theme: 'المظهر', theme_gold: 'ذهبي كحلي', theme_light: 'فاتح', theme_black: 'أسود ملكي',
       s_account: 'الحساب الحالي', logout: 'تغيير الحساب',
       s_data: 'البيانات المحلية', clear_data: 'مسح البيانات المحلية', close: 'إغلاق',
       epg_title: 'دليل البرامج', epg_now: 'الآن', epg_next: 'التالى',
@@ -96,7 +96,7 @@
       back: '← Back', all_channels: 'All channels', search_results: 'Search results',
       s_quality: 'Playback quality', q_auto: 'Auto',
       s_font: 'Font size', font_small: 'Small', font_medium: 'Medium', font_large: 'Large',
-      s_lang: 'Interface language', s_theme: 'Appearance', theme_gold: 'Gold navy', theme_light: 'Light', theme_burgundy: 'Burgundy',
+      s_lang: 'Interface language', s_theme: 'Appearance', theme_gold: 'Gold navy', theme_light: 'Light', theme_black: 'Royal black',
       s_account: 'Current account', logout: 'Change account',
       s_data: 'Local data', clear_data: 'Clear local data', close: 'Close',
       epg_title: 'Program guide', epg_now: 'Now', epg_next: 'Next',
@@ -203,7 +203,7 @@
 
   /* ================= المظهر (الثيمات) ================= */
   function applyTheme() {
-    var th = (settings.theme === 'light' || settings.theme === 'burgundy') ? settings.theme : 'gold';
+    var th = (settings.theme === 'light' || settings.theme === 'black') ? settings.theme : 'gold';
     if (th === 'gold') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', th);
     var sel = $('set-theme'); if (sel) sel.value = th;
