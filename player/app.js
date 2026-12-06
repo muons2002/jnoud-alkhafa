@@ -21,6 +21,7 @@
       acc_title: 'بأي حساب تبدأ؟', acc_sub: 'اختر حساباً للبدء، أو أضف حساباً جديداً',
       acc_add: 'إضافة حساب جديد', acc_type_xtream: 'اشتراك Xtream', acc_type_m3u: 'قائمة M3U',
       acc_delete_confirm: 'حذف هذا الحساب من القائمة؟',
+      confirm_title: 'تأكيد', confirm_ok: 'موافق', confirm_cancel: 'إلغاء',
       app_title: 'مشغّل جنود الخفاء للكمبيوتر', app_sub: 'تصور واجهة خفيفة وسريعة',
       search_ph: 'بحث في القنوات...', account: 'حسابي', settings: 'الإعدادات',
       subscription: 'الاشتراك', channels_btn: 'القنوات',
@@ -77,6 +78,7 @@
       acc_title: 'Which account to start with?', acc_sub: 'Pick an account to start, or add a new one',
       acc_add: 'Add a new account', acc_type_xtream: 'Xtream account', acc_type_m3u: 'M3U playlist',
       acc_delete_confirm: 'Remove this account from the list?',
+      confirm_title: 'Confirm', confirm_ok: 'OK', confirm_cancel: 'Cancel',
       app_title: 'Jnoud Al Khafa Player for PC', app_sub: 'Light and fast interface',
       search_ph: 'Search channels...', account: 'Account', settings: 'Settings',
       subscription: 'Subscription', channels_btn: 'Channels',
@@ -275,12 +277,35 @@
     lsSet(K.accounts, accounts);
     lsSet(K.acc, account);
   }
+  /* ================= تأكيد داخل التطبيق (ملاحظة 16) ================= */
+  // بديل لنافذة confirm() الأصلية — التنبيه يظهر جوّا التطبيق مش برّه
+  var confirmResolve = null;
+  function showConfirm(msg) {
+    return new Promise(function (resolve) {
+      $('confirm-msg').textContent = msg;
+      $('confirm-modal').classList.add('open');
+      confirmResolve = resolve;
+    });
+  }
+  function closeConfirm(result) {
+    $('confirm-modal').classList.remove('open');
+    if (confirmResolve) { var r = confirmResolve; confirmResolve = null; r(result); }
+  }
+  $('btn-confirm-ok').addEventListener('click', function () { closeConfirm(true); });
+  $('btn-confirm-cancel').addEventListener('click', function () { closeConfirm(false); });
+  $('confirm-modal').addEventListener('click', function (e) { if (e.target === $('confirm-modal')) closeConfirm(false); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && $('confirm-modal').classList.contains('open')) closeConfirm(false);
+  });
+
   function renderAccounts() {
     var grid = $('acc-grid'); grid.innerHTML = '';
     accounts.forEach(function (acc) {
       var card = document.createElement('div');
       card.className = 'acc-card';
-      var av = document.createElement('div'); av.className = 'acc-avatar'; av.textContent = '👤';
+      var av = document.createElement('div'); av.className = 'acc-avatar';
+      var nm0 = (acc.name || accountNameFor(acc) || '؟').trim();
+      av.textContent = nm0.charAt(0);
       var nm = document.createElement('div'); nm.className = 'acc-name'; nm.textContent = acc.name || accountNameFor(acc);
       var tp = document.createElement('div'); tp.className = 'acc-type'; tp.textContent = acc.type === 'xtream' ? t('acc_type_xtream') : t('acc_type_m3u');
       var edit = document.createElement('button'); edit.className = 'acc-edit'; edit.textContent = '✎'; edit.setAttribute('aria-label', t('acc_rename'));
@@ -309,11 +334,13 @@
       var del = document.createElement('button'); del.className = 'acc-del'; del.textContent = '✕'; del.setAttribute('aria-label', 'حذف');
       del.addEventListener('click', function (ev) {
         ev.stopPropagation();
-        if (!confirm(t('acc_delete_confirm'))) return;
-        accounts = accounts.filter(function (a) { return a.id !== acc.id; });
-        lsSet(K.accounts, accounts);
-        if (account && account.id === acc.id) { account = null; lsDel(K.acc); }
-        if (!accounts.length) showLoginScreen(); else renderAccounts();
+        showConfirm(t('acc_delete_confirm')).then(function (ok) {
+          if (!ok) return;
+          accounts = accounts.filter(function (a) { return a.id !== acc.id; });
+          lsSet(K.accounts, accounts);
+          if (account && account.id === acc.id) { account = null; lsDel(K.acc); }
+          if (!accounts.length) showLoginScreen(); else renderAccounts();
+        });
       });
       card.appendChild(del); card.appendChild(edit); if (srv) card.appendChild(srv); card.appendChild(av); card.appendChild(nm); card.appendChild(tp);
       card.addEventListener('click', function () { pickAccount(acc); });
@@ -940,10 +967,13 @@
     showAccountScreen();
   });
   $('btn-clear').addEventListener('click', function () {
-    if (!confirm(t('confirm_clear'))) return;
-    Object.values(K).forEach(lsDel);
-    toast(t('toast_cleared'));
-    setTimeout(function () { location.reload(); }, 600);
+    $('settings-modal').classList.remove('open');
+    showConfirm(t('confirm_clear')).then(function (ok) {
+      if (!ok) return;
+      Object.values(K).forEach(lsDel);
+      toast(t('toast_cleared'));
+      setTimeout(function () { location.reload(); }, 600);
+    });
   });
   $('btn-account').addEventListener('click', function () { $('settings-modal').classList.add('open'); });
 
