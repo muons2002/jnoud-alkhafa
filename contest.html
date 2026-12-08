@@ -236,8 +236,9 @@ function matchHTML(m) {
   } else {
     h += entries.slice().reverse().map(e => {
       const win = R && e.h === R.h && e.w === R.w;
+      // النتيجة داخل span باتجاه LTR بقيمة «الأواي - الهوم» زي شريط النتيجة النهائية، عشان القارئ بالعربي يقرأ الهوم أولاً فتطلع النتيجة صح (هـ - واو كانت بتتقرأ معكوسة)
       return '<div class="entry' + (win ? ' win' : '') + '"><span>' + (win ? '🏆 ' : '') + esc(e.name) +
-             '</span><span class="sc" dir="ltr">' + e.h + ' - ' + e.w + '</span></div>';
+             '</span><span class="sc" dir="ltr">' + e.w + ' - ' + e.h + '</span></div>';
     }).join('');
   }
   h += '</div>';
