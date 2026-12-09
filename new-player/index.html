@@ -565,12 +565,14 @@ async function loginXtream(server, user, pass){
   MODE = 'xtream';
   stopStream(); stopVod();
   saveAccount();
-  await loadXtreamData();
+  toast('تم الدخول — جارٍ تحميل القنوات...');
+  await loadLiveData();
   applyMode();
   showScreen('screen-home');
+  loadVodData().catch(()=>{});
 }
 
-async function loadXtreamData(){
+async function loadLiveData(){
   const res = await Promise.all([
     apiJson(xApi('get_live_categories')).catch(()=>[]),
     apiJson(xApi('get_live_streams')).catch(()=>null)
@@ -585,8 +587,19 @@ async function loadXtreamData(){
     cat:String(s.category_id || ''), epgId:s.epg_channel_id || '',
     url:xLiveUrl(s.stream_id), prog:'', pct:0, from:'', to:''
   }));
-  const vod = await apiJson(xApi('get_vod_streams')).catch(()=>[]);
-  const ser = await apiJson(xApi('get_series')).catch(()=>[]);
+  RADIO = CHANNELS.filter(c => /راديو|radio/i.test(catName(c.cat) || '')).map(c => ({id:c.id, name:c.name, init:c.init, desc:'محطة راديو', url:c.url}));
+  curCat = 'all'; renderLimit = 50;
+  renderAll();
+  fetchEpgFor(visibleChannels().slice(0, 20));
+}
+
+async function loadVodData(){
+  const res = await Promise.all([
+    apiJson(xApi('get_vod_streams')).catch(()=>[]),
+    apiJson(xApi('get_series')).catch(()=>[])
+  ]);
+  const vod = res[0];
+  const ser = res[1];
   MOVIES = (Array.isArray(vod) ? vod : []).filter(v => v && v.name).map(v => ({
     id:'v' + v.stream_id, sid:String(v.stream_id), title:v.name, kind:'فيلم',
     year:v.year || '', genre:v.genre || '', rate:v.rating ? String(v.rating) : '', dur:'',
@@ -600,10 +613,7 @@ async function loadXtreamData(){
     cover:v.cover || '', g1:'#4A2A6E', g2:'#160A24', syn:'', cast:''
   }));
   ALL_ITEMS = [...MOVIES, ...SERIES];
-  RADIO = CHANNELS.filter(c => /راديو|radio/i.test(catName(c.cat) || '')).map(c => ({id:c.id, name:c.name, init:c.init, desc:'محطة راديو', url:c.url}));
-  curCat = 'all'; renderLimit = 50;
   renderAll();
-  fetchEpgFor(visibleChannels().slice(0, 20));
 }
 
 // ===== دليل البرامج (EPG) =====
