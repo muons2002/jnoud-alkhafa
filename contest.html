@@ -389,9 +389,23 @@ async function submit(k) {
   if (btn) btn.disabled = false;
 }
 
-async function load() {
+let preCloseTimer = null;
+function schedulePreClose() {
+  if (preCloseTimer) { clearTimeout(preCloseTimer); preCloseTimer = null; }
+  if (!STATE || !STATE.cfg) return;
+  const now = Date.now();
+  let best = null;
+  for (const m of STATE.cfg.matches) {
+    if (STATE.results && STATE.results[m.k]) continue;
+    const d = deadlineOf(m);
+    if (d > now && (best === null || d < best)) best = d;
+  }
+  if (best !== null) preCloseTimer = setTimeout(() => { load(true); }, Math.max(0, best - Date.now()));
+}
+
+async function load(fresh) {
   try {
-    const r = await fetch(API + '/state', { cache: 'no-store' });
+    const r = await fetch(API + '/state' + (fresh ? '?fresh=1' : ''), { cache: 'no-store' });
     const j = await r.json();
     const s = JSON.stringify(j);
     if (s !== lastJSON) {
@@ -400,6 +414,7 @@ async function load() {
       renderAll();
     }
   } catch (e) { /* keep last render */ }
+  schedulePreClose();
 }
 
 function tick() {
@@ -423,7 +438,6 @@ function tick() {
 }
 
 load();
-setInterval(() => { if (!document.hidden) load(); }, 180000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(tick, 1000);
 </script>
