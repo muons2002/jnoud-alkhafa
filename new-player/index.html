@@ -175,6 +175,29 @@ main{padding:14px 14px 8px}
 </head>
 <body>
 <div id="bootLoader"><div class="bootbox"><img src="/new-player/emblem.png" alt="جنود الخفاء"><b>مشغل جنود الخفاء</b><span>جارٍ تحميل المشغل...</span></div></div>
+<script>
+// bootWatchdog (v1.2.1): لو الصفحة اتقطعت أو السكربت الرئيسي ما اشتغلش،
+// اللودر ميفضلش معلّق للأبد — بعد 8 ثواني يظهر زر إعادة محاولة.
+(function(){
+  setTimeout(function(){
+    var bl = document.getElementById('bootLoader');
+    if(!bl || bl.classList.contains('hidden')) return;
+    bl.classList.add('hidden');
+    var box = document.createElement('div');
+    box.id = 'bootRetry';
+    box.style.cssText = 'position:fixed;inset:0;background:#0B1D33;z-index:101;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px';
+    var t = document.createElement('div');
+    t.style.cssText = 'color:#fff;font-size:18px;font-weight:700';
+    t.textContent = 'تعذّر تحميل المشغّل — اضغط لإعادة المحاولة';
+    var b = document.createElement('button');
+    b.style.cssText = 'background:#C9A227;color:#0B1D33;border:0;border-radius:10px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer';
+    b.textContent = 'إعادة المحاولة';
+    b.onclick = function(){ location.href = location.pathname + '?v=' + Date.now(); };
+    box.appendChild(t); box.appendChild(b);
+    document.body.appendChild(box);
+  }, 8000);
+})();
+</script>
 <div class="phone" id="app">
 
   <!-- ===== الشريط العلوي ===== -->
@@ -1404,7 +1427,17 @@ async function init(){
     showScreen('screen-login');
   }
 }
-init();
+// v1.2.1: لو init فشل لأي سبب، اللودر ميفضلش معلّق —
+// إخفاؤه وإظهار شاشة الدخول مع تنبيه بدل الوقوف على اللودر.
+function bootFail(){
+  try{
+    var bl = document.getElementById('bootLoader');
+    if(bl) bl.classList.add('hidden');
+    showScreen('screen-login');
+    toast('تعذّر تحميل المشغّل — حاول مجدداً');
+  }catch(err){ /* إظهار الصفحة كما هي */ }
+}
+try{ var p = init(); if(p && p.catch) p.catch(function(){ bootFail(); }); }catch(e){ bootFail(); }
 
 </script>
 </body>
