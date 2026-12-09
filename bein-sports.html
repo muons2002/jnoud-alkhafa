@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>قنوات beIN Sports — جنود الخفاء</title>
 <meta name="description" content="قنوات beIN Sports 1 إلى 9 HD — بث مباشر، جنود الخفاء">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+/* معرّف مبكراً في <head> لأن صورة الشعار قد تفشل قبل وصول المتصفح لسكربت نهاية الصفحة */
+function logoErr(img){
+  if(!img.dataset.fb){ img.dataset.fb='1'; img.src='https://muons2002.dpdns.org/jnoud-logo-crop.png'; }
+  else if(!img.dataset.fb2){ img.dataset.fb2='1'; var s=document.createElement('div'); s.className='shield'; s.textContent='🛡️'; img.replaceWith(s); }
+}
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#07131d,#0b1c2a 60%,#0a2436);color:#EAF4F9;min-height:100vh}
+body{font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#07131d,#0b1c2a 60%,#0a2436);color:#EAF4F9;min-height:100vh}
 body.fs-on{overflow:hidden}
 .wrap{max-width:920px;margin:0 auto;padding:0 14px 40px}
 header{text-align:center;padding:22px 10px 6px}
