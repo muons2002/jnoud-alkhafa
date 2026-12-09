@@ -423,7 +423,7 @@ function tick() {
 }
 
 load();
-setInterval(() => { if (!document.hidden) load(); }, 60000);
+setInterval(() => { if (!document.hidden) load(); }, 180000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(tick, 1000);
 </script>
