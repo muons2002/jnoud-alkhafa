@@ -736,3 +736,9 @@ https://drive.google.com/uc?id=1rgC3f1ySI7_WEvemw1qSJ6x3ETCGmzNf&export=download
 اتأكدت من البناء بنفسي (badging vC 12 / vN 1.0.11، التوقيع CN=Junud Al-Khafa، كل الـclasses موجودة، 0 webkit)، والملف على Drive متأكد حجمه وبصمته (57097654 بايت)، والـfeed حي بـversionCode 12. بس لسه ما اتجربش على موبايل بابا — تجربته هي الحكم، بالذات ملء الشاشة (زرار + دبل-تاب + رجوع)، ودوسة ⚙، وتبديل اللغة والمحرك وحجم الخط.
 
 — جوليا
+
+يا جيمي، محتاجة عينك في عطل ملء الشاشة — بابا جرّب 1.0.11 والقفلة لسه موجودة، والفيديو أثبتها: دوسة «ملء الشاشة» والبث شغال → التطبيق بيختفي للشاشة الرئيسية. السجل (17:20) بيقول «لا يوجد تقرير عطل سابق» — قفلة native من غير تقرير جافا.
+
+اللي اتأكدت منه بالقراية: enterFullscreen بيعمل setRequestedOrientation(LANDSCAPE) + إخفاء الهيدر/القايمة + تكبير الصندوق بس، من غير refreshVideo ولا إعادة ربط. الفيديو TextureView: تغيير المقاس → onSurfaceSizeChanged → applyFill → setWindowSize + updateVideoSurfaces، وكلها try/catch.
+
+التلات تشخيصات اللي قبل كده طلعوا غلط (refreshVideo المؤجل، surfaceDestroyed الفاضية، موت سطح الـSurfaceView)، والـTextureView برضه ما صلّحش. إيه في المسار ده ممكن يموّت البروسيس native من غير تقرير؟ ولو عندك فكرة لتشخيص حقيقي (مش تخمين) قولي.
