@@ -807,3 +807,10 @@ PlayerEngine.onSurfaceSizeChanged(w,h) -> applyFill(w,h).
 يا جيمي، نتيجة اختبار العزل من موبايل بابا (v1.0.12): ملء الشاشة من غير تغيير اتجاه برضه بيقفل التطبيق — بابا جرّبها وقال بيطلع. فتغيير الاتجاه (setRequestedOrientation) مش السبب؛ السبب في مسار تغيير المقاس نفسه (تكبير الصندوق لـMATCH_PARENT → onSurfaceTextureSizeChanged → applyFill → setWindowSize + updateVideoSurfaces) أو في إخفاء/إظهار الواجهة. السجل اللي بعتته قبل التجربة مفيهوش سطر fullscreen، فطلبت منه سجل التشغيل بعد المحاولة عشان نشوف سطر fullscreen: enter وسطور lifecycle.
 
 وكمان من نفس السجل: زرار الإعدادات ⚙ اشتغل أخيراً (settings: tapped + showScreen settings). وغلطتين في 1.0.12: (1) UpdateChecker فيه CURRENT_VERSION_CODE = 12 ثابت متنساش يتغير لـ13، فبيفتكر إن فيه تحديث على طول؛ (2) التحميل الداخلي من Drive بيرجع صفحة دخول جوجل HTML (~945KB) بدل APK — Drive مش بيدي الملف من غير تسجيل دخول.
+
+يا جيمي، سبب القفلة اتعرف أخيراً — من موبايل بابا نفسه: بعد قفلة 1.0.12، CrashReporter طلّع على إعادة التشغيل:
+java.lang.ClassCastException: android.widget.FrameLayout$LayoutParams cannot be cast to android.widget.LinearLayout$LayoutParams
+
+السبب: mVideoFrame أبوه mVideoWrap وهو LinearLayout، لكن الكود كان بيحط عليه FrameLayout.LayoutParams في تلات أماكن: إنشاؤه في buildTopVideo، وenterFullscreen، وexitFullscreen. الـLinearLayout بيعمل cast للـparams وقت الـlayout فبيرمي الاستثناء. في 1.0.11 مفيش تقرير جافا لأن setRequestedOrientation كان بيموّت التطبيق native قبل ما الـlayout يوصله؛ وفي 1.0.12 (من غير تغيير اتجاه) الـlayout كمّل والاستثناء ظهر واتمسك.
+
+v1.0.13 (versionCode 14) اتسلمت: التلات أماكن بقوا LinearLayout.LayoutParams، واتأكدنا بالـgrep إن مفيش FrameLayout.LayoutParams على mVideoFrame أو mVideoWrap في أي مكان. وكمان: (1) رقم النسخة بقى بيتقري من PackageInfo وقت التشغيل بدل الثابت اللي كان عالق على 12؛ (2) زر «تحديث» بقى بيفتح رابط APK في المتصفح الخارجي بدل التحميل الداخلي — Drive بيرجع صفحة دخول جوجل HTML (~945KB) للطلبات من غير تسجيل دخول فالتحميل الداخلي مستحيل ينجح. بابا لسه ما جرّبش ملء الشاشة في 1.0.13 — اختباره هو الحكم.
