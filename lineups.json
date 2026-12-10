@@ -1,0 +1,126 @@
+{
+  "updated": "2026-12-10T02:23:13+02:00",
+  "source": "ESPN",
+  "lineups": {
+    "أرسنال × ريال مدريد": {
+      "date": "2026-12-09",
+      "competition": "دوري أبطال أوروبا",
+      "formation_home": "4-2-3-1",
+      "formation_away": "4-2-3-1",
+      "home": [
+        {
+          "num": 1,
+          "name": "David Raya",
+          "pos": "GK"
+        },
+        {
+          "num": 12,
+          "name": "Jurriën Timber",
+          "pos": "DF"
+        },
+        {
+          "num": 5,
+          "name": "Piero Hincapié",
+          "pos": "DF"
+        },
+        {
+          "num": 15,
+          "name": "Ezri Konsa",
+          "pos": "DF"
+        },
+        {
+          "num": 6,
+          "name": "Gabriel Magalhães",
+          "pos": "DF"
+        },
+        {
+          "num": 49,
+          "name": "Myles Lewis-Skelly",
+          "pos": "MF"
+        },
+        {
+          "num": 20,
+          "name": "Noni Madueke",
+          "pos": "MF"
+        },
+        {
+          "num": 41,
+          "name": "Declan Rice",
+          "pos": "MF"
+        },
+        {
+          "num": 8,
+          "name": "Martin Ødegaard",
+          "pos": "MF"
+        },
+        {
+          "num": 17,
+          "name": "Christos Tzolis",
+          "pos": "MF"
+        },
+        {
+          "num": 14,
+          "name": "Viktor Gyökeres",
+          "pos": "FW"
+        }
+      ],
+      "away": [
+        {
+          "num": 1,
+          "name": "Thibaut Courtois",
+          "pos": "GK"
+        },
+        {
+          "num": 8,
+          "name": "Federico Valverde",
+          "pos": "DF"
+        },
+        {
+          "num": 17,
+          "name": "Marc Cucurella",
+          "pos": "DF"
+        },
+        {
+          "num": 16,
+          "name": "Ibrahima Konaté",
+          "pos": "DF"
+        },
+        {
+          "num": 4,
+          "name": "Dean Huijsen",
+          "pos": "DF"
+        },
+        {
+          "num": 6,
+          "name": "Eduardo Camavinga",
+          "pos": "MF"
+        },
+        {
+          "num": 15,
+          "name": "Arda Güler",
+          "pos": "MF"
+        },
+        {
+          "num": 14,
+          "name": "Aurélien Tchouaméni",
+          "pos": "MF"
+        },
+        {
+          "num": 5,
+          "name": "Jude Bellingham",
+          "pos": "MF"
+        },
+        {
+          "num": 25,
+          "name": "Yan Diomande",
+          "pos": "MF"
+        },
+        {
+          "num": 10,
+          "name": "Kylian Mbappé",
+          "pos": "FW"
+        }
+      ]
+    }
+  }
+}
