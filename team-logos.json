@@ -1,0 +1,25 @@
+{
+  "channels": {
+    "الدوري الأوروبي": "الباقة البنفسجية",
+    "الدوري الجزائري": "ENTV",
+    "الدوري المصري": "ON Time Sports",
+    "دوري أبطال أوروبا": "الباقة البنفسجية",
+    "دوري المؤتمر الأوروبي": "الباقة البنفسجية",
+    "دوري روشن السعودي": "ثمانية",
+    "كأس العالم تحت 17 سنة": "الباقة البنفسجية"
+  },
+  "logos": {
+    "أوفي كريت": "logos/ofi.png",
+    "الأهلي": "logos/ahly.png",
+    "باير ليفركوزن": "logos/leverkusen.png",
+    "بشيكتاش": "logos/besiktas.png",
+    "بنفيكا": "logos/benfica.png",
+    "بورنموث": "logos/bournemouth.png",
+    "غزل المحلة": "logos/mahalla.png",
+    "فيكتوريا بلزن": "logos/plzen.png",
+    "ليون": "logos/lyon.png",
+    "يونيون سانت جيلواز": "logos/usg.png"
+  },
+  "note": "Team crests + broadcaster hints for the جنود الخفاء match displays (live portal + contest page). Logos are self-hosted PNGs under logos/ — never hotlink an external logo URL. A team with no entry here renders a plain navy/gold monogram tile — never a wrong crest. To add a team: drop its official crest PNG into logos/ and add one line below with the EXACT Arabic team name as it appears in live-data.json titles and contest worker matches. Channels verified 2026-12-10: beIN (hinted as «الباقة البنفسجية», never named directly) holds exclusive MENA rights to UCL/UEL/UECL until end 2026/27 and to the U17 World Cup; ON Time Sports (now on-air as ON Sport) holds the Egyptian Premier League; Thmanyah («ثمانية», FTA satellite channels 1-3 on Arabsat Badr 8) holds exclusive MENA rights to the Saudi Roshn League 2025/26-2030/31 — beIN does NOT hold it; ENTV (Algerian public TV) holds the Algerian Ligue 1. Channels are matched by the portal as a PREFIX of the live-data note (longest match wins), so 'كأس العالم تحت 17 سنة' also covers 'كأس العالم تحت 17 سنة (نصف النهائي)'.",
+  "version": 2
+}
