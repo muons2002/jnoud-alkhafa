@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T02:23:13+02:00",
+  "updated": "2026-12-10T03:07:28+02:00",
   "source": "ESPN",
   "lineups": {
     "أرسنال × ريال مدريد": {
@@ -11,116 +11,139 @@
         {
           "num": 1,
           "name": "David Raya",
-          "pos": "GK"
+          "pos": "GK",
+          "photo": "players/david-raya.jpg"
         },
         {
           "num": 12,
           "name": "Jurriën Timber",
-          "pos": "DF"
+          "pos": "DF",
+          "photo": "players/jurrien-timber.jpg"
         },
         {
           "num": 5,
           "name": "Piero Hincapié",
-          "pos": "DF"
+          "pos": "DF",
+          "photo": "players/piero-hincapie.jpg"
         },
         {
           "num": 15,
           "name": "Ezri Konsa",
-          "pos": "DF"
+          "pos": "DF",
+          "photo": "players/ezri-konsa.jpg"
         },
         {
           "num": 6,
           "name": "Gabriel Magalhães",
-          "pos": "DF"
+          "pos": "DF",
+          "photo": "players/gabriel-magalhaes.jpg"
         },
         {
           "num": 49,
           "name": "Myles Lewis-Skelly",
-          "pos": "MF"
+          "pos": "MF",
+          "photo": "players/myles-lewis-skelly.jpg"
         },
         {
           "num": 20,
           "name": "Noni Madueke",
-          "pos": "MF"
+          "pos": "MF",
+          "photo": "players/noni-madueke.jpg"
         },
         {
           "num": 41,
           "name": "Declan Rice",
-          "pos": "MF"
+          "pos": "MF",
+          "photo": "players/declan-rice.jpg"
         },
         {
           "num": 8,
           "name": "Martin Ødegaard",
-          "pos": "MF"
+          "pos": "MF",
+          "photo": "players/martin-odegaard.jpg"
         },
         {
           "num": 17,
           "name": "Christos Tzolis",
-          "pos": "MF"
+          "pos": "MF",
+          "photo": "players/christos-tzolis.jpg"
         },
         {
           "num": 14,
           "name": "Viktor Gyökeres",
-          "pos": "FW"
+          "pos": "FW",
+          "photo": "players/viktor-gyokeres.jpg"
         }
       ],
       "away": [
         {
           "num": 1,
           "name": "Thibaut Courtois",
-          "pos": "GK"
+          "pos": "GK",
+          "photo": "players/thibaut-courtois.jpg"
         },
         {
           "num": 8,
           "name": "Federico Valverde",
-          "pos": "DF"
+          "pos": "DF",
+          "photo": "players/federico-valverde.jpg"
         },
         {
           "num": 17,
           "name": "Marc Cucurella",
-          "pos": "DF"
+          "pos": "DF",
+          "photo": "players/marc-cucurella.jpg"
         },
         {
           "num": 16,
           "name": "Ibrahima Konaté",
-          "pos": "DF"
+          "pos": "DF",
+          "photo": "players/ibrahima-konate.jpg"
         },
         {
           "num": 4,
           "name": "Dean Huijsen",
-          "pos": "DF"
+          "pos": "DF",
+          "photo": "players/dean-huijsen.jpg"
         },
         {
           "num": 6,
           "name": "Eduardo Camavinga",
-          "pos": "MF"
+          "pos": "MF",
+          "photo": "players/eduardo-camavinga.jpg"
         },
         {
           "num": 15,
           "name": "Arda Güler",
-          "pos": "MF"
+          "pos": "MF",
+          "photo": "players/arda-guler.jpg"
         },
         {
           "num": 14,
           "name": "Aurélien Tchouaméni",
-          "pos": "MF"
+          "pos": "MF",
+          "photo": "players/aurelien-tchouameni.jpg"
         },
         {
           "num": 5,
           "name": "Jude Bellingham",
-          "pos": "MF"
+          "pos": "MF",
+          "photo": "players/jude-bellingham.jpg"
         },
         {
           "num": 25,
           "name": "Yan Diomande",
-          "pos": "MF"
+          "pos": "MF",
+          "photo": "players/yan-diomande.jpg"
         },
         {
           "num": 10,
           "name": "Kylian Mbappé",
-          "pos": "FW"
+          "pos": "FW",
+          "photo": "players/kylian-mbappe.jpg"
         }
       ]
     }
-  }
+  },
+  "photo_source": "Wikipedia pageimages (self-hosted downloads in players/)"
 }

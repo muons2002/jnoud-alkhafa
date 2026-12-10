@@ -71,6 +71,9 @@
     border-bottom:1px solid rgba(255,255,255,.06); }
   .lineup .lnum { color:#F5C451; font-weight:800; width:20px; text-align:center; direction:ltr; flex:0 0 auto; }
   .lineup .lpos { color:#9FC3D8; font-size:12px; margin-inline-start:auto; }
+  .lineup .pphoto { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:#fff; box-shadow:0 0 0 2px #F5C451; flex:0 0 auto; overflow:hidden; }
+  .lineup .pphoto img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+  .lineup .pphoto.mono { background:#0D2B45; color:#F5C451; font-weight:900; font-size:13px; }
   .card .mtime { text-align:center; color:#BCD9EA; font-size:13.5px; margin-top:3px; line-height:1.7; }
   label { display:block; font-weight:700; font-size:14.5px; margin:12px 0 6px; color:#D8EDF8; }
   input[type=text] {
@@ -193,6 +196,13 @@ function logoHTML(team, size) {
   return '<span class="tlogo mono ' + (size || '') + '">' + ch + '</span>';
 }
 
+// صورة اللاعب: من lineups.json (players/…)، أو مونوغرام بحرف أول الاسم لو مفيش صورة أو فشل تحميلها
+function photoHTML(p) {
+  const ch = esc(String(p.name || '').trim().charAt(0) || '؟');
+  if (p.photo) return '<span class="pphoto"><img src="' + esc(p.photo) + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'mono\');this.parentNode.textContent=\'' + ch + '\'"></span>';
+  return '<span class="pphoto mono">' + ch + '</span>';
+}
+
 // التشكيل الرسمي: يظهر بس لو lineups.json فيه مفتاح «هوم × أواي» للماتش ده
 function lineupHTML(m) {
   const L = LINEUPS[m.home + ' × ' + m.away];
@@ -200,7 +210,7 @@ function lineupHTML(m) {
   const col = (team, form, xi) =>
     '<div class="lcol"><h4>' + logoHTML(team, 'sm') + esc(team) +
     (form ? ' <span class="fbadge">' + esc(form) + '</span>' : '') + '</h4>' +
-    (xi || []).map(p => '<div class="lrow"><span class="lnum">' + esc(p.num) + '</span><span>' + esc(p.name) +
+    (xi || []).map(p => '<div class="lrow">' + photoHTML(p) + '<span class="lnum">' + esc(p.num) + '</span><span>' + esc(p.name) +
     '</span><span class="lpos">' + esc(p.pos || '') + '</span></div>').join('') + '</div>';
   return '<details class="lineup"><summary>📋 التشكيل الرسمي</summary><div class="lgrid">' +
     col(m.home, L.formation_home, L.home) + col(m.away, L.formation_away, L.away) + '</div></details>';

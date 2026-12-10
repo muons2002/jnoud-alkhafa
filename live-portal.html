@@ -78,10 +78,15 @@ h1{font-size:32px;font-weight:900;color:var(--gold-text);line-height:1.2}
 .lup-col h4{font-size:14px;color:var(--gold-text);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .lup-col .form{background:#f5c451;color:#10233f;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;white-space:nowrap}
 .lup-col ol{list-style:none}
-.lup-col li{font-size:13px;font-weight:700;color:var(--ink2);padding:2px 0;border-bottom:1px dashed var(--rowline)}
+.lup-col li{font-size:13px;font-weight:700;color:var(--ink2);padding:2px 0;border-bottom:1px dashed var(--rowline);display:flex;align-items:center;gap:6px}
 .lup-col li:last-child{border-bottom:none}
 .lup-col li b{color:var(--gold-text);display:inline-block;min-width:20px}
 .lup-col li span{color:var(--muted);font-size:12px}
+.lup-col li .lname{color:var(--ink2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lup-col li .lpos{margin-inline-start:auto}
+.pphoto{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #FFD257;flex:0 0 auto;overflow:hidden}
+.pphoto img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.pphoto.mono{background:#0D2B45;color:#FFD257;font-weight:900;font-size:13px}
 @media(max-width:700px){.lup{grid-template-columns:1fr}}
 .list{margin-top:10px;background:var(--panel2);border:1.5px solid rgba(217,169,63,.5);border-radius:14px;padding:8px 20px}
 .row{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-bottom:1px solid var(--rowline);font-size:15px;font-weight:700;line-height:1.6}
@@ -231,8 +236,13 @@ function teamLogoHTML(name){
   if(f) return `<span class="tlogo"><img class="tlogo-img" data-letter="${letter}" src="${esc(f)}" alt="${esc(name)}"></span>`;
   return `<span class="tlogo mono">${letter}</span>`;
 }
+function playerPhotoHTML(p){
+  const letter=esc(String(p.name||'').trim().charAt(0));
+  if(p.photo) return `<span class="pphoto"><img class="pphoto-img" data-letter="${letter}" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy"></span>`;
+  return `<span class="pphoto mono">${letter}</span>`;
+}
 function lineupCol(name,form,xi){
-  const rows=(xi||[]).map(p=>`<li><b>${esc(p.num)}</b> ${esc(p.name)} <span>${esc(p.pos||'')}</span></li>`).join('');
+  const rows=(xi||[]).map(p=>`<li>${playerPhotoHTML(p)}<b>${esc(p.num)}</b><span class="lname">${esc(p.name)}</span><span class="lpos">${esc(p.pos||'')}</span></li>`).join('');
   return `<div class="lup-col"><h4>${esc(name)} <span class="form">${esc(form||'')}</span></h4><ol>${rows}</ol></div>`;
 }
 function channelFor(note){const ch=TEAMLOGOS.channels||{};let best='',val='';for(const k in ch){if(note&&note.indexOf(k)===0&&k.length>best.length){best=k;val=ch[k];}}return val;}
@@ -268,7 +278,7 @@ render();
 fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});
 fetch('team-logos.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.logos){TEAMLOGOS=d;renderList(TAB);}}).catch(()=>{});
 fetch('lineups.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.lineups){LINEUPS=d.lineups;renderList(TAB);}}).catch(()=>{});
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('tlogo-img')){var s=document.createElement('span');s.className='tlogo mono';s.textContent=t.dataset.letter||'';if(t.parentNode)t.parentNode.replaceWith(s);}},true);
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('tlogo-img')){var s=document.createElement('span');s.className='tlogo mono';s.textContent=t.dataset.letter||'';if(t.parentNode)t.parentNode.replaceWith(s);}if(t&&t.tagName==='IMG'&&t.classList.contains('pphoto-img')){var s2=document.createElement('span');s2.className='pphoto mono';s2.textContent=t.dataset.letter||'';if(t.parentNode)t.parentNode.replaceWith(s2);}},true);
 document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.lup-btn'):null;if(!b)return;var panel=b.nextElementSibling;if(!panel)return;var open=panel.hidden;panel.hidden=!open;b.textContent=open?'📋 التشكيل الرسمي ▾':'📋 التشكيل الرسمي ▸';});
 setInterval(()=>{fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});},60000);
 var DUAS=['اللهم اجعل يومنا هذا خيراً وبركة','اللهم ارزقنا من حيث لا نحتسب','اللهم اشرح صدورنا ويسر أمورنا','اللهم احفظ أهلنا وأحبابنا من كل سوء','اللهم اجعلنا من أهل الخير للغير','اللهم بارك لنا في أرزاقنا وأعمارنا','اللهم اغفر لنا ولوالدينا','اللهم اجعل هذا اليوم فرجاً لكل مهموم','اللهم اشفِ مرضانا ومرضى المسلمين','اللهم اجعل قلوبنا مطمئنة بذكرك','اللهم وفق أبناءنا لما تحب وترضى','اللهم اجعلنا سبباً في جبر خاطر غيرنا','اللهم ارزقنا حسن الخاتمة','اللهم اجعل أيامنا كلها خيراً ورزقاً'];
