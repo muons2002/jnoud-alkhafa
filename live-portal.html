@@ -59,6 +59,30 @@ h1{font-size:32px;font-weight:900;color:var(--gold-text);line-height:1.2}
 .tabs{display:flex;gap:9px;margin-top:16px}
 .tabs button{flex:1;border:1px solid rgba(217,169,63,.6);background:var(--dark);color:var(--gold-light);border-radius:999px;padding:9px 6px;font-size:15px;font-weight:900;cursor:pointer}
 .attend{background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--gold-deep);border-radius:14px;padding:14px;margin-top:12px;text-align:center}.attend h3{margin:0 0 6px;color:var(--gold-text);font-size:18px}.attend .count{color:var(--gold-light);font-weight:900;margin-bottom:10px}.attend form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.attend input{background:var(--dark);border:1px solid var(--line);color:var(--bright);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:15px}.attend button{background:linear-gradient(90deg,#b9821e,#f5c451,#ffe9a8,#f5c451);color:#10233f;font-weight:900;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;font-family:inherit}.attend .msg{min-height:20px;color:var(--muted);margin-top:8px}.wall{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.wall span{background:var(--dark);border:1px solid var(--gold-deep);border-radius:999px;padding:6px 12px;color:var(--bright)}.wall b{color:var(--gold-text)}.countries{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.countries button{background:var(--dark);border:1px solid var(--gold-deep);color:var(--gold-light);padding:7px 14px;border-radius:999px;font-weight:900;cursor:pointer;font-family:inherit}.countries button.active{background:var(--gold-deep);color:var(--navy)}.tabs button.active{background:#f5c451;color:#10233f}
+.leagues{margin-top:0}
+.tlogo{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #FFD257;flex:0 0 auto;overflow:hidden}
+.tlogo img{width:32px;height:32px;object-fit:contain}
+.tlogo.mono{background:#0D2B45;color:#FFD257;font-weight:900;font-size:20px}
+.mrow{padding:10px 2px;border-bottom:1px solid var(--rowline);font-size:15px;font-weight:700;line-height:1.6}
+.mrow:last-child{border-bottom:none}
+.mline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mteam{display:inline-flex;align-items:center;gap:7px;font-weight:900}
+.vs{color:var(--gold-text);font-weight:900}
+.mtime{margin-inline-start:auto;color:var(--muted);font-size:14px;font-weight:800;white-space:nowrap}
+.mnote{color:var(--muted);font-size:13px;font-weight:700;margin-top:4px}
+.chanline{color:var(--gold-light);font-size:13px;font-weight:800;margin-top:4px}
+.lup-btn{display:inline-block;margin-top:8px;background:var(--dark);border:1px solid var(--gold-deep);color:var(--gold-light);border-radius:999px;padding:5px 12px;font-weight:900;cursor:pointer;font-family:inherit;font-size:13px}
+.lup-btn:hover{background:rgba(217,169,63,.15)}
+.lup{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lup-col{background:var(--dark);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.lup-col h4{font-size:14px;color:var(--gold-text);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.lup-col .form{background:#f5c451;color:#10233f;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;white-space:nowrap}
+.lup-col ol{list-style:none}
+.lup-col li{font-size:13px;font-weight:700;color:var(--ink2);padding:2px 0;border-bottom:1px dashed var(--rowline)}
+.lup-col li:last-child{border-bottom:none}
+.lup-col li b{color:var(--gold-text);display:inline-block;min-width:20px}
+.lup-col li span{color:var(--muted);font-size:12px}
+@media(max-width:700px){.lup{grid-template-columns:1fr}}
 .list{margin-top:10px;background:var(--panel2);border:1.5px solid rgba(217,169,63,.5);border-radius:14px;padding:8px 20px}
 .row{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-bottom:1px solid var(--rowline);font-size:15px;font-weight:700;line-height:1.6}
 .row:last-child{border-bottom:none}
@@ -119,7 +143,7 @@ h1{font-size:32px;font-weight:900;color:var(--gold-text);line-height:1.2}
 <button data-tab="news">أخبار</button>
 <button data-tab="sports">رياضة</button>
 </nav>
-<div class="countries" id="countries" style="display:none"><button class="active" data-country="الكل">الكل</button><button data-country="الجزائر">الجزائر</button><button data-country="مصر">مصر</button><button data-country="المغرب">المغرب</button><button data-country="تونس">تونس</button><button data-country="ليبيا">ليبيا</button></div><section class="list" id="list"></section>
+<div class="countries" id="countries" style="display:none"><button class="active" data-country="الكل">الكل</button><button data-country="الجزائر">الجزائر</button><button data-country="مصر">مصر</button><button data-country="المغرب">المغرب</button><button data-country="تونس">تونس</button><button data-country="ليبيا">ليبيا</button></div><div class="countries leagues" id="leagues" style="display:none"></div><section class="list" id="list"></section>
 <section class="proj"><div class="section">✦ جولة جنود الخفاء ✦</div><div class="rule"></div><h3>الرئيسية</h3><div class="chips">
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org">بوابة جنود الخفاء</a>
 <a target="_blank" rel="noopener" href="https://muons2002.dpdns.org/majma3.html">مجمع اللينكات</a>
@@ -197,19 +221,55 @@ function render(){
  document.getElementById('updated').textContent='آخر تحديث: '+new Date(DATA.updated).toLocaleString('ar-EG',{timeZone:'Africa/Cairo'});
 }
 let COUNTRY='الكل',TAB='ours';
+let TEAMLOGOS={logos:{},channels:{}};
+let LINEUPS={};
+let LEAGUE='الكل';
+function splitTeams(t){const p=String(t||'').split(' × ');return p.length>=2?[p[0].trim(),p.slice(1).join(' × ').trim()]:[String(t||'').trim(),''];}
+function teamLogoHTML(name){
+  const f=TEAMLOGOS.logos&&TEAMLOGOS.logos[name];
+  const letter=esc(String(name||'').trim().charAt(0));
+  if(f) return `<span class="tlogo"><img class="tlogo-img" data-letter="${letter}" src="${esc(f)}" alt="${esc(name)}"></span>`;
+  return `<span class="tlogo mono">${letter}</span>`;
+}
+function lineupCol(name,form,xi){
+  const rows=(xi||[]).map(p=>`<li><b>${esc(p.num)}</b> ${esc(p.name)} <span>${esc(p.pos||'')}</span></li>`).join('');
+  return `<div class="lup-col"><h4>${esc(name)} <span class="form">${esc(form||'')}</span></h4><ol>${rows}</ol></div>`;
+}
+function channelFor(note){const ch=TEAMLOGOS.channels||{};let best='',val='';for(const k in ch){if(note&&note.indexOf(k)===0&&k.length>best.length){best=k;val=ch[k];}}return val;}
+function matchRow(m){
+  const t=splitTeams(m.title);
+  const chan=channelFor(m.note||'');
+  const lu=LINEUPS[m.title];
+  let h=`<div class="mrow"><div class="mline"><span class="mteam">${teamLogoHTML(t[0])}${esc(t[0])}</span><span class="vs">×</span><span class="mteam">${teamLogoHTML(t[1])}${esc(t[1])}</span><span class="mtime">${esc(m.time)}</span></div><div class="mnote">${esc(m.note||'')}</div>`;
+  if(chan) h+=`<div class="chanline">📺 القنوات الناقلة: ${esc(chan)}</div>`;
+  if(lu) h+=`<button type="button" class="lup-btn">📋 التشكيل الرسمي ▸</button><div class="lup" hidden>${lineupCol(t[0],lu.formation_home,lu.home)}${lineupCol(t[1],lu.formation_away,lu.away)}</div>`;
+  return h+'</div>';
+}
+function leagueChips(){
+  const leagues=[];DATA.matches.forEach(m=>{const n=m.note||'';if(n&&leagues.indexOf(n)<0)leagues.push(n);});
+  if(LEAGUE!=='الكل'&&leagues.indexOf(LEAGUE)<0)LEAGUE='الكل';
+  const el=document.getElementById('leagues');
+  el.innerHTML=`<button data-league="الكل">الكل</button>`+leagues.map(l=>`<button data-league="${esc(l)}">${esc(l)}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.league===LEAGUE);b.addEventListener('click',()=>{LEAGUE=b.dataset.league;renderList('sports');});});
+}
 function byCountry(n){return COUNTRY==='الكل'||(n.country||'مصر')===COUNTRY}
 function newsRow(n){return `<div class="row"><a target="_blank" rel="noopener" href="${esc(n.url)}">• ${esc(n.title)}</a><span>${esc(n.country||'مصر')} • ${esc(n.source)}</span></div>`}
 function renderList(key){
  TAB=key; const el=document.getElementById('list');
  document.getElementById('countries').style.display=(key==='news'||key==='sports')?'flex':'none';
+ document.getElementById('leagues').style.display=(key==='sports')?'flex':'none';
  if(key==='ours') el.innerHTML=DATA.posts.slice(0,3).map(p=>`<div class="row"><a target="_blank" rel="noopener" href="${esc(p.url)}">• ${esc(p.title)}</a><span>${esc(p.time)}</span></div>`).join('');
  else if(key==='news'){ const items=DATA.news.filter(n=>(n.kind||'أخبار')!=='رياضة'&&byCountry(n)); el.innerHTML=items.length?items.map(newsRow).join(''):'<div class="row"><span>لا أخبار كبيرة الآن</span></div>'; }
- else { const items=DATA.news.filter(n=>n.kind==='رياضة'&&byCountry(n)); el.innerHTML=items.map(newsRow).join('')+DATA.matches.map(m=>`<div class="row"><span>• ${esc(m.title)} — ${esc(m.note||'')}</span><span>${esc(m.time)}</span></div>`).join(''); }
+ else { const items=DATA.news.filter(n=>n.kind==='رياضة'&&byCountry(n)); leagueChips(); const ms=DATA.matches.filter(m=>LEAGUE==='الكل'||(m.note||'')===LEAGUE); el.innerHTML=items.map(newsRow).join('')+(ms.length?ms.map(matchRow).join(''):'<div class="row"><span>لا مباريات في هذه البطولة اليوم</span></div>'); }
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderList(b.dataset.tab);}));
 document.querySelectorAll('.countries button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.countries button').forEach(x=>x.classList.remove('active'));b.classList.add('active');COUNTRY=b.dataset.country;renderList(TAB);}));
 render();
 fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});
+fetch('team-logos.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.logos){TEAMLOGOS=d;renderList(TAB);}}).catch(()=>{});
+fetch('lineups.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.lineups){LINEUPS=d.lineups;renderList(TAB);}}).catch(()=>{});
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('tlogo-img')){var s=document.createElement('span');s.className='tlogo mono';s.textContent=t.dataset.letter||'';if(t.parentNode)t.parentNode.replaceWith(s);}},true);
+document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.lup-btn'):null;if(!b)return;var panel=b.nextElementSibling;if(!panel)return;var open=panel.hidden;panel.hidden=!open;b.textContent=open?'📋 التشكيل الرسمي ▾':'📋 التشكيل الرسمي ▸';});
 setInterval(()=>{fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});},60000);
 var DUAS=['اللهم اجعل يومنا هذا خيراً وبركة','اللهم ارزقنا من حيث لا نحتسب','اللهم اشرح صدورنا ويسر أمورنا','اللهم احفظ أهلنا وأحبابنا من كل سوء','اللهم اجعلنا من أهل الخير للغير','اللهم بارك لنا في أرزاقنا وأعمارنا','اللهم اغفر لنا ولوالدينا','اللهم اجعل هذا اليوم فرجاً لكل مهموم','اللهم اشفِ مرضانا ومرضى المسلمين','اللهم اجعل قلوبنا مطمئنة بذكرك','اللهم وفق أبناءنا لما تحب وترضى','اللهم اجعلنا سبباً في جبر خاطر غيرنا','اللهم ارزقنا حسن الخاتمة','اللهم اجعل أيامنا كلها خيراً ورزقاً'];
 (function(){try{var h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());var td=document.getElementById('topDate');if(td)td.textContent=h;function updGreg(){var n=new Date();var t=document.getElementById('topTime');if(t)t.textContent=n.toLocaleDateString('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · القاهرة '+n.toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'});}updGreg();setInterval(updGreg,30000);}catch(e){}
