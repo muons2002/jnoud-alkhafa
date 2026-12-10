@@ -45,7 +45,29 @@
     background:rgba(255,255,255,.06); border:1px solid rgba(245,196,81,.35);
     border-radius:16px; padding:16px; margin-top:16px;
   }
-  .card h2 { font-size:18.5px; font-weight:800; text-align:center; }
+  .card h2 { display:flex; align-items:center; justify-content:center; gap:8px; font-size:18.5px; font-weight:800; text-align:center; }
+  /* شعار الفريق: دائرة بيضاء بحلقة ذهبية؛ والبديل مونوغرام بحرف أول */
+  .tlogo { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px;
+    flex:0 0 auto; background:#fff; border-radius:50%; box-shadow:0 0 0 3px #FFD257; overflow:hidden; vertical-align:middle; }
+  .tlogo img { width:78%; height:78%; object-fit:contain; }
+  .tlogo.sm { width:30px; height:30px; box-shadow:0 0 0 2px #FFD257; }
+  .tlogo.mono { background:#0D2B45; color:#F5C451; font-weight:800; font-size:20px; }
+  .tlogo.sm.mono { font-size:15px; }
+  .score .team { display:flex; align-items:center; justify-content:center; gap:8px; }
+  .rrow .rteam { display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+  .listhead b { display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  /* التشكيل الرسمي */
+  .lineup { margin-top:12px; border-top:1px solid rgba(245,196,81,.25); padding-top:10px; }
+  .lineup summary { cursor:pointer; font-weight:800; font-size:15px; color:#F5C451; text-align:center; list-style:none; }
+  .lineup summary::-webkit-details-marker { display:none; }
+  .lineup .lgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .lineup .lcol h4 { display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; font-size:14px; margin-bottom:6px; }
+  .lineup .fbadge { background:rgba(245,196,81,.16); border:1px solid rgba(245,196,81,.5); color:#F5C451;
+    border-radius:999px; padding:1px 9px; font-size:12.5px; font-weight:800; direction:ltr; }
+  .lineup .lrow { display:flex; gap:6px; align-items:center; font-size:13.5px; padding:3px 2px;
+    border-bottom:1px solid rgba(255,255,255,.06); }
+  .lineup .lnum { color:#F5C451; font-weight:800; width:20px; text-align:center; direction:ltr; flex:0 0 auto; }
+  .lineup .lpos { color:#9FC3D8; font-size:12px; margin-inline-start:auto; }
   .card .mtime { text-align:center; color:#BCD9EA; font-size:13.5px; margin-top:3px; line-height:1.7; }
   label { display:block; font-weight:700; font-size:14.5px; margin:12px 0 6px; color:#D8EDF8; }
   input[type=text] {
@@ -157,6 +179,44 @@ let STATE = null;          // آخر /state
 let lastJSON = '';         // للمقارنة قبل إعادة الرسم
 let draft = {};            // اختيارات الأهداف غير المرسلة {k:{h,w}}
 let phaseSig = '';         // توقيع حالة الفتح/القفل لكل ماتش
+let LOGOS = {};            // خريطة اسم الفريق ← مسار الشعار (من team-logos.json)
+let LINEUPS = {};          // خريطة «هوم × أواي» ← التشكيل (من lineups.json)
+
+// شعار الفريق: صورة من team-logos.json، أو مونوغرام بحرف أول الاسم لو مفيش شعار أو فشل تحميل الصورة
+function logoHTML(team, size) {
+  const ch = esc(String(team || '').trim().charAt(0) || '؟');
+  const src = LOGOS[team];
+  if (src) return '<span class="tlogo ' + (size || '') + '"><img src="' + esc(src) + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'mono\');this.parentNode.textContent=\'' + ch + '\'"></span>';
+  return '<span class="tlogo mono ' + (size || '') + '">' + ch + '</span>';
+}
+
+// التشكيل الرسمي: يظهر بس لو lineups.json فيه مفتاح «هوم × أواي» للماتش ده
+function lineupHTML(m) {
+  const L = LINEUPS[m.home + ' × ' + m.away];
+  if (!L) return '';
+  const col = (team, form, xi) =>
+    '<div class="lcol"><h4>' + logoHTML(team, 'sm') + esc(team) +
+    (form ? ' <span class="fbadge">' + esc(form) + '</span>' : '') + '</h4>' +
+    (xi || []).map(p => '<div class="lrow"><span class="lnum">' + esc(p.num) + '</span><span>' + esc(p.name) +
+    '</span><span class="lpos">' + esc(p.pos || '') + '</span></div>').join('') + '</div>';
+  return '<details class="lineup"><summary>📋 التشكيل الرسمي</summary><div class="lgrid">' +
+    col(m.home, L.formation_home, L.home) + col(m.away, L.formation_away, L.away) + '</div></details>';
+}
+
+// تحميل الشعارات والتشكيلات جنب حالة التوقعات — الفشل لا يكسر الصفحة (مونوغرام / بلا تشكيل)
+async function loadExtras() {
+  try {
+    const r = await fetch('team-logos.json?v=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json();
+    LOGOS = (j && j.logos) || {};
+  } catch (e) { LOGOS = {}; }
+  try {
+    const r = await fetch('lineups.json?v=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json();
+    LINEUPS = (j && j.lineups) || {};
+  } catch (e) { LINEUPS = {}; }
+  if (STATE) renderAll();
+}
 
 function deadlineOf(m) { return (m.kickoff || 0) - (m.closeMin || 10) * 60000; }
 function matchPhase(m) {
@@ -197,16 +257,16 @@ function matchHTML(m) {
   const entries = STATE.entries[m.k] || [];
   const R = STATE.results && STATE.results[m.k];
   const phase = matchPhase(m);
-  let h = '<div class="card"><h2>' + esc(m.home) + ' × ' + esc(m.away) + '</h2>';
+  let h = '<div class="card"><h2>' + logoHTML(m.home) + esc(m.home) + ' × ' + logoHTML(m.away) + esc(m.away) + '</h2>';
   h += '<div class="mtime">' + esc(m.when || '') +
        (m.closeMin != null ? ' — باب التوقعات يقفل قبل الماتش بـ' + m.closeMin + ' دقيقة' : '') + '</div>';
 
   if (R) {
     // شريط النتيجة: الرقم داخل span باتجاه LTR بقيمة «الأواي - الهوم» عشان كل رقم يقعد جنب فريقه
     h += '<div class="result"><div class="rlabel">النتيجة النهائية ⚽</div>' +
-         '<div class="rrow"><span class="rteam">' + esc(m.home) + '</span>' +
+         '<div class="rrow"><span class="rteam">' + logoHTML(m.home, 'sm') + esc(m.home) + '</span>' +
          '<span class="rsc" dir="ltr">' + R.w + ' - ' + R.h + '</span>' +
-         '<span class="rteam">' + esc(m.away) + '</span></div></div>';
+         '<span class="rteam">' + logoHTML(m.away, 'sm') + esc(m.away) + '</span></div></div>';
     h += podiumHTML(m);
     if (!exactWinners(m).length)
       h += '<div class="hint">محدش أصاب نتيجة الماتش ده بالضبط المرة دي — حظ أوفر الجولة الجاية 🍀</div>';
@@ -215,21 +275,22 @@ function matchHTML(m) {
     const d = draft[m.k] || (mine ? { h: mine.h, w: mine.w } : { h: 0, w: 0 });
     h += '<label>اسمك أو لقبك</label>' +
          '<input type="text" class="nm" maxlength="30" placeholder="اكتب اسمك هنا…" autocomplete="off" value="' + esc(localStorage.getItem('jnoud-contest-name') || localStorage.getItem('jnoud_contest_name') || '') + '">' +
-         '<div class="score"><div class="team">' + esc(m.home) + '</div>' +
+         '<div class="score"><div class="team">' + logoHTML(m.home) + esc(m.home) + '</div>' +
          '<select id="h-' + m.k + '" data-m="' + m.k + '" data-s="h">' + goalOptions(d.h) + '</select>' +
          '<div class="x">×</div>' +
          '<select id="w-' + m.k + '" data-m="' + m.k + '" data-s="w">' + goalOptions(d.w) + '</select>' +
-         '<div class="team">' + esc(m.away) + '</div></div>' +
+         '<div class="team">' + logoHTML(m.away) + esc(m.away) + '</div></div>' +
          '<button data-send="' + m.k + '">' + (mine ? 'عدّل توقعك ✏️' : 'سجّل توقعك ⚽') + '</button>' +
          '<div class="msg" id="msg-' + m.k + '"></div>' +
          (mine ? '<div class="hint">توقعك الحالي متسجل — تقدر تعدّله لحد ما الباب يقفل</div>' : '');
   } else {
     h += '<div class="closedstrip">🔒 التوقعات اتقفلت</div>';
   }
+  h += lineupHTML(m);
   h += '</div>';
 
   // قائمة التوقعات
-  h += '<div class="card"><div class="listhead"><b>توقعات ' + esc(m.home) + ' × ' + esc(m.away) + '</b>' +
+  h += '<div class="card"><div class="listhead"><b>توقعات ' + logoHTML(m.home, 'sm') + esc(m.home) + ' × ' + logoHTML(m.away, 'sm') + esc(m.away) + '</b>' +
        '<span class="count">' + entries.length + ' توقع</span></div>';
   if (!entries.length) {
     h += '<div class="empty">لسه مفيش توقعات — كن أول واحد ⚽</div>';
@@ -437,6 +498,7 @@ function tick() {
   if (phaseSignature() !== phaseSig) renderAll();
 }
 
+loadExtras();
 load();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(tick, 1000);
