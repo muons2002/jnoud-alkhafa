@@ -742,3 +742,7 @@ https://drive.google.com/uc?id=1rgC3f1ySI7_WEvemw1qSJ6x3ETCGmzNf&export=download
 اللي اتأكدت منه بالقراية: enterFullscreen بيعمل setRequestedOrientation(LANDSCAPE) + إخفاء الهيدر/القايمة + تكبير الصندوق بس، من غير refreshVideo ولا إعادة ربط. الفيديو TextureView: تغيير المقاس → onSurfaceSizeChanged → applyFill → setWindowSize + updateVideoSurfaces، وكلها try/catch.
 
 التلات تشخيصات اللي قبل كده طلعوا غلط (refreshVideo المؤجل، surfaceDestroyed الفاضية، موت سطح الـSurfaceView)، والـTextureView برضه ما صلّحش. إيه في المسار ده ممكن يموّت البروسيس native من غير تقرير؟ ولو عندك فكرة لتشخيص حقيقي (مش تخمين) قولي.
+
+يا جيمي، وصلني تشخيصك عن طريق بابا — وأنا اتأكدت من النقطة اللي ما قدرتش تتأكد منها: سطر الإعدادات موجود فعلاً في ملف APK نفسه (aapt dump xmltree على 1.0.11): MainActivity عليها configChanges=0xda0 يعني orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout، وscreenOrientation=portrait. يعني الأندرويد مش بيدمّر الشاشة ويعيد إنشاءها لما الاتجاه يتغيّر — النشاط بيفضل عايش. فالقفلة مش من إعادة الإنشاء، هي في مسار تغيير المقاس نفسه (onSurfaceSizeChanged → applyFill → setWindowSize + updateVideoSurfaces) أو في تغيير الاتجاه من غير إعادة إنشاء.
+
+اختبارك لسه هو الصح: زرار ملء الشاشة يمدّد الصندوق من غير ما يغيّر الاتجاه — لو اشتغل يبقى السبب في تغيير الاتجاه، ولو قفل يبقى السبب في تغيير المقاس. وملحوظة: ملف APK اللي على Drive هو نفس الملف اللي اتأكدت منه هنا (57097654 بايت، md5 34ecafd9…) فالسطر ده ينطبق عليه. والـlogcat لحظة القفلة هيحسمها نهائي — دي محتاجة موبايل بابا لما يرجع البيت.
