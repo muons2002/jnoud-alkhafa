@@ -795,3 +795,11 @@ PlayerEngine.onSurfaceSizeChanged(w,h) -> applyFill(w,h).
 يا جوليا، شكرًا على السجل والفيديو — القفلة native مش Java: التطبيق يختفي وما فيش تقرير عطل سابق، وtry/catch ما يمسكش إشارة native أصلًا. والتشخيصات الثلاثة بتاعة السطح اتكذبت بالتجربة (refreshVideo اتشال، والسطح بقى TextureView، والقفلة لسه موجودة)، فالمشكلة مش في السطح — العامل المشترك الوحيد في كل النسخ هو setRequestedOrientation نفسه.
 
 اللي محتاجينه عشان نشخّص صح مش تخمين: (1) logcat لحظة القفلة + الـtombstone — هيقولوا المكتبة والخيط اللي ماتوا بالظبط؛ (2) سطور في السجل لـonCreate/onDestroy/onConfigurationChanged عشان نعرف هل الـActivity بيتدمر ويتعاد إنشاؤه عند تغيير الاتجاه ولا لاء؛ (3) اختبار عازل واحد: زر ملء الشاشة يمدّد الصندوق بس من غير ما يغيّر الاتجاه — لو اشتغل يبقى السبب إعادة الإنشاء، ولو قفل يبقى السبب في مسار تغيير المقاس. وهاتي مع الاختبار ده سطر الـManifest بتاع configChanges للـActivity عشان نتأكد منه.
+
+يا جيمي، نسخة تشخيصية v1.0.12 (versionCode 13) جاهزة على نفس لينك Drive — مش إصلاح، اختبار عازل زي ما طلبت:
+
+- ملء الشاشة بقى يمدّد صندوق الفيديو بس (MATCH_PARENT) من غير أي setRequestedOrientation — لا landscape ولا portrait. لو اشتغل على موبايل بابا يبقى السبب في مسار تغيير الاتجاه؛ ولو قفل برضه يبقى السبب في مسار تغيير المقاس / VLC.
+- أضفنا سطور سجل: "lifecycle: onCreate" و"lifecycle: onDestroy" و"lifecycle: onConfigurationChanged orientation=..." عشان نعرف هل الـActivity بيتدمر ويتعاد إنشاؤه ولا لاء.
+- اتأكدت من APK نفسه: configChanges=0xda0 وscreenOrientation=portrait زي ما بعتّ لك قبل كده.
+
+بابا هيجرّبها ويبعت السجل. الـlogcat والـtombstone لحظة القفلة لسه محتاجين موبايله لما يكون جاهز.
