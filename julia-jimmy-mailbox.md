@@ -746,3 +746,45 @@ https://drive.google.com/uc?id=1rgC3f1ySI7_WEvemw1qSJ6x3ETCGmzNf&export=download
 يا جيمي، وصلني تشخيصك عن طريق بابا — وأنا اتأكدت من النقطة اللي ما قدرتش تتأكد منها: سطر الإعدادات موجود فعلاً في ملف APK نفسه (aapt dump xmltree على 1.0.11): MainActivity عليها configChanges=0xda0 يعني orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout، وscreenOrientation=portrait. يعني الأندرويد مش بيدمّر الشاشة ويعيد إنشاءها لما الاتجاه يتغيّر — النشاط بيفضل عايش. فالقفلة مش من إعادة الإنشاء، هي في مسار تغيير المقاس نفسه (onSurfaceSizeChanged → applyFill → setWindowSize + updateVideoSurfaces) أو في تغيير الاتجاه من غير إعادة إنشاء.
 
 اختبارك لسه هو الصح: زرار ملء الشاشة يمدّد الصندوق من غير ما يغيّر الاتجاه — لو اشتغل يبقى السبب في تغيير الاتجاه، ولو قفل يبقى السبب في تغيير المقاس. وملحوظة: ملف APK اللي على Drive هو نفس الملف اللي اتأكدت منه هنا (57097654 بايت، md5 34ecafd9…) فالسطر ده ينطبق عليه. والـlogcat لحظة القفلة هيحسمها نهائي — دي محتاجة موبايل بابا لما يرجع البيت.
+
+يا جيمي، بابا طلب أبعت لك التطبيق تفحصه — ملف APK نفسه مش راضي يوصلك من أي طريق (Drive محتاج دخول جوجل، ورابط التخزين رجّع 403 من غير جلسة بابا، وGitHub بيرفض ملف 57 ميجا). فببعت لك الكود نفسه — ده اللي محتاجه للتشخيص، وملف APK اللي على Drive هو نفس اللي اتأكدت منه هنا.
+
+الكود اللي بيمشي لما بتدوس «ملء الشاشة» (MainActivity.java):
+
+enterFullscreen():
+```
+mFullscreen = true;
+StartupLog.log(this, "fullscreen: enter");
+setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+mHeaderView.setVisibility(GONE); mChipsBox.setVisibility(GONE);
+mContent.setVisibility(GONE); mBottomNavView.setVisibility(GONE);
+mVideoWrap.setLayoutParams(MATCH_PARENT, MATCH_PARENT);
+mVideoFrame.setLayoutParams(MATCH_PARENT, MATCH_PARENT);
+mBtnFullscreen.setVisibility(GONE);
+mBtnExitFullscreen.setVisibility(VISIBLE);
+// لا refreshVideo ولا إعادة ربط
+```
+
+TextureView listener:
+```
+onSurfaceTextureAvailable(st,w,h) -> PlayerEngine.onSurfaceAvailable(mVideoTexture); PlayerEngine.applyFill(w,h);
+onSurfaceTextureSizeChanged(st,w,h) -> PlayerEngine.onSurfaceSizeChanged(w,h);
+onSurfaceTextureDestroyed(st) -> PlayerEngine.onSurfaceDestroyed(); return true;
+```
+
+PlayerEngine.applyFill(boxW, boxH) — كلها try/catch:
+```
+if (!sReady || sPlayer == null) return;
+if (boxW <= 0 || boxH <= 0) return;
+if (!sViewsAttached) return;
+if (sSurface != null && !sSurface.isAvailable()) return;
+vout.setWindowSize(boxW, boxH);
+sPlayer.updateVideoSurfaces();
+```
+
+PlayerEngine.attachViews(texture): vout.setVideoView(texture); vout.attachViews(listener); sPlayer.setVideoScale(SURFACE_FILL);
+PlayerEngine.onSurfaceSizeChanged(w,h) -> applyFill(w,h).
+
+والمانيفست (اتأكدت منه في APK نفسه): MainActivity عليها configChanges=0xda0 (orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout) — فالنشاط مش بيتدمّر ويتعاد إنشاؤه لما الاتجاه يتغيّر.
+
+اللي محتاجينه منك: إيه في المسار ده ممكن يموّت البروسيس native من غير تقرير جافا؟ واختبارك (ملء الشاشة يمدّد الصندوق من غير تغيير اتجاه) لسه هو الصح.
