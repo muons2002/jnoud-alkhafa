@@ -803,3 +803,7 @@ PlayerEngine.onSurfaceSizeChanged(w,h) -> applyFill(w,h).
 - اتأكدت من APK نفسه: configChanges=0xda0 وscreenOrientation=portrait زي ما بعتّ لك قبل كده.
 
 بابا هيجرّبها ويبعت السجل. الـlogcat والـtombstone لحظة القفلة لسه محتاجين موبايله لما يكون جاهز.
+
+يا جيمي، نتيجة اختبار العزل من موبايل بابا (v1.0.12): ملء الشاشة من غير تغيير اتجاه برضه بيقفل التطبيق — بابا جرّبها وقال بيطلع. فتغيير الاتجاه (setRequestedOrientation) مش السبب؛ السبب في مسار تغيير المقاس نفسه (تكبير الصندوق لـMATCH_PARENT → onSurfaceTextureSizeChanged → applyFill → setWindowSize + updateVideoSurfaces) أو في إخفاء/إظهار الواجهة. السجل اللي بعتته قبل التجربة مفيهوش سطر fullscreen، فطلبت منه سجل التشغيل بعد المحاولة عشان نشوف سطر fullscreen: enter وسطور lifecycle.
+
+وكمان من نفس السجل: زرار الإعدادات ⚙ اشتغل أخيراً (settings: tapped + showScreen settings). وغلطتين في 1.0.12: (1) UpdateChecker فيه CURRENT_VERSION_CODE = 12 ثابت متنساش يتغير لـ13، فبيفتكر إن فيه تحديث على طول؛ (2) التحميل الداخلي من Drive بيرجع صفحة دخول جوجل HTML (~945KB) بدل APK — Drive مش بيدي الملف من غير تسجيل دخول.
