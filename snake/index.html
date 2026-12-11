@@ -111,7 +111,12 @@
         padding:22px; gap:10px;
         background:rgba(7,12,28,.72); backdrop-filter:blur(5px);
         z-index:5; pointer-events:none;
+        overflow-y:auto; /* long menus scroll instead of clipping on phones */
       }
+      /* auto margins centre short content, but collapse to 0 when the
+         content is taller than the arena — so the top is reachable by scroll */
+      .overlay > :first-child{ margin-top:auto; }
+      .overlay > :last-child{ margin-bottom:auto; }
       .overlay .btn{ pointer-events:auto; }
       .overlay.hidden{ display:none; }
       .ov-title{ font-size:32px; font-weight:900; margin:0; color:#fff; line-height:1.25; }
@@ -141,6 +146,18 @@
       .dpad{ display:none; }
       @media (pointer:coarse){
         .hint-keyboard{ display:none; }
+      }
+      /* phones: shrink the menu so it fits the arena, scroll as fallback */
+      @media (max-width:560px){
+        .overlay{ padding:14px 16px; gap:7px; }
+        .ov-title{ font-size:24px; }
+        .ov-text{ font-size:13.5px; line-height:1.7; }
+        .ov-score{ font-size:16px; }
+        .ov-score b{ font-size:22px; }
+        .howto{ gap:3px; }
+        .howto span{ font-size:12.5px; }
+        .btn{ min-height:48px; font-size:16px; padding:8px 28px; }
+        .btn.ghost{ min-height:42px; font-size:14px; }
       }
       @media (min-width:760px){
         .arena{ min-height:520px; }
