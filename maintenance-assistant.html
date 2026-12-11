@@ -273,9 +273,25 @@
         .report-sheet{ box-shadow:none; max-width:none; padding:0; }
       }
       footer.foot{ text-align:center; color:var(--faint); font-size:13px; margin-top:26px; font-weight:600; }
-    </style>
+    #gate{position:fixed;inset:0;z-index:999;background:linear-gradient(160deg,#081426,#0D2B45 55%,#0A3A56);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate .gbox{text-align:center;max-width:340px;width:100%}
+#gate h2{color:#fff;font-size:21px;margin:0 0 6px}
+#gate p{color:rgba(191,227,242,.75);font-size:13.5px;margin:0 0 18px}
+#gate input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(233,161,59,.55);background:rgba(0,0,0,.3);color:#fff;font-size:16px;text-align:center;font-family:inherit}
+#gate button{width:100%;margin-top:10px;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#2FB9D8,#1B7FA6);color:#fff;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
+#gateErr{color:#ff9d9d;font-size:13.5px;min-height:20px;margin-top:10px;font-weight:700}
+</style>
   </head>
   <body>
+<div id="gate">
+  <div class="gbox">
+    <div style="font-size:44px">🔒</div>
+    <h2>لوحة تحكم جنود الخفاء</h2>
+    <p>الصفحة دي خاصة بالإدارة — اكتب مفتاح اللوحة عشان تدخل</p>
+    <input id="gateKey" type="password" placeholder="🔑 مفتاح اللوحة" autocomplete="off">
+    <button id="gateBtn" type="button">دخول</button>
+    <div id="gateErr"></div>
+  </div>
     <div class="wrap">
       <header class="top">
         <div class="brand">
@@ -1180,5 +1196,26 @@
       /* Run the calculator once so the values are ready on open */
       calcQos();
     </script>
-  </body>
+  <script>
+(function(){
+  var HASH='f7b769a7278e520d5b9a92df3ff6625600ca25e64fc33d0256beda4e8ea38a76';
+  var gate=document.getElementById('gate');
+  document.body.style.overflow='hidden';
+  function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+  function open(){gate.style.display='none';document.body.style.overflow=''}
+  var saved='';try{saved=localStorage.getItem('jnoud_board_key')||''}catch(e){}
+  if(saved){sha(saved).then(function(h){if(h===HASH)open()}).catch(function(){})}
+  function tryKey(){
+    var v=document.getElementById('gateKey').value.trim();
+    if(!v)return;
+    sha(v).then(function(h){
+      if(h===HASH){try{localStorage.setItem('jnoud_board_key',v)}catch(e){} open()}
+      else{document.getElementById('gateErr').textContent='❌ المفتاح غلط — حاول تاني'}
+    }).catch(function(){document.getElementById('gateErr').textContent='حصلت مشكلة — حدّث الصفحة وحاول تاني'})
+  }
+  document.getElementById('gateBtn').addEventListener('click',tryKey);
+  document.getElementById('gateKey').addEventListener('keydown',function(e){if(e.key==='Enter')tryKey()});
+})();
+</script>
+</body>
 </html>
