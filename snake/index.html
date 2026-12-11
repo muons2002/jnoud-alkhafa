@@ -317,6 +317,36 @@
       function sndCrash(){ tone(220,.28,'sawtooth',.10,0,70); }
       function sndLevel(){ tone(523,.1,'triangle',.13,0); tone(659,.1,'triangle',.13,.09); tone(784,.1,'triangle',.13,.18); tone(1046,.2,'triangle',.15,.27); }
 
+      /* ---------------- Snake hiss (فحيح) ---------------- */
+      // Synthesized hiss: white noise through a high bandpass filter.
+      // No audio file needed; it follows the same sound on/off switch.
+      var hissBuf = null, hissTimer = 5;
+      function getHissBuf(){
+        if (hissBuf) return hissBuf;
+        var len = Math.floor(audioCtx.sampleRate * 0.7);
+        hissBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        var d = hissBuf.getChannelData(0);
+        for (var i=0;i<len;i++) d[i] = Math.random()*2 - 1;
+        return hissBuf;
+      }
+      function sndHiss(vol, dur){
+        if (!soundOn || !audioCtx) return;
+        try {
+          var src = audioCtx.createBufferSource();
+          src.buffer = getHissBuf();
+          var bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = 6000; bp.Q.value = 0.9;
+          var g = audioCtx.createGain();
+          var t = audioCtx.currentTime;
+          var dd = dur || 0.5;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dd);
+          src.connect(bp); bp.connect(g); g.connect(audioCtx.destination);
+          src.start(t); src.stop(t + dd + 0.05);
+        } catch (e) {}
+      }
+
       /* ---------------- جولي voice ---------------- */
       // Pre-recorded Arabic cheers in جولي's voice (voice/*.mp3).
       // They play through the same sound on/off switch as the beeps.
@@ -508,6 +538,7 @@
         var head = snake.body[0];
         burst(head.x, head.y, '#ff5d6c', 22);
         sndCrash();
+        sndHiss(0.12, 0.7);
         lives--;
         updateHUD();
         if (lives <= 0){ gameOver(); return; }
@@ -536,6 +567,10 @@
       function update(dt, now){
         if (state !== 'playing') { updateParticles(dt); return; }
         elapsed += dt;
+
+        // soft ambient hiss every few seconds while playing
+        hissTimer -= dt;
+        if (hissTimer <= 0){ sndHiss(0.05, 0.5); hissTimer = 5 + Math.random()*3; }
 
         // tap-to-go: steer toward the tapped point until reached
         if (gotoPt && snake){
@@ -568,10 +603,12 @@
 
         // walls — pass through: out one side, in from the opposite.
         // The whole body shifts by the same amount so the snake stays intact.
-        if (head.x < -HEAD_R){ var wx = W + HEAD_R*2; for (var wi=0; wi<snake.body.length; wi++) snake.body[wi].x += wx; }
-        else if (head.x > W + HEAD_R){ var wx2 = -(W + HEAD_R*2); for (var wi2=0; wi2<snake.body.length; wi2++) snake.body[wi2].x += wx2; }
-        if (head.y < -HEAD_R){ var wy = H + HEAD_R*2; for (var wi3=0; wi3<snake.body.length; wi3++) snake.body[wi3].y += wy; }
-        else if (head.y > H + HEAD_R){ var wy2 = -(H + HEAD_R*2); for (var wi4=0; wi4<snake.body.length; wi4++) snake.body[wi4].y += wy2; }
+        var didWrap = false;
+        if (head.x < -HEAD_R){ var wx = W + HEAD_R*2; for (var wi=0; wi<snake.body.length; wi++) snake.body[wi].x += wx; didWrap = true; }
+        else if (head.x > W + HEAD_R){ var wx2 = -(W + HEAD_R*2); for (var wi2=0; wi2<snake.body.length; wi2++) snake.body[wi2].x += wx2; didWrap = true; }
+        if (head.y < -HEAD_R){ var wy = H + HEAD_R*2; for (var wi3=0; wi3<snake.body.length; wi3++) snake.body[wi3].y += wy; didWrap = true; }
+        else if (head.y > H + HEAD_R){ var wy2 = -(H + HEAD_R*2); for (var wi4=0; wi4<snake.body.length; wi4++) snake.body[wi4].y += wy2; didWrap = true; }
+        if (didWrap) sndHiss(0.09, 0.6);
         // obstacles
         if (!invincible){
           for (var o=0;o<obstacles.length;o++){
