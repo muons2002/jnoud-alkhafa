@@ -56,6 +56,8 @@ section h2 .cnt { margin-inline-start: auto; font-size: 14px; background: rgba(2
 .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212,160,23,.5), inset 0 1px 0 rgba(255,255,255,.65); }
 .btn .ic { font-size: 24px; line-height: 1; flex: none; }
 .btn small { display: block; font-size: 12px; font-weight: 700; opacity: .75; }
+.btn.dead { opacity: .6; cursor: default; }
+.btn.dead:hover { transform: none; box-shadow: 0 4px 14px rgba(212,160,23,.35), inset 0 1px 0 rgba(255,255,255,.65); }
 .codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
 .code { background: rgba(11,29,51,.9); border: 2px solid rgba(212,160,23,.6); border-radius: 14px; padding: 14px 16px; text-align: center; }
 .code .num { font-size: 30px; font-weight: 800; color: #FFD257; letter-spacing: 1px; direction: ltr; }
@@ -76,7 +78,7 @@ footer .small { font-size: 15px; color: #9ec7d8; margin-top: 6px; }
 <h1>دفتر جنود الخفاء 📒</h1>
 <p class="sub">كل مشاريعنا وروابطنا وأكوادنا في مكان واحد</p>
 <p class="stats"><b id="nLinks">–</b> رابط &nbsp;•&nbsp; <b id="nCodes">–</b> كود &nbsp;•&nbsp; <b id="nGroups">–</b> جروبات</p>
-<p class="note">الدفتر ده حصر لشغلنا — مش للنشر • الروابط شغالة وتم التحقق منها، ما عدا قسم «نسخ قديمة ومش منشور» — آخر تحديث 11 ديسمبر 2026</p>
+<p class="note">الدفتر ده حصر لشغلنا — مش للنشر • كل الروابط شغالة وتم التحقق منها — آخر تحديث 11 ديسمبر 2026</p>
 </header>
 <div class="search"><input id="q" type="search" placeholder="🔍 دوّر على مشروع… اكتب مثلاً: ذهب، مباريات، قرآن"></div>
 <div class="chips" id="chips">
@@ -209,9 +211,9 @@ footer .small { font-size: 15px; color: #9ec7d8; margin-top: 6px; }
 </div></section>
 
 <section data-cat="old"><h2>📦 نسخ قديمة ومش منشور <span class="cnt"></span></h2><div class="grid">
-<a class="btn" href="https://muons2002.dpdns.org/trial-codes.html" target="_blank" rel="noopener"><span class="ic">🔑</span><span>مولّد أكواد تجربة IPTV<small>مش منشور</small></span></a>
-<a class="btn" href="https://muons2002.dpdns.org/apps-redesign-live.html" target="_blank" rel="noopener"><span class="ic">📱</span><span>صفحة التطبيقات — تصميم جديد<small>مش منشور</small></span></a>
-<a class="btn" href="https://muons2002.dpdns.org/apps-reorder-live.html" target="_blank" rel="noopener"><span class="ic">📱</span><span>صفحة التطبيقات — ترتيب جديد<small>مش منشور</small></span></a>
+<span class="btn dead"><span class="ic">🔑</span><span>مولّد أكواد تجربة IPTV<small>مش منشور — من غير لينك</small></span></span>
+<span class="btn dead"><span class="ic">📱</span><span>صفحة التطبيقات — تصميم جديد<small>مش منشور — من غير لينك</small></span></span>
+<span class="btn dead"><span class="ic">📱</span><span>صفحة التطبيقات — ترتيب جديد<small>مش منشور — من غير لينك</small></span></span>
 <a class="btn" href="https://muons2002.dpdns.org/JnoudAghani-1.0.apk" target="_blank" rel="noopener"><span class="ic">🎵</span><span>تطبيق الأغاني 1.0<small>نسخة قديمة</small></span></a>
 <a class="btn" href="https://muons2002.dpdns.org/JnoudPlayer-1.6.apk" target="_blank" rel="noopener"><span class="ic">▶️</span><span>مشغل جنود الخفاء 1.6<small>نسخة قديمة</small></span></a>
 <a class="btn" href="https://muons2002.dpdns.org/aghani-junud-al-khafa.apk" target="_blank" rel="noopener"><span class="ic">🎵</span><span>تطبيق الأغاني — نسخة أخرى<small>نسخة قديمة</small></span></a>
@@ -273,7 +275,7 @@ footer .small { font-size: 15px; color: #9ec7d8; margin-top: 6px; }
   document.getElementById('nCodes').textContent = codes.length;
   document.getElementById('nGroups').textContent = groups.length;
   document.querySelectorAll('section').forEach(function (s) {
-    var n = s.querySelectorAll('a.btn, .code').length;
+    var n = s.querySelectorAll('.btn, .code').length;
     var c = s.querySelector('.cnt');
     if (c) c.textContent = n + ' زر';
   });
@@ -286,7 +288,7 @@ footer .small { font-size: 15px; color: #9ec7d8; margin-top: 6px; }
     document.querySelectorAll('section').forEach(function (s) {
       var catOk = activeCat === 'all' || s.dataset.cat === activeCat;
       var shown = 0;
-      s.querySelectorAll('a.btn, .code').forEach(function (el) {
+      s.querySelectorAll('.btn, .code').forEach(function (el) {
         var ok = catOk && (!term || el.textContent.indexOf(term) !== -1);
         el.style.display = ok ? '' : 'none';
         if (ok) shown++;
