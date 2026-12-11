@@ -23,9 +23,25 @@ h1{font-size:26px;margin:0 0 4px}.sub{color:#bfe7f5;font-size:15px;line-height:1
 input,select,textarea{width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid rgba(47,185,216,.35);background:#07182b;color:#fff;font-size:16px;font-family:inherit}textarea{min-height:92px;resize:vertical}
 .toast{position:fixed;right:50%;transform:translateX(50%);bottom:18px;background:#f5c451;color:#231600;padding:12px 16px;border-radius:999px;font-weight:700;display:none;box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .empty{color:#bfe7f5;text-align:center;padding:22px}
+#gate{position:fixed;inset:0;z-index:999;background:linear-gradient(160deg,#081426,#0D2B45 55%,#0A3A56);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate .gbox{text-align:center;max-width:340px;width:100%}
+#gate h2{color:#fff;font-size:21px;margin:0 0 6px}
+#gate p{color:rgba(191,227,242,.75);font-size:13.5px;margin:0 0 18px}
+#gate input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(233,161,59,.55);background:rgba(0,0,0,.3);color:#fff;font-size:16px;text-align:center;font-family:inherit}
+#gate button{width:100%;margin-top:10px;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#2FB9D8,#1B7FA6);color:#fff;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
+#gateErr{color:#ff9d9d;font-size:13.5px;min-height:20px;margin-top:10px;font-weight:700}
 </style>
 </head>
 <body>
+<div id="gate">
+  <div class="gbox">
+    <div style="font-size:44px">🔒</div>
+    <h2>لوحة تحكم جنود الخفاء</h2>
+    <p>الصفحة دي خاصة بالإدارة — اكتب مفتاح اللوحة عشان تدخل</p>
+    <input id="gateKey" type="password" placeholder="🔑 مفتاح اللوحة" autocomplete="off">
+    <button id="gateBtn" type="button">دخول</button>
+    <div id="gateErr"></div>
+  </div>
 <div class="wrap">
   <div class="hero"><div class="tile">💬</div><div><h1>ردود الأدمن الجاهزة</h1><div class="sub">مكتبة ردود سريعة للأعضاء. ابحث، دوس نسخ، والصق في ثانية. <span class="gold">جنود الخفاء — حب الخير للغير</span></div></div></div>
   <input id="q" class="search" placeholder="ابحث عن رد... مثال: توقعات، شكر، رابط">
@@ -65,6 +81,27 @@ function render(){renderChips();const term=q.value.trim();let items=all().filter
 q.addEventListener('input',render);
 document.getElementById('addBtn').onclick=()=>{const title=document.getElementById('title').value.trim(),body=document.getElementById('body').value.trim();if(!title||!body){toast('اكتب العنوان ونص الرد');return}custom.unshift({id:'c'+Date.now(),cat:catSel.value,title,text:body,custom:true});save();document.getElementById('title').value='';document.getElementById('body').value='';activeCat=catSel.value;render();toast('اتحفظ الرد')};
 render();
+</script>
+<script>
+(function(){
+  var HASH='f7b769a7278e520d5b9a92df3ff6625600ca25e64fc33d0256beda4e8ea38a76';
+  var gate=document.getElementById('gate');
+  document.body.style.overflow='hidden';
+  function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+  function open(){gate.style.display='none';document.body.style.overflow=''}
+  var saved='';try{saved=localStorage.getItem('jnoud_board_key')||''}catch(e){}
+  if(saved){sha(saved).then(function(h){if(h===HASH)open()}).catch(function(){})}
+  function tryKey(){
+    var v=document.getElementById('gateKey').value.trim();
+    if(!v)return;
+    sha(v).then(function(h){
+      if(h===HASH){try{localStorage.setItem('jnoud_board_key',v)}catch(e){} open()}
+      else{document.getElementById('gateErr').textContent='❌ المفتاح غلط — حاول تاني'}
+    }).catch(function(){document.getElementById('gateErr').textContent='حصلت مشكلة — حدّث الصفحة وحاول تاني'})
+  }
+  document.getElementById('gateBtn').addEventListener('click',tryKey);
+  document.getElementById('gateKey').addEventListener('keydown',function(e){if(e.key==='Enter')tryKey()});
+})();
 </script>
 </body>
 </html>
