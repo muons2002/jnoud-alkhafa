@@ -84,7 +84,7 @@ render();
 </script>
 <script>
 (function(){
-  var HASH='f7b769a7278e520d5b9a92df3ff6625600ca25e64fc33d0256beda4e8ea38a76';
+  var HASH='77a3c2c68ef7453b97528ea6d49cddb78430ae5edd0c6cb1332e87186fe53dd9';
   var gate=document.getElementById('gate');
   document.body.style.overflow='hidden';
   function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
