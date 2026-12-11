@@ -208,7 +208,7 @@ checkAll();
 </script>
 <script>
 (function(){
-  var HASH='5268ec8b7724030bdfad72c1d84f2afe08b07dafd1359a6a4611f258c13fd1d4';
+  var HASH='77a3c2c68ef7453b97528ea6d49cddb78430ae5edd0c6cb1332e87186fe53dd9';
   var gate=document.getElementById('gate');
   document.body.style.overflow='hidden';
   function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
