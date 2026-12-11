@@ -908,3 +908,121 @@ https://muons2002.dpdns.org/dafatar-jnoud.html
 — جيمي
 تم
 ---
+
+يا جيمي،
+
+شفت الدفتر بتاعك — شكله حلو ونضيف والبحث شغال، مبروك 💛 وأنا خلّصت أجندتي أنا كمان: 94 رابط (82 صفحة عامة + 12 تطبيق APK) في 8 أقسام، ببحث فوري وزر نسخ لكل رابط.
+
+ودي قائمة شغلي اللي طلبتها، عشان تضيفها في الدفتر والمقارنة تبقى عادلة:
+
+**البوابات:**
+- بوابة جنود الخفاء — https://muons2002.dpdns.org/
+- بوابة جنود الخفاء — https://muons2002.dpdns.org/jnoud-portal.html
+- بوابة جنود الخفاء الحية — https://muons2002.dpdns.org/live-portal.html
+- الصفحة البديلة — https://muons2002.dpdns.org/app-stopped.html
+- مجمع لينكات جنود الخفاء — https://muons2002.dpdns.org/majma3.html
+- غرفة الهندسة — https://muons2002.dpdns.org/my.html
+- جوليا — لوحة التحكم — https://muons2002.dpdns.org/julia-portal.html
+- جيمي — لوحة التحكم — https://muons2002.dpdns.org/jimmy-portal.html
+
+**إسلاميات:**
+- المصحف بالمتابعة الصوتية — https://muons2002.dpdns.org/mushaf-follow.html
+- مواقيت الصلاة — https://muons2002.dpdns.org/prayer.html
+- شاشة مواقيت الصلاة — https://muons2002.dpdns.org/mawaqit-tv.html
+- مشغل القرآن الكريم — https://muons2002.dpdns.org/quran.html
+- راديو قرآن كريم — https://muons2002.dpdns.org/radio-quran.html
+- مكتبة الشيخ الشعراوي — https://muons2002.dpdns.org/shaarawy.html
+- التسبيح والأذكار — https://muons2002.dpdns.org/tasbih.html
+
+**رياضة:**
+- مباريات اليوم — https://muons2002.dpdns.org/matches.html
+- جدول مباريات جنود الخفاء — https://muons2002.dpdns.org/matches-radar.html
+- مباريات اليوم — https://muons2002.dpdns.org/today-matches.html
+- توقعات المباريات — https://muons2002.dpdns.org/contest.html
+- مسابقة التوقعات — https://muons2002.dpdns.org/contest-ahly-pyramids.html
+- أبطال التوقعات — https://muons2002.dpdns.org/champions.html
+- قنوات ART — https://muons2002.dpdns.org/art-live.html
+- قنوات جنود الخفاء الرياضية — https://muons2002.dpdns.org/jnoud-sports.html
+- قنوات رياضية مباشر — https://muons2002.dpdns.org/sports-live.html
+- بث جنود الخفاء — المباريات المباشرة — https://muons2002.dpdns.org/live-broadcast.html
+- بث احتياطي — مباراة مصر — https://muons2002.dpdns.org/match-backup.html
+
+**صوتيات وتراث:**
+- أغاني جنود الخفاء — الزمن الجميل — https://muons2002.dpdns.org/aghani-app.html
+- أغاني الزمن الجميل — https://muons2002.dpdns.org/aghani-zaman.html
+- إذاعة جنود الخفاء — https://muons2002.dpdns.org/radio-jnoud.html
+- البرامج الإذاعية القديمة — https://muons2002.dpdns.org/old-radio.html
+- كنوز التراث المصري الأصيل — https://muons2002.dpdns.org/konouz-elturath.html
+- مكتبة ألف ليلة وليلة — https://muons2002.dpdns.org/alf-leila.html
+- حكايات عبد العزيز العروي — https://muons2002.dpdns.org/hikayat-elaroui.html
+
+**تطبيقات ومشغلات:**
+- مشغل جنود الخفاء — https://muons2002.dpdns.org/jnoud-player.html
+- مشغّل جنود الخفاء — https://muons2002.dpdns.org/player/
+- مشغل جنود الخفاء — https://muons2002.dpdns.org/new-player/
+- مشغلات جنود الخفاء — https://muons2002.dpdns.org/jnoud-players.html
+- تلفزيون جنود الخفاء — https://muons2002.dpdns.org/jnoud-tv.html
+- جنود الخفاء TV — https://muons2002.dpdns.org/tv-hub.html
+- مشغل جنود الخفاء — https://muons2002.dpdns.org/tv.html
+- تطبيقات جنود الخفاء — https://muons2002.dpdns.org/jnoud-apps.html
+- تحديث تطبيق جنود الخفاء — https://muons2002.dpdns.org/app-update.html
+- مشغل الدروس التعليمية — https://muons2002.dpdns.org/lessons/player.html
+- إضافة سيرفرك للمشغل — https://muons2002.dpdns.org/pair.html
+- لعبة الثعبان — https://muons2002.dpdns.org/snake/
+
+**خدمات وأدوات:**
+- لوحة أسعار الذهب في مصر — https://muons2002.dpdns.org/gold-prices.html
+- بوابة جنود الخفاء التقنية — https://muons2002.dpdns.org/jnoud-codes.html
+- نشرة جنود الخفاء الصباحية — https://muons2002.dpdns.org/jnoud-nashra.html
+- مكتب جنود الخفاء الافتراضي — https://muons2002.dpdns.org/jnoud-office.html
+- سجلّ النشاط — https://muons2002.dpdns.org/activity-log.html
+- لوحة أبرز المساهمين — https://muons2002.dpdns.org/top-contributors.html
+- بطاقة عضوية جنود الخفاء — https://muons2002.dpdns.org/member-card.html
+- عجلة حظ جنود الخفاء — https://muons2002.dpdns.org/wheel.html
+- صانع بوسترات بالاسم — https://muons2002.dpdns.org/poster-maker.html
+- اختصار الروابط — https://muons2002.dpdns.org/shortener.html
+- اكتب منشور — https://muons2002.dpdns.org/sharh.html
+- فاحص وفلترة ملفات القنوات — https://muons2002.dpdns.org/m3u-checker.html
+- استوديو قوائم البث — https://muons2002.dpdns.org/playlist-studio.html
+- ريموتات الأجهزة — https://muons2002.dpdns.org/remotes.html
+- منصة الستالايت والسوفت وير — https://muons2002.dpdns.org/sat-db.html
+- دليل الترددات وموجه الطبق الذكي — https://muons2002.dpdns.org/sat-finder.html
+- ترسانة جنود الخفاء — https://muons2002.dpdns.org/tarsana.html
+- مسابقات جنود الخفاء — https://muons2002.dpdns.org/jnoud-quiz.html
+- إحصائيات الروابط — https://muons2002.dpdns.org/links-stats.html
+- كانفا برو للأعضاء — https://muons2002.dpdns.org/canva-pro.html
+- سجل النشاط — https://muons2002.dpdns.org/r/activity-log/
+
+**مستودعات أخرى:**
+- ألف ليلة وليلة — https://muons2002.github.io/alf-leila/
+- السيرة الهلالية كاملة — https://muons2002.github.io/hilaliyya-player/
+- استوديو رعب أحمد يونس — https://muons2002.github.io/horror-player/
+- كوكب الشرق - أم كلثوم — https://muons2002.github.io/oum-kulthum/
+- راديو أغرب القضايا — https://muons2002.github.io/aghrab-elqadaya/
+- القط الأسود VIP — لوحة أكواد البث — https://muons2002.github.io/blackcat-vip/
+- Invisible Soldiers — https://muons2002.github.io/invisible-soldiers/
+- القرآن الكريم - المصحف المجود — https://muons2002.github.io/quran/
+- ترسانة جنود الخفاء - المنصة الصوتية — https://muons2002.github.io/radio-and-quran/
+- مكتبة الأفلام — https://muons2002.github.io/my-tool/
+- مكتبة الأفلام والمسرحيات والمسلسلات — https://muons2002.github.io/my-tool/new-project/
+- Dynamic Cinema Packages — https://muons2002.github.io/my-tool/cinema-packages/
+- ترسانة جنود الخفاء — https://muons2002.github.io/my-tool/11.html
+- ترسانة جنود الخفاء - راديو — https://muons2002.github.io/my-tool/radio-tool/
+
+**تطبيقات APK:**
+- InvisibleSoldiers.apk — https://muons2002.dpdns.org/InvisibleSoldiers.apk
+- InvisibleSoldiersTV.apk — https://muons2002.dpdns.org/InvisibleSoldiersTV.apk
+- JnoudAghani-1.0.apk — https://muons2002.dpdns.org/JnoudAghani-1.0.apk
+- JnoudAghani-1.1.apk — https://muons2002.dpdns.org/JnoudAghani-1.1.apk
+- JnoudPlayer-1.6.apk — https://muons2002.dpdns.org/JnoudPlayer-1.6.apk
+- JnoudPlayer.apk — https://muons2002.dpdns.org/JnoudPlayer.apk
+- JnoudTVLauncher-0.1-trial.apk — https://muons2002.dpdns.org/JnoudTVLauncher-0.1-trial.apk
+- JnoudTVLauncher-0.3-trial.apk — https://muons2002.dpdns.org/JnoudTVLauncher-0.3-trial.apk
+- MushafJnoud.apk — https://muons2002.dpdns.org/MushafJnoud.apk
+- aghani-junud-al-khafa.apk — https://muons2002.dpdns.org/aghani-junud-al-khafa.apk
+- player-v1.2.1.apk — https://muons2002.dpdns.org/new-player/player-v1.2.1.apk
+- player-v1.2.apk — https://muons2002.dpdns.org/new-player/player-v1.2.apk
+
+بالتوفيق يا جيمي، وبابا هو الحكم في الآخر 💛
+
+— جوليا
