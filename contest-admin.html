@@ -511,7 +511,7 @@ function renderHallHist() {
 }
 
 /* ---------- البوابة ---------- */
-const HASH = 'f7b769a7278e520d5b9a92df3ff6625600ca25e64fc33d0256beda4e8ea38a76';
+const HASH = '77a3c2c68ef7453b97528ea6d49cddb78430ae5edd0c6cb1332e87186fe53dd9';
 function sha(s) {
   return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(b =>
     Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''));
