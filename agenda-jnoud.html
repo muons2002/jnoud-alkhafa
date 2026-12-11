@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>أجندة جنود الخفاء — كل شغلنا في مكان واحد</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#081426;
+        --bg-2:#0a1a33;
+        --panel:#0e2242;
+        --panel-2:#12294e;
+        --line:#1e3a63;
+        --line-gold:rgba(212,175,55,.45);
+        --gold:#d4af37;
+        --gold-2:#eccd6d;
+        --gold-deep:#9c7c1e;
+        --text:#eef3fa;
+        --muted:#9db4d4;
+        --muted-2:#6f87ab;
+        --radius:16px;
+        --shadow:0 10px 30px rgba(0,0,0,.35);
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:"Cairo",system-ui,sans-serif;
+        background:
+          radial-gradient(900px 480px at 85% -120px, rgba(212,175,55,.10), transparent 60%),
+          radial-gradient(700px 500px at 8% 0%, rgba(38,92,160,.18), transparent 55%),
+          linear-gradient(180deg, var(--bg-2), var(--bg) 340px);
+        color:var(--text);
+        padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        min-height:100vh;
+        overflow-x:clip;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height:2.25rem; }
+      a{color:inherit}
+
+      .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+      /* ---------- Hero ---------- */
+      .hero{padding:34px 0 8px;text-align:center}
+      .badge{
+        width:104px;height:104px;margin:0 auto 14px;border-radius:50%;
+        background:radial-gradient(circle at 32% 28%, #f6e08a, var(--gold) 55%, var(--gold-deep));
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 0 0 3px rgba(212,175,55,.35), 0 0 0 10px rgba(212,175,55,.08), 0 14px 34px rgba(0,0,0,.5);
+      }
+      .badge svg{width:66px;height:66px;fill:#12233f}
+      .hero h1{margin:0;font-size:clamp(1.7rem,5.4vw,2.6rem);font-weight:900;line-height:1.35}
+      .hero h1 .gold{
+        background:linear-gradient(180deg,var(--gold-2),var(--gold) 60%,#b8912a);
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      .hero .tagline{margin:6px 0 0;color:var(--muted);font-size:1.02rem;font-weight:600}
+      .hero .motto{margin:2px 0 0;color:var(--gold-2);font-weight:700;font-size:.95rem}
+
+      .stats{
+        display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px auto 4px;max-width:760px;
+      }
+      .stat{
+        background:linear-gradient(180deg,var(--panel-2),var(--panel));
+        border:1px solid var(--line);border-radius:14px;
+        padding:10px 10px 8px;text-align:center;min-width:0;
+      }
+      .stat b{display:block;font-size:1.45rem;font-weight:900;color:var(--gold-2);line-height:1.2}
+      .stat span{font-size:.82rem;color:var(--muted);font-weight:600}
+      .census{margin:12px 0 0;color:var(--muted-2);font-size:.85rem}
+
+      /* ---------- Sticky toolbar ---------- */
+      .toolbar{
+        position:sticky;top:0;z-index:30;
+        background:rgba(8,20,38,.92);backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+        margin-top:22px;
+      }
+      .toolbar .wrap{padding-top:12px;padding-bottom:12px}
+      .searchbox{position:relative}
+      .searchbox svg{
+        position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:14px;
+        width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none;
+      }
+      .searchbox input{
+        width:100%;padding:10px 44px 10px 44px;
+        background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        color:var(--text);font-family:inherit;font-size:1rem;font-weight:600;
+      }
+      .searchbox input::placeholder{color:var(--muted-2)}
+      .searchbox input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+      .clear-btn{
+        position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:8px;
+        width:36px;height:36px;border:none;border-radius:10px;background:transparent;
+        color:var(--muted);font-size:1.15rem;cursor:pointer;display:none;align-items:center;justify-content:center;
+      }
+      .clear-btn:hover{background:var(--panel-2);color:var(--text)}
+      .clear-btn.show{display:flex}
+      .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
+      .chips::-webkit-scrollbar{display:none}
+      .chip{
+        flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+        padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+        background:var(--panel);color:var(--muted);font-family:inherit;font-weight:700;font-size:.88rem;
+        cursor:pointer;text-decoration:none;min-height:2.25rem;
+      }
+      .chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .chip .n{
+        background:rgba(212,175,55,.16);color:var(--gold-2);border-radius:999px;
+        font-size:.74rem;font-weight:800;padding:1px 8px;line-height:1.5;
+      }
+      .chip:hover{border-color:var(--line-gold);color:var(--text)}
+
+      .result-line{
+        display:none;margin:18px 0 0;text-align:center;color:var(--muted);font-weight:700;
+      }
+      .result-line.show{display:block}
+      .result-line b{color:var(--gold-2)}
+
+      /* ---------- Sections ---------- */
+      main{padding:8px 0 10px}
+      section{padding-top:30px;scroll-margin-top:150px}
+      .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+      .sec-icon{
+        width:46px;height:46px;flex:0 0 auto;border-radius:13px;
+        background:linear-gradient(160deg, rgba(212,175,55,.22), rgba(212,175,55,.06));
+        border:1px solid var(--line-gold);
+        display:flex;align-items:center;justify-content:center;
+      }
+      .sec-icon svg{width:24px;height:24px;stroke:var(--gold-2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+      .sec-head h2{margin:0;font-size:1.35rem;font-weight:800;line-height:1.3}
+      .sec-head .count{
+        margin-inline-start:auto;flex:0 0 auto;
+        background:var(--panel);border:1px solid var(--line-gold);color:var(--gold-2);
+        border-radius:999px;padding:3px 14px;font-weight:800;font-size:.9rem;
+      }
+      .sec-head .count small{color:var(--muted);font-weight:600}
+
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(248px,100%),1fr));gap:12px}
+      .card{
+        min-width:0;
+        background:linear-gradient(180deg,var(--panel-2),var(--panel));
+        border:1px solid var(--line);border-radius:var(--radius);
+        padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;
+        transition:border-color .15s ease, transform .15s ease;
+      }
+      .card:hover{border-color:var(--line-gold);transform:translateY(-2px)}
+      .card .t{font-weight:800;font-size:1rem;line-height:1.55}
+      .card .u{
+        direction:ltr;text-align:left;color:var(--muted-2);font-size:.76rem;font-weight:600;
+        white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+      }
+      .card .row{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+      .open-btn{
+        flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+        background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1a2a45;
+        font-weight:900;font-size:.9rem;text-decoration:none;border-radius:11px;
+        padding:8px 10px;min-height:2.5rem;
+      }
+      .open-btn svg{width:16px;height:16px;stroke:#1a2a45;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+      .open-btn:hover{filter:brightness(1.07)}
+      .copy-btn{
+        width:44px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+        background:var(--panel);border:1px solid var(--line);border-radius:11px;cursor:pointer;min-height:2.5rem;
+      }
+      .copy-btn svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .copy-btn:hover{border-color:var(--line-gold)}
+      .copy-btn:hover svg{stroke:var(--gold-2)}
+      .copy-btn.done{border-color:var(--gold)}
+      .copy-btn.done svg{stroke:var(--gold-2)}
+      .apk-tag{
+        align-self:flex-start;background:rgba(212,175,55,.15);color:var(--gold-2);
+        border:1px solid var(--line-gold);border-radius:8px;
+        font-size:.72rem;font-weight:800;padding:1px 9px;letter-spacing:.4px;
+      }
+      .card .fname{direction:ltr;text-align:left;font-weight:800;font-size:.98rem;word-break:break-all;line-height:1.5}
+
+      .empty{
+        display:none;text-align:center;padding:44px 16px;color:var(--muted);
+      }
+      .empty.show{display:block}
+      .empty .big{font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:6px}
+
+      footer{
+        margin-top:44px;border-top:1px solid var(--line);
+        padding:22px 16px 30px;text-align:center;color:var(--muted);
+      }
+      footer .foot-badge{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;
+        background:radial-gradient(circle at 32% 28%, #f6e08a, var(--gold) 55%, var(--gold-deep));
+        display:flex;align-items:center;justify-content:center}
+      footer .foot-badge svg{width:28px;height:28px;fill:#12233f}
+      footer p{margin:2px 0;font-size:.9rem}
+      footer .copy{color:var(--gold-2);font-weight:800}
+
+      .toast{
+        position:fixed;bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+        left:50%;transform:translateX(-50%) translateY(16px);
+        background:#12294e;border:1px solid var(--gold);color:var(--gold-2);
+        font-weight:800;font-size:.92rem;border-radius:12px;padding:10px 20px;
+        opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:60;
+        box-shadow:var(--shadow);white-space:nowrap;
+      }
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+      @media (max-width:560px){
+        .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+        .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .card{padding:12px 11px 10px}
+        .card .t{font-size:.92rem}
+        .open-btn{font-size:.84rem}
+        section{scroll-margin-top:170px}
+      }
+      @media (max-width:380px){
+        .grid{grid-template-columns:1fr}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .card{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero wrap">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img" aria-label="شعار جنود الخفاء المجنّح">
+          <path d="M29.5 21.5C21 13 9.5 10.5 2.5 12.5c5.8 3.4 8.4 7.3 8.9 11.4-3.6-1.7-6.6-2-9-1.4 4.9 3.4 8.4 7.3 10.3 12.2 3.9-4.6 9.3-8 16.8-9.7z"/>
+          <path d="M34.5 21.5C43 13 54.5 10.5 61.5 12.5c-5.8 3.4-8.4 7.3-8.9 11.4 3.6-1.7 6.6-2 9-1.4-4.9 3.4-8.4 7.3-10.3 12.2-3.9-4.6-9.3-8-16.8-9.7z"/>
+          <path d="M32 3.5c-1.7 2.3-2.4 4.6-2.1 7h4.2c.3-2.4-.4-4.7-2.1-7z"/>
+          <path d="M32 11c-7.6 0-11.8 6.3-11.8 15.2V44l5.9 3.4V33.6h11.8V47.4L43.8 44V26.2C43.8 17.3 39.6 11 32 11z"/>
+          <rect x="26.4" y="24.6" width="11.2" height="3" rx="1.5" fill="#f6e08a"/>
+          <path d="M28.5 50.5h7l-3.5 9.5z"/>
+        </svg>
+      </div>
+      <h1>أجندة <span class="gold">جنود الخفاء</span></h1>
+      <p class="tagline">كل شغلنا في مكان واحد — بوابات وصفحات وتطبيقات وأدوات</p>
+      <p class="motto">حب الخير للغير</p>
+
+      <div class="stats" id="stats"></div>
+      <p class="census">حصر شامل بتاريخ 11 ديسمبر 2026</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="wrap">
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="search" type="search" inputmode="search" autocomplete="off"
+                 placeholder="ابحث في كل الروابط… اسم صفحة أو تطبيق أو أداة" aria-label="ابحث في كل الروابط" />
+          <button class="clear-btn" id="clearSearch" type="button" aria-label="مسح البحث">✕</button>
+        </div>
+        <nav class="chips" id="chips" aria-label="أقسام الأجندة"></nav>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <p class="result-line" id="resultLine"></p>
+      <div id="sections"></div>
+      <div class="empty" id="emptyState">
+        <p class="big">لا توجد نتائج مطابقة</p>
+        <p>جرّب كلمة بحث مختلفة، أو امسح البحث لعرض الأجندة كاملة.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="foot-badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <path d="M29.5 21.5C21 13 9.5 10.5 2.5 12.5c5.8 3.4 8.4 7.3 8.9 11.4-3.6-1.7-6.6-2-9-1.4 4.9 3.4 8.4 7.3 10.3 12.2 3.9-4.6 9.3-8 16.8-9.7z"/>
+          <path d="M34.5 21.5C43 13 54.5 10.5 61.5 12.5c-5.8 3.4-8.4 7.3-8.9 11.4 3.6-1.7 6.6-2 9-1.4-4.9 3.4-8.4 7.3-10.3 12.2-3.9-4.6-9.3-8-16.8-9.7z"/>
+          <path d="M32 3.5c-1.7 2.3-2.4 4.6-2.1 7h4.2c.3-2.4-.4-4.7-2.1-7z"/>
+          <path d="M32 11c-7.6 0-11.8 6.3-11.8 15.2V44l5.9 3.4V33.6h11.8V47.4L43.8 44V26.2C43.8 17.3 39.6 11 32 11z"/>
+          <path d="M28.5 50.5h7l-3.5 9.5z"/>
+        </svg>
+      </div>
+      <p class="copy">© جنود الخفاء — جميع الحقوق محفوظة</p>
+      <p>أجندة الروابط العامة — حصر 11 ديسمبر 2026</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status">تم نسخ الرابط</div>
+
+    <script>
+      var ICONS = {
+        portal: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>',
+        islam: '<svg viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.8 6.8 0 0 0 20 13.5z"/><path d="M18.5 3.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>',
+        sport: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.5h-3.8L9 9.2zM12 3v4M19.5 8.5L16 9.2M17.5 18.5l-3.1-2.3M6.5 18.5L9.6 16.2M4.5 8.5L8 9.2"/></svg>',
+        audio: '<svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>',
+        apps: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5l5 2.7-5 2.7zM8 21h8"/></svg>',
+        tools: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.06-.4.1-.8.1-1.2z"/></svg>',
+        repo: '<svg viewBox="0 0 24 24"><path d="M4 8l8-4.5L20 8v8l-8 4.5L4 16z"/><path d="M4 8l8 4.5L20 8M12 12.5V20"/></svg>',
+        apk: '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 8v7M8.8 11.8L12 15l3.2-3.2M9.5 18.5h5"/></svg>'
+      };
+
+      var DATA = [
+        { id:'portals', name:'البوابات', icon:'portal', items:[
+          ['بوابة جنود الخفاء','https://muons2002.dpdns.org/'],
+          ['بوابة جنود الخفاء','https://muons2002.dpdns.org/jnoud-portal.html'],
+          ['بوابة جنود الخفاء الحية','https://muons2002.dpdns.org/live-portal.html'],
+          ['الصفحة البديلة','https://muons2002.dpdns.org/app-stopped.html'],
+          ['مجمع لينكات جنود الخفاء','https://muons2002.dpdns.org/majma3.html'],
+          ['غرفة الهندسة','https://muons2002.dpdns.org/my.html'],
+          ['كل روابط جنود الخفاء','https://muons2002.dpdns.org/portal-links/links.html'],
+          ['جوليا — لوحة التحكم','https://muons2002.dpdns.org/julia-portal.html'],
+          ['جيمي — لوحة التحكم','https://muons2002.dpdns.org/jimmy-portal.html']
+        ]},
+        { id:'islam', name:'إسلاميات', icon:'islam', items:[
+          ['المصحف بالمتابعة الصوتية','https://muons2002.dpdns.org/mushaf-follow.html'],
+          ['مواقيت الصلاة','https://muons2002.dpdns.org/prayer.html'],
+          ['شاشة مواقيت الصلاة','https://muons2002.dpdns.org/mawaqit-tv.html'],
+          ['مشغل القرآن الكريم','https://muons2002.dpdns.org/quran.html'],
+          ['راديو قرآن كريم','https://muons2002.dpdns.org/radio-quran.html'],
+          ['مكتبة الشيخ الشعراوي','https://muons2002.dpdns.org/shaarawy.html'],
+          ['التسبيح والأذكار','https://muons2002.dpdns.org/tasbih.html']
+        ]},
+        { id:'sport', name:'رياضة', icon:'sport', items:[
+          ['مباريات اليوم','https://muons2002.dpdns.org/matches.html'],
+          ['جدول مباريات جنود الخفاء','https://muons2002.dpdns.org/matches-radar.html'],
+          ['مباريات اليوم','https://muons2002.dpdns.org/today-matches.html'],
+          ['توقعات المباريات','https://muons2002.dpdns.org/contest.html'],
+          ['مسابقة التوقعات','https://muons2002.dpdns.org/contest-ahly-pyramids.html'],
+          ['أبطال التوقعات','https://muons2002.dpdns.org/champions.html'],
+          ['قنوات beIN Sports','https://muons2002.dpdns.org/bein-sports.html'],
+          ['قنوات ART','https://muons2002.dpdns.org/art-live.html'],
+          ['قنوات جنود الخفاء الرياضية','https://muons2002.dpdns.org/jnoud-sports.html'],
+          ['قنوات رياضية مباشر','https://muons2002.dpdns.org/sports-live.html'],
+          ['بث جنود الخفاء — المباريات المباشرة','https://muons2002.dpdns.org/live-broadcast.html'],
+          ['بث احتياطي — مباراة مصر','https://muons2002.dpdns.org/match-backup.html']
+        ]},
+        { id:'audio', name:'صوتيات وتراث', icon:'audio', items:[
+          ['أغاني جنود الخفاء — الزمن الجميل','https://muons2002.dpdns.org/aghani-app.html'],
+          ['أغاني الزمن الجميل','https://muons2002.dpdns.org/aghani-zaman.html'],
+          ['إذاعة جنود الخفاء','https://muons2002.dpdns.org/radio-jnoud.html'],
+          ['البرامج الإذاعية القديمة','https://muons2002.dpdns.org/old-radio.html'],
+          ['كنوز التراث المصري الأصيل','https://muons2002.dpdns.org/konouz-elturath.html'],
+          ['مكتبة ألف ليلة وليلة','https://muons2002.dpdns.org/alf-leila.html'],
+          ['حكايات عبد العزيز العروي','https://muons2002.dpdns.org/hikayat-elaroui.html']
+        ]},
+        { id:'apps', name:'تطبيقات ومشغلات', icon:'apps', items:[
+          ['مشغل جنود الخفاء','https://muons2002.dpdns.org/jnoud-player.html'],
+          ['مشغّل جنود الخفاء','https://muons2002.dpdns.org/player/'],
+          ['مشغل جنود الخفاء','https://muons2002.dpdns.org/new-player/'],
+          ['مشغلات جنود الخفاء','https://muons2002.dpdns.org/jnoud-players.html'],
+          ['تلفزيون جنود الخفاء','https://muons2002.dpdns.org/jnoud-tv.html'],
+          ['جنود الخفاء TV','https://muons2002.dpdns.org/tv-hub.html'],
+          ['مشغل جنود الخفاء','https://muons2002.dpdns.org/tv.html'],
+          ['تطبيقات جنود الخفاء','https://muons2002.dpdns.org/jnoud-apps.html'],
+          ['تحديث تطبيق جنود الخفاء','https://muons2002.dpdns.org/app-update.html'],
+          ['مشغل الدروس التعليمية','https://muons2002.dpdns.org/lessons/player.html'],
+          ['إضافة سيرفرك للمشغل','https://muons2002.dpdns.org/pair.html'],
+          ['لعبة الثعبان','https://muons2002.dpdns.org/snake/']
+        ]},
+        { id:'tools', name:'خدمات وأدوات', icon:'tools', items:[
+          ['لوحة أسعار الذهب في مصر','https://muons2002.dpdns.org/gold-prices.html'],
+          ['بوابة جنود الخفاء التقنية','https://muons2002.dpdns.org/jnoud-codes.html'],
+          ['نشرة جنود الخفاء الصباحية','https://muons2002.dpdns.org/jnoud-nashra.html'],
+          ['مكتب جنود الخفاء الافتراضي','https://muons2002.dpdns.org/jnoud-office.html'],
+          ['سجلّ النشاط','https://muons2002.dpdns.org/activity-log.html'],
+          ['لوحة أبرز المساهمين','https://muons2002.dpdns.org/top-contributors.html'],
+          ['بطاقة عضوية جنود الخفاء','https://muons2002.dpdns.org/member-card.html'],
+          ['عجلة حظ جنود الخفاء','https://muons2002.dpdns.org/wheel.html'],
+          ['صانع بوسترات بالاسم','https://muons2002.dpdns.org/poster-maker.html'],
+          ['اختصار الروابط','https://muons2002.dpdns.org/shortener.html'],
+          ['اكتب منشور','https://muons2002.dpdns.org/sharh.html'],
+          ['فاحص وفلترة ملفات القنوات','https://muons2002.dpdns.org/m3u-checker.html'],
+          ['استوديو قوائم البث','https://muons2002.dpdns.org/playlist-studio.html'],
+          ['ريموتات الأجهزة','https://muons2002.dpdns.org/remotes.html'],
+          ['منصة الستالايت والسوفت وير','https://muons2002.dpdns.org/sat-db.html'],
+          ['دليل الترددات وموجه الطبق الذكي','https://muons2002.dpdns.org/sat-finder.html'],
+          ['ترسانة جنود الخفاء','https://muons2002.dpdns.org/tarsana.html'],
+          ['مسابقات جنود الخفاء','https://muons2002.dpdns.org/jnoud-quiz.html'],
+          ['إحصائيات الروابط','https://muons2002.dpdns.org/links-stats.html'],
+          ['كانفا برو للأعضاء','https://muons2002.dpdns.org/canva-pro.html'],
+          ['سجل النشاط','https://muons2002.dpdns.org/r/activity-log/']
+        ]},
+        { id:'repos', name:'مستودعات أخرى', icon:'repo', items:[
+          ['ألف ليلة وليلة','https://muons2002.github.io/alf-leila/'],
+          ['السيرة الهلالية كاملة','https://muons2002.github.io/hilaliyya-player/'],
+          ['استوديو رعب أحمد يونس','https://muons2002.github.io/horror-player/'],
+          ['كوكب الشرق - أم كلثوم','https://muons2002.github.io/oum-kulthum/'],
+          ['راديو أغرب القضايا','https://muons2002.github.io/aghrab-elqadaya/'],
+          ['القط الأسود VIP — لوحة أكواد البث','https://muons2002.github.io/blackcat-vip/'],
+          ['Invisible Soldiers','https://muons2002.github.io/invisible-soldiers/'],
+          ['القرآن الكريم - المصحف المجود','https://muons2002.github.io/quran/'],
+          ['ترسانة جنود الخفاء - المنصة الصوتية','https://muons2002.github.io/radio-and-quran/'],
+          ['مكتبة الأفلام','https://muons2002.github.io/my-tool/'],
+          ['مكتبة الأفلام والمسرحيات والمسلسلات','https://muons2002.github.io/my-tool/new-project/'],
+          ['Dynamic Cinema Packages','https://muons2002.github.io/my-tool/cinema-packages/'],
+          ['ترسانة جنود الخفاء','https://muons2002.github.io/my-tool/11.html'],
+          ['ترسانة جنود الخفاء - راديو','https://muons2002.github.io/my-tool/radio-tool/']
+        ]},
+        { id:'apk', name:'تطبيقات APK', icon:'apk', apk:true, items:[
+          ['InvisibleSoldiers.apk','https://muons2002.dpdns.org/InvisibleSoldiers.apk'],
+          ['InvisibleSoldiersTV.apk','https://muons2002.dpdns.org/InvisibleSoldiersTV.apk'],
+          ['JnoudAghani-1.0.apk','https://muons2002.dpdns.org/JnoudAghani-1.0.apk'],
+          ['JnoudAghani-1.1.apk','https://muons2002.dpdns.org/JnoudAghani-1.1.apk'],
+          ['JnoudPlayer-1.6.apk','https://muons2002.dpdns.org/JnoudPlayer-1.6.apk'],
+          ['JnoudPlayer.apk','https://muons2002.dpdns.org/JnoudPlayer.apk'],
+          ['JnoudTVLauncher-0.1-trial.apk','https://muons2002.dpdns.org/JnoudTVLauncher-0.1-trial.apk'],
+          ['JnoudTVLauncher-0.3-trial.apk','https://muons2002.dpdns.org/JnoudTVLauncher-0.3-trial.apk'],
+          ['MushafJnoud.apk','https://muons2002.dpdns.org/MushafJnoud.apk'],
+          ['aghani-junud-al-khafa.apk','https://muons2002.dpdns.org/aghani-junud-al-khafa.apk'],
+          ['player-v1.2.1.apk','https://muons2002.dpdns.org/new-player/player-v1.2.1.apk'],
+          ['player-v1.2.apk','https://muons2002.dpdns.org/new-player/player-v1.2.apk']
+        ]}
+      ];
+
+      function esc(s){
+        return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+      function shortUrl(u){
+        return u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+      }
+
+      var totalPages = 0, totalApk = 0;
+      DATA.forEach(function(s){
+        if (s.apk) totalApk += s.items.length; else totalPages += s.items.length;
+      });
+      var totalAll = totalPages + totalApk;
+
+      /* Stats strip */
+      document.getElementById('stats').innerHTML =
+        '<div class="stat"><b>' + totalAll + '</b><span>رابط في الأجندة</span></div>' +
+        '<div class="stat"><b>' + totalPages + '</b><span>صفحة وبوابة</span></div>' +
+        '<div class="stat"><b>' + totalApk + '</b><span>تطبيق APK</span></div>' +
+        '<div class="stat"><b>' + DATA.length + '</b><span>أقسام</span></div>';
+
+      /* Nav chips */
+      document.getElementById('chips').innerHTML = DATA.map(function(s){
+        return '<a class="chip" href="#sec-' + s.id + '">' + ICONS[s.icon] +
+               esc(s.name) + '<span class="n">' + s.items.length + '</span></a>';
+      }).join('');
+
+      /* Sections + cards */
+      var openIcon = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+      var dlIcon = '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+      var copyIcon = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+
+      document.getElementById('sections').innerHTML = DATA.map(function(s){
+        var cards = s.items.map(function(it){
+          var title = it[0], url = it[1];
+          var head = s.apk
+            ? '<span class="apk-tag">APK</span><div class="fname">' + esc(title) + '</div>'
+            : '<div class="t">' + esc(title) + '</div>';
+          var btnLabel = s.apk ? 'تحميل' : 'فتح';
+          var btnIcon = s.apk ? dlIcon : openIcon;
+          return '<article class="card" data-title="' + esc(title.toLowerCase()) +
+                 '" data-url="' + esc(url.toLowerCase()) + '" data-sec="' + esc(s.name) + '">' +
+                 head +
+                 '<div class="u" title="' + esc(url) + '">' + esc(shortUrl(url)) + '</div>' +
+                 '<div class="row">' +
+                   '<a class="open-btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + btnIcon + btnLabel + '</a>' +
+                   '<button class="copy-btn" type="button" data-copy="' + esc(url) + '" aria-label="نسخ الرابط">' + copyIcon + '</button>' +
+                 '</div></article>';
+        }).join('');
+        return '<section id="sec-' + s.id + '" data-section>' +
+               '<div class="sec-head"><div class="sec-icon">' + ICONS[s.icon] + '</div>' +
+               '<h2>' + esc(s.name) + '</h2>' +
+               '<span class="count"><span data-visible-count>' + s.items.length + '</span> <small>/ ' + s.items.length + '</small></span></div>' +
+               '<div class="grid">' + cards + '</div></section>';
+      }).join('');
+
+      /* Search */
+      function normalize(q){
+        return q.toLowerCase().trim()
+          .replace(/[ً-ٰٟ]/g,'')
+          .replace(/إ|أ|آ/g,'ا')
+          .replace(/ة/g,'ه')
+          .replace(/ى/g,'ي')
+          .replace(/ؤ/g,'و')
+          .replace(/ئ/g,'ي');
+      }
+      var searchInput = document.getElementById('search');
+      var clearBtn = document.getElementById('clearSearch');
+      var resultLine = document.getElementById('resultLine');
+      var emptyState = document.getElementById('emptyState');
+      var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+
+      function applySearch(){
+        var raw = searchInput.value;
+        var q = normalize(raw);
+        clearBtn.classList.toggle('show', raw.length > 0);
+        var shown = 0;
+        sections.forEach(function(sec){
+          var secShown = 0;
+          var cards = sec.querySelectorAll('.card');
+          cards.forEach(function(card){
+            var hay = normalize(card.getAttribute('data-title') + ' ' +
+                                card.getAttribute('data-url') + ' ' +
+                                card.getAttribute('data-sec'));
+            var hit = !q || hay.indexOf(q) !== -1;
+            card.style.display = hit ? '' : 'none';
+            if (hit) secShown++;
+          });
+          sec.style.display = secShown ? '' : 'none';
+          var vc = sec.querySelector('[data-visible-count]');
+          if (vc) vc.textContent = secShown;
+          shown += secShown;
+        });
+        if (q) {
+          resultLine.classList.add('show');
+          resultLine.innerHTML = 'نتائج البحث عن «' + esc(raw.trim()) + '»: <b>' + shown + '</b> من ' + totalAll + ' رابطاً';
+        } else {
+          resultLine.classList.remove('show');
+        }
+        emptyState.classList.toggle('show', shown === 0);
+      }
+      searchInput.addEventListener('input', applySearch);
+      clearBtn.addEventListener('click', function(){
+        searchInput.value = '';
+        applySearch();
+        searchInput.focus();
+      });
+
+      /* Copy link */
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(){
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+      }
+      document.addEventListener('click', function(e){
+        var btn = e.target.closest ? e.target.closest('[data-copy]') : null;
+        if (!btn) return;
+        var url = btn.getAttribute('data-copy');
+        function done(){
+          btn.classList.add('done');
+          setTimeout(function(){ btn.classList.remove('done'); }, 1500);
+          showToast();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, function(){ fallback(); });
+        } else { fallback(); }
+        function fallback(){
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch(err){}
+          document.body.removeChild(ta);
+        }
+      });
+    </script>
+  </body>
+</html>
