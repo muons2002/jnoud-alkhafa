@@ -41,6 +41,12 @@
       }
       .wrap{ width:100%; max-width:1180px; display:flex; flex-direction:column; gap:10px; flex:1; min-height:0; }
 
+      /* ---------- Dedication ---------- */
+      .dedication{
+        text-align:center; font-size:14px; font-weight:800; color:var(--gold);
+        letter-spacing:.3px; padding:2px 0 0;
+      }
+
       /* ---------- HUD ---------- */
       .hud-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
       .level-box{ min-width:0; }
@@ -147,6 +153,7 @@
   </head>
   <body>
     <div class="wrap">
+      <div class="dedication">إهداء من مهندس محمد يونس</div>
 
       <!-- HUD -->
       <div class="hud-top">
@@ -186,10 +193,12 @@
 
         <div class="overlay" id="menuOverlay">
           <h1 class="ov-title">لعبة <span class="gold">الثعبان</span></h1>
-          <p class="ov-text">ثعبان سريع وذكي بيجري وراك بإصبعك. كُل الثمار الخضرا، وخُد الذهبية قبل ما تختفي، واوصل لهدف كل مستوى من غير ما تخبط في الحيطة أو في نفسك.</p>
+          <p class="ov-text">ثعبان سريع وذكي بيجري وراك بإصبعك. كُل الثمار الخضرا، وخُد الذهبية قبل ما تختفي، واوصل لهدف كل مستوى — والثعبان بيعدّي من الحيطة ويطلع من الناحية التانية، بس خد بالك من نفسك ومن الصخور.</p>
           <div class="howto">
             <span><b>على الموبايل:</b> اسحب بإصبعك في أي اتجاه</span>
             <span><b>على الكمبيوتر:</b> أسهم الاتجاهات أو WASD</span>
+            <span><b>الحيطة:</b> الثعبان بيعدّي منها ويطلع من الناحية التانية</span>
+            <span><b>التشجيع:</b> جولي بتقولك «برافو يا بطل، كمّل» مع كل ثمرة</span>
             <span><b>الثمرة الذهبية:</b> +50 نقطة وطول زيادة</span>
           </div>
           <button class="btn" id="startBtn">ابدأ اللعب</button>
@@ -279,9 +288,8 @@
       var gotoPt = null; // {x,y} canvas point the snake steers toward on tap
 
       var HEAD_R = 12, SEG_GAP = 9.5;
-      // Forgiving wall hitbox: a crash counts only once the head has
-      // visibly reached the wall, never while a gap still shows.
-      var WALL_R = HEAD_R * 0.6;
+      // The walls are pass-through: the snake exits one side and
+      // enters from the opposite side (see the wrap in update).
 
       /* ---------------- Audio ---------------- */
       var audioCtx = null, soundOn = true;
@@ -308,6 +316,34 @@
       function sndGolden(){ tone(880,.09,'triangle',.14,0); tone(1174,.09,'triangle',.14,.07); tone(1568,.14,'triangle',.14,.14); }
       function sndCrash(){ tone(220,.28,'sawtooth',.10,0,70); }
       function sndLevel(){ tone(523,.1,'triangle',.13,0); tone(659,.1,'triangle',.13,.09); tone(784,.1,'triangle',.13,.18); tone(1046,.2,'triangle',.15,.27); }
+
+      /* ---------------- جولي voice ---------------- */
+      // Pre-recorded Arabic cheers in جولي's voice (voice/*.mp3).
+      // They play through the same sound on/off switch as the beeps.
+      var voiceClips = {};
+      var praiseIdx = 0;
+      var PRAISES = ['praise1', 'praise2', 'praise3'];
+      ['praise1', 'praise2', 'praise3', 'golden', 'level', 'over'].forEach(function(name){
+        try {
+          var a = new Audio('voice/' + name + '.mp3');
+          a.preload = 'auto';
+          voiceClips[name] = a;
+        } catch (e) { /* voice stays silent */ }
+      });
+      function sayVoice(name){
+        if (!soundOn) return;
+        var a = voiceClips[name];
+        if (!a) return;
+        for (var k in voiceClips){
+          if (k !== name){ try { voiceClips[k].pause(); } catch (e) {} }
+        }
+        try { a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {}
+      }
+      function sayPraise(){
+        var name = PRAISES[praiseIdx % PRAISES.length];
+        praiseIdx++;
+        sayVoice(name);
+      }
 
       /* ---------------- Canvas sizing ---------------- */
       function resize(){
@@ -448,6 +484,7 @@
       function levelComplete(){
         state = 'levelup';
         sndLevel();
+        sayVoice('level');
         burst(snake.body[0].x, snake.body[0].y, '#e8c766', 26);
         document.getElementById('levelDoneText').innerHTML = 'خلّصت المستوى ' + (levelIdx+1) + ' · نتيجتك <b>' + score + '</b>';
         var nx = levelConf(levelIdx+1);
@@ -457,6 +494,7 @@
       }
       function gameOver(){
         state = 'over';
+        sayVoice('over');
         if (score > best) { best = score; saveBest(); }
         document.getElementById('finalScore').textContent = score;
         var mins = Math.floor(elapsed/60), secs = Math.floor(elapsed%60);
@@ -528,12 +566,12 @@
 
         var invincible = now < invincibleUntil;
 
-        // walls — counted only when the head truly reaches the edge
-        if (head.x < WALL_R || head.x > W-WALL_R || head.y < WALL_R || head.y > H-WALL_R){
-          if (!invincible){ crash(); updateParticles(dt); updateTimerOnly(); return; }
-          head.x = Math.max(WALL_R, Math.min(W-WALL_R, head.x));
-          head.y = Math.max(WALL_R, Math.min(H-WALL_R, head.y));
-        }
+        // walls — pass through: out one side, in from the opposite.
+        // The whole body shifts by the same amount so the snake stays intact.
+        if (head.x < -HEAD_R){ var wx = W + HEAD_R*2; for (var wi=0; wi<snake.body.length; wi++) snake.body[wi].x += wx; }
+        else if (head.x > W + HEAD_R){ var wx2 = -(W + HEAD_R*2); for (var wi2=0; wi2<snake.body.length; wi2++) snake.body[wi2].x += wx2; }
+        if (head.y < -HEAD_R){ var wy = H + HEAD_R*2; for (var wi3=0; wi3<snake.body.length; wi3++) snake.body[wi3].y += wy; }
+        else if (head.y > H + HEAD_R){ var wy2 = -(H + HEAD_R*2); for (var wi4=0; wi4<snake.body.length; wi4++) snake.body[wi4].y += wy2; }
         // obstacles
         if (!invincible){
           for (var o=0;o<obstacles.length;o++){
@@ -554,6 +592,7 @@
             score += 10; eaten++;
             burst(food.x, food.y, '#3ddc84', 12);
             sndEat();
+            sayPraise();
             growSnake(2);
             placeFood();
             if (Math.random() < 0.22 && !golden){
@@ -575,6 +614,7 @@
               score += 50;
               burst(golden.x, golden.y, '#e8c766', 20);
               sndGolden();
+              sayVoice('golden');
               growSnake(4);
               golden = null;
               updateHUD();
@@ -894,6 +934,14 @@
       }, 16);
 
       updateHUD();
+      // Read-only handle for automated checks (state only, no control).
+      window.__snake = {
+        get state(){ return state; },
+        get head(){ return snake ? { x: snake.body[0].x, y: snake.body[0].y } : null; },
+        get size(){ return { w: W, h: H }; },
+        get lives(){ return lives; },
+        get score(){ return score; }
+      };
       requestAnimationFrame(frame);
     })();
     </script>
