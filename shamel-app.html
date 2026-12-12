@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق جنود الخفاء الشامل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#16324f 0%,#0a1626 55%,#060d18 100%);color:#f3e9d2;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 40px}
+.brand{text-align:center;margin-bottom:8px}
+.brand .emblem{font-size:44px;line-height:1}
+h1{font-size:30px;font-weight:900;color:#e8c15a;text-align:center}
+.sub{text-align:center;color:#b9c6d8;font-size:15px;margin:6px 0 24px}
+.gate{background:rgba(16,34,56,.85);border:1px solid #c9a227;border-radius:20px;padding:26px 22px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.gate h2{font-size:20px;font-weight:800;color:#e8c15a;text-align:center;margin-bottom:4px}
+.gate p{text-align:center;color:#b9c6d8;font-size:14px;margin-bottom:18px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px;color:#e8c15a}
+input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #33506e;background:#0a1a2e;color:#fff;font-family:'Cairo',sans-serif;font-size:16px;outline:none}
+input:focus{border-color:#e8c15a}
+.err{display:none;background:rgba(160,40,50,.25);border:1px solid #c0392b;color:#ffb3ab;border-radius:12px;padding:10px;text-align:center;font-size:14px;margin-top:14px}
+.btn{width:100%;margin-top:18px;padding:14px;border:none;border-radius:14px;background:linear-gradient(180deg,#f0cd6e,#c9a227);color:#1a1405;font-family:'Cairo',sans-serif;font-size:18px;font-weight:900;cursor:pointer}
+.btn:active{transform:scale(.99)}
+.grid{display:none;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:linear-gradient(160deg,rgba(22,50,79,.95),rgba(10,26,46,.95));border:1px solid #c9a227;border-radius:18px;padding:22px 14px;text-align:center;text-decoration:none;color:#f3e9d2;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.card .ic{font-size:38px;line-height:1.1}
+.card .t{font-size:17px;font-weight:800;color:#e8c15a;margin-top:8px}
+.card .d{font-size:12.5px;color:#b9c6d8;margin-top:3px}
+.card.wide{grid-column:1/-1}
+.foot{text-align:center;color:#8fa3ba;font-size:13px;margin-top:26px}
+.foot b{color:#e8c15a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="emblem">🛡️</div></div>
+  <h1>تطبيق جنود الخفاء الشامل</h1>
+  <div class="sub">كل خدماتنا في مكان واحد — حب الخير للغير</div>
+
+  <div class="gate" id="gateForm">
+    <h2>أهلاً بيك</h2>
+    <p>سجّل دخولك عشان تبدأ</p>
+    <label for="gateUser">اسم المستخدم</label>
+    <input id="gateUser" type="text" autocomplete="username" placeholder="Junud Al Khafa">
+    <label for="gatePass">كلمة المرور</label>
+    <input id="gatePass" type="password" autocomplete="current-password">
+    <div class="err" id="gateError">اسم المستخدم أو كلمة المرور غير صحيحة — جرّب تاني</div>
+    <button class="btn" type="button" id="gateBtn">دخول</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <a class="card wide" href="https://muons2002.dpdns.org/live-portal.html"><div class="ic">🌐</div><div class="t">البوابة الحية</div><div class="d">منشوراتنا وأخبارنا أول بأول</div></a>
+    <a class="card" href="https://muons2002.dpdns.org/jnoud-tv.html"><div class="ic">📺</div><div class="t">المشغلات والتلفزيون</div><div class="d">قنواتنا ومشغلاتنا</div></a>
+    <a class="card" href="https://muons2002.dpdns.org/aghani-app.html"><div class="ic">🎵</div><div class="t">الأغاني والإذاعة</div><div class="d">مكتبة الزمن الجميل</div></a>
+    <a class="card" href="https://muons2002.dpdns.org/mushaf-follow.html"><div class="ic">📖</div><div class="t">المصحف</div><div class="d">تابع واحفظ ورتّل</div></a>
+    <a class="card" href="https://muons2002.dpdns.org/prayer.html"><div class="ic">🕌</div><div class="t">مواقيت الصلاة</div><div class="d">مواقيت مدينتك</div></a>
+    <a class="card" href="https://muons2002.dpdns.org/sports-live.html"><div class="ic">⚽</div><div class="t">الرياضة</div><div class="d">قنوات رياضية مباشر</div></a>
+    <a class="card" href="https://muons2002.dpdns.org/lessons/player.html"><div class="ic">🎓</div><div class="t">الدروس التعليمية</div><div class="d">دروس أولادنا بالصوت</div></a>
+    <a class="card" href="https://muons2002.dpdns.org/gold-prices.html"><div class="ic">🥇</div><div class="t">أسعار الذهب</div><div class="d">عيار 21 و18 لحظة بلحظة</div></a>
+    <a class="card" href="https://muons2002.dpdns.org/"><div class="ic">🧰</div><div class="t">الأدوات والخدمات</div><div class="d">بوابة جنود الخفاء الرئيسية</div></a>
+  </div>
+
+  <div class="foot"><b>© جنود الخفاء</b> — جميع الحقوق محفوظة<br>جنود الخفاء — حب الخير للغير</div>
+</div>
+<script>
+const GATE_USER='junudalkhafa', GATE_PASS='muons2002';
+function normCred(s){return s.trim().toLowerCase().replace(/[\s\-_]+/g,'');}
+const form=document.getElementById('gateForm'), grid=document.getElementById('grid'), err=document.getElementById('gateError');
+function openApp(){form.style.display='none';grid.style.display='grid';}
+try{if(localStorage.getItem('shamel-ok')==='1')openApp();}catch(e){}
+function tryLogin(){
+  const u=document.getElementById('gateUser').value, p=document.getElementById('gatePass').value;
+  if(normCred(u)===GATE_USER && normCred(p)===GATE_PASS){
+    err.style.display='none';
+    try{localStorage.setItem('shamel-ok','1');}catch(e){}
+    openApp();
+  }else{
+    err.style.display='block';
+  }
+}
+document.getElementById('gateBtn').addEventListener('click',tryLogin);
+document.getElementById('gatePass').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin();});
+document.getElementById('gateUser').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin();});
+</script>
+</body>
+</html>
