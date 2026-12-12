@@ -201,6 +201,7 @@ function saveName(v) {
 }
 
 let STATE = null;          // آخر /state
+let submitting = {};     // منع إرسال مكرر لنفس الماتش أثناء انتظار الخادم
 let lastJSON = '';         // للمقارنة قبل إعادة الرسم
 let draft = {};            // اختيارات الأهداف غير المرسلة {k:{h,w}}
 let phaseSig = '';         // توقيع حالة الفتح/القفل لكل ماتش
@@ -438,9 +439,14 @@ function bindMatchControls() {
       draft[k][sel.getAttribute('data-s')] = parseInt(sel.value, 10);
     });
   });
-  document.querySelectorAll('button[data-send]').forEach(btn => {
-    btn.addEventListener('click', () => submit(btn.getAttribute('data-send')));
-  });
+  // مستمع واحد على الحاوية — الضغطة توصل حتى لو أُعيد رسم البطاقات أثناءها
+  if (!window.__sendBound) {
+    window.__sendBound = true;
+    $('matches').addEventListener('click', e => {
+      const b = e.target && e.target.closest ? e.target.closest('button[data-send]') : null;
+      if (b && !b.disabled) submit(b.getAttribute('data-send'));
+    });
+  }
 }
 
 async function submit(k) {
@@ -454,9 +460,11 @@ async function submit(k) {
     return;
   }
   saveName(name);
+  if (submitting[k]) return;   // طلب جارٍ بالفعل لنفس الماتش — لا إرسال مكرر
+  submitting[k] = true;
   const hSel = $('h-' + k), wSel = $('w-' + k);
   const btn = document.querySelector('button[data-send="' + k + '"]');
-  if (btn) btn.disabled = true;
+  if (btn) { btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = 'جارٍ التسجيل… ⏳'; }
   if (msg) { msg.className = 'msg'; msg.textContent = 'جارٍ التسجيل…'; }
   try {
     const r = await fetch(API + '/enter', {
@@ -480,7 +488,8 @@ async function submit(k) {
   } catch (e) {
     if (msg) { msg.className = 'msg err'; msg.textContent = 'مشكلة في الاتصال — حاول تاني'; }
   }
-  if (btn) btn.disabled = false;
+  submitting[k] = false;
+  if (btn) { btn.disabled = false; if (btn.dataset.t) btn.textContent = btn.dataset.t; }
 }
 
 let preCloseTimer = null;
