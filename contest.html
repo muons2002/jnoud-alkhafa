@@ -80,6 +80,7 @@
     width:100%; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.25);
     background:rgba(0,0,0,.25); color:#fff; font-size:16px; font-family:inherit;
   }
+  input[type=text].need-name { border:2px solid #FF9D9D; box-shadow:0 0 0 3px rgba(255,157,157,.25); }
   .score { display:flex; align-items:center; gap:10px; justify-content:center; margin-top:6px; }
   .score .team { flex:1; text-align:center; font-weight:800; font-size:16px; }
   .score select {
@@ -179,6 +180,24 @@ let myId = localStorage.getItem('jnoud-contest-id') || localStorage.getItem('jno
 if (!myId) {
   myId = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   localStorage.setItem('jnoud-contest-id', myId);
+}
+
+// الاسم محفوظ في localStorage + كوكي (سنة) — متصفح فيسبوك الداخلي أحياناً يمسح التخزين المحلي
+function readName() {
+  try {
+    const ls = (localStorage.getItem('jnoud-contest-name') || localStorage.getItem('jnoud_contest_name') || '').trim();
+    if (ls) return ls;
+    const m = document.cookie.match(/(?:^|; )jnoud-contest-name=([^;]*)/);
+    if (m) return decodeURIComponent(m[1]).trim();
+  } catch (e) {}
+  return '';
+}
+function saveName(v) {
+  v = (v || '').trim();
+  try {
+    localStorage.setItem('jnoud-contest-name', v);
+    document.cookie = 'jnoud-contest-name=' + encodeURIComponent(v) + '; max-age=31536000; path=/';
+  } catch (e) {}
 }
 
 let STATE = null;          // آخر /state
@@ -287,7 +306,7 @@ function matchHTML(m) {
     const mine = entries.find(e => e.id === myId);
     const d = draft[m.k] || (mine ? { h: mine.h, w: mine.w } : { h: 0, w: 0 });
     h += '<label>اسمك أو لقبك</label>' +
-         '<input type="text" class="nm" maxlength="30" placeholder="اكتب اسمك هنا…" autocomplete="off" value="' + esc(localStorage.getItem('jnoud-contest-name') || localStorage.getItem('jnoud_contest_name') || '') + '">' +
+         '<input type="text" class="nm" maxlength="30" placeholder="اكتب اسمك هنا…" autocomplete="off" value="' + esc(readName()) + '">' +
          '<div class="score"><div class="team">' + logoHTML(m.home) + esc(m.home) + '</div>' +
          '<select id="h-' + m.k + '" data-m="' + m.k + '" data-s="h">' + goalOptions(d.h) + '</select>' +
          '<div class="x">×</div>' +
@@ -407,7 +426,8 @@ function bindMatchControls() {
   document.querySelectorAll('.nm').forEach(inp => {
     inp.addEventListener('input', () => {
       const v = inp.value;
-      localStorage.setItem('jnoud-contest-name', v.trim());
+      saveName(v);
+      inp.classList.remove('need-name');
       document.querySelectorAll('.nm').forEach(o => { if (o !== inp) o.value = v; });
     });
   });
@@ -424,16 +444,16 @@ function bindMatchControls() {
 }
 
 async function submit(k) {
-  const name = (localStorage.getItem('jnoud-contest-name') || localStorage.getItem('jnoud_contest_name') || '').trim() ||
+  const name = readName() ||
                (document.querySelector('.nm') ? document.querySelector('.nm').value.trim() : '');
   const msg = $('msg-' + k);
   if (!name) {
-    if (msg) { msg.className = 'msg err'; msg.textContent = 'اكتب اسمك الأول يا بطل'; }
-    const inp = document.querySelector('.nm');
-    if (inp) inp.focus();
+    if (msg) { msg.className = 'msg err'; msg.textContent = 'اكتب اسمك الأول يا بطل 👆'; }
+    const inp = document.querySelector('input.nm');
+    if (inp) { inp.classList.add('need-name'); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); }
     return;
   }
-  localStorage.setItem('jnoud-contest-name', name);
+  saveName(name);
   const hSel = $('h-' + k), wSel = $('w-' + k);
   const btn = document.querySelector('button[data-send="' + k + '"]');
   if (btn) btn.disabled = true;
