@@ -22,23 +22,22 @@
     <meta name="color-scheme" content="light dark" />
     <title>مواقيت الصلاة — جنود الخفاء</title>
     
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
       :root {
-        --bg: linear-gradient(160deg,#081426 0%,#0D2B45 55%,#0A3A56 100%);
-        --bg-deep: #081426;
-        --card: #0D2B45;
-        --card-border: #1d4e66;
-        --ink: #eef4fb;
-        --muted: #9db4cc;
-        --gold: #2FB9D8;
-        --gold-bright: #7fd4ea;
-        --gold-soft: #14334d;
-        --row: #0d2138;
-        --row-border: #14334d;
+        --bg: linear-gradient(160deg,#2b0818 0%,#4a1230 55%,#671c3a 100%);
+        --bg-deep: #2b0818;
+        --card: #4a1230;
+        --card-border: #7a3355;
+        --ink: #fff7ee;
+        --muted: #e6c3b8;
+        --gold: #f3c6a5;
+        --gold-bright: #f6d7c3;
+        --gold-soft: #571a38;
+        --row: #3d0e26;
+        --row-border: #571a38;
         --danger-bg: #3d1414;
         --danger-border: #ef4444;
         --danger-ink: #fca5a5;
@@ -46,17 +45,17 @@
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: linear-gradient(160deg,#081426 0%,#0D2B45 55%,#0A3A56 100%);
-          --bg-deep: #081426;
-          --card: #0D2B45;
-          --card-border: #1d4e66;
-          --ink: #eef4fb;
-          --muted: #9db4cc;
-          --gold: #2FB9D8;
-          --gold-bright: #7fd4ea;
-          --gold-soft: #14334d;
-          --row: #0d2138;
-          --row-border: #14334d;
+          --bg: linear-gradient(160deg,#2b0818 0%,#4a1230 55%,#671c3a 100%);
+          --bg-deep: #2b0818;
+          --card: #4a1230;
+          --card-border: #7a3355;
+          --ink: #fff7ee;
+          --muted: #e6c3b8;
+          --gold: #f3c6a5;
+          --gold-bright: #f6d7c3;
+          --gold-soft: #571a38;
+          --row: #3d0e26;
+          --row-border: #571a38;
           --danger-bg: #3d1414;
           --danger-border: #ef4444;
           --danger-ink: #fca5a5;
@@ -150,9 +149,9 @@
         font-weight: 800;
       }
       .prayer-list li .tag {
-        font-size: 0.72rem;
+        font-size: 0.80rem;
         background: var(--gold);
-        color: #06222e;
+        color: #2b0818;
         border-radius: 20px;
         padding: 2px 10px;
         margin-inline-start: 8px;
@@ -174,8 +173,8 @@
       .error button {
         display: block;
         margin: 10px auto 0;
-        background: linear-gradient(160deg,#2794B6,#1E8FAD 55%,#156A87);
-        color: #06222e;
+        background: linear-gradient(160deg,#f3c6a5,#e8a87c 55%,#d98a68);
+        color: #2b0818;
         border: none;
         border-radius: 10px;
         padding: 9px 26px;
@@ -220,8 +219,9 @@
       .city-current { font-size: 0.92rem; color: var(--muted); margin-bottom: 10px; }
       .city-current b { color: var(--gold-bright); }
 
-      .footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-    </style>
+      .footer { text-align: center; font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+svg [stroke="#2FB9D8" i]{stroke:#f3c6a5}svg [fill="#2FB9D8" i]{fill:#f3c6a5}svg [stroke="#9FB8CC" i]{stroke:#e6c3b8}svg [stroke="#e8c766" i]{stroke:#f3c6a5}svg [fill="#e8c766" i]{fill:#f3c6a5}
+</style>
   </head>
   <body>
     <div class="container">

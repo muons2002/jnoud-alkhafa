@@ -20,47 +20,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>البرامج الإذاعية القديمة — جنود الخفاء</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Changa:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
+<style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { font-family:'Cairo','Segoe UI', Tahoma, Arial, sans-serif; color:#eef2f7; min-height:100vh; padding-bottom:132px;
-    background:linear-gradient(160deg,#081426 0%,#0D2B45 55%,#0A3A56 100%); background-attachment:fixed; }
-  header { border-bottom:2px solid #2FB9D8; padding:26px 16px 20px; text-align:center; }
-  header h1 { font-family:'Changa','Cairo',sans-serif; font-size:27px; color:#aee6f5; margin-bottom:6px; }
-  header p { color:#aebdd2; font-size:14px; }
-  header .brand { margin-top:10px; color:#7fd4ea; font-size:13px; }
+  body { font-family:'Cairo','Segoe UI', Tahoma, Arial, sans-serif; color:#fdf3ec; min-height:100vh; padding-bottom:132px;
+    background:linear-gradient(160deg,#2b0818 0%,#4a1230 55%,#671c3a 100%); background-attachment:fixed; }
+  header { border-bottom:2px solid #f3c6a5; padding:26px 16px 20px; text-align:center; }
+  header h1 { font-family:'Cairo','Cairo',sans-serif; font-size:27px; color:#f7d3b8; margin-bottom:6px; }
+  header p { color:#e3c6d2; font-size:14px; }
+  header .brand { margin-top:10px; color:#f7d3b8; font-size:13px; }
   .wrap { max-width:860px; margin:0 auto; padding:16px 12px; }
   .sections { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
-  .sec-btn { border:2px solid #1d3a56; background:rgba(13,32,56,.85); border-radius:14px; padding:14px 10px; cursor:pointer; text-align:center; color:#eef2f7; transition:.15s; font-family:inherit; }
+  .sec-btn { border:2px solid #571b38; background:rgba(74,18,48,.85); border-radius:14px; padding:14px 10px; cursor:pointer; text-align:center; color:#fdf3ec; transition:.15s; font-family:inherit; }
   .sec-btn .ico { font-size:30px; display:block; margin-bottom:6px; }
   .sec-btn .nm { font-size:17px; font-weight:700; display:block; }
-  .sec-btn .ct { font-size:12.5px; color:#9fb2cc; display:block; margin-top:3px; }
-  .sec-btn.active { border-color:#2FB9D8; background:linear-gradient(160deg,#10314e,#0d2b45); box-shadow:0 0 0 1px #2FB9D8 inset; }
+  .sec-btn .ct { font-size:12.5px; color:#dcbcc9; display:block; margin-top:3px; }
+  .sec-btn.active { border-color:#f3c6a5; background:linear-gradient(160deg,#4a1230,#4a1230); box-shadow:0 0 0 1px #f3c6a5 inset; }
   .sec-btn.soon { opacity:.8; cursor:default; grid-column:1 / -1; }
   .sec-btn.soon .ct { color:#f3d97b; }
-  .search { width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid #1d3a56; background:rgba(10,24,44,.9); color:#fff; font-size:15.5px; margin-bottom:12px; font-family:inherit; }
-  .search:focus { outline:none; border-color:#2FB9D8; }
-  .ep { display:flex; align-items:center; gap:11px; background:rgba(13,32,56,.85); border:1.5px solid #1d3a56; border-radius:12px; padding:11px 13px; margin-bottom:8px; cursor:pointer; transition:.12s; }
-  .ep:hover { border-color:#2FB9D8; }
-  .ep .num { flex:0 0 38px; height:38px; border-radius:50%; background:linear-gradient(145deg,#2FB9D8,#15748f); color:#06222f; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center; }
+  .search { width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid #571b38; background:rgba(56,13,32,.9); color:#fff; font-size:15.5px; margin-bottom:12px; font-family:inherit; }
+  .search:focus { outline:none; border-color:#f3c6a5; }
+  .ep { display:flex; align-items:center; gap:11px; background:rgba(74,18,48,.85); border:1.5px solid #571b38; border-radius:12px; padding:11px 13px; margin-bottom:8px; cursor:pointer; transition:.12s; }
+  .ep:hover { border-color:#f3c6a5; }
+  .ep .num { flex:0 0 38px; height:38px; border-radius:50%; background:linear-gradient(145deg,#f3c6a5,#671c3a); color:#2b0818; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center; }
   .ep .tt { flex:1; font-size:15.5px; line-height:1.5; }
-  .ep .du { color:#8fa5c4; font-size:12.5px; white-space:nowrap; }
-  .ep.playing { border-color:#2FB9D8; background:#10314e; }
+  .ep .du { color:#c9a3b5; font-size:12.5px; white-space:nowrap; }
+  .ep.playing { border-color:#f3c6a5; background:#4a1230; }
   .eq { display:none; gap:2.5px; align-items:flex-end; height:16px; }
   .ep.playing .eq { display:flex; }
-  .eq span { width:3.5px; background:#7fd4ea; border-radius:2px; animation:eq 0.9s ease-in-out infinite; }
+  .eq span { width:3.5px; background:#f7d3b8; border-radius:2px; animation:eq 0.9s ease-in-out infinite; }
   .eq span:nth-child(2){ animation-delay:.25s } .eq span:nth-child(3){ animation-delay:.5s }
   @keyframes eq { 0%,100%{height:5px} 50%{height:16px} }
-  .empty { text-align:center; color:#8fa5c4; padding:26px 0; font-size:15px; }
-  footer { text-align:center; color:#66788f; font-size:12.5px; padding:14px 10px 4px; }
-  .player { position:fixed; bottom:0; right:0; left:0; background:rgba(6,17,32,.97); border-top:2px solid #2FB9D8; padding:10px 14px 12px; z-index:50; }
-  .player .ttl { font-size:14.5px; color:#aee6f5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:8px; text-align:center; }
+  .empty { text-align:center; color:#c9a3b5; padding:26px 0; font-size:15px; }
+  footer { text-align:center; color:#b28a9c; font-size:12.5px; padding:14px 10px 4px; }
+  .player { position:fixed; bottom:0; right:0; left:0; background:rgba(43,8,24,.97); border-top:2px solid #f3c6a5; padding:10px 14px 12px; z-index:50; }
+  .player .ttl { font-size:14.5px; color:#f7d3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:8px; text-align:center; }
   .player .row { display:flex; align-items:center; gap:10px; max-width:860px; margin:0 auto; }
-  .pbtn { flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; font-size:18px; background:#10314e; color:#eef2f7; font-family:inherit; }
-  .pbtn.main { width:54px; height:54px; font-size:23px; background:linear-gradient(145deg,#2FB9D8,#15748f); color:#06222f; }
-  .seek { flex:1; accent-color:#2FB9D8; height:6px; cursor:pointer; }
-  .tm { font-size:12px; color:#9fb2cc; white-space:nowrap; min-width:78px; text-align:center; }
-  .vol { width:74px; accent-color:#2FB9D8; cursor:pointer; }
+  .pbtn { flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; font-size:18px; background:#4a1230; color:#fdf3ec; font-family:inherit; }
+  .pbtn.main { width:54px; height:54px; font-size:23px; background:linear-gradient(145deg,#f3c6a5,#671c3a); color:#2b0818; }
+  .seek { flex:1; accent-color:#f3c6a5; height:6px; cursor:pointer; }
+  .tm { font-size:12px; color:#dcbcc9; white-space:nowrap; min-width:78px; text-align:center; }
+  .vol { width:74px; accent-color:#f3c6a5; cursor:pointer; }
   @media (max-width:560px){ .vol{display:none} header h1{font-size:23px} .ep .tt{font-size:14.5px} }
 </style>
 </head>

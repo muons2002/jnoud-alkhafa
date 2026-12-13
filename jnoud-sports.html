@@ -3,43 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <title>قنوات جنود الخفاء الرياضية</title>
 <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
 <style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Cairo','Segoe UI', Tahoma, Arial, sans-serif; background:#0a1628; color:#eaf4fb; min-height:100vh; }
-  header { background:linear-gradient(135deg,#0d2137,#123a5c 55%,#0d2137); border-bottom:2px solid #2fb9d8; padding:18px 14px 14px; text-align:center; }
-  header .brand { color:#2fb9d8; font-size:14px; letter-spacing:.5px; }
-  header h1 { font-size:26px; color:#ffd257; margin:6px 0 4px; }
-  header p { color:#bcd9ea; font-size:14px; }
+  body { font-family:'Cairo','Segoe UI', Tahoma, Arial, sans-serif; background:#2b0818; color:#fff7ee; min-height:100vh; }
+  header { background:linear-gradient(135deg,#3d0e26,#5c1838 55%,#3d0e26); border-bottom:2px solid #f3c6a5; padding:18px 14px 14px; text-align:center; }
+  header .brand { color:#f3c6a5; font-size:14px; letter-spacing:.5px; }
+  header h1 { font-size:26px; color:#f3c6a5; margin:6px 0 4px; }
+  header p { color:#e0beb2; font-size:14px; }
   .wrap { max-width:880px; margin:0 auto; padding:14px; }
-  .player-box { background:#0d2137; border:1px solid #1e4a68; border-radius:14px; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+  .player-box { background:#3d0e26; border:1px solid #7a3355; border-radius:14px; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.45); }
   video { width:100%; aspect-ratio:16/9; background:#000; display:block; }
   .now { padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
   .now .name { font-size:17px; font-weight:700; color:#fff; }
-  .now .status { font-size:13px; color:#8fd8ef; }
+  .now .status { font-size:13px; color:#f6d7c3; }
   .actions { display:none; gap:10px; padding:0 14px 14px; flex-wrap:wrap; }
   .actions.show { display:flex; }
   .btn { flex:1; min-width:200px; text-align:center; padding:12px; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; border:none; text-decoration:none; }
-  .btn-play { background:linear-gradient(135deg,#2fb9d8,#1668a0); color:#fff; }
-  .btn-vlc { background:linear-gradient(135deg,#ffb020,#d96b06); color:#20150a; }
-  .tip { background:#0d2137; border:1px dashed #2fb9d8; border-radius:12px; padding:12px 14px; margin-top:14px; font-size:14px; color:#bcd9ea; line-height:1.9; }
+  .btn-play { background:linear-gradient(135deg,#f3c6a5,#d98a68); color:#fff; }
+  .btn-vlc { background:linear-gradient(135deg,#f3c6a5,#d98a68); color:#2b0818; }
+  .tip { background:#3d0e26; border:1px dashed #f3c6a5; border-radius:12px; padding:12px 14px; margin-top:14px; font-size:14px; color:#e0beb2; line-height:1.9; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:16px; }
-  .card { background:#0d2137; border:1px solid #1e4a68; border-radius:12px; padding:14px 10px; text-align:center; cursor:pointer; transition:.15s; }
-  .card:hover { border-color:#2fb9d8; transform:translateY(-2px); }
-  .card.active { border-color:#ffd257; box-shadow:0 0 0 1px #ffd257 inset; }
-  .tile { width:56px; height:56px; border-radius:14px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-size:28px; background:linear-gradient(135deg,#2fb9d8,#1668a0); }
-  .card:nth-child(3n+2) .tile { background:linear-gradient(135deg,#7b5cff,#3d2f9e); }
-  .card:nth-child(3n) .tile { background:linear-gradient(135deg,#ffb020,#d96b06); }
+  .card { background:#3d0e26; border:1px solid #7a3355; border-radius:12px; padding:14px 10px; text-align:center; cursor:pointer; transition:.15s; }
+  .card:hover { border-color:#f3c6a5; transform:translateY(-2px); }
+  .card.active { border-color:#f3c6a5; box-shadow:0 0 0 1px #f3c6a5 inset; }
+  .tile { width:56px; height:56px; border-radius:14px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-size:28px; background:linear-gradient(135deg,#f3c6a5,#d98a68); }
+  .card:nth-child(3n+2) .tile { background:linear-gradient(135deg,#c47a92,#671c3a); }
+  .card:nth-child(3n) .tile { background:linear-gradient(135deg,#f3c6a5,#d98a68); }
   .card .t { font-weight:700; font-size:15px; }
-  .card .s { font-size:12px; color:#8fd8ef; margin-top:2px; }
+  .card .s { font-size:13px; color:#f6d7c3; margin-top:2px; }
   .eq { display:none; gap:3px; justify-content:center; margin-top:8px; }
   .card.active .eq { display:flex; }
-  .eq i { width:4px; height:12px; background:#ffd257; border-radius:2px; animation:eq 0.8s ease-in-out infinite; }
+  .eq i { width:4px; height:12px; background:#f3c6a5; border-radius:2px; animation:eq 0.8s ease-in-out infinite; }
   .eq i:nth-child(2){ animation-delay:.2s } .eq i:nth-child(3){ animation-delay:.4s }
   @keyframes eq { 0%,100%{ transform:scaleY(.4) } 50%{ transform:scaleY(1) } }
-  footer { text-align:center; color:#7fa8c4; font-size:13px; padding:22px 10px 28px; }
+  footer { text-align:center; color:#c9a096; font-size:13px; padding:22px 10px 28px; }
+svg [stroke="#2FB9D8" i]{stroke:#f3c6a5}svg [fill="#2FB9D8" i]{fill:#f3c6a5}svg [stroke="#9FB8CC" i]{stroke:#e6c3b8}svg [stroke="#e8c766" i]{stroke:#f3c6a5}svg [fill="#e8c766" i]{fill:#f3c6a5}
+.btn-play{color:#2b0818}
 </style>
 </head>
 <body>

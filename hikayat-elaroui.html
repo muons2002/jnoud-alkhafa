@@ -21,21 +21,19 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>حكايات عبد العزيز العروي</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Changa:wght@600;700;800&display=swap" rel="stylesheet" />
-    <style>
+    <style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
       :root {
-        --bg: #081426;
-        --bg-2: #0c1d38;
-        --card: #10233f;
-        --card-hover: #16304f;
-        --line: #1e3a5f;
-        --gold: #2FB9D8;
-        --gold-soft: #7fd4ea;
-        --gold-dim: rgba(47, 185, 216, 0.14);
-        --text: #eef4fb;
-        --muted: #a7b8cf;
+        --bg: #2b0818;
+        --bg-2: #3d0f27;
+        --card: #4a1230;
+        --card-hover: #5c1836;
+        --line: #7a3355;
+        --gold: #f3c6a5;
+        --gold-soft: #f7d3b8;
+        --gold-dim: rgba(243,198,165, 0.14);
+        --text: #fdf3ec;
+        --muted: #dcbcc9;
         --player-h: 148px;
       }
       * { box-sizing: border-box; }
@@ -45,8 +43,8 @@
         overflow-x: hidden;
         overflow-x: clip;
         background:
-          radial-gradient(900px 420px at 50% -120px, rgba(47, 185, 216, 0.10), transparent 60%),
-          linear-gradient(160deg,#081426 0%,#0D2B45 55%,#0A3A56 100%);
+          radial-gradient(900px 420px at 50% -120px, rgba(243,198,165, 0.10), transparent 60%),
+          linear-gradient(160deg,#2b0818 0%,#4a1230 55%,#671c3a 100%);
         color: var(--text);
         font-family: "Cairo", system-ui, sans-serif;
         display: flex;
@@ -76,7 +74,7 @@
         left: 50%; top: 50%;
         width: 168px; height: 168px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(47,185,216,.55) 0%, rgba(255,122,89,.30) 32%, rgba(94,200,255,.22) 50%, rgba(232,106,192,.14) 60%, rgba(47,185,216,0) 72%);
+        background: radial-gradient(circle, rgba(243,198,165,.55) 0%, rgba(255,122,89,.30) 32%, rgba(243,198,165,.22) 50%, rgba(232,106,192,.14) 60%, rgba(243,198,165,0) 72%);
         filter: blur(10px);
         opacity: .3;
         transform: translate(-50%, -50%) scale(.78);
@@ -92,7 +90,7 @@
         position: absolute;
         inset: 4px;
         border-radius: 50%;
-        background: conic-gradient(from 0deg, #2FB9D8, #ff7a59, #e86ac0, #5ec8ff, #7be0a3, #2FB9D8);
+        background: conic-gradient(from 0deg, #f3c6a5, #ff7a59, #e86ac0, #e8a7bf, #7be0a3, #f3c6a5);
         animation: ringSpin 16s linear infinite;
         pointer-events: none;
       }
@@ -101,8 +99,8 @@
         position: absolute;
         inset: 10px;
         border-radius: 50%;
-        background: radial-gradient(circle at 50% 32%, #132c50, #0a1830 78%);
-        box-shadow: inset 0 0 0 1px rgba(47,185,216,.35), 0 6px 18px rgba(0,0,0,.45);
+        background: radial-gradient(circle at 50% 32%, #132c50, #380d20 78%);
+        box-shadow: inset 0 0 0 1px rgba(243,198,165,.35), 0 6px 18px rgba(0,0,0,.45);
         display: flex; align-items: center; justify-content: center;
       }
       .clock-read {
@@ -119,7 +117,7 @@
         .clock-halo.css-pulse { animation: none; opacity: .3; }
       }
       header h1 {
-        font-family: "Changa", "Cairo", sans-serif;
+        font-family: "Cairo", "Cairo", sans-serif;
         font-size: clamp(30px, 7vw, 44px);
         margin: 8px 0 4px;
         color: var(--gold-soft);
@@ -136,7 +134,7 @@
       /* ---------- Sticky controls ---------- */
       .controls {
         flex: 0 0 auto;
-        background: rgba(8, 20, 38, 0.94);
+        background: rgba(43,8,24, 0.94);
         padding: 12px 14px 10px;
         border-bottom: 1px solid var(--line);
       }
@@ -167,7 +165,7 @@
         margin-inline-start: 4px;
       }
       .tab.active {
-        background: linear-gradient(160deg,#2794B6,#1E8FAD 55%,#156A87);
+        background: linear-gradient(160deg,#f7d3b8,#f3c6a5 55%,#e8a7bf);
         border-color: var(--gold);
         color: #1a1405;
       }
@@ -281,7 +279,7 @@
       /* ---------- Player bar ---------- */
       .player {
         flex: 0 0 auto;
-        background: #0a1830;
+        background: #380d20;
         border-top: 1px solid var(--gold);
         padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
         box-shadow: 0 -8px 30px rgba(0,0,0,.45);
@@ -326,14 +324,14 @@
         width: 18px; height: 18px;
         border-radius: 50%;
         background: var(--gold);
-        border: 2px solid #0a1830;
+        border: 2px solid #380d20;
         box-shadow: 0 0 0 1px var(--gold);
       }
       #seek::-moz-range-thumb {
         width: 16px; height: 16px;
         border-radius: 50%;
         background: var(--gold);
-        border: 2px solid #0a1830;
+        border: 2px solid #380d20;
       }
       .btns {
         display: flex;
@@ -355,12 +353,12 @@
       .ctl:disabled { opacity: .35; cursor: default; }
       #playBtn {
         width: 58px; height: 58px;
-        background: linear-gradient(160deg,#2794B6,#1E8FAD 55%,#156A87);
+        background: linear-gradient(160deg,#f7d3b8,#f3c6a5 55%,#e8a7bf);
         color: #1a1405;
-        box-shadow: 0 4px 18px rgba(47,185,216,.2);
+        box-shadow: 0 4px 18px rgba(243,198,165,.2);
       }
       #playBtn svg { width: 28px; height: 28px; }
-      #playBtn:active { background: linear-gradient(160deg,#35A3C2,#2389A8 60%,#1B7494); }
+      #playBtn:active { background: linear-gradient(160deg,#fbe0c8,#f7d3b8 60%,#eeb3c6); }
       svg.icon-off { display: none !important; }
     </style>
   </head>

@@ -22,17 +22,14 @@
 <meta name="color-scheme" content="dark" />
 <title>كنوز التراث المصري الأصيل</title>
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
   :root{
     color-scheme: dark;
-    --bg:#081426; --bg2:#0A2240; --panel:#0D2B45; --panel2:#123656;
-    --gold:#2FB9D8; --gold2:#7fd4ea; --gold-dim:#1B7F9E;
-    --ink:#eef4fb; --muted:#9db4cc; --faint:#7188a3;
-    --line:#14334d; --line2:#1d4e66;
+    --bg:#2b0818; --bg2:#4a1230; --panel:#4a1230; --panel2:#5c1836;
+    --gold:#f3c6a5; --gold2:#f7d3b8; --gold-dim:#c47f9d;
+    --ink:#fdf3ec; --muted:#dcbcc9; --faint:#bd97a9;
+    --line:#571b38; --line2:#7a3355;
     --ok:#7fb069; --danger:#d1603d;
     --radius:14px;
   }
@@ -41,9 +38,9 @@
   @media (max-width:560px){ html{scroll-padding-bottom:164px} }
   body{
     margin:0; background:
-      radial-gradient(1100px 480px at 85% -120px, rgba(47,185,216,.05), transparent 60%),
-      radial-gradient(800px 400px at 5% 0, rgba(47,185,216,.03), transparent 55%),
-      linear-gradient(160deg,#081426 0%,#0D2B45 55%,#0A3A56 100%);
+      radial-gradient(1100px 480px at 85% -120px, rgba(243,198,165,.05), transparent 60%),
+      radial-gradient(800px 400px at 5% 0, rgba(243,198,165,.03), transparent 55%),
+      linear-gradient(160deg,#2b0818 0%,#4a1230 55%,#671c3a 100%);
     background-attachment:fixed;
     color:var(--ink);
     font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
@@ -70,12 +67,12 @@
   button, [role="button"], select, input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
   button{font-family:inherit; cursor:pointer}
   a{color:var(--gold2)}
-  ::selection{background:var(--gold); color:#06222e}
+  ::selection{background:var(--gold); color:#2b0818}
 
   /* ===== Header / nav ===== */
   header.top{
     position:sticky; top:0; z-index:40;
-    background:rgba(8,20,38,.92); backdrop-filter:blur(10px);
+    background:rgba(43,8,24,.92); backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line2);
   }
   .top-inner{max-width:1240px; margin:0 auto; padding:.65rem 1rem .55rem}
@@ -94,11 +91,11 @@
     display:inline-flex; align-items:center; gap:.45rem;
   }
   nav.cats button .cnt{
-    background:#123656; color:var(--gold2); border:1px solid var(--line2);
+    background:#5c1836; color:var(--gold2); border:1px solid var(--line2);
     font-size:.72rem; border-radius:999px; padding:.02rem .5rem; font-weight:800;
   }
-  nav.cats button.active{background:linear-gradient(180deg,#164a6e,#0d2b45); color:var(--gold2); border-color:var(--gold-dim)}
-  nav.cats button.active .cnt{background:var(--gold); color:#06222e; border-color:var(--gold)}
+  nav.cats button.active{background:linear-gradient(180deg,#671c3a,#4a1230); color:var(--gold2); border-color:var(--gold-dim)}
+  nav.cats button.active .cnt{background:var(--gold); color:#2b0818; border-color:var(--gold)}
   .tools{display:flex; gap:.5rem; margin-top:.55rem; flex-wrap:wrap}
   .tools input[type="search"]{
     flex:1 1 220px; background:var(--panel); border:1px solid var(--line);
@@ -119,11 +116,11 @@
   .intro p{margin:0; color:var(--muted); line-height:1.9; font-size:.97rem}
   .resume-bar{
     display:none; align-items:center; gap:.7rem; flex-wrap:wrap;
-    border:1px solid var(--gold-dim); background:#0e2c47; color:var(--gold2);
+    border:1px solid var(--gold-dim); background:#4a1230; color:var(--gold2);
     border-radius:var(--radius); padding:.6rem .9rem; margin-bottom:1rem; font-size:.93rem;
   }
   .resume-bar.show{display:flex}
-  .resume-bar button{background:linear-gradient(160deg,#2794B6,#1E8FAD 55%,#156A87); color:#06222e; border:0; border-radius:9px; padding:.35rem .9rem; font-weight:800}
+  .resume-bar button{background:linear-gradient(160deg,#f7d3b8,#f3c6a5 55%,#e8a7bf); color:#2b0818; border:0; border-radius:9px; padding:.35rem .9rem; font-weight:800}
   .resume-bar button.ghost{background:transparent; color:var(--muted); border:1px solid var(--line2)}
 
   .sec-head{display:flex; align-items:baseline; gap:.6rem; margin:.4rem 0 .7rem}
@@ -136,7 +133,7 @@
     background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
     padding:.9rem; display:flex; flex-direction:column; gap:.45rem;
   }
-  .card.playing{border-color:var(--gold-dim); background:linear-gradient(180deg,#0e3a56,var(--panel))}
+  .card.playing{border-color:var(--gold-dim); background:linear-gradient(180deg,#571b38,var(--panel))}
   .card .cat{font-size:.74rem; color:var(--gold); font-weight:800}
   .card h3{font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif; font-size:1.12rem; line-height:1.55; margin:0; color:var(--ink)}
   .card .credit{color:var(--muted); font-size:.86rem; line-height:1.7}
@@ -146,8 +143,8 @@
     border-radius:9px; padding:.42rem .4rem; font-size:.88rem; font-weight:800;
     display:inline-flex; align-items:center; justify-content:center; gap:.35rem; min-height:2.25rem;
   }
-  .play-btn{background:linear-gradient(160deg,#2794B6,#1E8FAD 55%,#156A87); color:#06222e; border:0}
-  .play-btn:hover{background:linear-gradient(160deg,#35A3C2,#2389A8 60%,#1B7494)}
+  .play-btn{background:linear-gradient(160deg,#f7d3b8,#f3c6a5 55%,#e8a7bf); color:#2b0818; border:0}
+  .play-btn:hover{background:linear-gradient(160deg,#fbe0c8,#f7d3b8 60%,#eeb3c6)}
   .dl-btn{background:transparent; color:var(--muted); border:1px solid var(--line2)}
   .empty{
     border:1px dashed var(--line2); border-radius:var(--radius); color:var(--muted);
@@ -164,7 +161,7 @@
   aside.story h3{font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif; font-size:1.25rem; margin:.3rem 0 .2rem; line-height:1.6}
   aside.story .credit{color:var(--muted); font-size:.88rem; margin-bottom:.6rem}
   aside.story .body{
-    color:#cfe0f2; line-height:2.05; font-size:.96rem; white-space:pre-line;
+    color:#ecd3de; line-height:2.05; font-size:.96rem; white-space:pre-line;
     border-top:1px solid var(--line); padding-top:.7rem;
     max-height:46vh; overflow:auto;
   }
@@ -182,7 +179,7 @@
     background:var(--panel2); color:var(--muted); border:1px solid var(--line2);
     border-radius:999px; padding:.35rem .85rem; font-weight:700; font-size:.9rem;
   }
-  .presets button.active{background:linear-gradient(160deg,#2794B6,#1E8FAD 55%,#156A87); color:#06222e; border-color:var(--gold)}
+  .presets button.active{background:linear-gradient(160deg,#f7d3b8,#f3c6a5 55%,#e8a7bf); color:#2b0818; border-color:var(--gold)}
   .presets button.save{border-style:dashed; color:var(--gold2)}
   .bands{display:grid; grid-template-columns:repeat(5,1fr); gap:.6rem}
   @media (max-width:560px){ .bands{grid-template-columns:repeat(5,1fr); gap:.3rem} }
@@ -202,7 +199,7 @@
   /* ===== Fixed player ===== */
   .player{
     position:fixed; inset-inline:0; bottom:0; z-index:50;
-    background:rgba(8,20,38,.97); border-top:1px solid var(--gold-dim);
+    background:rgba(43,8,24,.97); border-top:1px solid var(--gold-dim);
     box-shadow:0 -12px 34px rgba(0,0,0,.55);
   }
   .player-inner{max-width:1240px; margin:0 auto; padding:.55rem 1rem calc(.6rem + env(safe-area-inset-bottom))}
@@ -210,7 +207,7 @@
   .p-meta{min-width:0; flex:1}
   .p-title{font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif; font-size:1.08rem; color:var(--gold2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .p-credit{color:var(--muted); font-size:.82rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  canvas#viz{width:150px; height:44px; flex:0 0 auto; background:#0a1a33; border:1px solid var(--line); border-radius:8px}
+  canvas#viz{width:150px; height:44px; flex:0 0 auto; background:#380d20; border:1px solid var(--line); border-radius:8px}
   @media (max-width:560px){ canvas#viz{width:92px; height:38px} }
   .p-seek{display:flex; align-items:center; gap:.6rem; margin-top:.45rem}
   .p-seek .t{font-size:.8rem; color:var(--muted); min-width:44px; text-align:center; font-variant-numeric:tabular-nums}
@@ -221,7 +218,7 @@
     border-radius:10px; min-width:44px; padding:.35rem .6rem; font-size:1rem;
     display:inline-flex; align-items:center; justify-content:center; gap:.3rem;
   }
-  .p-controls button.main{background:linear-gradient(160deg,#2794B6,#1E8FAD 55%,#156A87); color:#06222e; border-color:var(--gold); min-width:58px; font-size:1.15rem}
+  .p-controls button.main{background:linear-gradient(160deg,#f7d3b8,#f3c6a5 55%,#e8a7bf); color:#2b0818; border-color:var(--gold); min-width:58px; font-size:1.15rem}
   .p-controls button.on{border-color:var(--gold); color:var(--gold2)}
   .p-controls .vol{display:inline-flex; align-items:center; gap:.35rem; color:var(--muted); font-size:.85rem}
   .p-controls .vol input{width:72px; accent-color:var(--gold)}
@@ -251,6 +248,10 @@
     border-radius:10px; font-weight:700; font-size:.92rem; opacity:0; pointer-events:none; transition:opacity .25s; z-index:60;
   }
   .toast.show{opacity:1}
+
+/* burgundy 2026-12-13: metadata lift */
+.card .cat{font-size:.8rem}
+nav.cats button .cnt{font-size:.78rem}
 </style>
 </head>
 <body>

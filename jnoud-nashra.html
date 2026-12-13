@@ -21,12 +21,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>نشرة جنود الخفاء الصباحية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Changa:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
+@font-face{font-family:Cairo;src:url(fonts/cairo-arabic.woff2) format('woff2');font-weight:200 1000;font-display:swap}
   * { margin:0; padding:0; box-sizing:border-box; }
   body {
     font-family:"Cairo",sans-serif; color:#fff; min-height:100vh;
-    background: linear-gradient(165deg,#081426 0%,#0D2B45 55%,#0A3A56 100%);
+    background: linear-gradient(165deg,#2b0818 0%,#4a1230 55%,#671c3a 100%);
     padding:22px 16px 40px;
   }
   .wrap { max-width:640px; margin:0 auto; }
@@ -37,39 +38,39 @@
     background: linear-gradient(150deg,#FFC65C,#F08A2E 60%,#E86F1E);
     box-shadow: 0 12px 28px rgba(240,138,46,.35);
   }
-  .head h1 { font-family:"Changa","Cairo",sans-serif; font-size:30px; font-weight:800; line-height:1.25; }
-  .head p { font-size:16px; color:#9DB4CC; font-weight:600; margin-top:2px; }
-  .lbl { font-size:18px; font-weight:800; color:#7FD4EA; margin:26px 0 12px; }
+  .head h1 { font-family:"Cairo",sans-serif; font-size:30px; font-weight:800; line-height:1.25; }
+  .head p { font-size:16px; color:#cc9dae; font-weight:600; margin-top:2px; }
+  .lbl { font-size:18px; font-weight:800; color:#f6d9c8; margin:26px 0 12px; }
   .eds { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .ed {
-    background:#0D2B45; border:2px solid #1D4E66; border-radius:18px; padding:16px 14px;
+    background:#4a1230; border:2px solid #661d38; border-radius:18px; padding:16px 14px;
     text-align:center; cursor:pointer; transition:.15s;
   }
   .ed .fl { font-size:34px; }
-  .ed .nm { font-size:19px; font-weight:800; color:#BEE9F5; margin-top:6px; }
-  .ed.on { background:linear-gradient(160deg,#2794B6,#1E8FAD 55%,#156A87); border-color:#2FB9D8; }
-  .ed.on .nm { color:#06222E; }
+  .ed .nm { font-size:19px; font-weight:800; color:#e8cbd6; margin-top:6px; }
+  .ed.on { background:linear-gradient(160deg,#ba567b,#b44a71 55%,#7d1f42); border-color:#f3c6a5; }
+  .ed.on .nm { color:#300c19; }
   .player {
     margin-top:22px; border-radius:22px; padding:24px 22px;
-    background:linear-gradient(160deg,#123656,#0D2B45); border:2px solid #2FB9D8;
+    background:linear-gradient(160deg,#53152c,#4a1230); border:2px solid #f3c6a5;
   }
   .player .date { font-size:17px; font-weight:800; color:#FFC65C; }
-  .player .t1 { font-family:"Changa","Cairo",sans-serif; font-size:27px; font-weight:800; margin-top:8px; }
+  .player .t1 { font-family:"Cairo",sans-serif; font-size:27px; font-weight:800; margin-top:8px; }
   .player .t2 { font-size:15px; color:#BEE9F5; font-weight:700; margin-top:4px; }
   audio { width:100%; margin-top:16px; }
   .seg {
-    display:flex; gap:12px; align-items:flex-start; background:#0D2B45; border:2px solid #1D4E66;
+    display:flex; gap:12px; align-items:flex-start; background:#4a1230; border:2px solid #661d38;
     border-radius:16px; padding:14px 16px; margin-bottom:10px;
   }
   .seg .ic { font-size:24px; flex:0 0 auto; }
-  .seg .tx { font-size:17px; font-weight:700; color:#EAF6FB; line-height:1.55; }
-  .seg .tx small { display:block; font-size:14.5px; color:#9DB4CC; font-weight:600; }
+  .seg .tx { font-size:17px; font-weight:700; color:#f7eef1; line-height:1.55; }
+  .seg .tx small { display:block; font-size:14.5px; color:#cc9dae; font-weight:600; }
   .arch {
-    display:flex; align-items:center; justify-content:space-between; background:#0A2438; border:2px solid #1D4E66;
+    display:flex; align-items:center; justify-content:space-between; background:#3d0f20; border:2px solid #661d38;
     border-radius:16px; padding:14px 18px; margin-bottom:10px; font-size:17px; font-weight:700;
   }
-  .arch a { color:#7FD4EA; text-decoration:none; font-weight:800; }
-  .foot { margin-top:26px; text-align:center; font-size:15px; color:#9DB4CC; font-weight:700; }
+  .arch a { color:#f6d9c8; text-decoration:none; font-weight:800; }
+  .foot { margin-top:26px; text-align:center; font-size:15px; color:#cc9dae; font-weight:700; }
   .err { background:#3B1113; border:2px solid #B3382E; border-radius:16px; padding:16px; font-size:16px; font-weight:700; display:none; }
 </style>
 </head>
