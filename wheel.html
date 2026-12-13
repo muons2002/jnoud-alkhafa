@@ -100,6 +100,7 @@ function celebrate(){
  (function frame(t){x.clearRect(0,0,c.width,c.height);ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});if(t-t0<3200)requestAnimationFrame(frame);else x.clearRect(0,0,c.width,c.height);})(t0);
 }
 function readNames(){names=document.getElementById('names').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);draw();}
+var emblemImg=new Image();emblemImg.src='emblem-alpha-light.png';emblemImg.onload=function(){draw();};
 function draw(){
  var n=Math.max(names.length,1),cx=470,cy=470,r=452,seg=2*Math.PI/n;
  ctx.clearRect(0,0,940,940);
@@ -115,8 +116,7 @@ function draw(){
  }
  ctx.beginPath();ctx.arc(cx,cy,94,0,2*Math.PI);ctx.fillStyle='#081426';ctx.fill();
  ctx.strokeStyle='#E8C766';ctx.lineWidth=6;ctx.stroke();
- ctx.fillStyle='#E8C766';ctx.font='800 42px Tahoma,Arial';ctx.textAlign='center';
- ctx.fillText('GS',cx,cy+15);
+ if(emblemImg.complete&&emblemImg.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(cx,cy,88,0,2*Math.PI);ctx.clip();ctx.drawImage(emblemImg,cx-88,cy-80,176,161);ctx.restore();}
 }
 function winnerAtPointer(){
  var n=names.length,seg=2*Math.PI/n;
