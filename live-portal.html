@@ -131,11 +131,18 @@ h1{font-size:32px;font-weight:900;color:var(--gold-text);line-height:1.2}
 .sharebottom{display:flex;justify-content:center;margin-top:18px}
 .share a{border:1px solid var(--gold-deep);color:var(--gold-light);border-radius:999px;padding:4px 12px;text-decoration:none;font-size:13px}
 .themebtn{border:1px solid var(--gold-deep);background:transparent;color:var(--gold-light);border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700}
+.livebar{display:flex;justify-content:flex-end;margin-bottom:6px}
+.livebadge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#dc2626,#b91c1c);color:#fff;border:2px solid #fca5a5;border-radius:999px;padding:5px 16px;font-size:15px;font-weight:900;line-height:1.4;box-shadow:0 0 18px rgba(220,38,38,.65);animation:livepulse 1.6s ease-in-out infinite}
+.livebadge .dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:livedot 1.6s ease-out infinite;flex:0 0 auto}
+@keyframes livepulse{0%,100%{box-shadow:0 0 10px rgba(220,38,38,.45)}50%{box-shadow:0 0 24px rgba(220,38,38,.85)}}
+@keyframes livedot{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@media(prefers-reduced-motion:reduce){.livebadge,.livebadge .dot{animation:none}}
 </style>
 <script>try{if(localStorage.getItem('jnoud-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 </head>
 <body>
 <div class="frame"><div class="wrap">
+<div class="livebar"><span class="livebadge"><span class="dot"></span>مباشر الآن</span></div>
 <header class="head"><span class="cornerdate" id="topDate"></span><span class="cornertime" id="topTime"></span>
 <div class="emblem"><img src="emblem-alpha-light.png" alt="شعار جنود الخفاء"></div>
 <div><h1>بوابة جنود الخفاء الحية</h1><div class="sub">حب الخير للغير — منشوراتنا والأخبار أول بأول</div></div>
