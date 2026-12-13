@@ -351,6 +351,9 @@ body{font-size:16px;line-height:1.8;font-weight:400}
 .chip{font-size:14px;font-weight:500;padding:7px 15px}
 .chip b{font-weight:600}
 .search-summary{font-size:14px;font-weight:500}
+.search-summary:not(:empty){background:rgba(243,198,216,.08);border:1px solid rgba(243,198,216,.35);border-radius:14px;padding:10px 14px;margin-top:16px}
+.search-summary button.has-results{font-weight:800}
+.search-summary button.no-results{opacity:.45;text-decoration:none;cursor:default}
 .stats{gap:14px}
 .stat{padding:14px 8px}
 .stat b{font-size:20px;font-weight:700}
@@ -901,9 +904,9 @@ function renderDevices(){
     matches(state.query, [d.name, d.brand, d.processor, TYPE_LABEL[d.type], d.desc])
   );
   list.forEach(d => grid.appendChild(deviceCard(d)));
-  $("#devicesEmpty").classList.toggle("hidden", list.length > 0);
-  renderLibrary();
-  return list.length;
+  const libShown = renderLibrary();
+  $("#devicesEmpty").classList.toggle("hidden", list.length + libShown > 0);
+  return list.length + libShown;
 }
 
 /* ---------- بناء الترددات ---------- */
@@ -1069,7 +1072,8 @@ function renderUpdates(){
 
 /* ---------- البحث والملخص ---------- */
 function countAll(){
-  const d = DEVICES.filter(x => matches(state.query, [x.name, x.brand, x.processor, TYPE_LABEL[x.type], x.desc])).length;
+  let d = DEVICES.filter(x => matches(state.query, [x.name, x.brand, x.processor, TYPE_LABEL[x.type], x.desc])).length;
+  LIBRARY.forEach(g => { d += g.models.filter(m => matches(state.query, [m, g.brand, g.ar, g.chip])).length; });
   let f = 0;
   SATELLITES.forEach(s => { f += s.freqs.filter(x => matches(state.query, [x.channels, x.freq, x.note, s.name])).length; });
   const a = TV_APPS.filter(x => matches(state.query, [x.name, x.tag, x.codeLabel, x.platforms.join(" ")])).length;
@@ -1083,24 +1087,51 @@ function updateSummary(){
   if (!state.query){ el.textContent = ""; return; }
   const c = countAll();
   el.innerHTML = "";
-  const mk = (txt, tab) => {
+  const mk = (txt, tab, n) => {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = txt;
+    if (n > 0) b.className = "has-results";
+    else { b.disabled = true; b.className = "no-results"; }
     b.addEventListener("click", ()=> switchTab(tab));
     return b;
   };
   el.appendChild(document.createTextNode("نتائج «" + state.query + "»: "));
-  el.appendChild(mk(c.u + " تحديث", "updates"));
+  el.appendChild(mk(c.u + " تحديث", "updates", c.u));
   el.appendChild(document.createTextNode(" • "));
-  el.appendChild(mk(c.d + " جهاز", "devices"));
+  el.appendChild(mk(c.d + " جهاز", "devices", c.d));
   el.appendChild(document.createTextNode(" • "));
-  el.appendChild(mk(c.f + " تردد", "freqs"));
+  el.appendChild(mk(c.f + " تردد", "freqs", c.f));
   el.appendChild(document.createTextNode(" • "));
-  el.appendChild(mk(c.a + " تطبيق", "tv"));
+  el.appendChild(mk(c.a + " تطبيق", "tv", c.a));
 }
 
+const TAB_ORDER = ["updates", "devices", "freqs", "tv"];
 function renderAll(){
-  renderDevices(); renderFreqs(); renderApps(); renderUpdates(); updateSummary();
+  const counts = {
+    devices: renderDevices(),
+    freqs: renderFreqs(),
+    tv: renderApps(),
+    updates: renderUpdates()
+  };
+  updateSummary();
+  /* أعداد التبويبات تعكس نتائج البحث الحالي، وتعود للإجمالي عند مسحه */
+  if (state.query){
+    $("#cntUpdates").textContent = counts.updates;
+    $("#cntDevices").textContent = counts.devices;
+    $("#cntFreqs").textContent = counts.freqs;
+    $("#cntApps").textContent = counts.tv;
+  } else {
+    $("#cntUpdates").textContent = UPDATES.length;
+    $("#cntDevices").textContent = DEVICES.length;
+    $("#cntFreqs").textContent = SATELLITES.reduce((n, s) => n + s.freqs.length, 0);
+    $("#cntApps").textContent = TV_APPS.length;
+  }
+  /* عند البحث: لو التبويب الحالي فاضي، انتقل تلقائيًا لأول تبويب فيه نتائج */
+  if (state.query && counts[state.tab] === 0){
+    const first = TAB_ORDER.find(id => counts[id] > 0);
+    if (first) switchTab(first);
+  }
+  return counts;
 }
 
 /* ---------- التبويبات ---------- */
