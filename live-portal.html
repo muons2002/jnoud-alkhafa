@@ -232,14 +232,12 @@ let LEAGUE='الكل';
 function splitTeams(t){const p=String(t||'').split(' × ');return p.length>=2?[p[0].trim(),p.slice(1).join(' × ').trim()]:[String(t||'').trim(),''];}
 function teamLogoHTML(name){
   const f=TEAMLOGOS.logos&&TEAMLOGOS.logos[name];
-  const letter=esc(String(name||'').trim().charAt(0));
-  if(f) return `<span class="tlogo"><img class="tlogo-img" data-letter="${letter}" src="${esc(f)}" alt="${esc(name)}"></span>`;
-  return `<span class="tlogo mono">${letter}</span>`;
+  if(f) return `<span class="tlogo"><img class="tlogo-img" src="${esc(f)}" alt="${esc(name)}"></span>`;
+  return `<span class="tlogo mono" aria-hidden="true">⚽</span>`;
 }
 function playerPhotoHTML(p){
-  const letter=esc(String(p.name||'').trim().charAt(0));
-  if(p.photo) return `<span class="pphoto"><img class="pphoto-img" data-letter="${letter}" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy"></span>`;
-  return `<span class="pphoto mono">${letter}</span>`;
+  if(p.photo) return `<span class="pphoto"><img class="pphoto-img" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy"></span>`;
+  return `<span class="pphoto mono" aria-hidden="true">👤</span>`;
 }
 function lineupCol(name,form,xi){
   const rows=(xi||[]).map(p=>`<li>${playerPhotoHTML(p)}<b>${esc(p.num)}</b><span class="lname">${esc(p.name)}</span><span class="lpos">${esc(p.pos||'')}</span></li>`).join('');
@@ -278,7 +276,7 @@ render();
 fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});
 fetch('team-logos.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.logos){TEAMLOGOS=d;renderList(TAB);}}).catch(()=>{});
 fetch('lineups.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.lineups){LINEUPS=d.lineups;renderList(TAB);}}).catch(()=>{});
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('tlogo-img')){var s=document.createElement('span');s.className='tlogo mono';s.textContent=t.dataset.letter||'';if(t.parentNode)t.parentNode.replaceWith(s);}if(t&&t.tagName==='IMG'&&t.classList.contains('pphoto-img')){var s2=document.createElement('span');s2.className='pphoto mono';s2.textContent=t.dataset.letter||'';if(t.parentNode)t.parentNode.replaceWith(s2);}},true);
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('tlogo-img')){var s=document.createElement('span');s.className='tlogo mono';s.setAttribute('aria-hidden','true');s.textContent='⚽';if(t.parentNode)t.parentNode.replaceWith(s);}if(t&&t.tagName==='IMG'&&t.classList.contains('pphoto-img')){var s2=document.createElement('span');s2.className='pphoto mono';s2.setAttribute('aria-hidden','true');s2.textContent='👤';if(t.parentNode)t.parentNode.replaceWith(s2);}},true);
 document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.lup-btn'):null;if(!b)return;var panel=b.nextElementSibling;if(!panel)return;var open=panel.hidden;panel.hidden=!open;b.textContent=open?'📋 التشكيل الرسمي ▾':'📋 التشكيل الرسمي ▸';});
 setInterval(()=>{fetch('live-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d){DATA=d;render();}}).catch(()=>{});},60000);
 var DUAS=['اللهم اجعل يومنا هذا خيراً وبركة','اللهم ارزقنا من حيث لا نحتسب','اللهم اشرح صدورنا ويسر أمورنا','اللهم احفظ أهلنا وأحبابنا من كل سوء','اللهم اجعلنا من أهل الخير للغير','اللهم بارك لنا في أرزاقنا وأعمارنا','اللهم اغفر لنا ولوالدينا','اللهم اجعل هذا اليوم فرجاً لكل مهموم','اللهم اشفِ مرضانا ومرضى المسلمين','اللهم اجعل قلوبنا مطمئنة بذكرك','اللهم وفق أبناءنا لما تحب وترضى','اللهم اجعلنا سبباً في جبر خاطر غيرنا','اللهم ارزقنا حسن الخاتمة','اللهم اجعل أيامنا كلها خيراً ورزقاً'];

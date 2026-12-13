@@ -76,6 +76,31 @@
   @media (max-width:560px){ .vol{display:none} header h1{font-size:23px} .ep .tt{font-size:14.5px} }
 svg [stroke="#2FB9D8" i]{stroke:#f3c6a5}svg [fill="#2FB9D8" i]{fill:#f3c6a5}svg [stroke="#9FB8CC" i]{stroke:#e6c3b8}svg [stroke="#e8c766" i]{stroke:#f3c6a5}svg [fill="#e8c766" i]{fill:#f3c6a5}
 .ep.playing .num{color:#2b0818}
+
+  .layout{display:flex;gap:18px;align-items:flex-start;justify-content:center}
+  .main-col{flex:1 1 auto;min-width:0;max-width:640px}
+  .episodes-btn{display:block;width:100%;margin:0 0 14px;padding:13px;border-radius:12px;border:1px solid #f3c6a5;background:linear-gradient(160deg,#f3c6a5,#e8a87c 55%,#d98a68);color:#2b0818;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+  .side-hint{background:#3d0e26;border:1.5px solid #571a38;border-radius:14px;padding:16px;color:#e6c3b8;line-height:1.9;text-align:center}
+  .side-list{display:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .drawer-head .ttl2{font-size:1.05rem;font-weight:800;color:#f6d7c3}
+  .drawer-close{width:38px;height:38px;border-radius:50%;border:1px solid #7a3355;background:#5c1838;color:#f3c6a5;font-size:1rem;cursor:pointer;flex:none}
+  .drawer-overlay{display:none}
+  .side-list #list{overflow-y:auto;min-height:0;padding-left:4px}
+  .side-list #list::-webkit-scrollbar{width:6px}
+  .side-list #list::-webkit-scrollbar-thumb{background:#7a3355;border-radius:3px}
+  @media (min-width:900px){
+    .wrap{max-width:1120px}
+    .side-list{display:flex;flex-direction:column;flex:0 0 380px;width:380px;position:sticky;top:18px;height:calc(100vh - 170px);background:#4a1230;border:1px solid #7a3355;border-radius:20px;box-shadow:0 15px 30px rgba(0,0,0,.45);padding:18px}
+    .episodes-btn{display:none}
+    .drawer-close{display:none}
+  }
+  @media (max-width:899px){
+    .side-list{display:flex;flex-direction:column;position:fixed;top:0;right:0;height:100dvh;width:min(86vw,350px);z-index:60;background:#4a1230;border-left:1px solid #7a3355;box-shadow:-12px 0 30px rgba(0,0,0,.55);padding:18px 16px 24px;transform:translateX(105%);transition:transform .28s ease}
+    .side-list.open{transform:translateX(0)}
+    .drawer-overlay{display:block;position:fixed;inset:0;background:rgba(20,2,12,.62);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s ease}
+    .drawer-overlay.open{opacity:1;pointer-events:auto}
+  }
 </style>
 </head>
 <body>
@@ -86,7 +111,8 @@ svg [stroke="#2FB9D8" i]{stroke:#f3c6a5}svg [fill="#2FB9D8" i]{fill:#f3c6a5}svg 
   <div class="brand">🛡️ جنود الخفاء — حب الخير للغير</div>
 </header>
 
-<div class="wrap">
+<div class="wrap layout">
+ <main class="main-col">
   <div class="sections">
     <button class="sec-btn active" id="btn-liqaa" onclick="showSec('liqaa')">
       <span class="ico">📺</span><span class="nm">لقاء الإيمان</span><span class="ct">29 حلقة كاملة</span>
@@ -98,11 +124,17 @@ svg [stroke="#2FB9D8" i]{stroke:#f3c6a5}svg [fill="#2FB9D8" i]{fill:#f3c6a5}svg 
       <span class="ico">📖</span><span class="nm">خواطر تفسير القرآن الكريم</span><span class="ct">1,117 درساً — مرتبة بالسور مع بحث</span>
     </button>
   </div>
-
+  <button class="episodes-btn" id="episodes-open" type="button">🎧 الحلقات والدروس</button>
+  <div class="side-hint">اختر القسم، ثم اختر الحلقة أو الدرس من القائمة في الجنب 🎧</div>
+ </main>
+ <div class="drawer-overlay" id="drawer-overlay"></div>
+ <aside class="side-list" id="side-list" aria-label="قائمة الحلقات والدروس">
+  <div class="drawer-head"><div class="ttl2">🎧 الحلقات والدروس</div><button class="drawer-close" id="episodes-close" type="button" aria-label="إغلاق قائمة الحلقات">✕</button></div>
   <input class="search" id="search" type="text" placeholder="🔍 ابحث عن حلقة… (مثال: الرزق، الصلاة، الزواج)">
   <div class="grp-note" id="tnote" style="display:none">📚 دروس التفسير مرتبة بسور القرآن الكريم — اضغط على اسم السورة لعرض دروسها، أو ابحث باسم السورة أو برقم الآية</div>
   <div id="list"></div>
   <div class="empty" id="empty" style="display:none">لا توجد حلقات مطابقة لبحثك</div>
+ </aside>
 </div>
 
 <footer>مكتبة جنود الخفاء الصوتية — رحم الله الإمام الشعراوي وجزاه عنا خيراً</footer>
@@ -270,6 +302,7 @@ function renderTafsir(){
 }
 
 function playQ(k, start){
+  closeDrawer();
   tIdx = k;
   const item = tQueue[k];
   curTrack = item.tr;
@@ -285,9 +318,11 @@ function showSec(sec){
   document.getElementById('btn-khawatir').classList.toggle('active', sec === 'khawatir');
   document.getElementById('btn-tafsir').classList.toggle('active', sec === 'tafsir');
   render();
+  if (window.innerWidth < 900) openDrawer();
 }
 
 function play(i, start){
+  closeDrawer();
   curIdx = i;
   const tr = DATA[curSec].tracks[i];
   audio.src = url(curSec, tr.f);
@@ -332,6 +367,15 @@ const vol = document.getElementById('vol');
 audio.volume = 0.9;
 vol.oninput = () => audio.volume = vol.value / 100;
 document.getElementById('search').oninput = render;
+
+const sideList = document.getElementById('side-list');
+const drawerOverlay = document.getElementById('drawer-overlay');
+function openDrawer(){ sideList.classList.add('open'); drawerOverlay.classList.add('open'); }
+function closeDrawer(){ sideList.classList.remove('open'); drawerOverlay.classList.remove('open'); }
+document.getElementById('episodes-open').onclick = openDrawer;
+document.getElementById('episodes-close').onclick = closeDrawer;
+drawerOverlay.onclick = closeDrawer;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 render();
 </script>
 </body>

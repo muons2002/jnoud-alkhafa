@@ -91,9 +91,32 @@
   .footer .src { display: block; margin-top: 4px; font-size: 0.83rem; }
 option{background:#4a1230;color:#ffe9d6}select{color-scheme:dark}
 svg [stroke="#2FB9D8" i]{stroke:#f3c6a5}svg [fill="#2FB9D8" i]{fill:#f3c6a5}svg [stroke="#9FB8CC" i]{stroke:#e6c3b8}svg [stroke="#e8c766" i]{stroke:#f3c6a5}svg [fill="#e8c766" i]{fill:#f3c6a5}
+
+  .layout{display:flex;gap:18px;align-items:flex-start;width:100%;max-width:560px;justify-content:center}
+  .layout .container{flex:1 1 auto;min-width:0}
+  .side-list{display:none}
+  .surah-btn{display:block;width:100%;margin:0 0 14px;padding:12px;border-radius:12px;border:1px solid #f3c6a5;background:linear-gradient(160deg,#f3c6a5,#e8a87c 55%,#d98a68);color:#2b0818;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .drawer-close{width:38px;height:38px;border-radius:50%;border:1px solid #7a3355;background:#5c1838;color:#f3c6a5;font-size:1rem;cursor:pointer;flex:none}
+  .drawer-overlay{display:none}
+  @media (min-width:900px){
+    .layout{max-width:980px}
+    .side-list{display:block;flex:0 0 320px;width:320px;position:sticky;top:18px;background:#4a1230;border:1px solid #7a3355;border-radius:20px;box-shadow:0 15px 30px rgba(0,0,0,.6);padding:18px}
+    .side-list .playlist{max-height:calc(100vh - 260px)}
+    .surah-btn{display:none}
+    .drawer-close{display:none}
+  }
+  @media (max-width:899px){
+    .side-list{display:block;position:fixed;top:0;right:0;height:100dvh;width:min(84vw,340px);z-index:60;background:#4a1230;border-left:1px solid #7a3355;box-shadow:-12px 0 30px rgba(0,0,0,.55);padding:18px;transform:translateX(105%);transition:transform .28s ease;overflow:hidden}
+    .side-list.open{transform:translateX(0)}
+    .side-list .playlist{max-height:calc(100dvh - 190px)}
+    .drawer-overlay{display:block;position:fixed;inset:0;background:rgba(20,2,12,.62);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s ease}
+    .drawer-overlay.open{opacity:1;pointer-events:auto}
+  }
 </style>
 </head>
 <body>
+  <div class="layout">
   <div class="container">
     <div class="header">
       <div class="logo">🕌</div>
@@ -111,6 +134,7 @@ svg [stroke="#2FB9D8" i]{stroke:#f3c6a5}svg [fill="#2FB9D8" i]{fill:#f3c6a5}svg 
 
     <div class="label">🎙️ القارئ</div>
     <select id="reciter-select" aria-label="اختيار القارئ"></select>
+    <button class="surah-btn" id="surah-open" type="button">📖 السور</button>
 
     <div class="track-info">
       <div class="track-num" id="current-num">سورة 1 من 114</div>
@@ -168,7 +192,11 @@ svg [stroke="#2FB9D8" i]{stroke:#f3c6a5}svg [fill="#2FB9D8" i]{fill:#f3c6a5}svg 
       <button id="error-retry">إعادة المحاولة</button>
     </div>
 
-    <div class="label">🔍 ابحث عن سورة</div>
+    <div class="footer">جنود الخفاء • صدقة جارية<span class="src">التلاوات من مكتبة mp3quran الصوتية</span></div>
+  </div>
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="side-list" id="side-list" aria-label="قائمة السور">
+    <div class="drawer-head"><div class="label" style="margin:0">🔍 ابحث عن سورة</div><button class="drawer-close" id="surah-close" type="button" aria-label="إغلاق قائمة السور">✕</button></div>
     <input type="search" id="search-box" placeholder="اكتب اسم السورة أو رقمها..." aria-label="بحث عن سورة">
 
     <div class="playlist-section">
@@ -176,7 +204,7 @@ svg [stroke="#2FB9D8" i]{stroke:#f3c6a5}svg [fill="#2FB9D8" i]{fill:#f3c6a5}svg 
       <ul class="playlist" id="playlist"></ul>
     </div>
 
-    <div class="footer">جنود الخفاء • صدقة جارية<span class="src">التلاوات من مكتبة mp3quran الصوتية</span></div>
+  </aside>
   </div>
 
 <script>
@@ -316,6 +344,7 @@ function renderPlaylist() {
     li.appendChild(nameSpan);
     li.appendChild(numSpan);
     li.addEventListener("click", function () {
+      if (window.innerWidth < 900) closeDrawer();
       pendingSeek = 0;
       resumeBox.classList.remove("show");
       loadSurah(idx, true);
@@ -536,6 +565,16 @@ function updateMediaSession() {
 
 window.addEventListener("pagehide", saveState);
 document.addEventListener("visibilitychange", function () { if (document.hidden) saveState(); });
+
+
+var sideList = document.getElementById("side-list");
+var drawerOverlay = document.getElementById("drawer-overlay");
+function openDrawer(){ sideList.classList.add("open"); drawerOverlay.classList.add("open"); scrollToActive(); }
+function closeDrawer(){ sideList.classList.remove("open"); drawerOverlay.classList.remove("open"); }
+document.getElementById("surah-open").addEventListener("click", openDrawer);
+document.getElementById("surah-close").addEventListener("click", closeDrawer);
+drawerOverlay.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDrawer(); });
 
 /* ---------- البدء ---------- */
 loadState();
