@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2b0818">
 <title>تطبيقات جنود الخفاء — جنود الخفاء</title>
 <meta name="description" content="كل التطبيقات في مكان واحد — تطبيقات مقترحة وتطبيقاتنا">
 <link rel="icon" type="image/png" sizes="32x32" href="https://muons2002.dpdns.org/fav-jnoud-apps-32.png">
@@ -13,47 +14,47 @@
 <meta property="og:url" content="https://muons2002.dpdns.org/jnoud-apps.html">
 <meta property="og:image" content="https://muons2002.dpdns.org/og-jnoud-apps.jpg">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family:'Segoe UI',Tahoma,Arial,sans-serif; color: #eef6fb; min-height: 100vh;
-         background: linear-gradient(180deg,#081426 0%,#0D2B45 55%,#0A3A56 100%); }
-  header { text-align: center; padding: 30px 14px 6px; }
-  .logo { width: 88px; height: 88px; border-radius: 24px; margin: 0 auto 12px; display: flex;
-          align-items: center; justify-content: center; font-size: 46px;
-          background: linear-gradient(135deg,#0A3A56,#2FB9D8); border: 2px solid #F5C451;
-          box-shadow: 0 8px 24px rgba(0,0,0,.45); }
-  header h1 { color: #ffd257; font-size: 27px; }
-  header p { color: #2fb9d8; margin-top: 7px; font-size: 14px; }
-  h2 { max-width: 880px; width: calc(100% - 28px); margin: 24px auto 2px; padding: 10px 14px;
-       text-align: center; color: #ffd257; font-size: 19px; border: 1px solid #1e4a68; border-radius: 12px;
-       background: linear-gradient(90deg,rgba(47,185,216,.06),rgba(47,185,216,.20),rgba(47,185,216,.06)); }
-  h2 .cnt { display: inline-block; background: #123a5c; color: #bfe9f7; border: 1px solid #2fb9d8;
-            border-radius: 999px; font-size: 12px; padding: 1px 10px; margin-inline-start: 8px; vertical-align: middle; }
-  .grid { max-width: 880px; margin: 0 auto; padding: 12px 14px 6px; display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-  a.card { text-decoration: none; color: inherit; background: #0d2137; border: 1px solid #1e4a68;
-           border-radius: 14px; padding: 16px 10px 13px; text-align: center; display: block;
-           transition: transform .12s ease, border-color .12s ease; }
-  a.card:hover { transform: translateY(-3px); border-color: #2fb9d8; }
-  .tile { width: 58px; height: 58px; border-radius: 16px; margin: 0 auto 10px; display: flex;
-          align-items: center; justify-content: center; font-size: 29px; }
-  .name { font-size: 15px; font-weight: 700; line-height: 1.45; }
-  .open { color: #2fb9d8; font-size: 12px; margin-top: 5px; }
-  .foot-wrap { text-align: center; padding: 26px 10px 30px; }
-  .logo-sm { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 9px; display: flex;
-             align-items: center; justify-content: center; font-size: 28px;
-             background: linear-gradient(135deg,#0A3A56,#2FB9D8); border: 2px solid #F5C451; }
-  .foot { color: #7fa8c4; font-size: 13px; text-align: center; }
-  .home-link { display: inline-block; margin-top: 12px; color: #ffd257; text-decoration: none;
-               border: 1px solid #1e4a68; background: #0d2137; padding: 8px 18px; border-radius: 999px; font-size: 13px; }
-  .g1 { background: linear-gradient(135deg,#5a2d82,#9b30d9); } .g2 { background: linear-gradient(135deg,#0e5c46,#17a374); }
-  .g3 { background: linear-gradient(135deg,#8a6d1f,#d4a017); } .g4 { background: linear-gradient(135deg,#7a1030,#c2185b); }
-  .g5 { background: linear-gradient(135deg,#123a5c,#1f7fb8); } .g6 { background: linear-gradient(135deg,#a33b00,#e07b24); }
+  @font-face{font-family:Cairo;src:url(fonts/cairo-arabic.woff2) format('woff2');font-display:swap}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#2b0818}
+  body{font-family:Cairo,system-ui,sans-serif;color:#f7e8dd;min-height:100vh;line-height:1.8;
+       background:linear-gradient(180deg,#2b0818 0%,#4a1230 55%,#671c3a 100%)}
+  header{text-align:center;padding:28px 14px 6px}
+  .logo{width:88px;height:88px;border-radius:24px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;
+        background:linear-gradient(135deg,#4a1230,#671c3a);border:2px solid #f6cfab;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .logo img{width:72px;height:72px;object-fit:contain}
+  header h1{color:#f6cfab;font-size:26px;line-height:1.5}
+  header p{color:#f0b9cd;margin-top:6px;font-size:15px}
+  h2{max-width:880px;width:calc(100% - 28px);margin:24px auto 2px;padding:10px 14px;text-align:center;
+     color:#f6cfab;font-size:19px;border:1px solid rgba(246,207,171,.35);border-radius:12px;
+     background:linear-gradient(90deg,rgba(240,185,205,.06),rgba(240,185,205,.18),rgba(240,185,205,.06))}
+  h2 .cnt{display:inline-block;background:rgba(43,8,24,.55);color:#f4c4a4;border:1px solid #f4c4a4;
+          border-radius:999px;font-size:13px;padding:1px 10px;margin-inline-start:8px;vertical-align:middle;line-height:1.6}
+  .grid{max-width:880px;margin:0 auto;padding:12px 14px 6px;display:grid;
+        grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  a.card{text-decoration:none;color:inherit;background:rgba(43,8,24,.45);border:1px solid rgba(246,207,171,.28);
+         border-radius:14px;padding:16px 10px 13px;text-align:center;display:block;
+         transition:transform .12s ease,border-color .12s ease}
+  a.card:hover{transform:translateY(-3px);border-color:#f4c4a4}
+  .tile{width:64px;height:64px;border-radius:16px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:32px}
+  .name{font-size:16px;font-weight:700;line-height:1.6}
+  .open{color:#f0b9cd;font-size:13px;margin-top:5px}
+  .foot-wrap{text-align:center;padding:26px 10px 30px}
+  .logo-sm{width:56px;height:56px;border-radius:16px;margin:0 auto 9px;display:flex;align-items:center;justify-content:center;
+           background:linear-gradient(135deg,#4a1230,#671c3a);border:2px solid #f6cfab}
+  .logo-sm img{width:46px;height:46px;object-fit:contain}
+  .foot{color:#e8c9d4;font-size:14px;text-align:center}
+  .home-link{display:inline-block;margin-top:12px;color:#f6cfab;text-decoration:none;
+             border:1px solid rgba(246,207,171,.4);background:rgba(43,8,24,.45);padding:8px 18px;border-radius:999px;font-size:14px}
+  .g1{background:linear-gradient(135deg,#7a4a6b,#a86b8f)} .g2{background:linear-gradient(135deg,#5f7a63,#86a88c)}
+  .g3{background:linear-gradient(135deg,#8a6d4f,#b8935f)} .g4{background:linear-gradient(135deg,#8a3a56,#b85c7d)}
+  .g5{background:linear-gradient(135deg,#6b5a8a,#937fb8)} .g6{background:linear-gradient(135deg,#9a5a3a,#c47f52)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="logo">📱</div>
+  <div class="logo"><img src="emblem-alpha-light.png" alt="شعار جنود الخفاء"></div>
   <h1>تطبيقات جنود الخفاء</h1>
   <p>كل التطبيقات في مكان واحد — تطبيقات مقترحة وتطبيقاتنا</p>
 </header>
@@ -74,7 +75,7 @@
 </div>
 
 <div class="foot-wrap">
-  <div class="logo-sm">📱</div>
+  <div class="logo-sm"><img src="emblem-alpha-light.png" alt="شعار جنود الخفاء"></div>
   <p class="foot">جنود الخفاء — حب الخير للغير</p>
   <a class="home-link" href="https://muons2002.dpdns.org/" target="_blank" rel="noopener">🏠 بوابة جنود الخفاء</a>
 </div>
