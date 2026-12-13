@@ -135,6 +135,8 @@
   }
   .entry .sc { direction:ltr; font-weight:800; color:#F5C451; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .entry.win { border-color:#F5C451; background:rgba(245,196,81,.13); }
+  .entry.mine { border-color:#2FB9D8; background:rgba(47,185,216,.14); }
+  .minebadge { background:rgba(47,185,216,.2); color:#8FE3F7; border:1px solid rgba(47,185,216,.55); border-radius:999px; padding:1px 9px; font-size:12px; font-weight:800; margin-inline-start:6px; white-space:nowrap; }
   .empty { text-align:center; color:#9FC3D8; padding:12px 0 4px; font-size:14.5px; line-height:1.8; }
   .sectitle { text-align:center; font-size:20px; font-weight:800; margin-top:26px; }
   .hallgrid { display:grid; grid-template-columns:1fr; gap:14px; margin-top:12px; }
@@ -207,6 +209,7 @@ let draft = {};            // اختيارات الأهداف غير المرس�
 let phaseSig = '';         // توقيع حالة الفتح/القفل لكل ماتش
 let LOGOS = {};            // خريطة اسم الفريق ← مسار الشعار (من team-logos.json)
 let LINEUPS = {};          // خريطة «هوم × أواي» ← التشكيل (من lineups.json)
+let localMine = {};        // توقعاتي المسجلة محليًا فورًا حتى تظهر في نسخة الخادم {/state مخزن مؤقتًا حتى 300 ثانية}
 
 // شعار الفريق: صورة من team-logos.json، أو أيقونة كرة محايدة لو مفيش شعار أو فشل تحميل الصورة — لا حرف أول أبدًا (أمر محمد 2026-12-13)
 function logoHTML(team, size) {
@@ -285,6 +288,23 @@ function podiumHTML(m) {
   return '<div class="podtitle">🏆 منصة الأبطال</div><div class="podium">' + inner + '</div>';
 }
 
+
+// دمج توقعي المحلي في حالة الخادم: يظهر فورًا، ولا يتكرر عند وصول نسخة الخادم
+function mergeLocalMine(j) {
+  if (!j || !j.entries) return j;
+  for (const k of Object.keys(localMine)) {
+    const mine = localMine[k];
+    const list = j.entries[k] = j.entries[k] || [];
+    const onServer = list.some(e => e.id === mine.id ||
+      (e.name === mine.name && e.h === mine.h && e.w === mine.w));
+    if (onServer) { delete localMine[k]; continue; }
+    // نسخة خادم قديمة (كاش الحافة): أبقِ توقعي ظاهرًا واستبدل أي نسخة أقدم لي
+    const i = list.findIndex(e => e.id === mine.id);
+    if (i >= 0) list[i] = mine; else list.push(mine);
+  }
+  return j;
+}
+
 function matchHTML(m) {
   const entries = STATE.entries[m.k] || [];
   const R = STATE.results && STATE.results[m.k];
@@ -330,7 +350,9 @@ function matchHTML(m) {
     h += entries.slice().reverse().map(e => {
       const win = R && e.h === R.h && e.w === R.w;
       // النتيجة داخل span باتجاه LTR بقيمة «الأواي - الهوم» زي شريط النتيجة النهائية، عشان القارئ بالعربي يقرأ الهوم أولاً فتطلع النتيجة صح (هـ - واو كانت بتتقرأ معكوسة)
-      return '<div class="entry' + (win ? ' win' : '') + '"><span>' + (win ? '🏆 ' : '') + esc(e.name) +
+      const isMine = e.id === myId;
+      return '<div class="entry' + (win ? ' win' : '') + (isMine ? ' mine' : '') + '"><span>' + (win ? '🏆 ' : '') + esc(e.name) +
+             (isMine ? '<span class="minebadge">⭐ توقعك</span>' : '') +
              '</span><span class="sc" dir="ltr">' + e.w + ' - ' + e.h + '</span></div>';
     }).join('');
   }
@@ -475,9 +497,15 @@ async function submit(k) {
     const j = await r.json().catch(() => ({}));
     if (j.ok) {
       delete draft[k];
-      if (msg) { msg.className = 'msg ok'; msg.textContent = 'اتسجل توقعك يا بطل ✅ بالتوفيق'; }
+      // عرض فوري من بيانات الإدخال نفسه دون انتظار /state المخزن مؤقتًا
+      const entry = { id: (j.entry && j.entry.id) || myId, name: name,
+        h: parseInt(hSel.value, 10), w: parseInt(wSel.value, 10), ts: Date.now() };
+      localMine[k] = entry;
+      if (STATE && STATE.entries) { mergeLocalMine(STATE); renderAll(); }
+      const m2 = $('msg-' + k);
+      if (m2) { m2.className = 'msg ok'; m2.textContent = 'اتسجل توقعك يا بطل ✅ بالتوفيق'; }
       lastJSON = ''; // إجبار إعادة الرسم بعد التحديث
-      await load();
+      await load(true);
     } else if (j.error === 'closed') {
       if (msg) { msg.className = 'msg err'; msg.textContent = 'باب التوقعات قفل خلاص 🔒'; }
       lastJSON = ''; await load();
@@ -523,9 +551,9 @@ async function load(fresh) {
   try {
     const opts = { cache: 'no-store' };
     if (ctrl) opts.signal = ctrl.signal;
-    const r = await fetch(API + '/state' + (fresh ? '?fresh=1' : ''), opts);
+    const r = await fetch(API + '/state?t=' + Date.now() + (fresh ? '&fresh=1' : ''), opts); // كسر كاش الحافة بمعامل زمني
     if (!r.ok) throw new Error('http ' + r.status);
-    const j = await r.json();
+    const j = mergeLocalMine(await r.json());
     const s = JSON.stringify(j);
     if (s !== lastJSON) {
       lastJSON = s;
