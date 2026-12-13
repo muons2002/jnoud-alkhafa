@@ -147,10 +147,10 @@
     { slug: "tur.1", name: "الدوري التركي" },
     { slug: "uefa.champions", name: "دوري أبطال أوروبا", channel: "beIN Sports" },
     { slug: "uefa.europa", name: "الدوري الأوروبي", channel: "beIN Sports" },
-    { slug: "uefa.conference", name: "دوري المؤتمر الأوروبي", channel: "beIN Sports" },
+    { slug: "uefa.europa.conf", name: "دوري المؤتمر الأوروبي", channel: "beIN Sports" },
     { slug: "uefa.nations", name: "دوري الأمم الأوروبية", channel: "beIN Sports" },
     { slug: "caf.champions", name: "دوري أبطال أفريقيا", channel: "beIN Sports" },
-    { slug: "sau.1", name: "الدوري السعودي", channel: "ثمانية" }
+    { slug: "ksa.1", name: "الدوري السعودي", channel: "ثمانية" }
   ];
 
   var AR_TEAMS = {
@@ -642,9 +642,16 @@
       try { ctrl = new AbortController(); } catch(e) {}
       if(ctrl) timer = setTimeout(function(){ try { ctrl.abort(); } catch(e) {} }, 12000);
       var opts = ctrl ? { signal: ctrl.signal } : {};
-      return fetch(url, opts)
-        .then(function(r){ if(timer) clearTimeout(timer); if(!r.ok) throw new Error("http " + r.status); return r.json(); })
-        .then(function(data){ return parseLeague(data, league); })
+      function attempt(n){
+        return fetch(url, opts)
+          .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+          .catch(function(err){
+            if(n < 2) return new Promise(function(res){ setTimeout(res, 800 * n); }).then(function(){ return attempt(n + 1); });
+            throw err;
+          });
+      }
+      return attempt(1)
+        .then(function(data){ if(timer) clearTimeout(timer); return parseLeague(data, league); })
         .catch(function(){ if(timer) clearTimeout(timer); failed++; return []; });
     });
     Promise.all(jobs).then(function(results){
