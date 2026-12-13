@@ -597,7 +597,7 @@ setPlayIcon();
     var liveBtn = document.getElementById('liveBtn');
     var mainAu = document.getElementById('audio-player');
     liveBtn.addEventListener('click', function () {
-      if (liveAu.paused) { if (mainAu) mainAu.pause(); liveAu.play(); liveBtn.textContent = '⏸'; }
+      if (liveAu.paused) { if (mainAu) mainAu.pause(); liveAu.play().catch(function(){}); liveBtn.textContent = '⏸'; }
       else { liveAu.pause(); liveBtn.textContent = '▶'; }
     });
     if (mainAu) mainAu.addEventListener('play', function () { if (!liveAu.paused) { liveAu.pause(); liveBtn.textContent = '▶'; } });

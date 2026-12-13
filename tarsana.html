@@ -18,13 +18,14 @@
 <meta name="twitter:image" content="https://muons2002.dpdns.org/og-tarsana.jpg">
 <!-- /OG -->
     <meta charset="UTF-8">
-<meta name="theme-color" content="#0a1128">
-<style>html{background:#0a1128}</style>
+<meta name="theme-color" content="#2b0818">
+<style>html{background:#2b0818}</style>
     <title>إذاعات جنود الخفاء</title>
     <style>
-        body { background: #0a1128; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; color: white; font-family: sans-serif; }
+        @font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+        body { background: linear-gradient(160deg,#2b0818 0%,#4a1230 55%,#671c3a 100%); background-attachment:fixed; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; color: white; font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif; }
         .container { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 20px; width: 90%; max-width: 400px; padding: 20px; }
-        h2 { color: #4fc3f7; margin-bottom: 5px; }
+        h2 { color: #f7d3b8; font-size:26px; margin-bottom: 5px; }
         
         .clock-wrapper { position: relative; width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; }
         #halo { 
@@ -33,16 +34,16 @@
             filter: blur(20px); opacity: 0.7;
             z-index: 0; transition: transform 0.08s ease-out; 
         }
-        .clock-container { width: 200px; height: 200px; background: #1a2936; border-radius: 50%; border: 4px solid #4fc3f7; position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+        .clock-container { width: 200px; height: 200px; background: #3a0e24; border-radius: 50%; border: 4px solid #f3c6a5; position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
         
-        .num { position: absolute; font-size: 1.1rem; font-weight: bold; color: #4fc3f7; }
+        .num { position: absolute; font-size: 1.1rem; font-weight: bold; color: #f3c6a5; }
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom; background: white; border-radius: 5px; }
         #hour { height: 50px; width: 5px; margin-left: -2.5px; }
         #min { height: 70px; width: 4px; margin-left: -2px; }
         #sec { height: 80px; width: 2px; margin-left: -1px; background: #ff5252; }
         
-        select { width: 100%; padding: 12px; background: #1a2936; color: #4fc3f7; border: 1px solid #4fc3f7; border-radius: 5px; font-weight: bold; margin-top: 10px; cursor: pointer; }
-        button { padding: 12px; background: #4fc3f7; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; color: #0f171e; width: 100%; }
+        select { width: 100%; padding: 12px; background: #4a1230; color: #f7d3b8; border: 1px solid #f3c6a5; font-family:inherit; font-size:15px; border-radius: 5px; font-weight: bold; margin-top: 10px; cursor: pointer; }
+        button { padding: 12px; background: linear-gradient(160deg,#f7d3b8,#f3c6a5 55%,#e8a7bf); font-family:inherit; font-size:16px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; color: #2b0818; width: 100%; }
     </style>
 </head>
 <body>
@@ -101,7 +102,7 @@
 
         if (!isPlaying) {
             audio.src = val;
-            audio.play();
+            audio.play().catch(function(){ btn.innerText = "تشغيل الإذاعة"; btn.style.backgroundColor = "#f3c6a5"; btn.style.color = "#2b0818"; isPlaying = false; });
             btn.innerText = "إيقاف الإذاعة";
             btn.style.backgroundColor = "#ff5252";
             btn.style.color = "white";
@@ -111,8 +112,8 @@
             audio.pause();
             audio.src = "";
             btn.innerText = "تشغيل الإذاعة";
-            btn.style.backgroundColor = "#4fc3f7";
-            btn.style.color = "#0f171e";
+            btn.style.backgroundColor = "#f3c6a5";
+            btn.style.color = "#2b0818";
             isPlaying = false;
         }
     }

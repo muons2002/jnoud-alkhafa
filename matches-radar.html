@@ -966,7 +966,7 @@ function crestHtml(m, side, isZ) {
   const img = logo
     ? '<img src="' + esc(logo) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
     : "";
-  return '<div class="team' + (isZ ? " z" : "") + '"><div class="crest"><span>' + esc(initials(name)) + '</span>' + img + '</div><div class="name">' + esc(name) + '</div></div>';
+  return '<div class="team' + (isZ ? " z" : "") + '"><div class="crest"><span>⚽</span>' + img + '</div><div class="name">' + esc(name) + '</div></div>';
 }
 
 function render() {

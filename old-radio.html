@@ -59,7 +59,7 @@
   .player .ttl { font-size:14.5px; color:#f7d3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:8px; text-align:center; }
   .player .row { display:flex; align-items:center; gap:10px; max-width:860px; margin:0 auto; }
   .pbtn { flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; font-size:18px; background:#4a1230; color:#fdf3ec; font-family:inherit; }
-  .pbtn.main { width:54px; height:54px; font-size:23px; background:linear-gradient(145deg,#f3c6a5,#671c3a); color:#2b0818; }
+  .pbtn.main { width:54px; height:54px; font-size:23px; background:linear-gradient(145deg,#f3c6a5,#671c3a); color:#2b0818; box-shadow:0 0 20px rgba(243,198,165,.65); }
   .seek { flex:1; accent-color:#f3c6a5; height:6px; cursor:pointer; }
   .tm { font-size:12px; color:#dcbcc9; white-space:nowrap; min-width:78px; text-align:center; }
   .vol { width:74px; accent-color:#f3c6a5; cursor:pointer; }
@@ -156,14 +156,14 @@ function render() {
 var playSec = 'fadila';
 function playEp(i) {
   if (playSec === curSec && i === curIdx) {
-    if (audio.paused) { audio.play(); } else { audio.pause(); }
+    if (audio.paused) { audio.play().catch(function(){}); } else { audio.pause(); }
     return;
   }
   playSec = curSec;
   curIdx = i;
   var ep = DATA[playSec][i];
   audio.src = ep.u;
-  audio.play();
+  audio.play().catch(function(){});
   ptitle.textContent = '🎧 ' + ep.t;
   render();
 }
@@ -181,7 +181,7 @@ function step(dir) {
 
 playBtn.onclick = function () {
   if (curIdx < 0) { playEp(0); return; }
-  if (audio.paused) { audio.play(); } else { audio.pause(); }
+  if (audio.paused) { audio.play().catch(function(){}); } else { audio.pause(); }
 };
 document.getElementById('prev').onclick = function () { step(-1); };
 document.getElementById('next').onclick = function () { step(1); };

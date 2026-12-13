@@ -3,12 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#081426">
+<style>html{background:#081426}</style>
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>المساعد الهندسي للصيانة والشبكات</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Changa:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root{
         --bg:#0a1424; --bg2:#0d1a30; --panel:#101f38; --panel2:#0c1930;
@@ -273,26 +276,9 @@
         .report-sheet{ box-shadow:none; max-width:none; padding:0; }
       }
       footer.foot{ text-align:center; color:var(--faint); font-size:13px; margin-top:26px; font-weight:600; }
-    #gate{position:fixed;inset:0;z-index:999;background:linear-gradient(160deg,#081426,#0D2B45 55%,#0A3A56);display:flex;align-items:center;justify-content:center;padding:20px}
-#gate .gbox{text-align:center;max-width:340px;width:100%}
-#gate h2{color:#fff;font-size:21px;margin:0 0 6px}
-#gate p{color:rgba(191,227,242,.75);font-size:13.5px;margin:0 0 18px}
-#gate input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(233,161,59,.55);background:rgba(0,0,0,.3);color:#fff;font-size:16px;text-align:center;font-family:inherit}
-#gate button{width:100%;margin-top:10px;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#2FB9D8,#1B7FA6);color:#fff;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
-#gateErr{color:#ff9d9d;font-size:13.5px;min-height:20px;margin-top:10px;font-weight:700}
-</style>
+    </style>
   </head>
   <body>
-<div id="gate">
-  <div class="gbox">
-    <div style="font-size:44px">🔒</div>
-    <h2>لوحة تحكم جنود الخفاء</h2>
-    <p>الصفحة دي خاصة بالإدارة — اكتب مفتاح اللوحة عشان تدخل</p>
-    <input id="gateKey" type="password" placeholder="🔑 مفتاح اللوحة" autocomplete="off">
-    <button id="gateBtn" type="button">دخول</button>
-    <div id="gateErr"></div>
-  </div>
-</div>
     <div class="wrap">
       <header class="top">
         <div class="brand">
@@ -1197,26 +1183,5 @@
       /* Run the calculator once so the values are ready on open */
       calcQos();
     </script>
-  <script>
-(function(){
-  var HASH='77a3c2c68ef7453b97528ea6d49cddb78430ae5edd0c6cb1332e87186fe53dd9';
-  var gate=document.getElementById('gate');
-  document.body.style.overflow='hidden';
-  function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
-  function open(){gate.style.display='none';document.body.style.overflow=''}
-  var saved='';try{saved=localStorage.getItem('jnoud_board_key')||''}catch(e){}
-  if(saved){sha(saved).then(function(h){if(h===HASH)open()}).catch(function(){})}
-  function tryKey(){
-    var v=document.getElementById('gateKey').value.trim();
-    if(!v)return;
-    sha(v).then(function(h){
-      if(h===HASH){try{localStorage.setItem('jnoud_board_key',v)}catch(e){} open()}
-      else{document.getElementById('gateErr').textContent='❌ المفتاح غلط — حاول تاني'}
-    }).catch(function(){document.getElementById('gateErr').textContent='حصلت مشكلة — حدّث الصفحة وحاول تاني'})
-  }
-  document.getElementById('gateBtn').addEventListener('click',tryKey);
-  document.getElementById('gateKey').addEventListener('keydown',function(e){if(e.key==='Enter')tryKey()});
-})();
-</script>
-</body>
+  </body>
 </html>

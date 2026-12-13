@@ -35,9 +35,9 @@
   .card { width:100%; max-width:520px; background:linear-gradient(160deg,#4a1230,#4a1230);
           border:1px solid #7a3355; border-radius:20px; padding:30px 22px; text-align:center;
           box-shadow:0 10px 30px rgba(0,0,0,.45); }
-  .disc { width:110px; height:110px; margin:0 auto 16px; border-radius:50%;
+  .disc { width:88px; height:88px; margin:0 auto 16px; border-radius:50%;
           background:radial-gradient(circle at 35% 30%, #f7d3b8, #8a3a5e 60%, #671c3a);
-          display:flex; align-items:center; justify-content:center; font-size:52px;
+          display:flex; align-items:center; justify-content:center; font-size:40px;
           box-shadow:0 0 0 6px rgba(243,198,165,.15), 0 8px 20px rgba(0,0,0,.5); }
   .st-name { font-size:22px; font-weight:800; color:#fff; }
   .st-note { color:#dcbcc9; font-size:14px; margin-top:4px; }
@@ -90,7 +90,7 @@
   au.volume = vol.value / 100;
   vol.addEventListener('input', function(){ au.volume = vol.value / 100; });
   btn.addEventListener('click', function(){
-    if (au.paused) { au.play(); } else { au.pause(); }
+    if (au.paused) { au.play().catch(function(){}); } else { au.pause(); }
   });
   au.addEventListener('playing', function(){ btn.textContent = '⏸'; status.textContent = 'يبث الآن — إذاعة القرآن الكريم من القاهرة'; });
   au.addEventListener('pause', function(){ btn.textContent = '▶'; status.textContent = 'متوقف مؤقتاً'; });

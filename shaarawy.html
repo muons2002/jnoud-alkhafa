@@ -310,7 +310,7 @@ function playQ(k, start){
   curTrack = item.tr;
   audio.src = turl(item.tr.f);
   document.getElementById('ptitle').textContent = '🎧 خواطر تفسير القرآن — ' + gLabel(item.g) + ': ' + item.tr.t;
-  if (start) audio.play();
+  if (start) audio.play().catch(function(){});
   render();
 }
 
@@ -329,7 +329,7 @@ function play(i, start){
   const tr = DATA[curSec].tracks[i];
   audio.src = url(curSec, tr.f);
   document.getElementById('ptitle').textContent = '🎧 ' + DATA[curSec].label + ' — الحلقة ' + tr.n + ': ' + tr.t;
-  if (start) audio.play();
+  if (start) audio.play().catch(function(){});
   render();
 }
 
@@ -337,11 +337,11 @@ const playBtn = document.getElementById('play');
 playBtn.onclick = () => {
   if (curSec === 'tafsir') {
     if (tIdx === -1) { tQueue = TAFSIR[0].tracks.map(t2 => ({g:TAFSIR[0], tr:t2})); playQ(0, true); return; }
-    if (audio.paused) audio.play(); else audio.pause();
+    if (audio.paused) audio.play().catch(function(){}); else audio.pause();
     return;
   }
   if (curIdx === -1) { play(0, true); return; }
-  if (audio.paused) audio.play(); else audio.pause();
+  if (audio.paused) audio.play().catch(function(){}); else audio.pause();
 };
 audio.onplay  = () => playBtn.textContent = '⏸';
 audio.onpause = () => playBtn.textContent = '▶';
