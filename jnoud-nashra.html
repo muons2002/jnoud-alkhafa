@@ -1,28 +1,28 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<link rel="icon" type="image/png" sizes="32x32" href="https://muons2002.dpdns.org/fav-jnoud-nashra-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://muons2002.dpdns.org/fav-jnoud-nashra-180.png">
+
 <!-- OG -->
-<link rel="icon" type="image/png" sizes="32x32" href="https://muons2002.dpdns.org/fav-nashra-32.png">
-<link rel="apple-touch-icon" href="https://muons2002.dpdns.org/fav-nashra-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="جنود الخفاء">
 <meta property="og:title" content="نشرة جنود الخفاء الصباحية">
 <meta property="og:description" content="نشرتك الصباحية: صلاة وطقس وحكاية ودعاء">
 <meta property="og:url" content="https://muons2002.dpdns.org/jnoud-nashra.html">
-<meta property="og:image" content="https://muons2002.dpdns.org/og-nashra.jpg">
+<meta property="og:image" content="https://muons2002.dpdns.org/og-jnoud-nashra.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="نشرة جنود الخفاء الصباحية">
 <meta name="twitter:description" content="نشرتك الصباحية: صلاة وطقس وحكاية ودعاء">
-<meta name="twitter:image" content="https://muons2002.dpdns.org/og-nashra.jpg">
+<meta name="twitter:image" content="https://muons2002.dpdns.org/og-jnoud-nashra.jpg">
 <!-- /OG -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2b0818">
 <style>html{background:#2b0818}</style>
 <title>نشرة جنود الخفاء الصباحية</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 
 <style>
 @font-face{font-family:Cairo;src:url(fonts/cairo-arabic.woff2) format('woff2');font-weight:200 1000;font-display:swap}
@@ -30,50 +30,50 @@
   body {
     font-family:"Cairo",sans-serif; color:#fff; min-height:100vh;
     background: linear-gradient(165deg,#2b0818 0%,#4a1230 55%,#671c3a 100%);
-    padding:22px 16px 40px;
+    padding:18px 16px 36px;
   }
   .wrap { max-width:640px; margin:0 auto; }
-  .head { display:flex; align-items:center; gap:16px; }
+  .head { display:flex; align-items:center; gap:12px; }
   .logo {
-    width:76px; height:76px; border-radius:22px; font-size:40px; flex:0 0 auto;
+    width:56px; height:56px; border-radius:16px; font-size:28px; flex:0 0 auto;
     display:flex; align-items:center; justify-content:center;
-    background: linear-gradient(150deg,#FFC65C,#F08A2E 60%,#E86F1E);
-    box-shadow: 0 12px 28px rgba(240,138,46,.35);
+    background: linear-gradient(150deg,#e3a7bd,#b44a71 55%,#7d1f42);
+    box-shadow: 0 8px 20px rgba(180,74,113,.30); border:1px solid rgba(246,207,171,.45);
   }
-  .head h1 { font-family:"Cairo",sans-serif; font-size:30px; font-weight:800; line-height:1.25; }
-  .head p { font-size:16px; color:#cc9dae; font-weight:600; margin-top:2px; }
-  .lbl { font-size:18px; font-weight:800; color:#f6d9c8; margin:26px 0 12px; }
-  .eds { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .head h1 { font-family:"Cairo",sans-serif; font-size:24px; color:#f6cfab; font-weight:800; line-height:1.25; }
+  .head p { font-size:14px; color:#cc9dae; font-weight:600; margin-top:2px; }
+  .lbl { font-size:16px; font-weight:800; color:#f6cfab; margin:22px 0 10px; }
+  .eds { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .ed {
-    background:#4a1230; border:2px solid #661d38; border-radius:18px; padding:16px 14px;
+    background:#4a1230; border:2px solid #661d38; border-radius:16px; padding:12px 10px;
     text-align:center; cursor:pointer; transition:.15s;
   }
-  .ed .fl { font-size:34px; }
-  .ed .nm { font-size:19px; font-weight:800; color:#e8cbd6; margin-top:6px; }
-  .ed.on { background:linear-gradient(160deg,#ba567b,#b44a71 55%,#7d1f42); border-color:#f3c6a5; }
+  .ed .fl { font-size:26px; }
+  .ed .nm { font-size:16px; font-weight:800; color:#e8cbd6; margin-top:6px; }
+  .ed.on { background:linear-gradient(160deg,#e3a7bd,#c97b9b 55%,#a34a6e); border-color:#f6cfab; }
   .ed.on .nm { color:#300c19; }
   .player {
-    margin-top:22px; border-radius:22px; padding:24px 22px;
-    background:linear-gradient(160deg,#53152c,#4a1230); border:2px solid #f3c6a5;
+    margin-top:20px; border-radius:20px; padding:18px;
+    background:linear-gradient(160deg,#53152c,#4a1230); border:1px solid rgba(246,207,171,.55);
   }
-  .player .date { font-size:17px; font-weight:800; color:#FFC65C; }
-  .player .t1 { font-family:"Cairo",sans-serif; font-size:27px; font-weight:800; margin-top:8px; }
-  .player .t2 { font-size:15px; color:#BEE9F5; font-weight:700; margin-top:4px; }
-  audio { width:100%; margin-top:16px; }
+  .player .date { font-size:15px; font-weight:800; color:#f6cfab; }
+  .player .t1 { font-family:"Cairo",sans-serif; font-size:22px; color:#fff7ee; font-weight:800; margin-top:8px; }
+  .player .t2 { font-size:14px; color:#e3a7bd; font-weight:700; margin-top:4px; }
+  audio { width:100%; margin-top:14px; }
   .seg {
     display:flex; gap:12px; align-items:flex-start; background:#4a1230; border:2px solid #661d38;
-    border-radius:16px; padding:14px 16px; margin-bottom:10px;
+    border-radius:14px; padding:12px 14px; margin-bottom:8px;
   }
-  .seg .ic { font-size:24px; flex:0 0 auto; }
-  .seg .tx { font-size:17px; font-weight:700; color:#f7eef1; line-height:1.55; }
-  .seg .tx small { display:block; font-size:14.5px; color:#cc9dae; font-weight:600; }
+  .seg .ic { font-size:20px; flex:0 0 auto; }
+  .seg .tx { font-size:15.5px; font-weight:700; color:#f7eef1; line-height:1.55; }
+  .seg .tx small { display:block; font-size:13.5px; color:#cc9dae; font-weight:600; }
   .arch {
     display:flex; align-items:center; justify-content:space-between; background:#3d0f20; border:2px solid #661d38;
-    border-radius:16px; padding:14px 18px; margin-bottom:10px; font-size:17px; font-weight:700;
+    border-radius:14px; padding:12px 14px; margin-bottom:8px; font-size:15px; font-weight:700;
   }
   .arch a { color:#f6d9c8; text-decoration:none; font-weight:800; }
-  .foot { margin-top:26px; text-align:center; font-size:15px; color:#cc9dae; font-weight:700; }
-  .err { background:#3B1113; border:2px solid #B3382E; border-radius:16px; padding:16px; font-size:16px; font-weight:700; display:none; }
+  .foot { margin-top:22px; text-align:center; font-size:13.5px; color:#cc9dae; font-weight:700; }
+  .err { background:#3B1113; border:1px solid #B3382E; border-radius:14px; padding:14px; font-size:14.5px; font-weight:700; display:none; }
 </style>
 </head>
 <body>
