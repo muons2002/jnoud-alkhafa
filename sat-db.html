@@ -641,6 +641,17 @@ const TV_APPS = [
    sourceUrl: صفحة المصدر نفسها — لا روابط تحميل مجهولة.
    --------------------------------------------------------------------- */
 const UPDATES = [
+  { kind:"أحدث ملف قنوات", name:"ملفات قنوات ديسمبر 2026 — صن بلص داكي مالتي ستريم V3", device:"نوفا / سكوب / ليفيل / سناب / مارفيل / سيناتور — صن بلص داكي وأشباهها", version:"مالتي ستريم V3 — نايل/متحرك، عربي/إنجليزي", updated:"2026-12-13", size:"BIN",
+    desc:"ملفات قنوات ديسمبر 2026 من أحمد شومان، وفيها قنوات OSN الجديدة، بأربع نسخ: نايل عربي وإنجليزي ومتحرك عربي وإنجليزي. طابق اسم الجهاز والبورد والمعالج صن بلص داكي مالتي ستريم V3 بالضبط، وخذ نسخة احتياطية من ملفك الحالي قبل التمرير.",
+    sourceName:"أحمد شومان", sourceUrl:"https://www.mediafire.com/file/ldp39jljzaakt0u/Nile+sat+Sun+plus+multi+stream+V3+AR+1-12.bin/file", trust:"منسوب لصاحبه — تحقق من المطابقة",
+    links:[["نايل عربي","https://www.mediafire.com/file/ldp39jljzaakt0u/Nile+sat+Sun+plus+multi+stream+V3+AR+1-12.bin/file"],["نايل إنجليزي","https://www.mediafire.com/file/bsim1igjl4vrc74/Nile+sat+Sun+plus+multi+stream+V3+EN+1-12.bin/file"],["متحرك عربي","https://www.mediafire.com/file/jom62tbysyt8h9w/All+sat+Sun+plus+multi+stream+V3+AR+1-12.bin/file"],["متحرك إنجليزي","https://www.mediafire.com/file/bpj5bx68v82w9ek/All+sat+Sun+plus+multi+stream+V3+EN+1-12.bin/file"]] },
+  { kind:"سوفت وير", name:"سوفت تمهيدي واي فاي خارجي — صن بلص 2507L", device:"معالج صن بلص 2507L فقط", version:"تمهيدي — واي فاي خارجي", updated:"2026-12-12", size:"RAR",
+    desc:"سوفت تمهيدي للواي فاي الخارجي منقول عن أحمد شومان. منقول — تأكد من مطابقة المعالج 2507L بالضبط واسم الجهاز والبورد قبل أي تمرير، وخذ نسخة احتياطية أولًا.",
+    sourceName:"أحمد شومان (منقول)", sourceUrl:"https://www.mediafire.com/file/jxq2i0prs51zjr6/2507l_%25D8%25B3%25D9%2588%25D9%2581%25D8%25AA_%25D8%25AA%25D9%2585%25D9%2587%25D9%258A%25D8%25AF%25D9%2589_%25D9%2588%25D8%25A7%25D9%258A_%25D9%2581%25D8%25A7%25D9%258A_%25D8%25AE%25D8%25A7%25D8%25B1%25D8%25AC%25D9%2589.rar/file", trust:"منقول — تأكد من مطابقة المعالج 2507L بالضبط" },
+  { kind:"ملف قنوات", name:"ملفات قنوات شهر 12/2026 — صن بلص وجي إكس", device:"داكي 2507 / فانيلا / كيوماكس H / ستارنت / GX6605S", version:"شهر 12/2026 — اختر ملف جهازك", updated:"2026-12-05", size:"مجلد + RAR مجمّع",
+    desc:"ملفات قنوات شهر 12/2026 من سمير رشوان تشمل داكي 2507 وفانيلا وكيوماكس H وستارنت وGX6605S. اختر من المجلد ملف جهازك فقط، وطابق اسم الجهاز والبورد والمعالج بالضبط، وخذ نسخة احتياطية قبل التمرير.",
+    sourceName:"سمير رشوان", sourceUrl:"https://www.mediafire.com/folder/2m2i9nkpmr6zk/ملفات+صن+بلص+وجى+اكس+ش12", trust:"منسوب لصاحبه — تحقق من المطابقة",
+    links:[["مجلد اختر ملفك","https://www.mediafire.com/folder/2m2i9nkpmr6zk/ملفات+صن+بلص+وجى+اكس+ش12"],["الملف المجمّع","https://www.mediafire.com/file/c0eezro5smjwhq4/%25D9%2585%25D9%2584%25D9%2581%25D8%25A7%25D8%25AA_%25D8%25B5%25D9%2586_%25D9%2588_%25D8%25AC%25D9%2589_%25D8%25A7%25D9%2583%25D8%25B3_%25D8%25B4_12.rar/file"]] },
   { kind:"أحدث ملف قنوات", name:"ملف قنوات Ali 3510 — تعريب كامل", device:"Ali 3510 A / C / D والأشباه", version:"عربي إسلامي/مسيحي — نايل سات", updated:"2026-12-03", size:"—",
     desc:"أحدث ملف قنوات موثق لمعالج Ali 3510 بتاريخ 3 ديسمبر 2026، بتعريب كامل وقنوات راديو معربة. التحميل على وضع USER فقط، ولا تستخدم All Code، وخذ نسخة احتياطية أولًا. المرفقات في المنتدى قد تتطلب تسجيل الدخول.",
     sourceName:"مصراوي سات", sourceUrl:"https://masrawysat.com/vb/showthread.php?t=3466753", trust:"مصدر موثق — تسجيل دخول" },
@@ -971,7 +982,13 @@ function renderUpdates(){
     el.querySelectorAll(".meta b")[2].textContent = u.version;
     el.querySelector(".desc").textContent = u.desc;
     el.querySelector(".demo-tag").textContent = u.trust;
-    el.querySelector(".btn.primary").href = u.sourceUrl;
+    const act = el.querySelector(".card-actions");
+    if (u.links && u.links.length) {
+      act.innerHTML = "";
+      u.links.forEach(l => { const a=document.createElement("a"); a.className="btn primary"; a.target="_blank"; a.rel="noopener"; a.href=l[1]; a.textContent="🔗 " + l[0]; act.appendChild(a); });
+    } else {
+      el.querySelector(".btn.primary").href = u.sourceUrl;
+    }
     grid.appendChild(el);
   });
   $("#updatesEmpty").classList.toggle("hidden", list.length > 0);
