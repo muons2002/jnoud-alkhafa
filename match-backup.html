@@ -1,165 +1,38 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<!-- OG -->
-<link rel="icon" type="image/png" sizes="32x32" href="https://muons2002.dpdns.org/fav-match-backup-32.png">
-<link rel="apple-touch-icon" href="https://muons2002.dpdns.org/fav-match-backup-180.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="جنود الخفاء">
-<meta property="og:title" content="مباريات جنود الخفاء">
-<meta property="og:description" content="صفحة مباريات جنود الخفاء الاحتياطية">
-<meta property="og:url" content="https://muons2002.dpdns.org/match-backup.html">
-<meta property="og:image" content="https://muons2002.dpdns.org/og-match-backup.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="مباريات جنود الخفاء">
-<meta name="twitter:description" content="صفحة مباريات جنود الخفاء الاحتياطية">
-<meta name="twitter:image" content="https://muons2002.dpdns.org/og-match-backup.jpg">
-<!-- /OG -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<title>بث احتياطي — مباراة مصر | جنود الخفاء</title>
+<title>البث المباشر — جنود الخفاء</title>
+<meta name="description" content="صفحة البث الاحتياطي القديمة انتقلت إلى صفحة البث المباشر — جنود الخفاء">
+<link rel="icon" type="image/png" sizes="32x32" href="fav-live-broadcast-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="fav-live-broadcast-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="جنود الخفاء">
+<meta property="og:title" content="البث المباشر — جنود الخفاء">
+<meta property="og:description" content="الماتشات وروابط المشاهدة في مكان واحد — جنود الخفاء">
+<meta property="og:url" content="https://muons2002.dpdns.org/live-broadcast.html">
+<meta property="og:image" content="https://muons2002.dpdns.org/og-live-broadcast.jpg">
+<link rel="canonical" href="https://muons2002.dpdns.org/live-broadcast.html">
+<meta http-equiv="refresh" content="0; url=live-broadcast.html">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family:'Cairo', "Segoe UI", Tahoma, Arial, sans-serif;
-    background: linear-gradient(160deg, #081426 0%, #0D2B45 55%, #0A3A56 100%);
-    color:#F5F7FA; min-height:100vh; display:flex; flex-direction:column; align-items:center;
-    padding:18px 14px 26px;
-  }
-  .brand { color:#2FB9D8; font-size:15px; margin-bottom:6px; }
-  h1 { font-size:24px; text-align:center; margin-bottom:4px; }
-  h1 .gold { color:#F5C542; }
-  .match { text-align:center; color:#CFE8F2; font-size:15px; line-height:1.9; margin-bottom:14px; }
-  .match b { color:#fff; }
-  .player-wrap {
-    width:100%; max-width:860px; background:#000; border:2px solid #2FB9D8; border-radius:14px;
-    overflow:hidden; position:relative; box-shadow:0 10px 34px rgba(0,0,0,.5);
-  }
-  video { width:100%; aspect-ratio:16/9; display:block; background:#000; }
-  #overlay {
-    position:absolute; inset:0; display:flex; flex-direction:column; gap:10px;
-    align-items:center; justify-content:center; background:rgba(4,12,24,.55); cursor:pointer;
-  }
-  #overlay .disc {
-    width:84px; height:84px; border-radius:50%; background:#2FB9D8; color:#06283A;
-    display:flex; align-items:center; justify-content:center; font-size:38px;
-    box-shadow:0 0 0 6px rgba(47,185,216,.25);
-  }
-  #overlay .txt { font-size:17px; font-weight:700; }
-  #status { margin:14px 0 4px; font-size:15px; min-height:22px; text-align:center; color:#CFE8F2; }
-  #status.err { color:#FF8A80; }
-  #status.ok { color:#7BE3A8; }
-  .btns { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:10px; }
-  .btn {
-    background:#2FB9D8; color:#06283A; border:none; padding:11px 20px; border-radius:10px;
-    font-size:15px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block;
-  }
-  .btn.ghost { background:transparent; color:#2FB9D8; border:2px solid #2FB9D8; }
-  .foot { margin-top:22px; color:#8FB6C9; font-size:13px; text-align:center; line-height:1.9; }
-  .foot a { color:#F5C542; text-decoration:none; }
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#081426,#0d2b45);color:#eef7ff;min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+.card{max-width:440px;background:rgba(255,255,255,.06);border:1px solid rgba(47,185,216,.35);border-radius:22px;padding:28px 22px}
+.tile{font-size:44px}
+h1{font-size:23px;margin:10px 0 8px}
+p{color:#bfe7f5;line-height:1.8;margin:0 0 18px}
+a.btn{display:inline-block;background:#2fb9d8;color:#042033;font-weight:800;text-decoration:none;border-radius:14px;padding:13px 26px}
 </style>
+<script>location.replace('live-broadcast.html');</script>
 </head>
 <body>
-  <div class="brand">🛡️ جنود الخفاء — حب الخير للغير</div>
-  <h1>📺 بث <span class="gold">احتياطي</span></h1>
-  <div class="match">
-    🇪🇬 <b>مصر × مالاوي</b> 🇲🇼<br>
-    الثلاثاء 17 نوفمبر — 3:00 عصراً بتوقيت القاهرة • beIN Sports 2
-  </div>
-
-  <div class="player-wrap">
-    <video id="v" controls playsinline crossorigin="anonymous"></video>
-    <div id="overlay">
-      <div class="disc">▶</div>
-      <div class="txt">اضغط للتشغيل</div>
-    </div>
-  </div>
-
-  <div id="status">البث الاحتياطي جاهز — اضغط تشغيل</div>
-
-  <div class="btns">
-    <button class="btn" id="retry">🔄 إعادة المحاولة</button>
-    <a class="btn ghost" target="_blank" rel="noopener" href="https://muons2002.github.io/radio-station/sports-live.html">📋 كل القنوات الرياضية</a>
-  </div>
-
-  <div class="foot">
-    صفحة احتياطية لمباراة اليوم — لو البث وقف جرّب «إعادة المحاولة» أو ارجع لصفحة القنوات<br>
-    🛡️ كل مشاريعنا: <a target="_blank" rel="noopener" href="https://heylink.me/InvisibleSoldiers">heylink.me/InvisibleSoldiers</a>
-  </div>
-
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
-<script>
-// ===== STREAM SOURCE (swap this one line to change the backup stream) =====
-var STREAM_URL = "https://sup7.superdatanet.cfd/hd/ugrabzavmtzj/index.html";
-// ==========================================================================
-var video = document.getElementById('v');
-var overlay = document.getElementById('overlay');
-var statusEl = document.getElementById('status');
-var hls = null, retries = 0;
-
-function setStatus(msg, cls) {
-  statusEl.textContent = msg;
-  statusEl.className = cls || '';
-}
-function destroyHls() {
-  if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
-}
-function start() {
-  destroyHls();
-  setStatus('جاري الاتصال بالبث…');
-  if (window.Hls && Hls.isSupported()) {
-    hls = new Hls({ maxBufferLength: 30, liveSyncDurationCount: 3 });
-    hls.loadSource(STREAM_URL);
-    hls.attachMedia(video);
-    hls.on(Hls.Events.MANIFEST_PARSED, function () {
-      setStatus('تم الاتصال — جاري التشغيل 🔴', 'ok');
-      video.play().catch(function () {});
-    });
-    hls.on(Hls.Events.ERROR, function (event, data) {
-      if (!data || !data.fatal) return;
-      if (data.type === Hls.ErrorTypes.NETWORK_ERROR && retries < 3) {
-        retries++;
-        setStatus('انقطع الاتصال — إعادة المحاولة ' + retries + '…');
-        hls.startLoad();
-      } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR && retries < 3) {
-        retries++;
-        hls.recoverMediaError();
-      } else {
-        setStatus('البث متوقف حالياً — جرّب إعادة المحاولة أو ارجع لصفحة القنوات', 'err');
-        overlay.style.display = 'flex';
-      }
-    });
-  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-    video.src = STREAM_URL;
-    video.addEventListener('loadedmetadata', function () {
-      setStatus('تم الاتصال — جاري التشغيل 🔴', 'ok');
-      video.play().catch(function () {});
-    });
-    video.addEventListener('error', function () {
-      setStatus('البث متوقف حالياً — جرّب إعادة المحاولة أو ارجع لصفحة القنوات', 'err');
-      overlay.style.display = 'flex';
-    });
-  } else {
-    setStatus('المتصفح لا يدعم تشغيل هذا البث', 'err');
-  }
-}
-overlay.addEventListener('click', function () {
-  overlay.style.display = 'none';
-  retries = 0;
-  start();
-});
-document.getElementById('retry').addEventListener('click', function () {
-  overlay.style.display = 'none';
-  retries = 0;
-  start();
-});
-video.addEventListener('playing', function () {
-  overlay.style.display = 'none';
-  setStatus('البث شغال الآن 🔴 مباشر', 'ok');
-});
-</script>
+<div class="card">
+  <div class="tile">📺</div>
+  <h1>البث المباشر — جنود الخفاء</h1>
+  <p>صفحة البث الاحتياطي القديمة خلصت مهمتها، والمشاهدة دلوقتي من صفحة البث المباشر. جارٍ تحويلك…</p>
+  <a class="btn" href="live-broadcast.html">▶ افتح صفحة البث المباشر</a>
+</div>
 </body>
 </html>

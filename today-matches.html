@@ -25,6 +25,8 @@
   <meta property="og:type" content="website">
   <title>مباريات اليوم</title>
   <style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
     * { box-sizing: border-box; }
     :root{
       --bg:#0b1220;
@@ -37,7 +39,7 @@
     }
     body {
       margin: 0; padding: 24px;
-      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       background: var(--bg); color: var(--text);
       -webkit-font-smoothing: antialiased;
     }
@@ -87,7 +89,11 @@
     @media (prefers-reduced-motion: reduce){ .status.live .dot{ animation: none; } }
     .empty{
       text-align: center; padding: 36px 16px; border: 1px dashed var(--border-strong);
-      border-radius: 14px; color: var(--muted); margin-top: 12px; font-size: 15px;
+      border-radius: 14px; color: var(--muted); margin-top: 12px; font-size: 15px; line-height: 1.8;
+    }
+    .retry{
+      margin-top: 14px; padding: 11px 22px; border: 0; border-radius: 12px; cursor: pointer;
+      background: #2fb9d8; color: #06222c; font: inherit; font-weight: 800;
     }
     @media (max-width: 480px) {
       body { padding: 16px; }
@@ -439,6 +445,7 @@
   var selectedDay = 0;
   var dayCache = {};
   var dayLoaded = {};
+  var dayFailed = {}; // stamp -> {failed,total} عند فشل جلب بعض/كل الدوريات
 
   function escapeHtml(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -583,6 +590,12 @@
     var term = search.value.trim().toLowerCase();
     var status = filter.value;
 
+    var failInfo = dayFailed[stamp];
+    if(!games.length && failInfo && failInfo.failed > 0){
+      list.innerHTML = '<p class="empty">⚠️ تعذّر تحميل المباريات — تحقق من الاتصال وحاول تاني.<br>'
+        + '<button type="button" class="retry" data-retry="1">🔄 إعادة المحاولة</button></p>';
+      return;
+    }
     if(!games.length){
       list.innerHTML = '<p class="empty">لا توجد مباريات في هذا اليوم.</p>';
       return;
@@ -598,7 +611,11 @@
       return;
     }
 
-    list.innerHTML = shown.map(function(game){
+    var partialNote = (failInfo && failInfo.failed > 0)
+      ? '<p class="empty" style="padding:14px 16px">⚠️ بعض الدوريات لم تُحمَّل — القائمة قد تكون ناقصة. '
+        + '<button type="button" class="retry" data-retry="1" style="margin-top:0">🔄 إعادة المحاولة</button></p>'
+      : '';
+    list.innerHTML = partialNote + shown.map(function(game){
       var isLive = game.state === "live";
       return '<article class="match">'
         + '<div class="league">' + escapeHtml(game.league) + '</div>'
@@ -615,12 +632,17 @@
     var day = DAYS[index];
     if(!day) return;
     var stamp = day.stamp;
+    var failed = 0;
     var jobs = LEAGUES.map(function(league){
       var url = "https://site.api.espn.com/apis/site/v2/sports/soccer/" + league.slug + "/scoreboard?dates=" + stamp;
-      return fetch(url)
-        .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+      var ctrl = null, timer = null;
+      try { ctrl = new AbortController(); } catch(e) {}
+      if(ctrl) timer = setTimeout(function(){ try { ctrl.abort(); } catch(e) {} }, 12000);
+      var opts = ctrl ? { signal: ctrl.signal } : {};
+      return fetch(url, opts)
+        .then(function(r){ if(timer) clearTimeout(timer); if(!r.ok) throw new Error("http " + r.status); return r.json(); })
         .then(function(data){ return parseLeague(data, league); })
-        .catch(function(){ return []; });
+        .catch(function(){ if(timer) clearTimeout(timer); failed++; return []; });
     });
     Promise.all(jobs).then(function(results){
       var all = [];
@@ -628,6 +650,8 @@
       all.sort(function(a, b){ return a.ts - b.ts; });
       dayCache[stamp] = all;
       dayLoaded[stamp] = true;
+      if(failed > 0) dayFailed[stamp] = { failed: failed, total: LEAGUES.length };
+      else delete dayFailed[stamp];
       if(index === selectedDay) render();
     });
   }
@@ -649,6 +673,17 @@
 
   DAYS = buildDays();
   renderDays();
+
+  list.addEventListener("click", function(e){
+    var btn = e.target;
+    while(btn && btn !== list && !(btn.getAttribute && btn.getAttribute("data-retry"))) btn = btn.parentNode;
+    if(!btn || btn === list) return;
+    var stamp = DAYS[selectedDay].stamp;
+    delete dayLoaded[stamp];
+    delete dayFailed[stamp];
+    render();
+    loadDay(selectedDay);
+  });
 
   search.addEventListener("input", render);
   filter.addEventListener("change", render);

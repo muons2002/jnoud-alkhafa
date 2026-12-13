@@ -57,8 +57,8 @@ h2{margin:22px 0 10px;font-size:17px;color:#d4af37}
 .ch .hd{font-size:11px;color:#9fd8e8;margin-top:2px}
 .ch.on{border-color:#d4af37;background:rgba(212,175,55,.16);box-shadow:0 0 0 1px #d4af37,0 4px 16px rgba(212,175,55,.25)}
 .ch.on .num{color:#d4af37}
-.ch .live{display:none;font-size:11px;color:#d4af37;margin-top:4px}
-.ch.on .live{display:block}
+.ch .live{display:block;font-size:11px;color:#9fd8e8;margin-top:4px}
+.ch.on .live{color:#d4af37;font-weight:bold}
 .ch.soon{opacity:.55;cursor:default}
 .ch.soon:hover{border-color:rgba(14,165,233,.3)}
 .ch.soon .num{color:#8aa5b5}
@@ -82,7 +82,7 @@ footer{text-align:center;color:#7fb6c9;font-size:12px;padding:18px 12px 0}
   </header>
 
   <div class="player-box" id="playerWrap">
-    <video id="player" controls playsinline preload="auto"></video>
+    <video id="player" controls playsinline preload="none"></video>
     <div class="bar">
       <div class="status"><span class="dot" id="dot"></span><span id="statusText">اختر قناة من الأسفل للبدء</span></div>
       <div class="btns">
@@ -102,7 +102,7 @@ footer{text-align:center;color:#7fb6c9;font-size:12px;padding:18px 12px 0}
 
   <div class="upd">🔄 أي قناة جديدة تضاف من الموقع تظهر هنا بزر «تحديث القنوات» — من غير إعادة تثبيت.</div>
 
-  <div class="note">التشغيل عبر HLS — آخر قناة شغّلتها تُحفظ وتُستأنف تلقائياً عند فتح الصفحة.<br>البث من روابطك الخاصة (http) — لا يُستخدم أي بروكسي أو وسيط.</div>
+  <div class="note">التشغيل عبر HLS — اختر قناة من الأسفل لبدء المشاهدة، ولا يبدأ أي بث تلقائياً عند فتح الصفحة.<br>البث من روابطك الخاصة (http) — لا يُستخدم أي بروكسي أو وسيط.</div>
   <footer>جنود الخفاء — حب الخير للغير · muons2002.dpdns.org</footer>
 </div>
 
@@ -250,6 +250,8 @@ function loadChannel(n){
   if (ch.coming_soon) { toast('قريبا'); return; }
   current = n;
   try { localStorage.setItem(LS_KEY, String(n)); } catch (e) {}
+  var tags = document.querySelectorAll('.ch .live');
+  for (var ti = 0; ti < tags.length; ti++) tags[ti].textContent = '▶ اضغط للتشغيل';
   markActive(n);
   hideError();
   if (hls) { hls.destroy(); hls = null; }
@@ -285,6 +287,8 @@ video.addEventListener('playing', function(){
   var ch = findChannel(current);
   if (!ch) return;
   setStatus('playing', 'يعمل الآن — ' + ch.name);
+  var card = document.querySelector('.ch[data-n="' + current + '"] .live');
+  if (card) card.textContent = '● يعمل الآن';
   hideError();
 });
 video.addEventListener('waiting', function(){
@@ -450,7 +454,10 @@ function buildGrid(){
     b.type = 'button';
     b.className = 'ch' + (ch.coming_soon ? ' soon' : '');
     b.dataset.n = ch.n;
-    b.innerHTML = '<div class="num">' + ch.n + '</div><div class="nm">' + ch.name + '</div><div class="soon-tag">قريبا</div><div class="live">● يعمل الآن</div>';
+    var tag = ch.coming_soon
+      ? '<div class="soon-tag">قريبا</div>'
+      : '<div class="live">▶ اضغط للتشغيل</div>';
+    b.innerHTML = '<div class="num">' + ch.n + '</div><div class="nm">' + ch.name + '</div>' + tag;
     if (ch.coming_soon) {
       b.addEventListener('click', function(){ toast('قريبا'); });
     } else {
@@ -462,19 +469,9 @@ function buildGrid(){
 }
 
 function boot(){
+  /* لا تشغيل تلقائي: العضو يختار القناة بنفسه أولاً */
   buildGrid();
-  var last = 0;
-  try {
-    var saved = parseInt(localStorage.getItem(LS_KEY), 10);
-    var savedCh = findChannel(saved);
-    if (savedCh && !savedCh.coming_soon) last = saved;
-  } catch (e) {}
-  if (!last) {
-    for (var i = 0; i < CHANNELS.length; i++) {
-      if (!CHANNELS[i].coming_soon) { last = CHANNELS[i].n; break; }
-    }
-  }
-  if (last) loadChannel(last);
+  setStatus('', 'اختر قناة من الأسفل للبدء');
 }
 
 document.addEventListener('DOMContentLoaded', function(){
