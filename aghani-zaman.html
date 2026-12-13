@@ -3,58 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2b0818">
+<style>html{background:#2b0818}</style>
 <title>أغاني الزمن الجميل — جنود الخفاء</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Changa:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#081426;--bg2:#0A3A56;--card:#0D2B45;--cyan:#2fb9d8;--gold:#2FB9D8;--txt:#eef4fb;--mut:#9db4cc}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+:root{--bg:#2b0818;--bg2:#571a38;--card:#4a1230;--rose:#e3a7bd;--champ:#f6cfab;--gold:#e9c07a;--txt:#fff7ee;--mut:#e6c3b8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(160deg,#081426 0%,#0D2B45 55%,#0A3A56 100%);background-attachment:fixed;color:var(--txt);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:118px}
-header{text-align:center;padding:26px 14px 8px}
-.brand{color:var(--cyan);font-weight:700;letter-spacing:.5px;font-size:15px}
-h1{font-family:"Changa","Cairo",sans-serif;color:var(--gold);font-size:32px;margin:6px 0 4px;text-shadow:0 2px 14px rgba(47,185,216,.25)}
+body{background:linear-gradient(165deg,#2b0818 0%,#4a1230 55%,#671c3a 100%);background-attachment:fixed;color:var(--txt);font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:118px}
+button,input{font-family:inherit}
+header{text-align:center;padding:24px 14px 6px}
+.brand{color:var(--rose);font-weight:700;letter-spacing:.5px;font-size:15px}
+h1{font-family:'Cairo',sans-serif;font-weight:900;color:var(--champ);font-size:31px;margin:6px 0 4px;text-shadow:0 2px 16px rgba(227,167,189,.35)}
 .sub{color:var(--mut);font-size:14px}
-.wrap{max-width:860px;margin:0 auto;padding:10px 14px}
-h2.sec{font-family:"Changa","Cairo",sans-serif;font-size:19px;margin:22px 2px 12px;color:#fff;border-right:4px solid var(--cyan);padding-right:9px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid rgba(47,185,216,.22);border-radius:16px;padding:16px 10px 13px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.wrap{max-width:920px;margin:0 auto;padding:10px 14px}
+.searchbar{position:sticky;top:0;z-index:20;background:rgba(43,8,24,.94);backdrop-filter:blur(6px);padding:10px 0 8px}
+.searchbar input{width:100%;background:#3d0c22;border:1.5px solid rgba(246,207,171,.45);border-radius:14px;color:#fff;padding:13px 16px;font-size:16px;outline:none}
+.searchbar input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(227,167,189,.25)}
+.searchbar input::placeholder{color:#c9a096}
+.countline{color:var(--mut);font-size:13px;margin:8px 2px 0}
+h2.sec{font-family:'Cairo',sans-serif;font-weight:800;font-size:19px;margin:20px 2px 12px;color:var(--champ);border-right:4px solid var(--rose);padding-right:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.card{background:linear-gradient(160deg,#571a38,#3d0c22);border:1px solid rgba(246,207,171,.28);border-radius:16px;padding:16px 10px 13px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--rose);box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .tile{width:62px;height:62px;margin:0 auto 9px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:31px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.card .nm{font-weight:700;font-size:16px}
-.card .ct{color:var(--mut);font-size:12.5px;margin-top:3px}
-.card.soon{opacity:.45;cursor:default}
-.card.soon:hover{transform:none;border-color:rgba(47,185,216,.22)}
-#view{display:none}
-.back{background:none;border:1px solid var(--cyan);color:var(--cyan);border-radius:10px;padding:7px 14px;font-size:14px;cursor:pointer;margin-bottom:12px}
+.card .nm{font-weight:800;font-size:16px;line-height:1.5}
+.card .ct{color:var(--champ);font-size:13px;margin-top:3px;font-weight:700}
+.card .sc{color:var(--mut);font-size:11.5px;margin-top:2px}
+.card.soon{opacity:.5;cursor:default}
+.card.soon:hover{transform:none;border-color:rgba(246,207,171,.28);box-shadow:none}
+#overlay{position:fixed;inset:0;background:rgba(20,3,12,.62);z-index:40;display:none}
+#overlay.on{display:block}
+#view{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);z-index:50;background:linear-gradient(170deg,#3d0c22,#2b0818 70%);border-left:1px solid rgba(246,207,171,.35);box-shadow:-14px 0 40px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .3s ease;overflow-y:auto;padding:16px 16px 140px}
+#view.on{transform:translateX(0)}
+.back{background:none;border:1px solid var(--rose);color:var(--rose);border-radius:10px;padding:7px 14px;font-size:14px;cursor:pointer;margin-bottom:12px;font-weight:700}
 .vhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.vhead .tile{margin:0;width:54px;height:54px;font-size:27px}
-.vhead .nm{font-size:21px;font-weight:800}
+.vhead .tile{margin:0;width:54px;height:54px;font-size:27px;flex:0 0 auto}
+.vhead .nm{font-size:21px;font-weight:900;color:var(--champ)}
 .vhead .ct{color:var(--mut);font-size:13px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tools input{flex:1;min-width:150px;background:#0a1a33;border:1px solid rgba(47,185,216,.3);border-radius:10px;color:#fff;padding:10px 12px;font-size:14px}
-.tools button{background:linear-gradient(160deg,#2794B6,#1E8FAD 55%,#156A87);border:none;color:#04263a;font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px}
-.row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:11px 12px;margin-bottom:7px;cursor:pointer}
-.row:hover{border-color:var(--cyan)}
-.row.on{border-color:var(--gold);background:rgba(47,185,216,.08)}
+.tools input{flex:1;min-width:150px;background:#2b0818;border:1px solid rgba(246,207,171,.4);border-radius:10px;color:#fff;padding:10px 12px;font-size:15px;outline:none}
+.tools input:focus{border-color:var(--rose)}
+.tools button{background:linear-gradient(160deg,#f3c6a5,#e8a87c 55%,#d98a68);border:none;color:#3d0c22;font-weight:800;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px}
+.row{display:flex;align-items:center;gap:10px;background:rgba(255,244,232,.06);border:1px solid rgba(246,207,171,.16);border-radius:12px;padding:11px 12px;margin-bottom:7px;cursor:pointer}
+.row:hover{border-color:var(--rose)}
+.row.on{border-color:var(--champ);background:rgba(246,207,171,.14)}
 .row .n{color:var(--mut);font-size:12px;min-width:26px;text-align:center}
 .row .t{flex:1;font-size:15px;line-height:1.5}
-.row .p{color:var(--cyan);font-size:17px;min-width:26px;text-align:center}
+.row .who{color:var(--rose);font-size:12px;display:block}
+.row .p{color:var(--champ);font-size:17px;min-width:26px;text-align:center}
 .eq{display:inline-flex;gap:2.5px;align-items:flex-end;height:15px;min-width:26px;justify-content:center}
-.eq i{width:3.5px;background:var(--gold);border-radius:2px;height:5px;animation:eqb .7s ease-in-out infinite}
+.eq i{width:3.5px;background:var(--champ);border-radius:2px;height:5px;animation:eqb .7s ease-in-out infinite}
 .eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}.eq i:nth-child(4){animation-delay:.1s}
 body:not(.playing) .eq i{animation-play-state:paused;height:5px}
 @keyframes eqb{0%,100%{height:5px}50%{height:15px}}
-#player{position:fixed;bottom:0;right:0;left:0;background:rgba(8,20,38,.97);border-top:1px solid rgba(47,185,216,.35);padding:10px 14px 12px;backdrop-filter:blur(6px)}
-#ptitle{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player{position:fixed;bottom:0;right:0;left:0;z-index:60;background:rgba(43,8,24,.97);border-top:1px solid rgba(246,207,171,.4);padding:10px 14px 12px;backdrop-filter:blur(6px)}
+#ptitle{font-size:14.5px;font-weight:800;color:var(--champ);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #psinger{color:var(--mut);font-size:12px;margin-bottom:6px}
 .pctl{display:flex;align-items:center;gap:9px}
 .pctl button{background:none;border:none;color:#fff;font-size:23px;cursor:pointer;padding:2px 4px}
-#playBtn{font-size:30px;color:var(--gold)}
-#seek{flex:1;accent-color:var(--cyan);height:4px;min-width:60px}
-#vol{width:74px;accent-color:var(--gold);height:4px}
+#playBtn{font-size:30px;color:var(--champ)}
+#seek{flex:1;accent-color:var(--rose);height:4px;min-width:60px}
+#vol{width:74px;accent-color:var(--champ);height:4px}
 .volic{font-size:16px}
 #time{color:var(--mut);font-size:11.5px;min-width:76px;text-align:center}
 .foot{text-align:center;color:var(--mut);font-size:12.5px;padding:16px 10px 4px}
 .empty{color:var(--mut);text-align:center;padding:24px 0}
+@media (prefers-reduced-motion:reduce){#view{transition:none}.card{transition:none}}
 </style>
 </head>
 <body>
@@ -63,9 +78,16 @@ body:not(.playing) .eq i{animation-play-state:paused;height:5px}
 <h1>🎵 أغاني الزمن الجميل</h1>
 <div class="sub">704 أغنية • عمالقة الطرب وشعبيات الزمن الجميل ودبكات وميكس ديسكو ومديح وابتهالات</div>
 </header>
-<div class="wrap" id="home"></div>
-<div class="wrap" id="view">
-  <button class="back" onclick="goHome()">⬅ كل المطربين</button>
+<div class="wrap">
+  <div class="searchbar">
+    <input id="aq" type="search" placeholder="🔍 دور على فنان أو أغنية..." aria-label="بحث عن فنان أو أغنية" oninput="renderHome()">
+    <div class="countline" id="countline"></div>
+  </div>
+  <div id="home"></div>
+</div>
+<div id="overlay" onclick="goHome()"></div>
+<div id="view" role="dialog" aria-label="أغاني الفنان">
+  <button class="back" onclick="goHome()">✕ إغلاق — كل المطربين</button>
   <div class="vhead"><div class="tile" id="vTile"></div><div><div class="nm" id="vName"></div><div class="ct" id="vCount"></div></div></div>
   <div class="tools">
     <input id="q" type="search" placeholder="🔍 دور على أغنية..." oninput="renderTracks()">
@@ -137,33 +159,69 @@ const SINGERS = [
 ];
 const au = document.getElementById('au');
 let cur = null, queue = [], qi = -1;
-function home(){
-  const h = document.getElementById('home'); let s = ''; let open = false;
-  for(const it of SINGERS){
-    if(it.sec){ if(open) s += '</div>'; s += '<h2 class="sec">' + it.sec + '</h2><div class="grid">'; open = true; continue; }
-    if(it.soon){ s += '<div class="card soon"><div class="tile" style="background:' + it.g + '">' + it.em + '</div><div class="nm">' + it.nm + '</div><div class="ct">قريباً 🔜</div></div>'; continue; }
-    const n = (DATA[it.id] || []).length;
-    s += '<div class="card" onclick="openSinger(\'' + it.id + '\')"><div class="tile" style="background:' + it.g + '">' + it.em + '</div><div class="nm">' + it.nm + '</div><div class="ct">' + n + ' أغنية</div></div>';
+function esc(t){return String(t).replace(/</g,'&lt;');}
+function singerList(){
+  let sec=''; const out=[];
+  for(const it of SINGERS){ if(it.sec){sec=it.sec;continue;} out.push(Object.assign({},it,{sec:sec})); }
+  return out;
+}
+function home(){ renderHome(); }
+function renderHome(){
+  const q=(document.getElementById('aq').value||'').trim();
+  const all=singerList();
+  const real=all.filter(x=>!x.soon);
+  const shown=real.filter(x=>!q||x.nm.includes(q))
+    .sort((a,b)=>a.nm.localeCompare(b.nm,'ar'));
+  let s='';
+  if(q){
+    const hits=[];
+    for(const it of real){ (DATA[it.id]||[]).forEach((tr,gi)=>{ if(tr.t.includes(q)) hits.push({it:it,tr:tr,gi:gi}); }); }
+    if(hits.length){
+      s+='<h2 class="sec">🎵 أغاني مطابقة ('+hits.length+')</h2>';
+      s+=hits.slice(0,60).map(h=>'<div class="row" onclick="playDirect(\''+h.it.id+'\','+h.gi+')"><span class="t">'+esc(h.tr.t)+'<span class="who">'+esc(h.it.nm)+'</span></span><span class="p">▶</span></div>').join('');
+    }
   }
-  h.innerHTML = s + (open ? '</div>' : '');
+  s+='<h2 class="sec">🎤 الفنانون بالترتيب الأبجدي</h2><div class="grid">';
+  for(const it of shown){
+    const n=(DATA[it.id]||[]).length;
+    s+='<div class="card" onclick="openSinger(\''+it.id+'\')"><div class="tile" style="background:'+it.g+'">'+it.em+'</div><div class="nm">'+esc(it.nm)+'</div><div class="ct">'+n+' أغنية</div><div class="sc">'+esc(it.sec)+'</div></div>';
+  }
+  s+='</div>';
+  if(!q){
+    const soon=all.filter(x=>x.soon);
+    if(soon.length){
+      s+='<h2 class="sec">🔜 قريباً — بنجهز مجموعاتهم</h2><div class="grid">';
+      for(const it of soon) s+='<div class="card soon"><div class="tile" style="background:'+it.g+'">'+it.em+'</div><div class="nm">'+esc(it.nm)+'</div><div class="ct">قريباً 🔜</div></div>';
+      s+='</div>';
+    }
+  }
+  if(q && !shown.length && s.indexOf('أغاني مطابقة')<0) s='<div class="empty">لا توجد نتائج مطابقة</div>';
+  document.getElementById('home').innerHTML=s;
+  const total=real.reduce((a,x)=>a+(DATA[x.id]||[]).length,0);
+  document.getElementById('countline').textContent=q?('عرض '+shown.length+' فنان من '+real.length):(real.length+' فنانًا • '+total+' أغنية — اضغط أي فنان لتظهر أغانيه في الجنب');
+}
+function playDirect(id,gi){
+  cur=SINGERS.find(x=>x.id===id);
+  queue=(DATA[id]||[]).map((_,i)=>i); qi=gi; window._curId=id;
+  startTrack();
 }
 function openSinger(id){
   cur = SINGERS.find(x => x.id === id);
-  document.getElementById('home').style.display = 'none';
-  document.getElementById('view').style.display = 'block';
+  document.getElementById('view').classList.add('on');
+  document.getElementById('overlay').classList.add('on');
   document.getElementById('vTile').style.background = cur.g;
   document.getElementById('vTile').textContent = cur.em;
   document.getElementById('vName').textContent = cur.nm;
   document.getElementById('vCount').textContent = (DATA[id] || []).length + ' أغنية';
   document.getElementById('q').value = '';
-  window.scrollTo(0,0);
+  document.getElementById('view').scrollTop = 0;
   renderTracks();
 }
 function goHome(){
-  document.getElementById('view').style.display = 'none';
-  document.getElementById('home').style.display = 'block';
-  window.scrollTo(0,0);
+  document.getElementById('view').classList.remove('on');
+  document.getElementById('overlay').classList.remove('on');
 }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') goHome(); });
 function curList(){
   const q = document.getElementById('q').value.trim();
   const all = DATA[cur.id] || [];
@@ -204,7 +262,7 @@ function startTrack(){
   document.getElementById('ptitle').textContent = tr.t;
   document.getElementById('psinger').textContent = s ? s.nm : '';
   document.getElementById('playBtn').textContent = '⏸';
-  if(document.getElementById('view').style.display === 'block' && cur && cur.id === window._curId) renderTracks();
+  if(document.getElementById('view').classList.contains('on') && cur && cur.id === window._curId) renderTracks();
   if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title: tr.t, artist: s ? s.nm : '', album: 'أغاني الزمن الجميل — جنود الخفاء'}); }catch(e){} }
 }
 function toggle(){
@@ -229,14 +287,29 @@ au.addEventListener('timeupdate', () => {
   document.getElementById('time').textContent = fmt(au.currentTime) + ' / ' + fmt(au.duration);
 });
 au.addEventListener('ended', () => step(1));
-au.addEventListener('pause', () => { document.getElementById('playBtn').textContent = '▶'; document.body.classList.remove('playing'); if(document.getElementById('view').style.display === 'block') renderTracks(); });
-au.addEventListener('play', () => { document.getElementById('playBtn').textContent = '⏸'; document.body.classList.add('playing'); if(document.getElementById('view').style.display === 'block') renderTracks(); });
+au.addEventListener('pause', () => { document.getElementById('playBtn').textContent = '▶'; document.body.classList.remove('playing'); if(document.getElementById('view').classList.contains('on')) renderTracks(); });
+au.addEventListener('play', () => { document.getElementById('playBtn').textContent = '⏸'; document.body.classList.add('playing'); if(document.getElementById('view').classList.contains('on')) renderTracks(); });
 function seekTo(){
   const sk = document.getElementById('seek');
   if(au.duration) au.currentTime = sk.value / 1000 * au.duration;
 }
 try{ const sv = localStorage.getItem('az_vol'); if(sv !== null){ document.getElementById('vol').value = sv; au.volume = sv / 100; } }catch(e){}
 home();
+</script>
+<style id="jnoud-glow-style">
+.jnoud-glow{transition:box-shadow .6s ease,border-color .6s ease;animation:jnoudGlow 2.8s ease-in-out infinite}
+@keyframes jnoudGlow{0%,100%{box-shadow:0 0 0 1px rgba(246,207,171,.35),0 0 18px 2px rgba(227,167,189,.28),0 0 42px 6px rgba(246,207,171,.14)}50%{box-shadow:0 0 0 1px rgba(246,207,171,.55),0 0 28px 5px rgba(227,167,189,.42),0 0 64px 12px rgba(246,207,171,.22)}}
+@media (prefers-reduced-motion:reduce){.jnoud-glow{animation:none;box-shadow:0 0 0 1px rgba(246,207,171,.4),0 0 24px 4px rgba(227,167,189,.3)}}
+</style>
+<script id="jnoud-glow-script">
+(function(){var T={"au": "#player"};
+function target(a){var sel=T[a.id];if(sel)return document.querySelector(sel);var el=null;
+ if(!el)el=a.closest('.player,#player,.live-strip,.bottombar,.card,.container')||document.querySelector('.player,#player,.live-strip,.bottombar,.card,.container');
+ return el;}
+document.querySelectorAll('audio').forEach(function(a){var el=null;
+ a.addEventListener('play',function(){el=target(a);if(el)el.classList.add('jnoud-glow');});
+ ['pause','ended','error'].forEach(function(ev){a.addEventListener(ev,function(){if(el)el.classList.remove('jnoud-glow');});});
+});})();
 </script>
 </body>
 </html>

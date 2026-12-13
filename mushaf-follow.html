@@ -22,6 +22,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f2e9d0">
+<style>html{background:#f2e9d0}</style>
 <title>المصحف بالمتابعة الصوتية — جنود الخفاء</title>
 <meta name="description" content="اقرأ واسمع آية بآية: تلاوة مع تظليل الآية الجارية ومتابعة تلقائية — مصحف جنود الخفاء">
 <style>
@@ -439,6 +441,21 @@ loadMeta();
 <script>
 /* زرار فاتح/غامق — الاختيار بيتحفظ على الجهاز */
 (function(){var b=document.body;var btn=document.getElementById('themeBtn');function apply(d){b.classList.toggle('dark',d);if(btn)btn.textContent=d?'\u2600\uFE0F فاتح':'\uD83C\uDF19 غامق';try{localStorage.setItem('jnoud_mushaf_theme',d?'dark':'light')}catch(e){}}var s=null;try{s=localStorage.getItem('jnoud_mushaf_theme')}catch(e){}if(s==='dark')apply(true);if(btn)btn.onclick=function(){apply(!b.classList.contains('dark'))};})();
+</script>
+<style id="jnoud-glow-style">
+.jnoud-glow{transition:box-shadow .6s ease,border-color .6s ease;animation:jnoudGlow 2.8s ease-in-out infinite}
+@keyframes jnoudGlow{0%,100%{box-shadow:0 0 0 1px rgba(246,207,171,.35),0 0 18px 2px rgba(227,167,189,.28),0 0 42px 6px rgba(246,207,171,.14)}50%{box-shadow:0 0 0 1px rgba(246,207,171,.55),0 0 28px 5px rgba(227,167,189,.42),0 0 64px 12px rgba(246,207,171,.22)}}
+@media (prefers-reduced-motion:reduce){.jnoud-glow{animation:none;box-shadow:0 0 0 1px rgba(246,207,171,.4),0 0 24px 4px rgba(227,167,189,.3)}}
+</style>
+<script id="jnoud-glow-script">
+(function(){var T={"au": ".bottombar"};
+function target(a){var sel=T[a.id];if(sel)return document.querySelector(sel);var el=null;
+ if(!el)el=a.closest('.player,#player,.live-strip,.bottombar,.card,.container')||document.querySelector('.player,#player,.live-strip,.bottombar,.card,.container');
+ return el;}
+document.querySelectorAll('audio').forEach(function(a){var el=null;
+ a.addEventListener('play',function(){el=target(a);if(el)el.classList.add('jnoud-glow');});
+ ['pause','ended','error'].forEach(function(ev){a.addEventListener(ev,function(){if(el)el.classList.remove('jnoud-glow');});});
+});})();
 </script>
 </body>
 </html>
