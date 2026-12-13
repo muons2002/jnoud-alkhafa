@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<link rel="icon" type="image/png" sizes="32x32" href="https://muons2002.dpdns.org/fav-sat-db-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://muons2002.dpdns.org/fav-sat-db-180.png">
+
 <!-- OG -->
-<link rel="apple-touch-icon" href="https://muons2002.dpdns.org/fav-sat-db-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="جنود الخفاء">
 <meta property="og:title" content="قاعدة بيانات الأقمار">
@@ -21,7 +23,6 @@
 <meta name="theme-color" content="#250913">
 <style>html{background:#250913}</style>
 <meta name="color-scheme" content="dark" />
-<link rel="icon" type="image/png" sizes="32x32" href="https://muons2002.dpdns.org/fav-sat-db-32.png" />
 <title>منصة جنود الخفاء للستالايت والسوفت وير</title>
 
 <style>
@@ -39,7 +40,7 @@
     --blue:#f0b8c8;
     --blue-deep:#c26889;
     --cyan:#e8a7bf;
-    --gold:#f5b942;
+    --gold:#e9c07a;
     --green:#34d399;
     --red:#f87171;
     --radius:14px;
@@ -87,8 +88,8 @@
   @media (max-width:640px){
     .motto{display:none}
     .brand h1{font-size:.95rem;white-space:normal}
-    .tabs{flex-wrap:wrap;overflow:visible}
-    .tab{font-size:.9rem;padding:10px 12px}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
+    .tab{font-size:.88rem;padding:10px 8px;line-height:1.45}
   }
   .demo-note{
     display:flex;gap:9px;align-items:flex-start;background:rgba(245,185,66,.07);
@@ -101,9 +102,11 @@
     border-radius:999px;padding:3px 10px;
   }
 
+  .safety-note{display:flex;gap:10px;align-items:flex-start;max-width:760px;margin:18px auto 0;background:rgba(233,192,122,.09);border:1px solid rgba(233,192,122,.45);color:#ffe9d6;border-radius:14px;padding:12px 15px;font-size:.92rem;line-height:1.8;text-align:right}
+  .btn.waiting{background:rgba(233,192,122,.10);border-color:rgba(233,192,122,.45);color:#f6cfab;cursor:not-allowed}
   /* ===== البحث الذكي ===== */
-  .search-zone{padding:30px 0 6px;text-align:center}
-  .search-zone h2{font-family:"Cairo",sans-serif;font-size:1.7rem;font-weight:900;margin:0 0 6px}
+  .search-zone{padding:24px 0 6px;text-align:center}
+  .search-zone h2{font-family:"Cairo",sans-serif;font-size:1.45rem;font-weight:900;margin:0 0 6px}
   .search-zone h2 .hl{color:var(--blue)}
   .search-zone p{color:var(--silver);margin:0 auto 20px;max-width:620px;font-size:.95rem;line-height:1.8}
   .search-box{
@@ -135,13 +138,14 @@
   .search-summary button{background:none;border:0;color:var(--blue);font-weight:800;cursor:pointer;padding:4px 6px;text-decoration:underline}
 
   /* ===== إحصائيات ===== */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:680px;margin:22px auto 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:22px auto 0}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
   .stat{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:12px 8px;text-align:center}
-  .stat b{display:block;font-size:1.45rem;font-weight:900;color:var(--ink)}
+  .stat b{display:block;font-size:1.25rem;font-weight:900;color:var(--ink)}
   .stat span{font-size:0.86rem;color:var(--muted);font-weight:700}
 
   /* ===== التبويبات ===== */
-  .tabs{display:flex;gap:8px;margin:34px 0 20px;border-bottom:2px solid var(--line-soft);overflow-x:auto;scrollbar-width:none}
+  .tabs{display:flex;gap:8px;margin:26px 0 20px;border-bottom:2px solid var(--line-soft);overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tab{
     flex:none;border:0;background:transparent;color:var(--silver);cursor:pointer;
@@ -177,20 +181,20 @@
   }
   .card-top{display:flex;align-items:flex-start;gap:12px}
   .dev-ico{
-    width:56px;height:56px;flex:none;border-radius:14px;display:grid;place-items:center;
-    font-size:1.9rem;line-height:1;
+    width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;
+    font-size:1.55rem;line-height:1;
     border:1px solid rgba(255,255,255,.22);
     box-shadow:0 8px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28);
     text-shadow:0 2px 6px rgba(0,0,0,.25);
   }
-  .dev-ico.ico-blue{background:linear-gradient(145deg,#38bdf8,#2563eb)}
-  .dev-ico.ico-teal{background:linear-gradient(145deg,#2dd4bf,#0f766e)}
-  .dev-ico.ico-amber{background:linear-gradient(145deg,#fbbf24,#d97706)}
-  .dev-ico.ico-green{background:linear-gradient(145deg,#4ade80,#15803d)}
-  .dev-ico.ico-rose{background:linear-gradient(145deg,#fb7185,#be123c)}
-  .dev-ico.ico-orange{background:linear-gradient(145deg,#fb923c,#c2410c)}
-  .dev-ico.ico-cyan{background:linear-gradient(145deg,#22d3ee,#0369a1)}
-  .dev-ico.ico-slate{background:linear-gradient(145deg,#94a3b8,#475569)}
+  .dev-ico.ico-blue{background:linear-gradient(145deg,#8a4464,#571a38)}
+  .dev-ico.ico-teal{background:linear-gradient(145deg,#c98aa6,#7a2b4d)}
+  .dev-ico.ico-amber{background:linear-gradient(145deg,#e9c07a,#a86b3f)}
+  .dev-ico.ico-green{background:linear-gradient(145deg,#b76e79,#6d213c)}
+  .dev-ico.ico-rose{background:linear-gradient(145deg,#e3a7bd,#8a3355)}
+  .dev-ico.ico-orange{background:linear-gradient(145deg,#d98a68,#7d3b2e)}
+  .dev-ico.ico-cyan{background:linear-gradient(145deg,#a86bb8,#571a38)}
+  .dev-ico.ico-slate{background:linear-gradient(145deg,#9b7b8a,#4a2436)}
   .card h3{margin:0;font-size:1.12rem;font-weight:900;line-height:1.35}
   .card .brand-name{color:var(--muted);font-size:0.88rem;font-weight:700}
   .type-badge{
@@ -207,7 +211,7 @@
   .chip-line b{color:var(--cyan);direction:ltr;font-weight:800;letter-spacing:.2px}
   .meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
   .meta div{background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:9px;padding:7px 6px;text-align:center}
-  .meta span{display:block;color:var(--muted);font-size:0.81rem;font-weight:700}
+  .meta span{display:block;color:var(--muted);font-size:0.82rem;font-weight:700}
   .meta b{font-size:0.89rem;font-weight:800}
   .card .desc{color:var(--silver);font-size:0.90rem;line-height:1.75;margin:0}
   .card-actions{display:flex;gap:8px;margin-top:auto}
@@ -244,7 +248,7 @@
   .freq-main .note{color:var(--muted);font-size:0.86rem;font-weight:600;margin-top:2px}
   .freq-nums{display:flex;gap:8px;flex-wrap:wrap;direction:ltr}
   .fnum{background:#380e1d;border:1px solid var(--line);border-radius:9px;padding:6px 12px;text-align:center;min-width:86px}
-  .fnum span{display:block;font-size:0.75rem;color:var(--muted);font-weight:700;letter-spacing:.4px}
+  .fnum span{display:block;font-size:0.82rem;color:var(--muted);font-weight:700;letter-spacing:.4px}
   .fnum b{font-size:1rem;font-weight:900;color:var(--ink)}
   .fnum.pol b{color:var(--gold)}
   .copy-btn{
@@ -320,6 +324,10 @@
   footer{margin-top:48px;border-top:1px solid var(--line-soft);padding-top:20px;color:var(--muted);font-size:0.88rem;line-height:1.9;text-align:center}
   footer b{color:var(--silver)}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (max-width:640px){
+    .tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
+    .tab{font-size:.88rem;padding:10px 8px;line-height:1.45;white-space:normal}
+  }
 </style>
 </head>
 <body>
@@ -352,22 +360,25 @@
     <div class="search-summary" id="searchSummary" aria-live="polite"></div>
 
     <div class="stats">
-      <div class="stat"><b id="statDevices">0</b><span>جهاز وملف تحديث</span></div>
-      <div class="stat"><b id="statFreqs">0</b><span>تردد محدّث</span></div>
+      <div class="stat"><b id="statUpdates">0</b><span>تحديث موثق بالمصدر</span></div>
+      <div class="stat"><b id="statDevices">0</b><span>بطاقة جهاز تجريبية</span></div>
+      <div class="stat"><b id="statFreqs">0</b><span>تردد في الجدول</span></div>
       <div class="stat"><b id="statApps">0</b><span>تطبيق شاشات ذكية</span></div>
     </div>
+    <div class="safety-note"><span aria-hidden="true">🛡️</span><span><b>قبل أي سوفت أو ملف قنوات:</b> طابق اسم الجهاز ورقم البوردة/الهاردوير والمعالج بالضبط، وخذ نسخة احتياطية من ملف جهازك الحالي. لا تستخدم ملفًا لمجرد تشابه الاسم.</span></div>
   </section>
 
   <!-- ===== التبويبات ===== -->
   <nav class="tabs" role="tablist" aria-label="أقسام المنصة">
-    <button class="tab active" role="tab" data-tab="devices" type="button">📁 ملفات القنوات والسوفت وير <span class="cnt" id="cntDevices"></span></button>
+    <button class="tab active" role="tab" data-tab="updates" type="button">🔄 أحدث السوفتات والتحديثات <span class="cnt" id="cntUpdates"></span></button>
+    <button class="tab" role="tab" data-tab="devices" type="button">📁 ملفات القنوات والسوفت وير <span class="cnt" id="cntDevices"></span></button>
     <button class="tab" role="tab" data-tab="freqs" type="button">📡 جدول الترددات <span class="cnt" id="cntFreqs"></span></button>
     <button class="tab" role="tab" data-tab="tv" type="button">📺 تطبيقات الشاشات الذكية <span class="cnt" id="cntApps"></span></button>
   </nav>
 
   <!-- ===== تبويب الأجهزة ===== -->
-  <section class="pane active" id="pane-devices" role="tabpanel">
-    <div class="demo-note"><span aria-hidden="true">📌</span><span>البطاقات المعروضة حالياً <b>أمثلة تجريبية للعرض</b> بأسماء أجهزة ومعالجات حقيقية لتوضيح شكل المنصة — بيانات الإصدار والحجم والتاريخ وروابط التحميل تُستبدل بملفاتك الحقيقية من مصفوفة <b>DEVICES</b> في أول السكريبت قبل النشر للأعضاء.</span></div>
+  <section class="pane" id="pane-devices" role="tabpanel">
+    <div class="demo-note"><span aria-hidden="true">📌</span><span>بطاقات الأجهزة هنا <b>تجريبية للعرض فقط</b> وبانتظار ملفات موثقة من محمد؛ أسماء الأجهزة والمعالجات للتوضيح، أما الإصدار والحجم والتاريخ فليست تحميلات حقيقية ولا تُستخدم على أي جهاز.</span></div>
     <div class="filters" id="typeFilters">
       <button class="fbtn active" data-type="all" type="button">الكل</button>
       <button class="fbtn" data-type="channels" type="button">ملفات قنوات</button>
@@ -389,13 +400,19 @@
     <div class="sat-tabs" id="satTabs"></div>
     <div class="freq-list" id="freqList"></div>
     <div class="empty hidden" id="freqEmpty">
-      <b>لا توجد ترددات مطابقة لبحثك في هذا القمر</b>
+      <b>لا توجد ترددات مطابقة لبحثك</b>
       جرّب اسم قناة آخر، أو بدّل القمر الصناعي.
     </div>
   </section>
 
   <!-- ===== تبويب الشاشات الذكية ===== -->
   <section class="pane" id="pane-tv" role="tabpanel">
+    <div class="filters" id="platformFilters">
+      <button class="fbtn active" data-platform="all" type="button">كل الشاشات</button>
+      <button class="fbtn" data-platform="webos" type="button">LG — webOS</button>
+      <button class="fbtn" data-platform="tizen" type="button">Samsung — Tizen</button>
+      <button class="fbtn" data-platform="android" type="button">Android TV</button>
+    </div>
     <p class="platform-note">قسم خاص بتطبيقات الشاشات الذكية بأنظمتها الثلاثة: <b>webOS</b> لشاشات LG و<b>Tizen</b> لشاشات Samsung و<b>Android TV</b> لشاشات سوني وشاومي وأجهزة TV Box. كل بطاقة توضح طريقة التحميل أو التفعيل خطوة بخطوة.</p>
     <div class="grid" id="appsGrid"></div>
     <div class="empty hidden" id="appsEmpty">
@@ -404,9 +421,24 @@
     </div>
   </section>
 
+  <!-- ===== تبويب أحدث السوفتات والتحديثات ===== -->
+  <section class="pane active" id="pane-updates" role="tabpanel">
+    <div class="demo-note"><span aria-hidden="true">⚠️</span><span>الروابط هنا لصفحات المصدر الموثقة، لا لملفات مجهولة؛ وكل بطاقة موسومة بدرجة الثقة في مصدرها.</span></div>
+    <div class="filters" id="updateFilters">
+      <button class="fbtn active" data-kind="all" type="button">الكل</button>
+      <button class="fbtn" data-kind="channels" type="button">ملفات قنوات</button>
+      <button class="fbtn" data-kind="software" type="button">سوفتات</button>
+    </div>
+    <div class="grid" id="updatesGrid"></div>
+    <div class="empty hidden" id="updatesEmpty">
+      <b>لا توجد تحديثات مطابقة لبحثك</b>
+      جرّب اسم جهاز أو معالج آخر، أو امسح البحث لعرض كل التحديثات.
+    </div>
+  </section>
+
   <footer>
     <b>🛡️ جنود الخفاء — حب الخير للغير</b><br />
-    ملفات القنوات والسوفت وير والترددات تُراجع وتُحدّث أولاً بأول. لإضافة جهاز أو تردد جديد: عدّل مصفوفات البيانات المعلّقة في أول السكريبت (DEVICES / SATELLITES / TV_APPS) دون لمس التصميم.
+    التحديثات المؤكدة تظهر بمصدرها وتاريخها، والبطاقات التجريبية موسومة بوضوح حتى تصل ملفات موثقة. طابق الهاردوير دائمًا وخذ نسخة احتياطية قبل أي تحديث.
   </footer>
 </div>
 
@@ -591,6 +623,26 @@ const TV_APPS = [
 ];
 
 /* ---------------------------------------------------------------------
+   ٤) أحدث السوفتات والتحديثات وملفات القنوات — UPDATES
+   بيانات مؤكدة فقط من صفحات مصادر موثقة، مع تمييز الرسمي من التحويل.
+   sourceUrl: صفحة المصدر نفسها — لا روابط تحميل مجهولة.
+   --------------------------------------------------------------------- */
+const UPDATES = [
+  { kind:"أحدث ملف قنوات", name:"ملف قنوات نايل سات — صن بلص داكي", device:"Sunplus DK (2507 / 1507 / 1506)", version:"عربي إسلامي — نايل سات", updated:"2026-12-01", size:"93 KB",
+    desc:"أحدث ملف قنوات موثق بتاريخه لأجهزة صن بلص الداكي، مرتب عربيًا لقمر نايل سات. التحميل من مصراوي سات يتطلب تسجيل الدخول في المنتدى.",
+    sourceName:"مصراوي سات", sourceUrl:"https://masrawysat.com/receiver/157/%D8%B1%D9%8A%D8%B3%D9%8A%D9%81%D8%B1-%D9%87%D8%A7%D9%85%D8%B1-10000", trust:"مصدر موثق — تسجيل دخول" },
+  { kind:"ملف قنوات", name:"ملف قنوات نايل سات — ديسمبر 2026", device:"Sunplus — داكي وفانيلا (4MB / 8MB)", version:"ترتيب عائلي معرّب", updated:"2026-12-01", size:"—",
+    desc:"ملف قنوات شهر ديسمبر لقمر نايل سات 7 غرب بترتيب عائلي. تأكد من فئة معالجك (داكي أم فانيلا) قبل التحميل من صفحة المصدر.",
+    sourceName:"KimoSat", sourceUrl:"https://www.kimosat.com/2019/04/sunplus-2019.html", trust:"مصدر موثق" },
+  { kind:"سوفت وير", name:"Tiger T8 HD Ultra", device:"Tiger T8 HD Ultra فقط", version:"V6.19", updated:"2026-11-14", size:"5.29 MB",
+    desc:"أحدث إصدار مدرج في أرشيف SatDL لهذا الموديل بالضبط. المصدر لم يذكر سجل تغييرات، فلا ننسب له مزايا غير مؤكدة.",
+    sourceName:"SatDL — أرشيف ملفات", sourceUrl:"https://satdl.com/product/679/tiger-t8-hd-ultra", trust:"أرشيف موثق — ليس موقع الشركة" },
+  { kind:"سوفت تحويل", name:"GX6605S HW203 — ME260720-STARSAT", device:"GX6605S HW203.00.001 فقط", version:"VH24579", updated:"2026-07-20", size:"BIN",
+    desc:"سوفت تحويل غير رسمي من طرف ثالث، يذكر مصدره عرض إشارة Zoom Signal. لا يصلح إلا لمطابقة الهاردوير HW203.00.001 حرفيًا، مع نسخة احتياطية أولًا.",
+    sourceName:"MAST Dish Info Layyah", sourceUrl:"https://mastdishinfolayyah.com/gx6605s-hw203-software-2026-ptv-sports-zoom-signal/", trust:"تحويل غير رسمي — حذر" },
+];
+
+/* ---------------------------------------------------------------------
    خطوات شرح التحديث بالفلاشة — تظهر داخل النافذة المنبثقة (Modal)
    مع أيقونة مصورة لكل خطوة
    --------------------------------------------------------------------- */
@@ -623,7 +675,7 @@ const TYPE_LABEL = { channels:"ملف قنوات", software:"سوفت وير", b
 const PLAT_LABEL = { webos:"webOS — LG", tizen:"Tizen — Samsung", android:"Android TV" };
 
 const $ = (s, r) => (r||document).querySelector(s);
-const state = { query:"", tab:"devices", type:"all", chip:"all", sat:"nile" };
+const state = { query:"", tab:"updates", type:"all", chip:"all", sat:"nile", platform:"all", updateKind:"all" };
 
 let toastTimer = null;
 function toast(msg){
@@ -687,22 +739,15 @@ function deviceCard(d){
       '<div><span>الإصدار</span><b>' + (d.version || "—") + '</b></div>' +
     '</div>' +
     '<p class="desc"></p>' +
-    '<span class="demo-tag">بيانات تجريبية للعرض</span>' +
+    '<span class="demo-tag">⏳ تجريبي — بانتظار ملف موثق من محمد</span>' +
     '<div class="card-actions">' +
-      '<a class="btn primary" href="' + d.downloadUrl + '" ' + (d.downloadUrl === "#" ? "" : 'target="_blank" rel="noopener"') + '>⬇ تحميل مباشر</a>' +
+      (d.downloadUrl === "#" ? '<span class="btn waiting" aria-disabled="true">⏳ بانتظار ملف موثق</span>' : '<a class="btn primary" href="' + d.downloadUrl + '" target="_blank" rel="noopener">⬇ تحميل مباشر</a>') +
       '<button class="btn ghost" type="button">🔧 شرح التحديث بالفلاشة</button>' +
     '</div>';
   el.querySelector("h3").textContent = d.name;
   el.querySelector(".brand-name").textContent = d.brand;
   el.querySelector(".chip-line b").textContent = d.processor;
   el.querySelector(".desc").textContent = d.desc;
-  const dl = el.querySelector(".btn.primary");
-  if (d.downloadUrl === "#"){
-    dl.addEventListener("click", e => {
-      e.preventDefault();
-      toast("رابط تحميل «" + d.name + "» سيُفعَّل عند رفع الملف — حدّث downloadUrl من مصفوفة DEVICES");
-    });
-  }
   el.querySelector(".btn.ghost").addEventListener("click", ()=> openUsbModal(d));
   return el;
 }
@@ -741,7 +786,10 @@ function renderFreqs(){
   const list = $("#freqList");
   list.innerHTML = "";
   const sat = SATELLITES.find(s => s.id === state.sat);
-  const rows = sat.freqs.filter(f => matches(state.query, [f.channels, f.freq, f.note, sat.name]));
+  const pool = state.query
+    ? SATELLITES.flatMap(s => s.freqs.map(f => Object.assign({}, f, { satName:s.name })))
+    : sat.freqs.map(f => Object.assign({}, f, { satName:sat.name }));
+  const rows = pool.filter(f => matches(state.query, [f.channels, f.freq, f.note, f.satName]));
   rows.forEach(f => {
     const row = document.createElement("div");
     row.className = "freq-row";
@@ -755,7 +803,7 @@ function renderFreqs(){
         '<div class="fnum"><span>FEC</span><b>' + f.fec + '</b></div>' +
       '</div>';
     row.querySelector(".ch").textContent = f.channels;
-    row.querySelector(".note").textContent = f.note || "";
+    row.querySelector(".note").textContent = (state.query ? f.satName + " — " : "") + (f.note || "");
     const cb = document.createElement("button");
     cb.type = "button"; cb.className = "copy-btn";
     cb.innerHTML = "📋 نسخ التردد";
@@ -821,12 +869,54 @@ function appCard(a, idx){
 function renderApps(){
   const grid = $("#appsGrid");
   grid.innerHTML = "";
-  const list = TV_APPS.filter(a => matches(state.query, [
+  const list = TV_APPS.filter(a => (state.platform === "all" || a.platforms.includes(state.platform)) && matches(state.query, [
     a.name, a.tag, a.codeLabel,
     a.platforms.map(p => PLAT_LABEL[p] + " " + p).join(" ")
   ]));
   list.forEach((a, i) => grid.appendChild(appCard(a, i)));
   $("#appsEmpty").classList.toggle("hidden", list.length > 0);
+  return list.length;
+}
+
+/* ---------- بناء أحدث السوفتات والتحديثات ---------- */
+function renderUpdates(){
+  const grid = $("#updatesGrid");
+  grid.innerHTML = "";
+  const list = UPDATES.filter(u =>
+    (state.updateKind === "all" ||
+      (state.updateKind === "channels" && u.kind.includes("ملف قنوات")) ||
+      (state.updateKind === "software" && u.kind.includes("سوفت"))) &&
+    matches(state.query, [u.kind, u.name, u.device, u.version, u.desc, u.sourceName]))
+    .slice().sort((a,b) => b.updated.localeCompare(a.updated));
+  list.forEach(u => {
+    const el = document.createElement("article");
+    el.className = "card";
+    el.innerHTML =
+      '<div class="card-top">' +
+        '<div class="dev-ico ico-rose" aria-hidden="true">🔄</div>' +
+        '<div style="flex:1;min-width:0"><h3></h3><div class="brand-name"></div></div>' +
+        '<span class="type-badge sw"></span>' +
+      '</div>' +
+      '<div class="chip-line"><span>الجهاز / المعالج</span><b></b></div>' +
+      '<div class="meta">' +
+        '<div><span>التاريخ</span><b>' + u.updated + '</b></div>' +
+        '<div><span>الحجم</span><b>' + u.size + '</b></div>' +
+        '<div><span>الإصدار</span><b></b></div>' +
+      '</div>' +
+      '<p class="desc"></p>' +
+      '<span class="demo-tag"></span>' +
+      '<div class="card-actions"><a class="btn primary" target="_blank" rel="noopener">🔗 صفحة المصدر الموثقة</a></div>';
+    el.querySelector("h3").textContent = u.name;
+    el.querySelector(".brand-name").textContent = "المصدر: " + u.sourceName;
+    el.querySelector(".type-badge").textContent = u.kind;
+    el.querySelector(".chip-line b").textContent = u.device;
+    el.querySelectorAll(".meta b")[2].textContent = u.version;
+    el.querySelector(".desc").textContent = u.desc;
+    el.querySelector(".demo-tag").textContent = u.trust;
+    el.querySelector(".btn.primary").href = u.sourceUrl;
+    grid.appendChild(el);
+  });
+  $("#updatesEmpty").classList.toggle("hidden", list.length > 0);
   return list.length;
 }
 
@@ -836,7 +926,8 @@ function countAll(){
   let f = 0;
   SATELLITES.forEach(s => { f += s.freqs.filter(x => matches(state.query, [x.channels, x.freq, x.note, s.name])).length; });
   const a = TV_APPS.filter(x => matches(state.query, [x.name, x.tag, x.codeLabel, x.platforms.join(" ")])).length;
-  return { d, f, a };
+  const u = UPDATES.filter(x => matches(state.query, [x.kind, x.name, x.device, x.version, x.desc, x.sourceName])).length;
+  return { d, f, a, u };
 }
 
 function updateSummary(){
@@ -852,6 +943,8 @@ function updateSummary(){
     return b;
   };
   el.appendChild(document.createTextNode("نتائج «" + state.query + "»: "));
+  el.appendChild(mk(c.u + " تحديث", "updates"));
+  el.appendChild(document.createTextNode(" • "));
   el.appendChild(mk(c.d + " جهاز", "devices"));
   el.appendChild(document.createTextNode(" • "));
   el.appendChild(mk(c.f + " تردد", "freqs"));
@@ -860,7 +953,7 @@ function updateSummary(){
 }
 
 function renderAll(){
-  renderDevices(); renderFreqs(); renderApps(); updateSummary();
+  renderDevices(); renderFreqs(); renderApps(); renderUpdates(); updateSummary();
 }
 
 /* ---------- التبويبات ---------- */
@@ -897,7 +990,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeUsbModa
 /* ---------- التهيئة ---------- */
 (function init(){
   /* شرائح البحث السريع بأشهر المعالجات */
-  const chipsData = ["Hyper X7", "Sunplus 1506HV", "Sunplus 1506TV", "GX6605S", "Ali", "beIN Sports", "Android TV"];
+  const chipsData = ["ملف قنوات", "Tiger T8", "Sunplus 1506HV", "GX6605S", "Ali", "beIN Sports", "Android TV"];
   const chipsBox = $("#quickChips");
   chipsData.forEach(c => {
     const b = document.createElement("button");
@@ -932,6 +1025,19 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeUsbModa
     });
   });
 
+  document.querySelectorAll("#platformFilters .fbtn").forEach(b => {
+    b.addEventListener("click", ()=>{
+      document.querySelectorAll("#platformFilters .fbtn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.platform = b.dataset.platform; renderApps();
+    });
+  });
+  document.querySelectorAll("#updateFilters .fbtn").forEach(b => {
+    b.addEventListener("click", ()=>{
+      document.querySelectorAll("#updateFilters .fbtn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.updateKind = b.dataset.kind; renderUpdates();
+    });
+  });
+
   /* البحث الفوري */
   const input = $("#searchInput");
   input.addEventListener("input", ()=>{ state.query = input.value.trim(); renderAll(); });
@@ -941,12 +1047,14 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeUsbModa
 
   /* الأعداد والإحصائيات */
   const totalFreqs = SATELLITES.reduce((n, s) => n + s.freqs.length, 0);
+  $("#statUpdates").textContent = UPDATES.length;
   $("#statDevices").textContent = DEVICES.length;
   $("#statFreqs").textContent = totalFreqs;
   $("#statApps").textContent = TV_APPS.length;
   $("#cntDevices").textContent = DEVICES.length;
   $("#cntFreqs").textContent = totalFreqs;
   $("#cntApps").textContent = TV_APPS.length;
+  $("#cntUpdates").textContent = UPDATES.length;
 
   renderSatTabs();
   renderAll();
