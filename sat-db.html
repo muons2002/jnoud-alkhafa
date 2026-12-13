@@ -21,7 +21,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#250913">
-<style>html{background:#250913}</style>
+<style>html{background:#250913}.lib-title{margin:26px 0 8px;font-size:20px;color:#f3d9a4}
+.lib-brand{margin:16px 0 8px;font-size:16px;color:#e8b4c8}
+.lib-brand small{color:#c9a7b4;font-weight:400}
+.lib-chips{display:flex;flex-wrap:wrap;gap:7px}
+.lib-chip{border:1px solid rgba(243,217,164,.35);background:rgba(255,255,255,.04);color:#f5e9e2;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer;font-family:inherit}
+.lib-chip:hover{border-color:#f3d9a4}
+.lib-chip small{color:#c9a7b4}
+</style>
 <meta name="color-scheme" content="dark" />
 <title>منصة جنود الخفاء للستالايت والسوفت وير</title>
 
@@ -361,7 +368,7 @@
 
     <div class="stats">
       <div class="stat"><b id="statUpdates">0</b><span>تحديث موثق بالمصدر</span></div>
-      <div class="stat"><b id="statDevices">0</b><span>بطاقة جهاز تجريبية</span></div>
+      <div class="stat"><b id="statDevices">0</b><span>جهاز في المكتبة الشاملة</span></div>
       <div class="stat"><b id="statFreqs">0</b><span>تردد في الجدول</span></div>
       <div class="stat"><b id="statApps">0</b><span>تطبيق شاشات ذكية</span></div>
     </div>
@@ -378,7 +385,7 @@
 
   <!-- ===== تبويب الأجهزة ===== -->
   <section class="pane" id="pane-devices" role="tabpanel">
-    <div class="demo-note"><span aria-hidden="true">📌</span><span>بطاقات الأجهزة هنا <b>تجريبية للعرض فقط</b> وبانتظار ملفات موثقة من محمد؛ أسماء الأجهزة والمعالجات للتوضيح، أما الإصدار والحجم والتاريخ فليست تحميلات حقيقية ولا تُستخدم على أي جهاز.</span></div>
+    <div class="demo-note"><span aria-hidden="true">📌</span><span>بطاقات الأجهزة تعرض <b>المعلومات الموثقة فقط</b> (المعالج وأحدث إصدار مؤكد بمصدره)؛ والتحميل يكون من صفحة المصدر في تبويب «أحدث السوفتات والتحديثات». ما لا يتوثق يبقى «لا ملف موثق بعد» ولا يُخترع له ملف.</span></div>
     <div class="filters" id="typeFilters">
       <button class="fbtn active" data-type="all" type="button">الكل</button>
       <button class="fbtn" data-type="channels" type="button">ملفات قنوات</button>
@@ -388,7 +395,10 @@
         <option value="all">كل المعالجات</option>
       </select>
     </div>
-    <div class="grid" id="devicesGrid"></div>
+        <div class="grid" id="devicesGrid"></div>
+    <h2 class="lib-title">📚 مكتبة الأجهزة الشاملة <span id="libCount"></span></h2>
+    <p class="platform-note">أكبر قائمة أسماء ريسيفرات معروفة في السوق المصري والعربي، مصنفة بالعائلة والمعالج إن عُرف. ابحث باسم جهازك في البحث فوق؛ الجهاز بلا ملف موثق يظهر «بانتظار ملف موثق» دون روابط وهمية، وكلما توثق ملف امتلأت بطاقته في تبويب التحديثات.</p>
+    <div id="libraryBox"></div>
     <div class="empty hidden" id="devicesEmpty">
       <b>لا توجد أجهزة مطابقة لبحثك</b>
       جرّب اسماً آخر للجهاز أو المعالج، أو امسح البحث لعرض كل الأجهزة.
@@ -438,7 +448,7 @@
 
   <footer>
     <b>🛡️ جنود الخفاء — حب الخير للغير</b><br />
-    التحديثات المؤكدة تظهر بمصدرها وتاريخها، والبطاقات التجريبية موسومة بوضوح حتى تصل ملفات موثقة. طابق الهاردوير دائمًا وخذ نسخة احتياطية قبل أي تحديث.
+    التحديثات المؤكدة تظهر بمصدرها وتاريخها، وما لم يتوثق لا يُعرض له ملف. طابق الهاردوير دائمًا وخذ نسخة احتياطية قبل أي تحديث.
   </footer>
 </div>
 
@@ -485,43 +495,46 @@
      downloadUrl: رابط التحميل المباشر — ضع هنا رابط ملفك الحقيقي عند الرفع
    --------------------------------------------------------------------- */
 const DEVICES = [
-  { name:"Hyper X7", brand:"فئة هايبر", processor:"Sunplus 1506HV", type:"both",
-    updated:"2026-11-10", size:"8.4 MB", version:"V3.2",
-    desc:"ملف قنوات مرتب (رياضة – أفلام – أطفال – إخباري) مع أحدث سوفت يدعم الشيرنج والترجمة الفورية.",
+  { name:"Hyper X7", brand:"فئة هايبر", processor:"Sunplus 2507L", type:"channels",
+    updated:"2026-12-01", size:"93 KB", version:"ملف قنوات نايل سات",
+    desc:"المعالج Sunplus 2507L حسب موسوعة مصراوي سات، وأحدث ملف قنوات له بتاريخ 1 ديسمبر 2026 في تبويب التحديثات (صن بلص داكي). طابق رقم البوردة وخذ نسخة احتياطية أولًا.",
     downloadUrl:"#" },
-  { name:"Hyper X9", brand:"فئة هايبر", processor:"Sunplus 1506TV", type:"channels",
-    updated:"2026-11-08", size:"3.1 MB", version:"",
-    desc:"ملف قنوات نايل سات كامل بأحدث الترددات، القنوات الرياضية في أول القائمة وترتيب مخصص للمباريات.",
+  { name:"Hyper X9", brand:"فئة هايبر", processor:"Sunplus — يختلف حسب الإصدار", type:"channels",
+    updated:"—", size:"—", version:"تحقق من الهاردوير",
+    desc:"إصدارات X9 متعددة (منها X9 Plus بمعالج Sunplus 2517DA) فلا يوجد ملف واحد آمن للكل؛ صوّر شاشة معلومات الجهاز ورقم البوردة قبل أي ملف، وخذ نسخة احتياطية أولًا.",
     downloadUrl:"#" },
-  { name:"Nova Air", brand:"نوفا", processor:"Sunplus 1506TV", type:"software",
-    updated:"2026-10-28", size:"9.7 MB", version:"V2.8",
-    desc:"سوفت وير رسمي يحسّن ثبات الإشارة وسرعة التنقل بين القنوات ويصلح مشكلة توقف اليوتيوب.",
+  { name:"Nova Air", brand:"نوفا", processor:"GX6605H — إصدارات I-Air", type:"software",
+    updated:"—", size:"—", version:"تحقق من الموديل",
+    desc:"عائلة Nova I-Air تعمل بمعالج GX6605H وتتحدث غالبًا من داخل الجهاز (FTP/أونلاين). لم نجد صفحة مصدر موثقة لملف سوفت مباشر، فلا تحمل من روابط مجتمعية؛ طابق الموديل والهاردوير وخذ نسخة احتياطية.",
     downloadUrl:"#" },
-  { name:"Spider T888 Ultra", brand:"سبايدر", processor:"Sunplus 1506HV", type:"both",
-    updated:"2026-11-05", size:"8.9 MB", version:"V4.0",
-    desc:"باقة كاملة: سوفت حديث + ملف قنوات مرتب للأقمار الأربعة (نايل سات – آموس – هوت بيرد – يوتلسات).",
+  { name:"Spider T888 Ultra", brand:"سبايدر", processor:"— تحقق من الهاردوير", type:"software",
+    updated:"2022-07-20", size:"6.72 MB", version:"V2.99 — أرشيفي قديم",
+    desc:"أحدث ما وجدناه موثقًا لنسخة Ultra & Plus هو V2.99 من يوليو 2022 في أرشيف BroDL — قديم، فلا يثبّت إلا لمطابقة الاسم الكامل والهاردوير ونسخة احتياطية أولًا. في تبويب التحديثات.",
     downloadUrl:"#" },
   { name:"Koqit K1 Mini", brand:"كوكيت — أجهزة ميني", processor:"GX6605S", type:"channels",
-    updated:"2026-11-02", size:"2.6 MB", version:"",
-    desc:"ملف قنوات خفيف مخصص لمعالجات GX6605S، مرتب حسب الباقات مع حذف القنوات المكررة والمشفرة غير العاملة.",
+    updated:"—", size:"—", version:"لا ملف موثق بعد",
+    desc:"المعالج GX6605S مؤكد، لكن ملفات GX6605S تختلف برقم الهاردوير وحجم الفلاشة؛ لا نعرض ملفًا له حتى يتوثق رقمه. طابق HW والفلاشة وخذ نسخة احتياطية أولًا.",
     downloadUrl:"#" },
-  { name:"Samsat Mini HD 4040", brand:"سامسات — أجهزة ميني", processor:"GX6605S", type:"software",
-    updated:"2026-10-20", size:"6.2 MB", version:"V1.9",
-    desc:"سوفت وير يعالج بطء الريموت ومشكلة إعادة التشغيل العشوائي، مع واجهة أسرع للأجهزة الصغيرة.",
+  { name:"Samsat Mini HD 4040", brand:"سامسات — أجهزة ميني", processor:"— تحقق من الهاردوير", type:"software",
+    updated:"—", size:"—", version:"لا ملف موثق بعد",
+    desc:"لم نجد صفحة مصدر موثقة حديثة لهذا الموديل بالضبط (المتاح قديم أو مجتمعي)، فلا نعرض سوفتًا له. طابق اسم الجهاز ورقم الهاردوير وخذ نسخة احتياطية قبل أي ملف.",
     downloadUrl:"#" },
-  { name:"Starsat SR-2000 Hyper", brand:"ستار سات", processor:"Ali 3510", type:"both",
-    updated:"2026-11-06", size:"7.5 MB", version:"V2.4",
-    desc:"ملف قنوات + سوفت لأجهزة علي Ali: ترتيب مصري كامل، قنوات الأطفال والأفلام في مجموعات منفصلة.",
+  { name:"Starsat SR-2000 Hyper", brand:"ستار سات", processor:"Ali 3510", type:"software",
+    updated:"2026-02-15", size:"3.73 MB", version:"V2.85",
+    desc:"أحدث إصدار مدرج في أرشيف SatDL هو V2.85 (ملف بتاريخ 9 فبراير 2026). ادعاءات V2.86 لم تتوثق من مصدر قابل للفتح فلم نضفها. في تبويب التحديثات، مع مطابقة الهاردوير ونسخة احتياطية.",
     downloadUrl:"#" },
-  { name:"Qmax H2 Mini", brand:"كيوماكس", processor:"Ali 3510", type:"channels",
-    updated:"2026-10-25", size:"2.9 MB", version:"",
-    desc:"ملف قنوات نايل سات وهوت بيرد محدّث، مع تثبيت ترددات القنوات الرياضية المفتوحة في أول ٥٠ قناة.",
+  { name:"Qmax H2 Mini", brand:"كيوماكس", processor:"GX6605S", type:"software",
+    updated:"2026-06-25", size:"2.95 MB", version:"V3.51",
+    desc:"معالجه GX6605S لا Ali. أحدث إصدار موثق V3.51 في أرشيف BroDL بتغييرات مذكورة هناك. انتبه: إصدارات الشكل الجديد أحدث في مجموعات مجتمعية غير موثقة فلم نضفها. طابق الشكل والهاردوير ونسخة احتياطية أولًا.",
     downloadUrl:"#" },
-  { name:"Tiger T8 HD", brand:"تايجر", processor:"Sunplus 1506HV", type:"software",
-    updated:"2026-11-01", size:"9.1 MB", version:"V5.1",
-    desc:"سوفت وير جديد بدعم كامل لبروتوكولات الشيرنج الحديثة وتحسين ملحوظ في جودة الصورة على القنوات HD.",
+  { name:"Tiger T8 HD", brand:"تايجر", processor:"Ali — نسخة Ultra", type:"software",
+    updated:"2026-11-14", size:"5.29 MB", version:"V6.19 — Ultra فقط",
+    desc:"نسخة T8 HD Ultra بمعالج Ali، وأحدث إصدار موثق V6.19 في أرشيف SatDL. لا يصلح لنسخ T8 الأخرى؛ طابق الاسم الكامل والهاردوير وخذ نسخة احتياطية أولًا.",
     downloadUrl:"#" },
 ];
+
+/* مكتبة أسماء الأجهزة الشاملة — أسماء فقط، والملف الموثق يملأ بطاقته تدريجيًا */
+const LIBRARY = [{"brand": "Starsat", "ar": "ستار سات", "chip": "عائلة Ali غالبًا — تحقق لكل موديل", "models": ["SR-2000HD Hyper", "SR-2000HD Extreme", "SR-2020HD Super", "SR-2020HD Extreme", "SR-2022HD", "SR-2023HD", "SR-2030HD", "SR-2070HD", "SR-2070HD Extreme", "SR-2080HD", "SR-2090HD", "SR-1515HD Prime", "SR-1515HD Extreme", "SR-1600HD", "SR-19000HD", "SR-90000 Extreme", "SR-10000", "SR-30000", "SR-3550HD", "SR-4060HD", "SR-4080HD", "SR-4090HD", "SR-8800HD", "SR-9900HD", "SR-1010HD Gold", "SR-888 HD Gold", "SR-T14", "SR-T20", "SR-T30", "SR-T40", "SR-T50", "SR-X1", "SR-X2", "SR-X3", "SR-X5", "SR-X10", "SR-Z1", "SR-Z2", "SR-A1", "SR-A2", "SR-2060HD", "SR-2080HD Hyper", "SR-A100 HD"]}, {"brand": "Tiger", "ar": "تايجر", "chip": "عائلة Ali غالبًا — تحقق لكل موديل", "models": ["T8 HD Ultra", "T8 High Class", "T8 Mini Ultra", "T800 Hyper", "T800 Forever H265", "T8 Forever", "One Billion", "One Billion Pro", "One Billion V6", "Star T1 Plus", "T555 Rio", "AG V2", "AG QR2", "T3000", "T4000", "T10", "T20", "Box 55 Ultra", "Premium X18000"]}, {"brand": "Qmax", "ar": "كيوماكس", "chip": "سلسلة H بمعالج GX غالبًا", "models": ["H1", "H1 Mini", "H2", "H2 Mini", "H2 Mini FTA", "H2 Plus 8M", "H2 Pro", "H3", "H3 Mini", "H3 New", "H4", "H5", "H6", "H7", "H8", "H8 Mini XR", "H9 Mini XR", "H10 Mini XR", "H10 New", "MST-999 H2", "MST-999 H2 Mini", "999 Gold", "999 HD", "XRD"]}, {"brand": "Samsat", "ar": "سامسات", "chip": "غير مؤكد — تحقق من الهاردوير", "models": ["HD 4040 Mini", "HD 5050", "HD 6060", "HD 7070", "HD 8080", "HD 9090 Mini", "6200 Super", "6200 4K 16M", "HD 1600", "HD 1600 Plus", "HD 1600 Super", "HD-95-95", "HD-90-90 Mini", "HD-50-50 Mini", "HD-40-40 Mini", "HD-20-25"]}, {"brand": "Koqit", "ar": "كوكيت", "chip": "GX6605S في K1 Mini", "models": ["K1 Mini", "K1 Plus", "K2", "K3", "K4"]}, {"brand": "Spider", "ar": "سبايدر", "chip": "غير مؤكد — تحقق من الهاردوير", "models": ["T888 Ultra", "T888 Ultra Plus", "T888 Ultra 265H", "T888 Super Ultimate", "T888 Super Elite", "T888 Master", "T888 Max", "T888 Plus Elite", "V50 Max", "I6000 Max", "I6000 Lazer", "T700 Pro", "T444 Max", "V770 Max", "V330 Max"]}, {"brand": "Nova", "ar": "نوفا", "chip": "GX6605H في عائلة I-Air", "models": ["I-Air", "I-Air Pro", "I-Air Plus", "I-Air 5G", "I-Air Red", "I-Air Pro 2023", "I-Mac", "N100", "N200"]}, {"brand": "Hyper", "ar": "هايبر", "chip": "Sunplus — يختلف حسب الإصدار", "models": ["X1", "X2", "X3", "X4", "X5", "X6", "X7", "X8", "X9", "X9 Plus", "X9 Super", "X10 Pro", "Almasa"]}, {"brand": "Truman", "ar": "ترومان", "chip": "غير مؤكد — تحقق من الهاردوير", "models": ["150", "160", "190", "250", "260", "Premier Plus 1", "Top Box", "X3", "X5", "9090", "777", "888", "الجزيرة"]}, {"brand": "Humax", "ar": "هيوماكس", "chip": "غير مؤكد — موديلات كلاسيكية وحديثة", "models": ["5400", "5000", "F1", "F1 CI", "F1 VA CI", "IR-ACE", "HD-1000", "HDCI-2000", "Foxsat HDR", "HDR-1100S", "999 Gold"]}, {"brand": "Strong", "ar": "سترونج", "chip": "غير مؤكد — تحقق من الهاردوير", "models": ["SRT 4620", "SRT 4650", "SRT 4669", "SRT 4675", "SRT 4800", "SRT 4910", "SRT 4950", "SRT 7500", "SRT 7700", "SRT 7404", "4125", "3680", "3730"]}, {"brand": "Topfield", "ar": "توب فيلد", "chip": "غير مؤكد", "models": ["TF5000 PVR", "TF7700 HSCI", "SRP-2100", "TF5800", "TF6000"]}, {"brand": "SkyStar", "ar": "سكاي ستار", "chip": "كروت ستالايت للكمبيوتر", "models": ["SkyStar 2", "SkyStar HD2", "SkyStar USB 2 HD"]}, {"brand": "MediaStar", "ar": "ميديا ستار", "chip": "عائلة Forever/Royal — تحقق لكل موديل", "models": ["MS-6600 Forever", "MS-10000 Ferrari", "MS-Mini1010 Forever", "MS-Mini1111 Forever", "MS-Mini1515 Forever", "MS-Mini1717 Forever", "MS-Mini2121 Forever", "MS-Mini2727 Forever", "MS-Gazal 444 Forever", "MS-Gazal 666 Forever", "MS-Gazal 1212 Forever", "MS-Gazal 1919 Forever", "MS-Gazal 2020 Forever", "MS-Gazal 2828 Forever", "MS-V200", "MS-V300", "MS-V400", "MS-R10 Mini", "MS-R10 Plus", "MS-R70 Plus", "MS-Mini444 Royal", "MS-Mini600 Royal", "MS-Mini700 Royal", "MS-Mini770 Royal", "MS-Mini820 Royal", "MS-4030", "MS-1200 Uneva", "MS-1500 Uneva"]}, {"brand": "Geant", "ar": "جيان", "chip": "غير مؤكد — تحقق من الهاردوير", "models": ["GN-2500 Hybrid", "GN-2500 HD Plus", "GN-2000 HD", "GN-1000 HD", "GN-750 HD", "GN-OTT 750", "GN-OTT 500", "GN-88 HD", "GN-200 HD", "GN-CX300", "GN-2020", "GN-2030"]}, {"brand": "Icone", "ar": "آيكون", "chip": "غير مؤكد", "models": ["Iron", "Iron Pro", "Iron Plus", "Wegoo", "Z-One", "S-One", "X-One", "Q-One", "M-One", "P-One"]}, {"brand": "Eurostar", "ar": "يورو ستار", "chip": "غير مؤكد", "models": ["ES-9700 Plus Gold", "ES-9800", "ES-8000", "ES-7000", "ES-6000", "EB-9700 Gold"]}, {"brand": "Astra", "ar": "أسترا", "chip": "فئة G/Z بمعالج GX6605S", "models": ["7000 G HD Mini", "9000 G HD Mini", "10000 G HD Mini", "10300 G HD Mini", "10100 Z HD Mini", "8000 HD Max", "8900 Z HD Mini", "11500E HD Mini", "11500 HD Mini", "9000", "10000"]}, {"brand": "Senator", "ar": "سيناتور", "chip": "GX في موديلات حديثة — تحقق", "models": ["4040", "777", "A10", "Q4040", "777 HV"]}, {"brand": "Salik", "ar": "ساليك", "chip": "GX غالبًا", "models": ["H1", "H2", "H3", "H7"]}, {"brand": "GoldStar", "ar": "جولد ستار", "chip": "Sunplus في موديلات F", "models": ["F8", "F12", "F16", "F22", "SG-6666", "SG-2030"]}, {"brand": "StarTrack", "ar": "ستار تراك", "chip": "غير مؤكد", "models": ["1100 HD Plus", "3090 HD", "4010 Mini HD", "5200 Mega HD Mini", "750 CU", "1800"]}, {"brand": "Royal", "ar": "رويال", "chip": "Sunplus في موديلات حديثة", "models": ["6000 Ultra", "222 Plus", "333 HD Mini", "999 HD Plus"]}, {"brand": "Omega", "ar": "أوميجا", "chip": "Sunplus 1506HV في Classic HV", "models": ["Classic HV", "Classic 15 HD Mini", "Classic 15X1"]}, {"brand": "Condor", "ar": "كوندور", "chip": "غير مؤكد", "models": ["5000 FTA", "5500", "CDN-5000", "CDN-5500"]}, {"brand": "Echolink", "ar": "إيكولينك", "chip": "GX في موديلات حديثة", "models": ["Fmeto Pro 2", "EL-700 FTA", "Zen", "Fmeto Pro"]}, {"brand": "عائلات مصرية أخرى", "ar": "ستار ماجيك / ستار نت / وغيرها", "chip": "غير مؤكد — تحقق من الهاردوير", "models": ["Star Magic 555", "Star Magic 999", "Star Magic X2 HD", "Star Net 777", "Star Link X1", "Star Gold SG-6666", "Star Box 100", "Star Port 8100", "Star Port 8300", "Blue Star 9900 Mini HD", "Blue Star 111", "Sky Line Mini HD-111", "Sony Star 999 XI", "Sony Star 999 V1", "Power Star 111", "Power Star 7700", "RedBox RX HD 6000", "7Star HD Mini 2015", "HMAX 999", "Prefix 7500 HD", "Drake 800", "Drake 825", "Galaxy 999 4G", "Homax 5100 HD", "Joker 888 HD Mini", "Kemix 999", "KuMax 999", "Newstar 2000", "Dream 4 الأزرق", "Vega 999 Super", "Hiroshima 999", "Camex 999 HD Mini", "7Stars 333", "7Stars 777 Pro"]}];
 
 /* ---------------------------------------------------------------------
    ٢) جدول الترددات مقسماً حسب القمر  —  SATELLITES
@@ -628,18 +641,39 @@ const TV_APPS = [
    sourceUrl: صفحة المصدر نفسها — لا روابط تحميل مجهولة.
    --------------------------------------------------------------------- */
 const UPDATES = [
+  { kind:"أحدث ملف قنوات", name:"ملف قنوات Ali 3510 — تعريب كامل", device:"Ali 3510 A / C / D والأشباه", version:"عربي إسلامي/مسيحي — نايل سات", updated:"2026-12-03", size:"—",
+    desc:"أحدث ملف قنوات موثق لمعالج Ali 3510 بتاريخ 3 ديسمبر 2026، بتعريب كامل وقنوات راديو معربة. التحميل على وضع USER فقط، ولا تستخدم All Code، وخذ نسخة احتياطية أولًا. المرفقات في المنتدى قد تتطلب تسجيل الدخول.",
+    sourceName:"مصراوي سات", sourceUrl:"https://masrawysat.com/vb/showthread.php?t=3466753", trust:"مصدر موثق — تسجيل دخول" },
   { kind:"أحدث ملف قنوات", name:"ملف قنوات نايل سات — صن بلص داكي", device:"Sunplus DK (2507 / 1507 / 1506)", version:"عربي إسلامي — نايل سات", updated:"2026-12-01", size:"93 KB",
     desc:"أحدث ملف قنوات موثق بتاريخه لأجهزة صن بلص الداكي، مرتب عربيًا لقمر نايل سات. التحميل من مصراوي سات يتطلب تسجيل الدخول في المنتدى.",
     sourceName:"مصراوي سات", sourceUrl:"https://masrawysat.com/receiver/157/%D8%B1%D9%8A%D8%B3%D9%8A%D9%81%D8%B1-%D9%87%D8%A7%D9%85%D8%B1-10000", trust:"مصدر موثق — تسجيل دخول" },
   { kind:"ملف قنوات", name:"ملف قنوات نايل سات — ديسمبر 2026", device:"Sunplus — داكي وفانيلا (4MB / 8MB)", version:"ترتيب عائلي معرّب", updated:"2026-12-01", size:"—",
     desc:"ملف قنوات شهر ديسمبر لقمر نايل سات 7 غرب بترتيب عائلي. تأكد من فئة معالجك (داكي أم فانيلا) قبل التحميل من صفحة المصدر.",
     sourceName:"KimoSat", sourceUrl:"https://www.kimosat.com/2019/04/sunplus-2019.html", trust:"مصدر موثق" },
+  { kind:"ملف قنوات", name:"ملف قنوات صن بلص فانيلا 1506C / 1512", device:"Sunplus Vanilla (1506C - 1512) — ريموت LM/GOTO", version:"ثابت ومتحرك — عربي/إنجليزي", updated:"2026-12-01", size:"—",
+    desc:"ملفات فانيلا بتاريخ 1 ديسمبر 2026 للثابت والمتحرك. تأكد أن جهازك فانيلا 1506C/1512 وليس داكي، وطابق الريموت والبوردة، وخذ نسخة احتياطية أولًا. التحميل من مرفقات المنتدى.",
+    sourceName:"مصراوي سات", sourceUrl:"https://masrawysat.com/vb/showthread.php?t=3466579", trust:"مصدر موثق — تسجيل دخول" },
+  { kind:"ملف قنوات", name:"ملف قنوات GX6605S — Astra فئة G/Z", device:"GX6605S فلاشة 4MB — Astra G/Z فقط", version:"عربي خط عريض + إنجليزي — نايل سات", updated:"2026-12-01", size:"9 MB (ZIP)",
+    desc:"ملف نايل سات بتاريخ 1 ديسمبر 2026 لأجهزة Astra فئة G وZ بمعالج GX6605S وفلاشة 4 ميجا وبنفس السوفت فقط — لا يعمم على كل أجهزة GX6605S. التمرير على وضع User DB مع نسخة احتياطية أولًا.",
+    sourceName:"مصري سات", sourceUrl:"https://masrysat.com/threads/61708/", trust:"مصدر موثق — مرفقات المنتدى" },
+  { kind:"ملف قنوات", name:"ملف قنوات GX6605 — خيار database", device:"GX6605 إصدار v1.0 — سوفت 4,032", version:"عربي/إنجليزي — إسلامي/مسيحي", updated:"2026-11-22", size:"—",
+    desc:"ملفات بتاريخ 22 نوفمبر 2026 للأجهزة التي تحمل خيار database فقط وبنفس حجم السوفت. اسحب سوفت جهازك احتياطيًا أولًا كما ينبه المصدر، وحمّل على وضع database.",
+    sourceName:"مصراوي سات", sourceUrl:"https://masrawysat.com/vb/showthread.php?t=3465637", trust:"مصدر موثق — تسجيل دخول" },
   { kind:"سوفت وير", name:"Tiger T8 HD Ultra", device:"Tiger T8 HD Ultra فقط", version:"V6.19", updated:"2026-11-14", size:"5.29 MB",
     desc:"أحدث إصدار مدرج في أرشيف SatDL لهذا الموديل بالضبط. المصدر لم يذكر سجل تغييرات، فلا ننسب له مزايا غير مؤكدة.",
     sourceName:"SatDL — أرشيف ملفات", sourceUrl:"https://satdl.com/product/679/tiger-t8-hd-ultra", trust:"أرشيف موثق — ليس موقع الشركة" },
   { kind:"سوفت تحويل", name:"GX6605S HW203 — ME260720-STARSAT", device:"GX6605S HW203.00.001 فقط", version:"VH24579", updated:"2026-07-20", size:"BIN",
     desc:"سوفت تحويل غير رسمي من طرف ثالث، يذكر مصدره عرض إشارة Zoom Signal. لا يصلح إلا لمطابقة الهاردوير HW203.00.001 حرفيًا، مع نسخة احتياطية أولًا.",
     sourceName:"MAST Dish Info Layyah", sourceUrl:"https://mastdishinfolayyah.com/gx6605s-hw203-software-2026-ptv-sports-zoom-signal/", trust:"تحويل غير رسمي — حذر" },
+  { kind:"سوفت وير", name:"Qmax H2 Mini", device:"QMAX H2 mini فقط — GX6605S", version:"V3.51", updated:"2026-06-25", size:"2.95 MB",
+    desc:"أحدث إصدار موثق في أرشيف BroDL، ويذكر المصدر تحديث Maxshare Pro وميزة Delay Remember وسرعة تبديل القنوات. طابق شكل الجهاز والهاردوير وخذ نسخة احتياطية؛ إصدارات أحدث متداولة مجتمعيًا لم تتوثق فلم نضفها.",
+    sourceName:"BroDL — أرشيف ملفات", sourceUrl:"https://www.brodl.org/en/brands/qmax/h2-mini", trust:"أرشيف موثق — ليس موقع الشركة" },
+  { kind:"سوفت وير", name:"Starsat SR-2000HD Hyper", device:"SR-2000HD HYPER فقط — Ali 3510", version:"V2.85", updated:"2026-02-15", size:"3.73 MB",
+    desc:"أحدث إصدار مدرج في أرشيف SatDL، واسم الملف مؤرخ 9 فبراير 2026. ادعاءات V2.86 لم تتوثق من مصدر قابل للفتح فلم نضفها. طابق الهاردوير وخذ نسخة احتياطية أولًا.",
+    sourceName:"SatDL — أرشيف ملفات", sourceUrl:"https://satdl.com/product/150/starsat-sr-2000hd-hyper", trust:"أرشيف موثق — ليس موقع الشركة" },
+  { kind:"سوفت وير", name:"Spider T888 Ultra & Plus — أرشيفي", device:"Spider T888 Ultra & Plus فقط", version:"V2.99", updated:"2022-07-20", size:"6.72 MB",
+    desc:"أحدث ما توثق لهذا الموديل قديم من يوليو 2022، ويذكر مصدره تحسين السيرفر وإصلاح أخطاء. لا يثبّت إلا لمطابقة الاسم الكامل والهاردوير ونسخة احتياطية أولًا، ولا يُقدَّم كتحديث حديث.",
+    sourceName:"BroDL — أرشيف ملفات", sourceUrl:"https://www.brodl.org/en/brands/spider/t888-ultra-plus", trust:"أرشيف قديم — حذر" },
 ];
 
 /* ---------------------------------------------------------------------
@@ -741,7 +775,7 @@ function deviceCard(d){
     '<p class="desc"></p>' +
     '<span class="demo-tag">⏳ تجريبي — بانتظار ملف موثق من محمد</span>' +
     '<div class="card-actions">' +
-      (d.downloadUrl === "#" ? '<span class="btn waiting" aria-disabled="true">⏳ بانتظار ملف موثق</span>' : '<a class="btn primary" href="' + d.downloadUrl + '" target="_blank" rel="noopener">⬇ تحميل مباشر</a>') +
+      (d.downloadUrl === "#" ? '<span class="btn waiting" aria-disabled="true">🔄 راجع تبويب التحديثات</span>' : '<a class="btn primary" href="' + d.downloadUrl + '" target="_blank" rel="noopener">⬇ تحميل مباشر</a>') +
       '<button class="btn ghost" type="button">🔧 شرح التحديث بالفلاشة</button>' +
     '</div>';
   el.querySelector("h3").textContent = d.name;
@@ -752,6 +786,29 @@ function deviceCard(d){
   return el;
 }
 
+function renderLibrary(){
+  const box=$("#libraryBox"); box.innerHTML="";
+  let shown=0;
+  LIBRARY.forEach(g=>{
+    const models=g.models.filter(m=>matches(state.query,[m,g.brand,g.ar,g.chip]));
+    if(!models.length) return;
+    shown+=models.length;
+    const h=document.createElement("h3"); h.className="lib-brand";
+    h.innerHTML=""; h.textContent=g.brand+" — "+g.ar+" ";
+    const sm=document.createElement("small"); sm.textContent="("+g.chip+" • "+models.length+" جهاز)"; h.appendChild(sm);
+    box.appendChild(h);
+    const wrap=document.createElement("div"); wrap.className="lib-chips";
+    models.forEach(m=>{
+      const b=document.createElement("button"); b.type="button"; b.className="lib-chip";
+      b.textContent=m+" "; const t=document.createElement("small"); t.textContent="⏳ بانتظار ملف موثق"; b.appendChild(t);
+      b.addEventListener("click",()=>toast(m+" — بانتظار ملف موثق؛ راجع تبويب التحديثات أو ابحث بمعالجه"));
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+  });
+  $("#libCount").textContent="— "+shown+" جهاز";
+  return shown;
+}
 function renderDevices(){
   const grid = $("#devicesGrid");
   grid.innerHTML = "";
@@ -762,6 +819,7 @@ function renderDevices(){
   );
   list.forEach(d => grid.appendChild(deviceCard(d)));
   $("#devicesEmpty").classList.toggle("hidden", list.length > 0);
+  renderLibrary();
   return list.length;
 }
 
@@ -1048,7 +1106,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeUsbModa
   /* الأعداد والإحصائيات */
   const totalFreqs = SATELLITES.reduce((n, s) => n + s.freqs.length, 0);
   $("#statUpdates").textContent = UPDATES.length;
-  $("#statDevices").textContent = DEVICES.length;
+  $("#statDevices").textContent = DEVICES.length + LIBRARY.reduce((n,g)=>n+g.models.length,0);
   $("#statFreqs").textContent = totalFreqs;
   $("#statApps").textContent = TV_APPS.length;
   $("#cntDevices").textContent = DEVICES.length;
