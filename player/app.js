@@ -873,6 +873,7 @@
     else { lsSet(K.vol, Math.round(video.volume * 100)); updateMuteBtn(); }
   }
   $('btn-mute').addEventListener('click', toggleMute);
+  $('video-wrap').addEventListener('wheel', function(e){e.preventDefault();setVolume(Math.round(video.volume*100)+(e.deltaY<0?5:-5))},{passive:false});
   $('vo-mute').addEventListener('click', toggleMute);
 
   /* ملء الشاشة */
