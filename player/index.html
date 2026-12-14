@@ -498,5 +498,22 @@ document.addEventListener('click',function(e){
  if(e.target.id==='btn-update'){e.target.textContent='جاري التحديث...';if(window.jnoud&&window.jnoud.updateNow){window.jnoud.updateNow().then(ok=>{if(!ok){e.target.textContent='أنت على آخر إصدار ✓';setTimeout(()=>e.target.textContent='تحديث الآن',3000)}})}else location.reload()}
 });
 </script>
+
+<div id="jnoud-ctx" style="display:none;position:fixed;z-index:2000;background:rgba(10,18,38,.82);backdrop-filter:blur(14px);border:1px solid rgba(245,196,81,.45);border-radius:14px;padding:6px;min-width:150px;box-shadow:0 14px 40px rgba(0,0,0,.55)">
+<button data-act="cut" style="display:block;width:100%;text-align:right;background:none;border:none;color:#fff;padding:8px 12px;border-radius:9px;cursor:pointer">قص</button>
+<button data-act="copy" style="display:block;width:100%;text-align:right;background:none;border:none;color:#fff;padding:8px 12px;border-radius:9px;cursor:pointer">نسخ</button>
+<button data-act="paste" style="display:block;width:100%;text-align:right;background:none;border:none;color:#fff;padding:8px 12px;border-radius:9px;cursor:pointer">لصق</button>
+<button data-act="selectAll" style="display:block;width:100%;text-align:right;background:none;border:none;color:#fff;padding:8px 12px;border-radius:9px;cursor:pointer">تحديد الكل</button>
+</div>
+<script>
+(function(){var m=document.getElementById('jnoud-ctx'),t=null;
+document.addEventListener('contextmenu',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'){e.preventDefault();t=e.target;m.style.display='block';m.style.left=Math.min(e.clientX,innerWidth-170)+'px';m.style.top=Math.min(e.clientY,innerHeight-190)+'px'}else m.style.display='none'});
+document.addEventListener('click',function(e){if(!m.contains(e.target))m.style.display='none'});
+m.addEventListener('click',async function(e){var a=e.target.dataset.act;if(!a||!t)return;t.focus();
+ if(a==='paste'){try{t.setRangeText(await navigator.clipboard.readText(),t.selectionStart,t.selectionEnd,'end')}catch(_){document.execCommand('paste')}}
+ else if(a==='selectAll')t.select();else document.execCommand(a);m.style.display='none'});
+m.querySelectorAll('button').forEach(function(b){b.onmouseenter=function(){b.style.background='rgba(245,196,81,.22)'};b.onmouseleave=function(){b.style.background='none'}});
+})();
+</script>
 </body>
 </html>
