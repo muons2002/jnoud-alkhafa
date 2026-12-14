@@ -141,6 +141,7 @@
   }
   if (!accounts) accounts = [];
   var userInfo = null;
+  var userInfoFailed = false;
 
   function accountNameFor(acc) {
     if (!acc) return '';
@@ -213,7 +214,7 @@
   function showOnly(which) {
     $('login-screen').style.display = which === 'login' ? 'flex' : 'none';
     $('account-screen').style.display = which === 'accounts' ? 'flex' : 'none';
-    if (which === 'app') $('app').classList.add('ready'); else $('app').classList.remove('ready');
+    if (which === 'app') $('app').classList.add('ready'); else { $('app').classList.remove('ready'); $('a-overlay').classList.remove('open'); }
     if (which === 'login') $('btn-back-acc').style.display = accounts.length ? 'block' : 'none';
   }
   function showLoginScreen() { cancelEdit(); hideLoginError(); $('in-name').value = ''; showOnly('login'); }
@@ -538,12 +539,18 @@
     if (!account || account.type !== 'xtream') { userInfo = null; updateSubButton(); return; }
     var u = account.server + '/player_api.php?username=' + encodeURIComponent(account.username) +
       '&password=' + encodeURIComponent(account.password);
+    userInfoFailed = false;
     fetch(u).then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
       .then(function (j) {
         userInfo = (j && j.user_info) || null; updateSubButton();
         if ($('sub-modal').classList.contains('open')) renderSubModal();
+        if ($('a-overlay').classList.contains('open')) renderAOverlay();
       })
-      .catch(function () { userInfo = null; updateSubButton(); });
+      .catch(function () {
+        if (!userInfo) userInfoFailed = true;
+        updateSubButton();
+        if ($('a-overlay').classList.contains('open')) renderAOverlay();
+      });
   }
   function updateSubButton() {
     $('btn-sub').style.display = (account && account.type === 'xtream') ? '' : 'none';
@@ -568,6 +575,41 @@
     $('sub-active').textContent = (userInfo.active_cons == null ? '—' : String(userInfo.active_cons));
     $('sub-max').textContent = (userInfo.max_connections == null ? '—' : String(userInfo.max_connections));
     $('sub-exp').textContent = fmtDate(exp);
+  }
+  /* حرف A: صندوق صغير أعلى يسار الفيديو زي SFVIP، مش كارت الاشتراك */
+  function fmtExpiryA(epochSec) {
+    if (!epochSec || Number(epochSec) <= 0) return 'Not set';
+    var d = new Date(Number(epochSec) * 1000);
+    try {
+      return d.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).replace(' at ', ', ');
+    } catch (e) { return d.toLocaleString(); }
+  }
+  function renderAOverlay() {
+    var el = $('a-overlay'); if (!el) return;
+    if (!account || account.type !== 'xtream') { el.textContent = 'Status: No subscription'; return; }
+    if (!userInfo) {
+      el.textContent = userInfoFailed
+        ? 'Status: —\nExpiry Date: —\nMax connections: —\nActive connections: —'
+        : 'Status: Loading...\nExpiry Date: —\nMax connections: —\nActive connections: —';
+      return;
+    }
+    var exp = Number(userInfo.exp_date || 0);
+    var expired = exp > 0 && exp * 1000 < Date.now();
+    el.textContent =
+      'Status: ' + (expired ? 'Expired' : (userInfo.status || 'Active')) + '\n' +
+      'Expiry Date: ' + fmtExpiryA(exp) + '\n' +
+      'Max connections: ' + (userInfo.max_connections == null ? '—' : String(userInfo.max_connections)) + '\n' +
+      'Active connections: ' + (userInfo.active_cons == null ? '—' : String(userInfo.active_cons));
+  }
+  function toggleAOverlay() {
+    var el = $('a-overlay'); if (!el) return;
+    if (!$('app').classList.contains('ready')) return;
+    var opening = !el.classList.contains('open');
+    el.classList.toggle('open', opening);
+    if (opening) {
+      renderAOverlay();
+      if (account && account.type === 'xtream') fetchUserInfo();
+    }
   }
   $('btn-sub').addEventListener('click', function () {
     renderSubModal();
@@ -1043,7 +1085,7 @@
       togglePlay();
     } else if (ev.key === 'f' || ev.key === 'F') { toggleFs(); }
     else if (ev.key === 'm' || ev.key === 'M') { toggleMute(); }
-    else if (ev.code === 'KeyA') { var b=$('btn-sub'); if(b) b.click(); }
+    else if (ev.code === 'KeyA' && !ev.ctrlKey && !ev.metaKey && !ev.altKey) { toggleAOverlay(); }
     else if (ev.key === 'n' || ev.key === 'N') { stepChannel(1); }
     else if (ev.key === 'p' || ev.key === 'P') { stepChannel(-1); }
     else if (ev.key === 'ArrowRight') { setVolume(Math.round(video.volume * 100) + 5); }
