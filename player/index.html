@@ -270,7 +270,9 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
   .ch-name{white-space:normal;line-height:1.35}
   .ch-row{align-items:flex-start}
 }
-#sub-modal .card{max-width:320px;padding:14px}#sub-modal .card h2{font-size:16px}</style>
+#sub-modal .card{max-width:320px;padding:14px}#sub-modal .card h2{font-size:16px}
+#a-overlay{position:absolute;top:14px;left:14px;z-index:8;display:none;direction:ltr;text-align:left;background:rgba(0,0,0,.55);color:#fff;font-family:Consolas,'Courier New',monospace;font-size:15px;line-height:1.55;padding:8px 12px;border-radius:4px;pointer-events:none;white-space:pre-line}
+#a-overlay.open{display:block}</style>
 </head>
 <body>
 <div class="win-titlebar">مشغّل جنود الخفاء</div>
@@ -347,6 +349,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
     <section class="player-col">
       <div class="video-wrap" id="video-wrap">
         <video id="video" playsinline></video>
+        <div id="a-overlay" dir="ltr"></div>
         <div class="video-empty" id="video-empty">
           <button class="play-big" id="btn-big-play" aria-label="تشغيل">▶</button>
           <h2 data-i18n="no_channel">القناة المختارة</h2>
@@ -523,9 +526,6 @@ d.addEventListener('mousedown',function(e){e.preventDefault();var x=e.clientX,w=
  function mv(ev){var nw=Math.max(220,Math.min(700,w+(ev.clientX-x)));s.style.width=nw+'px'}
  function up(){document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);try{localStorage.setItem('jnoud-side-w',s.offsetWidth)}catch(e){}}
  document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up)})})();
-</script>
-<script id="jnoud-a-key">
-document.addEventListener('keydown',function(e){if((e.key==='a'||e.key==='A')&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){var b=document.getElementById('btn-sub');if(b)b.click()}});
 </script>
 <script>setInterval(function(){var a=document.querySelector('main'),b=document.getElementById('btn-about-out');if(b)b.style.display=(a&&a.offsetParent!==null)?'none':'block'},500);document.addEventListener('click',function(e){if(e.target.id==='btn-about-out'){var m=document.getElementById('about-modal');if(m)m.style.display='flex'}})</script>
 </body>
