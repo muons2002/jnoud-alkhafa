@@ -496,7 +496,7 @@ document.addEventListener('click',function(e){
  if(e.target.id==='btn-about'||e.target.id==='btn-about-bottom'){var m=document.getElementById('about-modal');m.style.display='flex';
   fetch('https://muons2002.dpdns.org/player/version.json?x='+Date.now()).then(r=>r.json()).then(v=>{document.getElementById('about-version').textContent='آخر إصدار واجهة: '+v.version}).catch(()=>{})}
  if(e.target.id==='btn-about-close'||e.target.id==='about-modal')document.getElementById('about-modal').style.display='none';
- if(e.target.id==='btn-update'){e.target.textContent='جاري التحديث...';if(window.jnoud&&window.jnoud.updateNow){window.jnoud.updateNow().then(ok=>{if(!ok)e.target.textContent='أنت على آخر إصدار'})}else location.reload()}
+ if(e.target.id==='btn-update'){e.target.textContent='جاري التحديث...';if(window.jnoud&&window.jnoud.updateNow){window.jnoud.updateNow().then(ok=>{if(!ok){e.target.textContent='أنت على آخر إصدار ✓';setTimeout(()=>e.target.textContent='تحديث الآن',3000)}})}else location.reload()}
 });
 </script>
 </body>
