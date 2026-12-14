@@ -528,6 +528,6 @@ d.addEventListener('mousedown',function(e){e.preventDefault();var x=e.clientX,w=
 document.addEventListener('keydown',function(e){if((e.key==='a'||e.key==='A')&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){var b=document.getElementById('btn-sub');if(b)b.click()}});
 </script>
 <button id="btn-about-out" title="عن التطبيق" style="position:fixed;top:54px;left:14px;z-index:1500;width:40px;height:40px;border-radius:50%;background:rgba(10,18,38,.85);border:1px solid rgba(245,196,81,.55);color:#f5c451;font-size:20px;cursor:pointer">ⓘ</button>
-<script>document.addEventListener('click',function(e){setInterval(function(){var a=document.getElementById('app-screen'),b=document.getElementById('btn-about-out');if(b)b.style.display=(a&&a.offsetParent!==null)?'none':'block'},500);document.addEventListener('click',function(e){if(e.target.id==='btn-about-out'){var m=document.getElementById('about-modal');if(m)m.style.display='flex'}})</script>
+<script>document.addEventListener('click',function(e){setInterval(function(){var a=document.querySelector('main'),b=document.getElementById('btn-about-out');if(b)b.style.display=(a&&a.offsetParent!==null)?'none':'block'},500);document.addEventListener('click',function(e){if(e.target.id==='btn-about-out'){var m=document.getElementById('about-modal');if(m)m.style.display='flex'}})</script>
 </body>
 </html>
