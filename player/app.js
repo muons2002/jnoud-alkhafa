@@ -310,7 +310,7 @@
   });
 
   function applyAccSize(sz) {
-    var map = { s: ['105px','42px'], m: ['130px','52px'], l: ['165px','68px'] };
+    var map = { s: ['95px','38px'], m: ['115px','46px'], l: ['140px','58px'] };
     var v = map[sz] || map.m;
     document.documentElement.style.setProperty('--acc-min', v[0]);
     document.documentElement.style.setProperty('--acc-avatar', v[1]);
