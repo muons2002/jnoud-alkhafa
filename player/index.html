@@ -282,6 +282,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
       <div class="login-title">مشغّل جنود الخفاء</div>
       <div class="login-title" data-i18n="acc_title" style="font-size:1.05rem;color:var(--gold)">بأي حساب تبدأ؟</div>
       <div class="login-sub" data-i18n="acc_sub" style="margin-bottom:10px">اختر حساباً للبدء، أو أضف حساباً جديداً</div>
+      <button id="btn-about-out" style="background:#1e9be0;color:#fff;border:none;border-radius:999px;padding:7px 18px;font-weight:800;cursor:pointer;margin-bottom:10px">عن التطبيق</button>
       <div class="acc-size" id="acc-size">
         <button data-size="s">صغير</button><button data-size="m">متوسط</button><button data-size="l">كبير</button>
       </div>
@@ -491,7 +492,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 </div>
 <script>
 document.addEventListener('click',function(e){
- if(e.target.id==='btn-about'){var m=document.getElementById('about-modal');m.style.display='flex';
+ if(e.target.id==='btn-about'||e.target.id==='btn-about-out'){var m=document.getElementById('about-modal');m.style.display='flex';
   fetch('https://muons2002.dpdns.org/player/version.json?x='+Date.now()).then(r=>r.json()).then(v=>{document.getElementById('about-version').textContent='آخر إصدار واجهة: '+v.version}).catch(()=>{})}
  if(e.target.id==='btn-about-close'||e.target.id==='about-modal')document.getElementById('about-modal').style.display='none';
  if(e.target.id==='btn-update')location.reload();
