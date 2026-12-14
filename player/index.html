@@ -113,7 +113,8 @@ input,select{font-family:inherit}
 .back-top{position:absolute;top:14px;inset-inline-start:14px;background:#1e9be0;color:#fff;border:none;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer;z-index:5}
 
 /* بطاقات الحسابات — تصميم هادئ ونضيف */
-.acc-grid{grid-auto-rows:1fr;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--acc-min,130px),1fr));gap:12px;margin-top:8px;overflow-y:auto;overflow-x:hidden;padding:14px 4px 4px;min-height:0;flex:1;align-content:start;justify-content:center;max-width:1100px;margin-inline:auto;width:100%}
+.acc-grid::-webkit-scrollbar{display:none}
+.acc-grid{grid-auto-rows:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--acc-min,130px),1fr));gap:12px;margin-top:8px;overflow-y:auto;overflow-x:hidden;padding:14px 4px 4px;min-height:0;flex:1;align-content:start;justify-content:center;scrollbar-width:none;max-width:1100px;margin-inline:auto;width:100%}
 .acc-card{background:linear-gradient(180deg,var(--panel2),var(--navy2));border:1px solid var(--line);border-radius:18px;padding:20px 8px 14px;text-align:center;cursor:pointer;position:relative;color:var(--text);box-shadow:var(--shadow-soft);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .acc-card:hover .acc-del{opacity:1}
 .acc-card:hover .acc-edit,.acc-card:hover .acc-server-edit{opacity:1;transform:translateX(50%) translateY(0)}
