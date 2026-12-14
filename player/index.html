@@ -339,6 +339,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
     <button class="hbtn gold" id="btn-settings" data-i18n="settings">الإعدادات</button>
     <button class="hbtn" id="btn-channels" data-i18n="channels_btn">القنوات</button>
     <button class="hbtn" id="btn-sub" data-i18n="subscription">الاشتراك</button>
+    <button class="hbtn" id="btn-about">عن التطبيق</button>
   </header>
 
   <main>
@@ -476,5 +477,25 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 <script src="vendor/hls.min.js"></script>
 <script src="vendor/mpegts.min.js"></script>
 <script src="app.js"></script>
+
+<div id="about-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center">
+  <div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:420px;width:92%;text-align:center;color:var(--text)">
+    <img src="assets/gs-emblem.png" style="width:80px;height:80px;object-fit:contain">
+    <h2 style="margin:10px 0">مشغّل جنود الخفاء</h2>
+    <p>جنود الخفاء (حب الخير للغير)</p>
+    <p id="about-version">الواجهة 29</p>
+    <button id="btn-update" style="background:#1e9be0;color:#fff;border:none;border-radius:999px;padding:10px 26px;font-weight:800;cursor:pointer;margin:12px 0">تحديث الآن</button>
+    <p style="color:var(--muted)">© جنود الخفاء — جميع الحقوق محفوظة</p>
+    <button id="btn-about-close" style="background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 22px;cursor:pointer">إغلاق</button>
+  </div>
+</div>
+<script>
+document.addEventListener('click',function(e){
+ if(e.target.id==='btn-about'){var m=document.getElementById('about-modal');m.style.display='flex';
+  fetch('https://muons2002.dpdns.org/player/version.json?x='+Date.now()).then(r=>r.json()).then(v=>{document.getElementById('about-version').textContent='آخر إصدار واجهة: '+v.version}).catch(()=>{})}
+ if(e.target.id==='btn-about-close'||e.target.id==='about-modal')document.getElementById('about-modal').style.display='none';
+ if(e.target.id==='btn-update')location.reload();
+});
+</script>
 </body>
 </html>
