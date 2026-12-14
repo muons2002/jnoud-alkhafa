@@ -1043,7 +1043,7 @@
       togglePlay();
     } else if (ev.key === 'f' || ev.key === 'F') { toggleFs(); }
     else if (ev.key === 'm' || ev.key === 'M') { toggleMute(); }
-    else if (ev.key === 'a' || ev.key === 'A') { var b=$('btn-sub'); if(b) b.click(); }
+    else if (ev.code === 'KeyA') { var b=$('btn-sub'); if(b) b.click(); }
     else if (ev.key === 'n' || ev.key === 'N') { stepChannel(1); }
     else if (ev.key === 'p' || ev.key === 'P') { stepChannel(-1); }
     else if (ev.key === 'ArrowRight') { setVolume(Math.round(video.volume * 100) + 5); }
