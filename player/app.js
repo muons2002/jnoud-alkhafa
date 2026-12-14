@@ -1057,9 +1057,12 @@
   if (new URLSearchParams(location.search).get('updated') === '1') {
     setTimeout(function () { toast(t('toast_updated'), 4000); }, 600);
   }
-  if (accounts.length) {
+  if (account) {
+    showOnly('app');
+    loadChannels();
+  } else if (accounts.length) {
     showAccountScreen();
-  } else if (account) {
+  } else if (false) {
     showOnly('app');
     loadChannels();
   }
