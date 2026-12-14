@@ -522,9 +522,12 @@ m.querySelectorAll('button').forEach(function(b){b.onmouseenter=function(){b.sty
 (function(){var d=document.getElementById('jnoud-drag'),s=document.getElementById('side');
 try{var w=localStorage.getItem('jnoud-side-w');if(w)s.style.width=w+'px'}catch(e){}
 d.addEventListener('mousedown',function(e){e.preventDefault();var x=e.clientX,w=s.offsetWidth;
- function mv(ev){var nw=Math.max(220,Math.min(700,w+(x-ev.clientX)));s.style.width=nw+'px'}
+ function mv(ev){var nw=Math.max(220,Math.min(700,w+(ev.clientX-x)));s.style.width=nw+'px'}
  function up(){document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);try{localStorage.setItem('jnoud-side-w',s.offsetWidth)}catch(e){}}
  document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up)})})();
+</script>
+<script id="jnoud-a-key">
+document.addEventListener('keydown',function(e){if((e.key==='a'||e.key==='A')&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){var b=document.getElementById('btn-account');if(b)b.click()}});
 </script>
 </body>
 </html>
