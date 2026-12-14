@@ -60,7 +60,7 @@ html[data-theme="royalblue"] .ch-star{color:#5a76c4}
 html[data-theme="royalblue"] ::placeholder{color:#a9bde8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:var(--fs)}
-body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);height:100vh;overflow:hidden}
+body{border:3px solid #1e9be0;box-sizing:border-box;font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);height:100vh;overflow:hidden}
 button{font-family:inherit;cursor:pointer}
 input,select{font-family:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -72,16 +72,18 @@ input,select{font-family:inherit}
 /* ---------- شاشة الدخول واختيار الحساب ---------- */
 #login-screen,#account-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#10294f 0%,var(--navy) 70%);display:flex;align-items:flex-start;justify-content:center;z-index:50;padding:20px;overflow:auto}
 #account-screen{display:none}
-.login-card{width:100%;max-width:480px;background:var(--grad-panel);border:1px solid var(--line);border-radius:22px;padding:32px 28px;box-shadow:0 24px 70px rgba(0,0,0,.55);position:relative;overflow:hidden}
+.login-card{width:100%;max-width:480px;padding-top:20px;background:var(--grad-panel);border:1px solid var(--line);border-radius:22px;padding:32px 28px;box-shadow:0 24px 70px rgba(0,0,0,.55);position:relative;overflow:hidden}
 .login-card::before{content:'';position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .login-card.wide{max-width:760px;max-height:calc(100vh - 40px);display:flex;flex-direction:column}
 .acc-head{flex:none;text-align:center}
-.acc-head .login-logo{width:72px;height:72px}
+.acc-head .login-logo{width:52px;height:52px;margin-bottom:2px}
+.acc-head .login-title{font-size:1.25rem}
+.acc-head .login-sub{font-size:.92rem}
 .acc-size{display:flex;gap:6px;justify-content:center;margin:0 0 12px}
 .acc-size button{border:1px solid var(--line);background:var(--navy2);color:var(--muted);border-radius:999px;padding:5px 14px;font-weight:800;cursor:pointer}
 .acc-size button.active{background:var(--grad-gold);color:#241a02;border-color:var(--gold)}
-.login-logo{display:block;width:110px;height:110px;margin:0 auto 8px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(245,196,81,.28))}
-.login-title{text-align:center;font-size:1.7rem;font-weight:900;color:var(--text);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.login-logo{display:block;width:76px;height:76px;margin:0 auto 8px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(245,196,81,.28))}
+.login-title{text-align:center;font-size:1.4rem;font-weight:900;color:var(--text);text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .login-sub{text-align:center;color:var(--muted);margin-bottom:22px}
 .login-tabs{display:flex;gap:8px;margin-bottom:18px}
 .login-tab{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--navy2);color:var(--muted);font-size:1rem;font-weight:700;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
@@ -273,7 +275,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
     <div class="acc-head">
       <img class="login-logo" src="assets/gs-emblem.png" alt="جنود الخفاء">
       <div class="login-title">مشغّل جنود الخفاء</div>
-      <div class="login-title" data-i18n="acc_title" style="font-size:1.25rem">بأي حساب تبدأ؟</div>
+      <div class="login-title" data-i18n="acc_title" style="font-size:1.05rem;color:var(--gold)">بأي حساب تبدأ؟</div>
       <div class="login-sub" data-i18n="acc_sub" style="margin-bottom:10px">اختر حساباً للبدء، أو أضف حساباً جديداً</div>
       <div class="acc-size" id="acc-size">
         <button data-size="s">صغير</button><button data-size="m">متوسط</button><button data-size="l">كبير</button>
