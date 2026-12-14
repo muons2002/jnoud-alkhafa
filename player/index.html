@@ -408,6 +408,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
       <div class="kbd-hint" data-i18n="kbd_hint">لوحة المفاتيح: ↑ ↓ للتنقل • Enter للتشغيل • مسافة إيقاف/تشغيل • F ملء الشاشة • M كتم • N / P القناة التالية/السابقة</div>
     </section>
 
+    <div id="jnoud-drag" title="اسحب لتغيير العرض" style="width:10px;flex:none;cursor:col-resize;border-radius:6px;background:rgba(245,196,81,.25)"></div>
     <aside class="side" id="side">
       <h2><button id="btn-back" aria-label="رجوع">←</button><span id="side-title">القنوات</span><button id="btn-side-close" aria-label="إغلاق القائمة">✕</button></h2>
       <div id="ch-list"></div>
@@ -515,6 +516,15 @@ m.addEventListener('click',async function(e){var a=e.target.dataset.act;if(!a||!
  else if(a==='selectAll')t.select();else document.execCommand(a);m.style.display='none'});
 m.querySelectorAll('button').forEach(function(b){b.onmouseenter=function(){b.style.background='rgba(245,196,81,.22)'};b.onmouseleave=function(){b.style.background='none'}});
 })();
+</script>
+
+<script>
+(function(){var d=document.getElementById('jnoud-drag'),s=document.getElementById('side');
+try{var w=localStorage.getItem('jnoud-side-w');if(w)s.style.width=w+'px'}catch(e){}
+d.addEventListener('mousedown',function(e){e.preventDefault();var x=e.clientX,w=s.offsetWidth;
+ function mv(ev){var nw=Math.max(220,Math.min(700,w+(x-ev.clientX)));s.style.width=nw+'px'}
+ function up(){document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);try{localStorage.setItem('jnoud-side-w',s.offsetWidth)}catch(e){}}
+ document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up)})})();
 </script>
 </body>
 </html>
