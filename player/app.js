@@ -1002,7 +1002,6 @@
       setTimeout(function () { location.reload(); }, 600);
     });
   });
-  $('btn-account').addEventListener('click', function () { $('settings-modal').classList.add('open'); });
   $('btn-back-home').addEventListener('click', function () {
     current = null; destroyPlayer(); hideFailure();
     showAccountScreen();
