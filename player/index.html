@@ -119,8 +119,8 @@ input,select{font-family:inherit}
 .acc-avatar{width:var(--acc-avatar,52px);height:var(--acc-avatar,52px);margin:0 auto;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 50% 30%,rgba(245,196,81,.22),rgba(245,196,81,.06));color:var(--gold);font-size:1.4rem;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(245,196,81,.08),0 6px 16px rgba(0,0,0,.3);position:relative;overflow:hidden}
 .acc-avatar::before{content:'';position:absolute;inset:0;background:url('assets/gs-emblem.png') center/90% no-repeat;opacity:1}
 .acc-avatar span{position:relative;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.65)}
-.acc-name{font-weight:800;margin-top:12px;word-break:break-word}
-.acc-type{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:rgba(34,200,245,.12);border:1px solid rgba(34,200,245,.35);color:var(--cyan);font-size:.82rem;font-weight:700}
+.acc-name{font-weight:800;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-type{display:inline-block;white-space:nowrap;margin-top:8px;padding:3px 12px;border-radius:999px;background:rgba(34,200,245,.12);border:1px solid rgba(34,200,245,.35);color:var(--cyan);font-size:.82rem;font-weight:700}
 .acc-del{position:absolute;top:6px;inset-inline-end:6px;background:none;border:none;color:var(--muted);font-size:1.15rem;padding:4px 8px;line-height:1}
 .acc-del,.acc-edit,.acc-server-edit{transition:background .15s ease,color .15s ease;border-radius:8px}
 .acc-del:hover{color:var(--danger);background:rgba(255,107,107,.12)}
