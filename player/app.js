@@ -309,6 +309,19 @@
     if (ev.key === 'Escape' && $('confirm-modal').classList.contains('open')) closeConfirm(false);
   });
 
+  function applyAccSize(sz) {
+    var map = { s: ['105px','42px'], m: ['130px','52px'], l: ['165px','68px'] };
+    var v = map[sz] || map.m;
+    document.documentElement.style.setProperty('--acc-min', v[0]);
+    document.documentElement.style.setProperty('--acc-avatar', v[1]);
+    try { localStorage.setItem('jnoud-acc-size', sz); } catch (e) {}
+    document.querySelectorAll('#acc-size button').forEach(function (b) { b.classList.toggle('active', b.dataset.size === sz); });
+  }
+  document.querySelectorAll('#acc-size button').forEach(function (b) {
+    b.addEventListener('click', function () { applyAccSize(b.dataset.size); });
+  });
+  applyAccSize((function () { try { return localStorage.getItem('jnoud-acc-size') || 'm'; } catch (e) { return 'm'; } })());
+
   function renderAccounts() {
     var grid = $('acc-grid'); grid.innerHTML = '';
     accounts.forEach(function (acc) {
