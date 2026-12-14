@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Admin / private / utility pages — keep out of search results
+Disallow: /control.html
+Disallow: /contest-admin.html
+Disallow: /sharh-admin.html
+Disallow: /canva-admin.html
+Disallow: /admin-replies.html
+Disallow: /jnoud-crm.html
+Disallow: /themes.html
+Disallow: /my.html
+Disallow: /pair.html
+Disallow: /app-update.html
+Disallow: /app-stopped.html
+
+Sitemap: https://muons2002.dpdns.org/sitemap.xml
