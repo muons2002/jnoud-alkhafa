@@ -805,7 +805,6 @@
   $('btn-big-play').addEventListener('click', function () {
     var first = visibleChannels()[0]; if (first) playChannel(first);
   });
-  $('btn-failed-next').addEventListener('click', function () { hideFailure(); stepChannel(1); });
   $('btn-failed-close').addEventListener('click', function () { hideFailure(); });
 
   function stepChannel(dir) {
