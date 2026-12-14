@@ -366,7 +366,7 @@
           if (!accounts.length) showLoginScreen(); else renderAccounts();
         });
       });
-      card.appendChild(del); if (!srv) card.appendChild(edit); if (srv) card.appendChild(srv); card.appendChild(av); card.appendChild(nm); card.appendChild(tp);
+      card.appendChild(del); if (!srv) card.appendChild(edit); if (srv) card.appendChild(srv); card.appendChild(av); card.appendChild(nm);
       card.addEventListener('click', function () { pickAccount(acc); });
       grid.appendChild(card);
     });
