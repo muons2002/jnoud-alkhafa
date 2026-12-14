@@ -61,7 +61,7 @@ html[data-theme="royalblue"] ::placeholder{color:#a9bde8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:var(--fs)}
 .win-titlebar{position:fixed;top:0;inset-inline:0;height:36px;background:#1e9be0;color:#fff;font-weight:800;display:flex;align-items:center;padding:0 14px;z-index:999;-webkit-app-region:drag}
-body{padding-top:36px;border:8px solid #1e9be0;box-sizing:border-box;font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);height:100vh;overflow:hidden}
+body{padding-top:36px;box-sizing:border-box;font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);height:100vh;overflow:hidden}
 button{font-family:inherit;cursor:pointer}
 input,select{font-family:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -71,7 +71,7 @@ input,select{font-family:inherit}
 ::-webkit-scrollbar-track{background:transparent}
 
 /* ---------- شاشة الدخول واختيار الحساب ---------- */
-#login-screen,#account-screen{position:fixed;inset:0;box-shadow:inset 0 0 0 8px #1e9be0;background:radial-gradient(ellipse at 50% 30%,#10294f 0%,var(--navy) 70%);display:flex;align-items:stretch;justify-content:center;z-index:50;padding:56px 20px 20px;overflow:auto}
+#login-screen,#account-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#10294f 0%,var(--navy) 70%);display:flex;align-items:stretch;justify-content:center;z-index:50;padding:56px 20px 20px;overflow:auto}
 #account-screen{display:none}
 .login-card{width:100%;max-width:520px;padding-top:16px;max-height:calc(100vh - 90px);overflow-y:auto;background:var(--grad-panel);border:1px solid var(--line);border-radius:22px;padding:32px 28px;box-shadow:0 24px 70px rgba(0,0,0,.55);position:relative;overflow:hidden}
 .login-card::before{content:'';position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -136,7 +136,7 @@ input,select{font-family:inherit}
 .acc-add:hover{color:var(--text);border-color:var(--gold);background:rgba(245,196,81,.06)}
 
 /* ---------- التطبيق ---------- */
-#app{box-shadow:inset 0 0 0 8px #1e9be0;display:none;height:100vh;flex-direction:column}
+#app{display:none;height:100vh;flex-direction:column}
 #app.ready{display:flex}
 header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:linear-gradient(180deg,#0d2142,var(--navy2));border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(245,196,81,.18),0 8px 24px rgba(0,0,0,.25);flex-wrap:wrap}
 header .logo{width:52px;height:52px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 10px rgba(245,196,81,.3))}
@@ -389,16 +389,6 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
         <div class="epg-next" id="epg-next"></div>
       </div>
 
-      <div class="controls">
-        <button class="cbtn play" id="btn-play" data-i18n="play">▶ تشغيل</button>
-        <button class="cbtn" id="btn-prev" data-i18n="prev">السابق</button>
-        <button class="cbtn" id="btn-next" data-i18n="next">التالي</button>
-        <div class="vol">
-          <button class="cbtn" id="btn-mute" data-i18n="sound">الصوت</button>
-          <input type="range" id="vol" min="0" max="100" value="80" aria-label="مستوى الصوت">
-          <button class="cbtn" id="btn-fs" data-i18n="fullscreen">ملء الشاشة</button>
-        </div>
-      </div>
 
       <div class="cards">
         <div class="card" id="card-search"><b data-i18n="card_search">بحث فوري</b><span data-i18n="card_search_s">بالاسم أو الرقم</span></div>
