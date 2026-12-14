@@ -830,18 +830,11 @@
   video.addEventListener('play', updatePlayBtn);
   video.addEventListener('pause', updatePlayBtn);
   video.addEventListener('playing', function () { clearTimeout(playTimeout); hideFailure(); updatePlayBtn(); });
-  var clickTimer = null;
-  function videoAreaClick() {
-    // كليك واحد = إيقاف/تشغيل، بمهلة عشان الدبل كليك ما يشغّلهوش مرتين (ملاحظة 12)
-    clearTimeout(clickTimer);
-    clickTimer = setTimeout(function () { togglePlay(); }, 250);
-  }
-  function videoAreaDblClick() {
-    clearTimeout(clickTimer);
+  /* ضغطة واحدة على الشاشة ما تعملش حاجة؛ الدبل كليك بس يكبّر ويصغّر (طلب بابا) */
+  $('video-wrap').addEventListener('dblclick', function (ev) {
+    if (ev.target.closest && ev.target.closest('button,input,select')) return;
     toggleFs();
-  }
-  video.addEventListener('click', videoAreaClick);
-  video.addEventListener('dblclick', videoAreaDblClick);
+  });
   $('btn-play').addEventListener('click', function () { togglePlay(); });
   $('vo-play').addEventListener('click', function () { togglePlay(); });
   $('btn-big-play').addEventListener('click', function () {
@@ -875,12 +868,6 @@
   }
   $('video-wrap').addEventListener('mousemove', function () { showOverlay(); });
   $('video-wrap').addEventListener('mouseleave', function () { if (!document.fullscreenElement) hideOverlay(); });
-  $('video-overlay').addEventListener('click', function (ev) {
-    if (ev.target === this) videoAreaClick();
-  });
-  $('video-overlay').addEventListener('dblclick', function (ev) {
-    if (ev.target === this) videoAreaDblClick();
-  });
   document.addEventListener('fullscreenchange', function () { updateFsUI(); });
   function updateFsUI() {
     var fs = !!document.fullscreenElement;
