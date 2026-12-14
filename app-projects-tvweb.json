@@ -11,7 +11,7 @@
  },
  {
   "key": "tasbih",
-  "title": "التسبيح",
+  "title": "التسبيح والأذكار",
   "emoji": "📿",
   "category": "religion",
   "color1": "#4A1230",
@@ -41,7 +41,7 @@
  },
  {
   "key": "quran",
-  "title": "مشغل القرآن الكريم",
+  "title": "القرآن الكريم",
   "emoji": "📖",
   "category": "religion",
   "color1": "#283593",
@@ -51,7 +51,7 @@
  },
  {
   "key": "shaarawy",
-  "title": "مكتبة الشعراوي",
+  "title": "مكتبة الشيخ الشعراوي",
   "emoji": "🎙️",
   "category": "religion",
   "color1": "#00695C",
@@ -61,7 +61,7 @@
  },
  {
   "key": "prayer",
-  "title": "مواقيت الصلاة",
+  "title": "مواقيت الصلاة والأذكار",
   "emoji": "🕌",
   "category": "religion",
   "color1": "#6A1B9A",
@@ -71,7 +71,7 @@
  },
  {
   "key": "sports-live",
-  "title": "البث الرياضي",
+  "title": "قنوات رياضية مباشر",
   "emoji": "📡",
   "category": "sport",
   "color1": "#AD1457",
@@ -88,16 +88,6 @@
   "color2": "#2FB9D8",
   "url": "https://muons2002.dpdns.org/live-broadcast.html",
   "file": "live-broadcast.html"
- },
- {
-  "key": "match-backup",
-  "title": "بث احتياطي — مباراة مصر",
-  "emoji": "📡",
-  "category": "sport",
-  "color1": "#4A1230",
-  "color2": "#B04A6E",
-  "url": "https://muons2002.dpdns.org/match-backup.html",
-  "file": "match-backup.html"
  },
  {
   "key": "contest",
@@ -170,16 +160,6 @@
   "file": "jnoud-quiz.html"
  },
  {
-  "key": "contest-ahly-pyramids",
-  "title": "مسابقة التوقعات — الأهلي × بيراميدز",
-  "emoji": "🎯",
-  "category": "sport",
-  "color1": "#4A1230",
-  "color2": "#B04A6E",
-  "url": "https://muons2002.dpdns.org/contest-ahly-pyramids.html",
-  "file": "contest-ahly-pyramids.html"
- },
- {
   "key": "radio-jnoud",
   "title": "إذاعة جنود الخفاء",
   "emoji": "📻",
@@ -191,7 +171,7 @@
  },
  {
   "key": "jnoud-tv",
-  "title": "التلفزيون",
+  "title": "تلفزيون جنود الخفاء",
   "emoji": "📺",
   "category": "audio",
   "color1": "#8A5A00",
@@ -201,7 +181,7 @@
  },
  {
   "key": "tv",
-  "title": "تلفزيون جنود الخفاء",
+  "title": "مشغل جنود الخفاء",
   "emoji": "📺",
   "category": "audio",
   "color1": "#283593",
@@ -261,7 +241,7 @@
  },
  {
   "key": "player-web",
-  "title": "مشغّل جنود الخفاء",
+  "title": "مشغل القنوات والدليل",
   "emoji": "📺",
   "category": "audio",
   "color1": "#1B5E20",
@@ -291,7 +271,7 @@
  },
  {
   "key": "hikayat-elaroui",
-  "title": "حكايات العروي",
+  "title": "حكايات عبد العزيز العروي",
   "emoji": "📚",
   "category": "audio",
   "color1": "#00695C",
@@ -301,13 +281,43 @@
  },
  {
   "key": "konouz-elturath",
-  "title": "كنوز التراث",
+  "title": "كنوز التراث المصري الأصيل",
   "emoji": "🏺",
   "category": "audio",
   "color1": "#6A1B9A",
   "color2": "#AB47BC",
   "url": "https://muons2002.dpdns.org/konouz-elturath.html",
   "file": "konouz-elturath.html"
+ },
+ {
+  "key": "oum-kulthum",
+  "title": "روائع أم كلثوم",
+  "emoji": "🎤",
+  "category": "audio",
+  "color1": "#4A148C",
+  "color2": "#8E24AA",
+  "url": "https://muons2002.github.io/oum-kulthum/",
+  "file": "https://muons2002.github.io/oum-kulthum/"
+ },
+ {
+  "key": "horror",
+  "title": "رعب على القهوة",
+  "emoji": "👻",
+  "category": "audio",
+  "color1": "#1A1A2E",
+  "color2": "#B71C1C",
+  "url": "https://muons2002.github.io/horror-player/",
+  "file": "https://muons2002.github.io/horror-player/"
+ },
+ {
+  "key": "hilaliyya",
+  "title": "السيرة الهلالية",
+  "emoji": "🐎",
+  "category": "audio",
+  "color1": "#3E2723",
+  "color2": "#8D6E63",
+  "url": "https://muons2002.github.io/hilaliyya-player/",
+  "file": "https://muons2002.github.io/hilaliyya-player/"
  },
  {
   "key": "app-stopped",
@@ -331,7 +341,7 @@
  },
  {
   "key": "jnoudaghani-1.1",
-  "title": "تطبيق الأغاني",
+  "title": "تطبيق أغاني جنود الخفاء",
   "emoji": "🎶",
   "category": "tools",
   "color1": "#4A1230",
@@ -401,7 +411,7 @@
  },
  {
   "key": "jnoudplayer",
-  "title": "مشغل جنود الخفاء",
+  "title": "تطبيق مشغل جنود الخفاء",
   "emoji": "▶️",
   "category": "tools",
   "color1": "#0A3A56",
@@ -411,23 +421,13 @@
  },
  {
   "key": "gold-prices",
-  "title": "أسعار الذهب",
+  "title": "أسعار الذهب في مصر",
   "emoji": "🥇",
   "category": "tech",
   "color1": "#4A1230",
   "color2": "#B04A6E",
   "url": "https://muons2002.dpdns.org/gold-prices.html",
   "file": "gold-prices.html"
- },
- {
-  "key": "links-stats",
-  "title": "إحصائيات الروابط",
-  "emoji": "🔗",
-  "category": "tech",
-  "color1": "#1B5E20",
-  "color2": "#43A047",
-  "url": "https://muons2002.dpdns.org/links-stats.html",
-  "file": "links-stats.html"
  },
  {
   "key": "pair",
@@ -461,7 +461,7 @@
  },
  {
   "key": "jnoud-office",
-  "title": "المكتب الافتراضي",
+  "title": "مكتب جنود الخفاء الافتراضي",
   "emoji": "🏢",
   "category": "tech",
   "color1": "#6A1B9A",
@@ -471,7 +471,7 @@
  },
  {
   "key": "jnoud-nashra",
-  "title": "النشرة الصباحية",
+  "title": "نشرة جنود الخفاء الصباحية",
   "emoji": "📰",
   "category": "tech",
   "color1": "#AD1457",
@@ -481,7 +481,7 @@
  },
  {
   "key": "member-card",
-  "title": "بطاقة العضوية",
+  "title": "بطاقة عضوية جنود الخفاء",
   "emoji": "🪪",
   "category": "tech",
   "color1": "#0A3A56",
@@ -521,7 +521,7 @@
  },
  {
   "key": "poster-maker",
-  "title": "صانع البوسترات",
+  "title": "صانع بوسترات بالاسم",
   "emoji": "🖼️",
   "category": "tech",
   "color1": "#283593",
@@ -551,7 +551,7 @@
  },
  {
   "key": "canva-pro",
-  "title": "كانفا برو",
+  "title": "كانفا برو للأعضاء",
   "emoji": "🎨",
   "category": "tech",
   "color1": "#AD1457",
@@ -570,6 +570,16 @@
   "file": "majma3.html"
  },
  {
+  "key": "codes",
+  "title": "بوابة جنود الخفاء التقنية",
+  "emoji": "💻",
+  "category": "tech",
+  "color1": "#1E3C72",
+  "color2": "#2A5298",
+  "url": "https://muons2002.dpdns.org/jnoud-codes.html",
+  "file": "jnoud-codes.html"
+ },
+ {
   "key": "sat-db",
   "title": "منصة الستالايت والسوفت وير",
   "emoji": "🛰️",
@@ -581,7 +591,7 @@
  },
  {
   "key": "sat-finder",
-  "title": "موجه الطبق الذكي",
+  "title": "دليل الترددات وموجه الطبق الذكي",
   "emoji": "📡",
   "category": "tech",
   "color1": "#1B5E20",
