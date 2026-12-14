@@ -366,7 +366,7 @@
           if (!accounts.length) showLoginScreen(); else renderAccounts();
         });
       });
-      card.appendChild(del); if (!srv) card.appendChild(edit); if (srv) card.appendChild(srv); card.appendChild(av); card.appendChild(nm);
+      card.appendChild(del); if (!srv) card.appendChild(edit); if (srv) card.appendChild(srv); if (acc.type !== 'xtream') { av.style.borderColor = '#1e9be0'; tp.textContent = 'M3U'; tp.style.fontSize = '.7rem'; tp.style.padding = '1px 8px'; card.appendChild(av); card.appendChild(nm); card.appendChild(tp); } else { card.appendChild(av); card.appendChild(nm); }
       card.addEventListener('click', function () { pickAccount(acc); });
       grid.appendChild(card);
     });
