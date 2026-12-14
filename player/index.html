@@ -122,12 +122,12 @@ input,select{font-family:inherit}
 .acc-avatar span{position:relative;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.65)}
 .acc-name{font-weight:800;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acc-type{display:inline-block;white-space:nowrap;margin-top:8px;padding:3px 12px;border-radius:999px;background:rgba(34,200,245,.12);border:1px solid rgba(34,200,245,.35);color:var(--cyan);font-size:.82rem;font-weight:700}
-.acc-del{position:absolute;bottom:8px;inset-inline-end:8px;z-index:5;background:rgba(0,0,0,.75);opacity:0;transition:opacity .15s;background:none;border:none;color:var(--muted);font-size:1.15rem;padding:4px 8px;line-height:1}
+.acc-del{position:absolute;top:-10px;inset-inline-end:-8px;z-index:5;background:#c0392b;color:#fff;border-radius:50%;width:28px;height:28px;box-shadow:0 4px 12px rgba(0,0,0,.5);background:none;border:none;color:var(--muted);font-size:1.15rem;padding:4px 8px;line-height:1}
 .acc-del,.acc-edit,.acc-server-edit{transition:background .15s ease,color .15s ease;border-radius:8px}
 .acc-del:hover{color:var(--danger);background:rgba(255,107,107,.12)}
-.acc-edit{position:absolute;bottom:8px;inset-inline-start:8px;z-index:5;background:#1e9be0;color:#fff;border-radius:50%;width:32px;height:32px;box-shadow:0 4px 12px rgba(0,0,0,.5);opacity:0;transition:opacity .15s;background:none;border:none;color:var(--muted);font-size:1.3rem;padding:2px 7px;line-height:1}
+.acc-edit{position:absolute;top:-10px;inset-inline-start:-8px;z-index:5;background:#1e9be0;color:#fff;border-radius:50%;width:32px;height:32px;box-shadow:0 4px 12px rgba(0,0,0,.5);background:none;border:none;color:var(--muted);font-size:1.3rem;padding:2px 7px;line-height:1}
 .acc-edit:hover{color:var(--gold);background:rgba(245,196,81,.12)}
-.acc-server-edit{position:absolute;bottom:8px;inset-inline-start:8px;z-index:5;background:#1e9be0;color:#fff;border-radius:50%;width:32px;height:32px;box-shadow:0 4px 12px rgba(0,0,0,.5);opacity:0;transition:opacity .15s;background:none;border:none;color:var(--muted);font-size:1.3rem;padding:2px 7px;line-height:1}
+.acc-server-edit{position:absolute;top:-10px;inset-inline-start:-8px;z-index:5;background:#1e9be0;color:#fff;border-radius:50%;width:32px;height:32px;box-shadow:0 4px 12px rgba(0,0,0,.5);background:none;border:none;color:var(--muted);font-size:1.3rem;padding:2px 7px;line-height:1}
 .acc-server-edit:hover{color:var(--gold);background:rgba(245,196,81,.12)}
 .acc-name-edit{width:90%;margin-top:10px;text-align:center;background:var(--navy2);border:1px solid var(--cyan);border-radius:8px;color:var(--text);padding:6px 8px;font:inherit;font-weight:800}
 .acc-add{min-height:0;border-style:dashed;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:1.05rem}
@@ -144,6 +144,7 @@ header .titles p{color:var(--muted);font-size:.85rem}
 .search-box{flex:1 1 220px;min-width:160px;max-width:420px;margin-inline-start:auto}
 .search-box input{width:100%;padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:var(--navy);color:var(--text);font-size:1rem}
 .search-box input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(34,200,245,.18)}
+.back-home-pill{background:#1e9be0!important;color:#fff!important;border-color:#1e9be0!important;border-radius:999px!important}
 .hbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 16px;font-weight:700;font-size:.95rem;transition:background .15s ease,border-color .15s ease,filter .15s ease}
 .hbtn:hover{border-color:var(--cyan);background:var(--panel2)}
 .hbtn.gold{background:var(--grad-gold);border-color:var(--gold);color:#241a02;box-shadow:0 4px 14px rgba(245,196,81,.25)}
@@ -329,7 +330,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 <!-- ======== التطبيق ======== -->
 <div id="app">
   <header>
-    <button class="hbtn" id="btn-back-home" title="رجوع إلى الحسابات">←</button>
+    <button class="hbtn back-home-pill" id="btn-back-home" title="رجوع إلى الحسابات">➔ الحسابات</button>
     <img class="logo" src="assets/gs-emblem.png" alt="GS">
     <div class="titles"><h1 data-i18n="app_title">مشغّل جنود الخفاء للكمبيوتر</h1><p data-i18n="app_sub">تصور واجهة خفيفة وسريعة</p></div>
     <div class="search-box"><input id="search" type="text" data-i18n-ph="search_ph" placeholder="بحث في القنوات..."></div>
