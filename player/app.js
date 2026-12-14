@@ -823,7 +823,6 @@
   }
   function updatePlayBtn() {
     var label = video.paused ? t('play') : t('pause');
-    $('btn-play').textContent = label;
     $('vo-play').textContent = label;
     if (current) $('vo-title').textContent = current.name;
   }
@@ -835,7 +834,6 @@
     if (ev.target.closest && ev.target.closest('button,input,select')) return;
     toggleFs();
   });
-  $('btn-play').addEventListener('click', function () { togglePlay(); });
   $('vo-play').addEventListener('click', function () { togglePlay(); });
   $('btn-big-play').addEventListener('click', function () {
     var first = visibleChannels()[0]; if (first) playChannel(first);
@@ -849,8 +847,6 @@
     idx = (idx + dir + list.length) % list.length;
     playChannel(list[idx]);
   }
-  $('btn-next').addEventListener('click', function () { stepChannel(1); });
-  $('btn-prev').addEventListener('click', function () { stepChannel(-1); });
   $('vo-next').addEventListener('click', function () { stepChannel(1); });
   $('vo-prev').addEventListener('click', function () { stepChannel(-1); });
 
@@ -860,18 +856,17 @@
     ov.classList.add('visible');
     $('video-wrap').classList.remove('hide-cursor');
     clearTimeout(overlayTimer);
-    if (document.fullscreenElement) overlayTimer = setTimeout(hideOverlay, 3000);
+    overlayTimer = setTimeout(hideOverlay, 2500);
   }
   function hideOverlay() {
     $('video-overlay').classList.remove('visible');
     if (document.fullscreenElement) $('video-wrap').classList.add('hide-cursor');
   }
   $('video-wrap').addEventListener('mousemove', function () { showOverlay(); });
-  $('video-wrap').addEventListener('mouseleave', function () { if (!document.fullscreenElement) hideOverlay(); });
+  $('video-wrap').addEventListener('mouseleave', function () { hideOverlay(); });
   document.addEventListener('fullscreenchange', function () { updateFsUI(); });
   function updateFsUI() {
     var fs = !!document.fullscreenElement;
-    $('btn-fs').textContent = fs ? t('exit_fs') : t('fullscreen');
     $('vo-fs').textContent = fs ? t('exit_fs') : t('fullscreen');
     $('vo-x').style.display = fs ? '' : 'none';
     if (fs) showOverlay(); else hideOverlay();
@@ -885,15 +880,13 @@
   function setVolume(v, silent) {
     v = Math.max(0, Math.min(100, Number(v) || 0));
     video.volume = v / 100; video.muted = v === 0;
-    $('vol').value = v; $('vo-vol').value = v;
+    $('vo-vol').value = v;
     if (!silent) lsSet(K.vol, v);
     updateMuteBtn();
   }
-  $('vol').addEventListener('input', function () { setVolume(Number($('vol').value)); });
   $('vo-vol').addEventListener('input', function () { setVolume(Number($('vo-vol').value)); });
   function updateMuteBtn() {
     var label = video.muted || video.volume === 0 ? t('mute') : t('sound');
-    $('btn-mute').textContent = label;
     $('vo-mute').textContent = label;
   }
   function toggleMute() {
@@ -901,7 +894,6 @@
     if (!video.muted && video.volume === 0) setVolume(80);
     else { lsSet(K.vol, Math.round(video.volume * 100)); updateMuteBtn(); }
   }
-  $('btn-mute').addEventListener('click', toggleMute);
   $('video-wrap').addEventListener('wheel', function(e){e.preventDefault();setVolume(Math.round(video.volume*100)+(e.deltaY<0?5:-5))},{passive:false});
   $('vo-mute').addEventListener('click', toggleMute);
 
@@ -914,7 +906,6 @@
     try { p = w.requestFullscreen(); } catch (e) { toast(t('err_fs') + ' (' + (e && e.message ? e.message : '') + ')', 4000, true); return; }
     if (p && p.catch) p.catch(function (err) { toast(t('err_fs') + (err && err.message ? ' (' + err.message + ')' : ''), 4000, true); });
   }
-  $('btn-fs').addEventListener('click', toggleFs);
 
   /* ================= دليل البرامج ================= */
   function updateEpgBar(epg) {
