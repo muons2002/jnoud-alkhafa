@@ -210,7 +210,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 .card span{color:var(--muted);font-size:.88rem}
 
 /* ---------- القائمة الجانبية ---------- */
-.side{position:fixed;top:36px;bottom:0;inset-inline-end:0;width:min(400px,88vw);z-index:60;transform:translateX(-110%);transition:transform .28s ease;background:linear-gradient(180deg,var(--panel2),var(--panel) 30%);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 44px rgba(0,0,0,.65)} .side.open{transform:none} #jnoud-drag{display:none!important} #side-edge{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:59;width:22px;height:96px;border-radius:0 48px 48px 0;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-left:none;color:#fff;font-size:1.3rem;display:none;align-items:center;justify-content:center;cursor:pointer} #side-edge.show{display:flex}
+.side{position:fixed;top:36px;bottom:0;inset-inline-end:0;width:min(340px,88vw);z-index:60;transform:translateX(-110%);transition:transform .55s ease;background:linear-gradient(180deg,var(--panel2),var(--panel) 30%);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 44px rgba(0,0,0,.65)} .side.open{transform:none} #jnoud-drag{display:none!important} #side-edge{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:59;width:22px;height:96px;border-radius:0 48px 48px 0;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-left:none;color:#fff;font-size:1.3rem;display:none;align-items:center;justify-content:center;cursor:pointer} #side-edge.show{display:flex}
 .side h2{padding:14px 16px 8px;font-size:1.15rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #btn-back{display:none;background:var(--navy2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 12px;font-weight:800;font-size:1rem;flex:none}
 #btn-back.show{display:inline-block}
@@ -230,7 +230,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 .ch-num{color:var(--gold);font-weight:900;min-width:48px}
 .ch-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-star{background:none;border:none;color:#5b7398;font-size:1.4rem;padding:2px 6px}
-.ch-star.fav{color:#e5484d;text-shadow:0 0 10px rgba(229,72,77,.55)} #side-search{margin:4px 14px 8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font:inherit} #side-tabs{display:flex;gap:16px;padding:0 16px 10px;direction:ltr} #side-tabs button{background:none;border:none;color:#f5c451;font:inherit;font-weight:700;cursor:pointer;padding:2px 0;border-bottom:2px solid transparent} #side-tabs button.on{border-bottom-color:#22c8f5;color:#fff}
+.ch-star.fav{color:#e5484d;text-shadow:0 0 10px rgba(229,72,77,.55)} #side-search{margin:4px 14px 8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font:inherit} #side-tabs{display:flex;justify-content:space-between;padding:2px 20px 12px;direction:ltr} #side-tabs button{background:none;border:none;color:#f5c451;font:inherit;font-size:1.25rem;font-weight:800;cursor:pointer;padding:4px 2px;border-bottom:2px solid transparent} #side-tabs button.on{border-bottom-color:#22c8f5;color:#fff}
 .ch-empty{color:var(--muted);text-align:center;padding:30px 10px;line-height:1.8}
 
 /* ---------- النوافذ المنبثقة ---------- */
@@ -507,7 +507,6 @@ m.querySelectorAll('button').forEach(function(b){b.onmouseenter=function(){b.sty
 
 <script>
 (function(){var d=document.getElementById('jnoud-drag'),s=document.getElementById('side');
-try{var w=localStorage.getItem('jnoud-side-w');if(w)s.style.width=w+'px'}catch(e){}
 d.addEventListener('mousedown',function(e){e.preventDefault();var x=e.clientX,w=s.offsetWidth;
  function mv(ev){var nw=Math.max(220,Math.min(700,w+(ev.clientX-x)));s.style.width=nw+'px'}
  function up(){document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);try{localStorage.setItem('jnoud-side-w',s.offsetWidth)}catch(e){}}
