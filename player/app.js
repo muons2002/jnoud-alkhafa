@@ -125,7 +125,7 @@
   };
 
   /* ================= التخزين ================= */
-  var K = { acc: 'jnoud_account', accounts: 'jnoud_accounts', fav: 'jnoud_favs', last: 'jnoud_last', vol: 'jnoud_vol', set: 'jnoud_settings' };
+  var K = { acc: 'jnoud_account', accounts: 'jnoud_accounts', fav: 'jnoud_favs', last: 'jnoud_last', vol: 'jnoud_vol', set: 'jnoud_settings', hist: 'jnoud_history' };
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -643,6 +643,7 @@
     // القنوات القابلة للتشغيل/التنقل في السياق الحالي (التالي/السابق والتشغيل الأول)
     if (query) return searchMatches();
     if (level.type === 'episodes') return episodeItems.slice();
+    if (level.type === 'hist') return lsGet(K.hist, []);
     if (level.type === 'channels') return level.cat === 'all' ? activeItems().slice() : activeItems().filter(function (c) { return c.cat === level.cat; });
     if (level.type === 'favs') return activeItems().filter(function (c) { return favorites.has(c.id); });
     return activeItems().slice();
@@ -662,13 +663,14 @@
     }
     if (level.type === 'favs') { title.textContent = t('card_fav'); back.classList.add('show'); return; }
     if (level.type === 'episodes') { title.textContent = level.name || 'Series'; back.classList.add('show'); return; }
+    if (level.type === 'hist') { title.textContent = 'آخر ما شاهدت'; back.classList.add('show'); return; }
     title.textContent = sideTab === 'vod' ? 'Vod' : sideTab === 'series' ? 'Series' : t('channels');
     back.classList.remove('show');
   }
   function drillInto(r) {
     if (!r) return;
     focusedIdx = -1;
-    level = r.id === '__fav' ? { type: 'favs' } : { type: 'channels', cat: r.id };
+    level = r.id === '__fav' ? { type: 'favs' } : r.id === '__hist' ? { type: 'hist' } : { type: 'channels', cat: r.id };
     renderSideHeader(); renderList();
   }
   function goBack() {
@@ -718,8 +720,8 @@
         hideToast();
         var cats = (res[0] || []).map(function (c) { return { id: String(c.category_id), name: c.category_name }; });
         var items = (res[1] || []).map(function (s, i) {
-          if (tab === 'vod') return { id: 'vod-' + s.stream_id, rawId: String(s.stream_id), num: s.num ? Number(s.num) : i + 1, name: s.name || ('فيلم ' + (i + 1)), cat: String(s.category_id || ''), kind: 'vod', url: account.server + '/movie/' + encodeURIComponent(account.username) + '/' + encodeURIComponent(account.password) + '/' + s.stream_id + '.' + (s.container_extension || 'mp4') };
-          return { id: 'ser-' + s.series_id, rawId: String(s.series_id), num: i + 1, name: s.name || ('مسلسل ' + (i + 1)), cat: String(s.category_id || ''), kind: 'series', url: '' };
+          if (tab === 'vod') return { id: 'vod-' + s.stream_id, rawId: String(s.stream_id), num: s.num ? Number(s.num) : i + 1, name: s.name || ('فيلم ' + (i + 1)), cat: String(s.category_id || ''), kind: 'vod', icon: s.stream_icon || '', url: account.server + '/movie/' + encodeURIComponent(account.username) + '/' + encodeURIComponent(account.password) + '/' + s.stream_id + '.' + (s.container_extension || 'mp4') };
+          return { id: 'ser-' + s.series_id, rawId: String(s.series_id), num: i + 1, name: s.name || ('مسلسل ' + (i + 1)), cat: String(s.category_id || ''), kind: 'series', icon: s.cover || '', url: '' };
         });
         if (tab === 'vod') { vodCategories = cats; vodItems = items; } else { serCategories = cats; serItems = items; }
         tabLoaded[tab] = true;
@@ -756,7 +758,9 @@
     });
     var num = document.createElement('span'); num.className = 'ch-num'; num.textContent = c.num;
     var nm = document.createElement('span'); nm.className = 'ch-name'; nm.textContent = c.name;
-    row.appendChild(star); row.appendChild(num); row.appendChild(nm);
+    row.appendChild(star); row.appendChild(num);
+    if (c.icon) { var im = document.createElement('img'); im.className = (c.kind === 'vod' || c.kind === 'series') ? 'ch-poster' : 'ch-logo'; im.src = c.icon; im.loading = 'lazy'; im.onerror = function () { im.remove(); }; row.appendChild(im); }
+    row.appendChild(nm);
     row.addEventListener('click', function () {
       focusedIdx = i;
       if (c.kind === 'series') { openSeries(c); return; }
@@ -784,6 +788,11 @@
         displayedRows.push({ kind: 'pkg', id: cat.id, name: cat.name });
         box.appendChild(packageRow(cat.name, n, displayedRows.length - 1));
       });
+      var hist = lsGet(K.hist, []);
+      if (hist.length) {
+        displayedRows.push({ kind: 'pkg', id: '__hist', name: 'آخر ما شاهدت' });
+        box.appendChild(packageRow('آخر ما شاهدت', hist.length, displayedRows.length - 1));
+      }
       var favs = activeItems().filter(function (c) { return favorites.has(c.id); }).length;
       if (favs) {
         displayedRows.push({ kind: 'pkg', id: '__fav', name: t('card_fav') });
@@ -832,6 +841,13 @@
     if (!ch) return;
     current = ch;
     lsSet(K.last, ch.id);
+    try {
+      var hist = lsGet(K.hist, []).filter(function (x) { return x.id !== ch.id; });
+      var prev = lsGet(K.hist, []).find(function (x) { return x.id === ch.id; });
+      hist.unshift({ id: ch.id, num: ch.num, name: ch.name, cat: ch.cat || '', kind: ch.kind || 'live', icon: ch.icon || '', url: ch.url, pos: prev ? prev.pos || 0 : 0, at: Date.now() });
+      lsSet(K.hist, hist.slice(0, 30));
+      ch._resume = (ch.kind === 'vod' || ch.kind === 'episode') && prev && prev.pos > 10 ? prev.pos : 0;
+    } catch (e) {}
     destroyPlayer();
     hideFailure();
     $('video-empty').style.display = 'none';
@@ -862,6 +878,11 @@
       video.src = url;
       video.play().catch(function () {});
       video.addEventListener('error', function () { showFailure(ch); }, { once: true });
+    }
+    if (ch._resume) {
+      var seekTo = ch._resume;
+      video.addEventListener('loadedmetadata', function once() { try { video.currentTime = seekTo; } catch (e) {} }, { once: true });
+      toast('نكمل من مكان ما وقفت');
     }
     renderList();
     loadEpg(ch);
@@ -933,6 +954,53 @@
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
   });
   $('vo-fs').addEventListener('click', function () { toggleFs(); });
+  /* إضافات S Player: مصغّر PiP + تسجيل + تنزيل + استكمال */
+  $('vo-pip').addEventListener('click', function () {
+    if (document.pictureInPictureElement) document.exitPictureInPicture().catch(function () {});
+    else if (video.requestPictureInPicture) video.requestPictureInPicture().catch(function () { toast('المصغّر مش متاح دلوقتي', 4000, true); });
+  });
+  var recorder = null, recChunks = [];
+  $('vo-rec').addEventListener('click', function () {
+    if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
+    if (!video.captureStream || !window.MediaRecorder) { toast('التسجيل مش متاح في النسخة دي', 4000, true); return; }
+    try {
+      recChunks = [];
+      recorder = new MediaRecorder(video.captureStream());
+      recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+      recorder.onstop = function () {
+        $('vo-rec').textContent = '● تسجيل';
+        var blob = new Blob(recChunks, { type: 'video/webm' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = ((current && current.name) || 'jnoud') + '-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.webm';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        toast('التسجيل اتحفظ');
+      };
+      recorder.start();
+      $('vo-rec').textContent = '■ إيقاف التسجيل';
+      toast('بدأ التسجيل');
+    } catch (e) { toast('التسجيل مش متاح دلوقتي', 4000, true); }
+  });
+  $('vo-dl').addEventListener('click', function () {
+    if (!current) { toast('شغّل حاجة الأول', 3000, true); return; }
+    if (current.kind === 'vod' || current.kind === 'episode') {
+      var a = document.createElement('a'); a.href = current.url; a.download = ''; a.target = '_blank'; a.click();
+      toast('بدأ التنزيل');
+    } else toast('للقنوات المباشرة استخدم زر التسجيل', 4000);
+  });
+  var lastPosSave = 0;
+  video.addEventListener('timeupdate', function () {
+    if (!current || (current.kind !== 'vod' && current.kind !== 'episode')) return;
+    var now = Date.now();
+    if (now - lastPosSave < 5000) return;
+    lastPosSave = now;
+    try {
+      var hist = lsGet(K.hist, []);
+      var it = hist.find(function (x) { return x.id === current.id; });
+      if (it) { it.pos = Math.floor(video.currentTime); lsSet(K.hist, hist); }
+    } catch (e) {}
+  });
 
   /* الصوت */
   function setVolume(v, silent) {
