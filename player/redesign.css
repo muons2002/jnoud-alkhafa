@@ -1,0 +1,71 @@
+/* ===== نسخة تجريبية: شكل صورتي العرض — CSS فقط، لا منطق ===== */
+body{font-family:'Noto Kufi Arabic','Cairo',sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#16305c 0%,transparent 55%),radial-gradient(900px 700px at 0% 110%,#10294f 0%,transparent 55%),#050f22}
+.win-titlebar{background:linear-gradient(180deg,#0a1c3a,#061228);letter-spacing:.2px}
+
+/* ---- شاشة الحسابات ---- */
+#account-screen,#login-screen{background:transparent;padding:52px 22px 18px}
+.login-card.wide{max-width:min(1240px,96vw);background:linear-gradient(180deg,rgba(16,38,76,.92),rgba(7,19,42,.96));border:1px solid rgba(245,196,81,.28);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05);padding:22px 34px 14px}
+.acc-head{text-align:start;display:flex;align-items:center;gap:18px;border-bottom:1px solid rgba(245,196,81,.22);padding-bottom:16px;flex-wrap:wrap}
+.acc-head .login-logo{width:150px;height:72px;object-fit:contain;margin:0;filter:drop-shadow(0 6px 18px rgba(245,196,81,.35))}
+.acc-head .login-title{font-size:2.15rem;color:var(--gold);text-align:start;line-height:1.15}
+.acc-head .login-title[data-i18n="acc_title"]{font-size:1.25rem!important;color:var(--text)!important;width:100%;margin-top:4px}
+.acc-head .login-sub{width:100%;text-align:start;margin:0;color:var(--muted)}
+.acc-size{margin-inline-start:auto}
+.acc-grid{grid-template-columns:repeat(2,minmax(min(var(--acc-min,320px),100%),1fr));overflow-y:auto;min-height:0;gap:22px;max-width:1080px;width:100%;padding:26px 6px 10px;align-content:start}
+.acc-card{height:210px;background:linear-gradient(180deg,rgba(18,42,82,.95),rgba(8,22,48,.98));border:1px solid rgba(245,196,81,.35);border-radius:20px;padding:26px 18px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+.acc-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(245,196,81,.45),0 0 34px rgba(245,196,81,.14)}
+.acc-avatar{width:var(--acc-avatar,64px);height:var(--acc-avatar,64px);border:none;background:radial-gradient(circle at 50% 30%,#ffe1a1,#f5c451 60%,#c9932b);color:#241a02;font-size:1.7rem;box-shadow:0 10px 24px rgba(245,196,81,.35)}
+.acc-avatar::before{inset:auto;bottom:-34px;left:50%;transform:translateX(-50%);width:74px;height:36px;background-size:contain;opacity:.95}
+.acc-name{margin-top:44px;font-size:1.45rem;font-weight:900;color:var(--text)}
+.acc-type{margin-top:10px;background:rgba(46,204,113,.12);border-color:rgba(46,204,113,.45);color:#7be495}
+.acc-add{grid-column:1/-1;height:auto;min-height:74px;border:none;background:var(--grad-gold);color:#241a02;border-radius:16px;flex-direction:row;gap:12px;font-size:1.35rem;box-shadow:0 14px 34px rgba(245,196,81,.32)}
+.acc-add:hover{background:linear-gradient(180deg,#ffe1a1,#f8cd6d);color:#241a02}
+.acc-del,.acc-edit,.acc-server-edit{opacity:0;transition:opacity .15s}
+.acc-card:hover .acc-del,.acc-card:hover .acc-edit,.acc-card:hover .acc-server-edit{opacity:1}
+@media (max-width:900px){.acc-grid{grid-template-columns:1fr}.acc-head .login-title{font-size:1.6rem}}
+
+/* ---- شاشة التشغيل ---- */
+#app{background:#000}
+header{position:fixed;top:44px;inset-inline-start:18px;z-index:55;background:linear-gradient(90deg,rgba(10,28,58,.88),rgba(10,28,58,.35));border:1px solid rgba(245,196,81,.35);border-radius:16px;padding:8px 12px;backdrop-filter:blur(10px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+main{padding:0;gap:0}
+.player-col{overflow:hidden}
+.video-wrap{border:none;border-radius:0;box-shadow:none;min-height:0}
+.video-empty{background:radial-gradient(ellipse at 50% 45%,#12315e 0%,#050d1d 78%)}
+.video-empty .play-big{background:var(--grad-gold);color:#241a02;box-shadow:0 0 46px rgba(245,196,81,.45)}
+.epg-bar{position:fixed;bottom:96px;inset-inline-start:50%;transform:translateX(50%);z-index:54;width:min(760px,92vw);background:rgba(8,22,48,.72);backdrop-filter:blur(12px);border:1px solid rgba(245,196,81,.3);border-radius:16px}
+.controls{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);z-index:56;width:min(900px,94vw);justify-content:center;background:rgba(8,22,48,.78);backdrop-filter:blur(14px);border:1px solid rgba(245,196,81,.35);border-radius:999px;padding:12px 20px;box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.cbtn{border-radius:999px;background:rgba(255,255,255,.06)}
+.video-overlay{background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent 24%,transparent 72%,rgba(0,0,0,.35))}
+.vo-bottom{justify-content:center;width:min(900px,94vw);margin:0 auto 22px;background:rgba(8,22,48,.78);backdrop-filter:blur(14px);border:1px solid rgba(245,196,81,.35);border-radius:999px;padding:12px 20px;box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.vo-btn{border-radius:999px;background:rgba(8,22,48,.72);backdrop-filter:blur(10px)}
+.side{top:110px;bottom:110px;left:18px;inset-inline-end:auto;width:min(360px,88vw);background:rgba(8,22,48,.66);backdrop-filter:blur(16px);border:1px solid rgba(245,196,81,.32);border-radius:22px;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+#side-search{border-radius:999px;background:rgba(0,0,0,.4);border-color:rgba(245,196,81,.3);padding:12px 18px}
+#side-tabs{justify-content:flex-start;gap:10px;padding:4px 14px 14px}
+#side-tabs button{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 20px;color:var(--text);font-size:1.05rem;background:rgba(255,255,255,.05)}
+#side-tabs button.on{background:var(--grad-gold);color:#241a02;border-color:var(--gold)}
+.ch-row,.pkg-row{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);border-radius:14px;margin-bottom:10px;padding:16px 14px}
+.ch-row:hover,.pkg-row:hover{background:rgba(245,196,81,.1);border-color:rgba(245,196,81,.45)}
+.ch-row.active{background:rgba(245,196,81,.14);border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.ch-star.fav{color:#e5484d}
+#a-overlay{background:rgba(0,0,0,.62);border:1px solid rgba(245,196,81,.35);border-radius:10px;backdrop-filter:blur(8px)}
+.modal-box{border-color:rgba(245,196,81,.35);border-radius:24px}
+
+/* ===== إكمال v2: تقريب أكثر من الصورتين ===== */
+/* إطار ذهبي رفيع حوالين الشاشة كلها زي الصورة */
+body::after{content:'';position:fixed;inset:10px;border:1px solid rgba(245,196,81,.28);border-radius:26px;pointer-events:none;z-index:90;box-shadow:inset 0 0 60px rgba(245,196,81,.05)}
+.acc-head{position:relative}
+.acc-head::after{content:'•••';position:absolute;inset-inline-end:6px;top:14px;color:var(--gold);font-size:1.3rem;letter-spacing:4px;opacity:.9}
+.acc-grid{gap:26px;padding-top:30px}
+.acc-card{height:var(--acc-h,232px);overflow:visible}
+.acc-card::after{content:'';position:absolute;top:-1px;inset-inline:18%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,225,161,.95),transparent);border-radius:99px;filter:drop-shadow(0 0 8px rgba(245,196,81,.8))}
+.acc-avatar{overflow:visible}
+.acc-letter{position:relative;z-index:2;font-weight:900;line-height:1}
+.acc-status{margin-top:12px;color:var(--muted);font-size:.98rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-badge{position:absolute;bottom:14px;inset-inline-end:16px;font-size:.9rem;font-weight:800;padding:3px 12px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14)}
+.acc-badge.ok{color:#7be495}.acc-badge.warn{color:#f5c451}.acc-badge.bad{color:#ff8a8a}
+.acc-total{grid-column:1/-1;text-align:center;color:var(--gold);font-weight:800;font-size:1.1rem;padding:16px 0 6px;letter-spacing:.2px}
+/* شاشة التشغيل: توهج أهدى وحدود أوضح */
+header{box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 24px rgba(245,196,81,.12)}
+.side{box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 30px rgba(245,196,81,.08)}
+.controls,.vo-bottom{box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 26px rgba(245,196,81,.12)}
+.ch-row.active{box-shadow:inset 3px 0 0 var(--gold),0 0 18px rgba(245,196,81,.12)}

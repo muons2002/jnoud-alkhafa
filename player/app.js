@@ -316,7 +316,7 @@
   });
 
   function applyAccSize(sz) {
-    var map = { s: ['120px','52px','170px'], m: ['150px','68px','195px'], l: ['175px','80px','205px'] };
+    var map = { s: ['260px','52px','205px'], m: ['320px','64px','232px'], l: ['380px','76px','255px'] };
     var v = map[sz] || map.m;
     document.documentElement.style.setProperty('--acc-min', v[0]);
     document.documentElement.style.setProperty('--acc-avatar', v[1]);
@@ -336,6 +336,31 @@
       card.className = 'acc-card';
       var av = document.createElement('div'); av.className = 'acc-avatar';
       var nm0 = (acc.name || accountNameFor(acc) || '؟').trim();
+      /* حرف الاشتراك جوه الدائرة الذهبية (كان محسوباً ومش معروض) */
+      var lt = document.createElement('span'); lt.className = 'acc-letter';
+      var nmClean = nm0.replace(/^اشتراك\s+/, '');
+      lt.textContent = /^\d+$/.test(nmClean) ? nmClean : (nmClean.charAt(0) || '؟');
+      if (lt.textContent.length > 1) lt.style.fontSize = '.72em';
+      av.appendChild(lt);
+      /* حالة الاشتراك وتاريخه من آخر بيانات معروفة (subCache) إن وجدت، من غير اختراع */
+      var st = document.createElement('div'); st.className = 'acc-status';
+      var badge = document.createElement('span'); badge.className = 'acc-badge';
+      var cache = acc.subCache || null;
+      if (acc.type === 'xtream' && cache && (cache.exp_date || cache.status)) {
+        var expS = Number(cache.exp_date || 0);
+        var expiredS = expS > 0 && expS * 1000 < Date.now();
+        var disabledS = /disab|ban|suspend/i.test(String(cache.status || ''));
+        var stateTxt = expiredS ? t('sub_expired') : (disabledS ? 'معلّق' : 'نشط');
+        st.textContent = stateTxt + (expS > 0 ? ' • ' + (expiredS ? 'انتهى في: ' : 'يجدد في: ') + fmtDate(expS) : '');
+        badge.textContent = '● ' + (expiredS ? 'منتهي' : (disabledS ? 'معلّق' : 'مفعّل'));
+        badge.className += expiredS ? ' bad' : (disabledS ? ' warn' : ' ok');
+      } else if (acc.type === 'xtream') {
+        st.textContent = 'الحالة وتاريخ الانتهاء يظهران بعد أول دخول';
+        badge.textContent = '● ' + t('acc_type_xtream'); badge.className += ' warn';
+      } else {
+        st.textContent = t('acc_type_m3u');
+        badge.textContent = '● M3U'; badge.className += ' warn';
+      }
 
       var nm = document.createElement('div'); nm.className = 'acc-name'; nm.textContent = acc.name || accountNameFor(acc);
       var tp = document.createElement('div'); tp.className = 'acc-type'; tp.textContent = acc.type === 'xtream' ? t('acc_type_xtream') : t('acc_type_m3u');
@@ -373,7 +398,7 @@
           if (!accounts.length) showLoginScreen(); else renderAccounts();
         });
       });
-      card.appendChild(del); if (!srv) card.appendChild(edit); if (srv) card.appendChild(srv); if (acc.type !== 'xtream') { av.style.borderColor = '#1e9be0'; tp.textContent = 'M3U'; tp.style.fontSize = '.7rem'; tp.style.padding = '1px 8px'; card.appendChild(av); card.appendChild(nm); card.appendChild(tp); } else { card.appendChild(av); card.appendChild(nm); }
+      card.appendChild(del); if (!srv) card.appendChild(edit); if (srv) card.appendChild(srv); if (acc.type !== 'xtream') { av.style.borderColor = '#1e9be0'; tp.textContent = 'M3U'; tp.style.fontSize = '.7rem'; tp.style.padding = '1px 8px'; card.appendChild(av); card.appendChild(nm); card.appendChild(st); card.appendChild(badge); } else { card.appendChild(av); card.appendChild(nm); card.appendChild(st); card.appendChild(badge); }
       card.addEventListener('click', function () { pickAccount(acc); });
       grid.appendChild(card);
     });
@@ -387,6 +412,10 @@
       showLoginScreen();
     });
     grid.appendChild(add);
+    /* سطر إجمالي الحسابات (من غير حد أقصى — تصحيح بابا 16 ديسمبر 2026) */
+    var tot = document.createElement('div'); tot.className = 'acc-total';
+    tot.textContent = 'إجمالي الحسابات: ' + accounts.length;
+    grid.appendChild(tot);
   }
   function pickAccount(acc) {
     account = acc;
@@ -549,6 +578,13 @@
     fetch(u).then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
       .then(function (j) {
         userInfo = (j && j.user_info) || null; updateSubButton();
+        /* حفظ آخر حالة/انتهاء معروفين على الحساب عشان يظهروا على بطاقته قبل الدخول */
+        if (userInfo && account) {
+          account.subCache = { exp_date: userInfo.exp_date || 0, status: userInfo.status || '', at: Date.now() };
+          var stored = accounts.find(function (a) { return a.id === account.id; });
+          if (stored && stored !== account) stored.subCache = account.subCache;
+          lsSet(K.accounts, accounts); lsSet(K.acc, account);
+        }
         if ($('sub-modal').classList.contains('open')) renderSubModal();
         if ($('a-overlay').classList.contains('open')) renderAOverlay();
       })
