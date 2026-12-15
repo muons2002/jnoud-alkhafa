@@ -156,6 +156,11 @@
   /* ================= الحالة ================= */
   var channels = [];        // {id,num,name,cat,url,icon,epgId}
   var categories = [];      // [{id,name}]
+  var sideTab = 'live';     // live | vod | series — تبويبات القائمة زي SFVIP
+  var vodItems = [], vodCategories = [], serItems = [], serCategories = [], episodeItems = [];
+  var tabLoaded = { vod: false, series: false };
+  function activeItems() { return sideTab === 'vod' ? vodItems : sideTab === 'series' ? serItems : channels; }
+  function activeCats() { return sideTab === 'vod' ? vodCategories : sideTab === 'series' ? serCategories : categories; }
   var level = { type: 'packages' };   // packages | channels | favs — التنقل في قائمة واحدة (ملاحظة 11)
   var displayedRows = [];             // صفوف المستوى الحالي للتنقل بالكيبورد: {kind:'pkg'|'ch', ...}
   var query = '';
@@ -631,19 +636,20 @@
   /* ================= العرض: باقات وقنوات في قائمة واحدة (ملاحظة 11) ================= */
   function searchMatches() {
     var q = query.toLowerCase();
-    return channels.filter(function (c) { return c.name.toLowerCase().indexOf(q) !== -1 || String(c.num).indexOf(q) !== -1; });
+    return activeItems().filter(function (c) { return c.name.toLowerCase().indexOf(q) !== -1 || String(c.num).indexOf(q) !== -1; });
   }
   function visibleChannels() {
     // القنوات القابلة للتشغيل/التنقل في السياق الحالي (التالي/السابق والتشغيل الأول)
     if (query) return searchMatches();
-    if (level.type === 'channels') return level.cat === 'all' ? channels.slice() : channels.filter(function (c) { return c.cat === level.cat; });
-    if (level.type === 'favs') return channels.filter(function (c) { return favorites.has(c.id); });
-    return channels.slice();
+    if (level.type === 'episodes') return episodeItems.slice();
+    if (level.type === 'channels') return level.cat === 'all' ? activeItems().slice() : activeItems().filter(function (c) { return c.cat === level.cat; });
+    if (level.type === 'favs') return activeItems().filter(function (c) { return favorites.has(c.id); });
+    return activeItems().slice();
   }
-  function catCount(id) { return id === 'all' ? channels.length : channels.filter(function (c) { return c.cat === id; }).length; }
+  function catCount(id) { return id === 'all' ? activeItems().length : activeItems().filter(function (c) { return c.cat === id; }).length; }
   function categoryName(id) {
     var found = null;
-    categories.forEach(function (cat) { if (cat.id === id) found = cat.name; });
+    activeCats().forEach(function (cat) { if (cat.id === id) found = cat.name; });
     return found;
   }
   function renderSideHeader() {
@@ -654,7 +660,8 @@
       back.classList.add('show'); return;
     }
     if (level.type === 'favs') { title.textContent = t('card_fav'); back.classList.add('show'); return; }
-    title.textContent = t('channels');
+    if (level.type === 'episodes') { title.textContent = level.name || 'Series'; back.classList.add('show'); return; }
+    title.textContent = sideTab === 'vod' ? 'Vod' : sideTab === 'series' ? 'Series' : t('channels');
     back.classList.remove('show');
   }
   function drillInto(r) {
@@ -664,7 +671,7 @@
     renderSideHeader(); renderList();
   }
   function goBack() {
-    if (query) { query = ''; $('search').value = ''; }
+    if (query) { query = ''; $('search').value = ''; $('side-search').value = ''; }
     focusedIdx = -1;
     level = { type: 'packages' };
     renderSideHeader(); renderList();
@@ -672,7 +679,51 @@
   function activateRow(r) {
     if (!r) return;
     if (r.kind === 'pkg') drillInto(r);
+    else if (r.ch && r.ch.kind === 'series') openSeries(r.ch);
     else playChannel(r.ch);
+  }
+  function openSeries(s) {
+    if (!account || account.type !== 'xtream') return;
+    toast(t('toast_loading'));
+    xtreamApi('get_series_info', '&series_id=' + encodeURIComponent(s.rawId)).then(function (info) {
+      hideToast();
+      episodeItems = [];
+      var eps = (info && info.episodes) || {};
+      Object.keys(eps).sort(function (x, y) { return Number(x) - Number(y); }).forEach(function (season) {
+        (eps[season] || []).forEach(function (ep, i) {
+          episodeItems.push({
+            id: 'ep-' + ep.id, num: episodeItems.length + 1,
+            name: 'S' + season + ' E' + (ep.episode_num || i + 1) + (ep.title ? ' — ' + ep.title : ''),
+            cat: '', kind: 'episode',
+            url: account.server + '/series/' + encodeURIComponent(account.username) + '/' + encodeURIComponent(account.password) + '/' + ep.id + '.' + (ep.container_extension || 'mp4')
+          });
+        });
+      });
+      level = { type: 'episodes', name: s.name };
+      renderSideHeader(); renderList();
+    }).catch(function () { toast(t('err_connect'), 4000, true); });
+  }
+  function loadTab(tab) {
+    sideTab = tab; level = { type: 'packages' }; focusedIdx = -1;
+    document.querySelectorAll('#side-tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
+    renderSideHeader();
+    if (tab === 'live' || tabLoaded[tab]) { renderList(); return; }
+    if (!account || account.type !== 'xtream') { renderList(); return; }
+    toast(t('toast_loading'));
+    var catAction = tab === 'vod' ? 'get_vod_categories' : 'get_series_categories';
+    var itemAction = tab === 'vod' ? 'get_vod_streams' : 'get_series';
+    Promise.all([xtreamApi(catAction).catch(function () { return []; }), xtreamApi(itemAction).catch(function () { return null; })])
+      .then(function (res) {
+        hideToast();
+        var cats = (res[0] || []).map(function (c) { return { id: String(c.category_id), name: c.category_name }; });
+        var items = (res[1] || []).map(function (s, i) {
+          if (tab === 'vod') return { id: 'vod-' + s.stream_id, rawId: String(s.stream_id), num: s.num ? Number(s.num) : i + 1, name: s.name || ('فيلم ' + (i + 1)), cat: String(s.category_id || ''), kind: 'vod', url: account.server + '/movie/' + encodeURIComponent(account.username) + '/' + encodeURIComponent(account.password) + '/' + s.stream_id + '.' + (s.container_extension || 'mp4') };
+          return { id: 'ser-' + s.series_id, rawId: String(s.series_id), num: i + 1, name: s.name || ('مسلسل ' + (i + 1)), cat: String(s.category_id || ''), kind: 'series', url: '' };
+        });
+        if (tab === 'vod') { vodCategories = cats; vodItems = items; } else { serCategories = cats; serItems = items; }
+        tabLoaded[tab] = true;
+        renderSideHeader(); renderList();
+      }).catch(function () { toast(t('err_connect'), 4000, true); });
   }
   function emptyBox(box, msg) {
     var d = document.createElement('div');
@@ -694,7 +745,7 @@
     row.dataset.id = c.id;
     var star = document.createElement('span');
     star.className = 'ch-star' + (favorites.has(c.id) ? ' fav' : '');
-    star.textContent = favorites.has(c.id) ? '★' : '☆';
+    star.textContent = favorites.has(c.id) ? '♥' : '♡';
     star.addEventListener('click', function (ev) {
       ev.stopPropagation();
       if (favorites.has(c.id)) { favorites.delete(c.id); toast(t('toast_fav_del')); }
@@ -706,7 +757,9 @@
     var nm = document.createElement('span'); nm.className = 'ch-name'; nm.textContent = c.name;
     row.appendChild(star); row.appendChild(num); row.appendChild(nm);
     row.addEventListener('click', function () {
-      focusedIdx = i; playChannel(c);
+      focusedIdx = i;
+      if (c.kind === 'series') { openSeries(c); return; }
+      playChannel(c);
       $('side').classList.remove('open');
     });
     row.addEventListener('dblclick', function () { playChannel(c); });
@@ -723,14 +776,14 @@
     }
     if (level.type === 'packages') {
       displayedRows.push({ kind: 'pkg', id: 'all', name: t('all_channels') });
-      box.appendChild(packageRow(t('all_channels'), channels.length, 0));
-      categories.forEach(function (cat) {
+      box.appendChild(packageRow(t('all_channels'), activeItems().length, 0));
+      activeCats().forEach(function (cat) {
         var n = catCount(cat.id);
         if (!n) return;
         displayedRows.push({ kind: 'pkg', id: cat.id, name: cat.name });
         box.appendChild(packageRow(cat.name, n, displayedRows.length - 1));
       });
-      var favs = channels.filter(function (c) { return favorites.has(c.id); }).length;
+      var favs = activeItems().filter(function (c) { return favorites.has(c.id); }).length;
       if (favs) {
         displayedRows.push({ kind: 'pkg', id: '__fav', name: t('card_fav') });
         box.appendChild(packageRow(t('card_fav'), favs, displayedRows.length - 1));
@@ -955,6 +1008,15 @@
   });
 
   /* ================= البطاقات السفلية ================= */
+  $('side-search').addEventListener('input', function () {
+    query = $('side-search').value.trim();
+    $('search').value = query;
+    focusedIdx = -1;
+    renderSideHeader(); renderList();
+  });
+  document.querySelectorAll('#side-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { loadTab(b.dataset.tab); });
+  });
   $('card-search').addEventListener('click', function () { $('search').focus(); });
   $('card-fav').addEventListener('click', function () {
     query = ''; $('search').value = '';
