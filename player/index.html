@@ -279,7 +279,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 .acc-grid{border:none;outline:none;box-shadow:none}
 .acc-grid{scrollbar-width:none}.acc-grid::-webkit-scrollbar{display:none;width:0}
 </style>
-<link rel="stylesheet" href="redesign.css">
+<link rel="stylesheet" href="redesign.css?v=97">
 </head>
 <body>
 <div class="win-titlebar"><span>مشغّل جنود الخفاء</span><span class="win-btns"><button id="win-min" title="تصغير">—</button><button id="win-max" title="تكبير">▢</button><button id="win-close" title="إغلاق">✕</button></span></div>
@@ -293,6 +293,10 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
       <div class="login-title">مشغّل جنود الخفاء</div>
       <div class="login-title" data-i18n="acc_title" style="font-size:1.05rem;color:var(--gold)">بأي حساب تبدأ؟</div>
       <div class="login-sub" data-i18n="acc_sub" style="margin-bottom:10px">اختر حساباً للبدء، أو أضف حساباً جديداً</div>
+      <div class="acc-theme-pick" id="acc-theme-pick" role="group" aria-label="المظهر">
+        <span>المظهر:</span>
+        <button data-theme-pick="gold">ذهبي كحلي</button><button data-theme-pick="black">أسود ملكي</button><button data-theme-pick="royalblue">أزرق ملكي</button><button data-theme-pick="royal">الذهبي الملكي</button>
+      </div>
       <div class="acc-size" id="acc-size">
         <button data-size="s">صغير</button><button data-size="m">متوسط</button><button data-size="l">كبير</button>
       </div>
@@ -475,7 +479,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 
 <script src="vendor/hls.min.js"></script>
 <script src="vendor/mpegts.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=97"></script>
 
 <div id="about-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center">
   <div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:420px;width:92%;text-align:center;color:var(--text)">

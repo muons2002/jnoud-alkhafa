@@ -18,7 +18,7 @@
       login_note: 'بياناتك تبقى على جهازك فقط ولا تُرسل لأي خادم خارجي.',
       login_note2: 'لا تتبع ولا إعلانات ولا جمع بيانات.',
       back_acc: '← الحسابات',
-      acc_title: 'بأي حساب تبدأ؟', acc_sub: 'اختر حساباً للبدء، أو أضف حساباً جديداً',
+      acc_title: 'شاشة الحسابات', acc_sub: 'إدارة حسابات الاشتراك الخاصة بك بسهولة وأمان',
       acc_add: 'إضافة حساب جديد', acc_type_xtream: 'اشتراك Xtream', acc_type_m3u: 'قائمة M3U',
       acc_delete_confirm: 'حذف هذا الحساب من القائمة؟',
       confirm_title: 'تأكيد', confirm_ok: 'موافق', confirm_cancel: 'إلغاء',
@@ -213,6 +213,7 @@
     if (th === 'gold') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', th);
     var sel = $('set-theme'); if (sel) sel.value = th;
+    document.querySelectorAll('[data-theme-pick]').forEach(function (b) { b.classList.toggle('active', b.dataset.themePick === th); });
   }
 
   /* ================= شاشات: دخول / حسابات / تطبيق ================= */
@@ -1164,6 +1165,11 @@
   });
   $('set-theme').addEventListener('change', function () {
     settings.theme = $('set-theme').value; lsSet(K.set, settings); applyTheme(); toast(t('toast_saved'));
+  });
+  document.querySelectorAll('[data-theme-pick]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      settings.theme = b.dataset.themePick; lsSet(K.set, settings); applyTheme(); toast(t('toast_saved'));
+    });
   });
   $('btn-logout').addEventListener('click', function () {
     $('settings-modal').classList.remove('open');
