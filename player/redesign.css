@@ -180,3 +180,7 @@ html[data-theme="royal"] .acc-card{height:calc(var(--acc-h,232px) - 6px);padding
 html[data-theme="royal"] .acc-avatar{width:calc(var(--acc-avatar,64px) + 8px);height:calc(var(--acc-avatar,64px) + 8px)}
 html[data-theme="royal"] .acc-name{margin-top:12px;font-size:1.45rem}
 html[data-theme="royal"] .acc-status{margin-top:8px;font-size:1rem;margin-bottom:8px}
+
+/* ===== إصلاح 102 من سكرين بابا: شارة الحالة كاملة جوه البطاقة ===== */
+html[data-theme="royal"] .acc-card{height:auto;min-height:calc(var(--acc-h,232px) + 26px);padding-bottom:18px}
+html[data-theme="royal"] .acc-badge{position:static;margin-top:auto;line-height:1.5;white-space:nowrap}
