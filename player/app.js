@@ -601,14 +601,18 @@
       'Max connections: ' + (userInfo.max_connections == null ? '—' : String(userInfo.max_connections)) + '\n' +
       'Active connections: ' + (userInfo.active_cons == null ? '—' : String(userInfo.active_cons));
   }
+  var aOverlayTimer = null;
   function toggleAOverlay() {
     var el = $('a-overlay'); if (!el) return;
     if (!$('app').classList.contains('ready')) return;
     var opening = !el.classList.contains('open');
+    clearTimeout(aOverlayTimer);
     el.classList.toggle('open', opening);
     if (opening) {
       renderAOverlay();
       if (account && account.type === 'xtream') fetchUserInfo();
+      /* يختفي لوحده بعد 5 ثواني (طلب بابا) */
+      aOverlayTimer = setTimeout(function () { el.classList.remove('open'); }, 5000);
     }
   }
   $('btn-sub').addEventListener('click', function () {
