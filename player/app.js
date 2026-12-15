@@ -316,10 +316,11 @@
   });
 
   function applyAccSize(sz) {
-    var map = { s: ['95px','38px'], m: ['115px','46px'], l: ['140px','58px'] };
+    var map = { s: ['120px','52px','170px'], m: ['150px','68px','195px'], l: ['190px','92px','230px'] };
     var v = map[sz] || map.m;
     document.documentElement.style.setProperty('--acc-min', v[0]);
     document.documentElement.style.setProperty('--acc-avatar', v[1]);
+    document.documentElement.style.setProperty('--acc-h', v[2]);
     try { localStorage.setItem('jnoud-acc-size', sz); } catch (e) {}
     document.querySelectorAll('#acc-size button').forEach(function (b) { b.classList.toggle('active', b.dataset.size === sz); });
   }
