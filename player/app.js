@@ -759,7 +759,7 @@
     var num = document.createElement('span'); num.className = 'ch-num'; num.textContent = c.num;
     var nm = document.createElement('span'); nm.className = 'ch-name'; nm.textContent = c.name;
     row.appendChild(star); row.appendChild(num);
-    if (c.icon) { var im = document.createElement('img'); im.className = (c.kind === 'vod' || c.kind === 'series') ? 'ch-poster' : 'ch-logo'; im.src = c.icon; im.loading = 'lazy'; im.onerror = function () { im.remove(); }; row.appendChild(im); }
+    if (c.icon && /^https?:\/\//.test(c.icon)) { var im = document.createElement('img'); im.style.visibility='hidden'; im.onload=function(){im.style.visibility='visible'}; im.className = (c.kind === 'vod' || c.kind === 'series') ? 'ch-poster' : 'ch-logo'; im.src = c.icon; im.loading = 'lazy'; im.onerror = function () { im.remove(); }; row.appendChild(im); }
     row.appendChild(nm);
     row.addEventListener('click', function () {
       focusedIdx = i;
