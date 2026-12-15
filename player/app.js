@@ -214,7 +214,7 @@
   function showOnly(which) {
     $('login-screen').style.display = which === 'login' ? 'flex' : 'none';
     $('account-screen').style.display = which === 'accounts' ? 'flex' : 'none';
-    if (which === 'app') $('app').classList.add('ready'); else { $('app').classList.remove('ready'); $('a-overlay').classList.remove('open'); }
+    if (which === 'app') { $('app').classList.add('ready'); if (!$('side').classList.contains('open')) $('side-edge').classList.add('show'); } else { $('app').classList.remove('ready'); $('a-overlay').classList.remove('open'); $('side-edge').classList.remove('show'); }
     if (which === 'login') $('btn-back-acc').style.display = accounts.length ? 'block' : 'none';
   }
   function showLoginScreen() { cancelEdit(); hideLoginError(); $('in-name').value = ''; showOnly('login'); }
@@ -1028,8 +1028,17 @@
   });
 
   /* القائمة الجانبية في النوافذ الضيقة */
-  $('btn-channels').addEventListener('click', function () { $('side').classList.add('open'); });
-  $('btn-side-close').addEventListener('click', function () { $('side').classList.remove('open'); });
+  /* قائمة القنوات العائمة: تظهر عند الاقتراب من الجنب وتختفي لما الماوس يبعد (طلب بابا) */
+  var sideTimer = null;
+  function openSide() { clearTimeout(sideTimer); $('side').classList.add('open'); $('side-edge').classList.remove('show'); }
+  function closeSideSoon() { clearTimeout(sideTimer); sideTimer = setTimeout(function () { $('side').classList.remove('open'); if ($('app').classList.contains('ready')) $('side-edge').classList.add('show'); }, 700); }
+  $('btn-channels').addEventListener('click', function () { openSide(); });
+  $('btn-side-close').addEventListener('click', function () { $('side').classList.remove('open'); $('side-edge').classList.add('show'); });
+  $('side-edge').addEventListener('mouseenter', openSide);
+  $('side-edge').addEventListener('click', openSide);
+  $('side').addEventListener('mouseenter', function () { clearTimeout(sideTimer); });
+  $('side').addEventListener('mouseleave', closeSideSoon);
+  document.addEventListener('mousemove', function (ev) { if (ev.clientX <= 18 && $('app').classList.contains('ready')) openSide(); });
   $('btn-back').addEventListener('click', function () { goBack(); });
 
   /* ================= لوحة المفاتيح ================= */
