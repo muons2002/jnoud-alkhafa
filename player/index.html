@@ -230,7 +230,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 .ch-num{color:var(--gold);font-weight:900;min-width:48px}
 .ch-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-star{background:none;border:none;color:#5b7398;font-size:1.4rem;padding:2px 6px}
-.ch-star.fav{color:#e5484d;text-shadow:0 0 10px rgba(229,72,77,.55)} #side-search{margin:4px 14px 8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font:inherit} #side-tabs{display:flex;justify-content:space-between;padding:2px 20px 12px;direction:ltr} #side-tabs button{background:none;border:none;color:#f5c451;font:inherit;font-size:1.25rem;font-weight:800;cursor:pointer;padding:4px 2px;border-bottom:2px solid transparent} #side-tabs button.on{border-bottom-color:#22c8f5;color:#fff}
+.ch-poster{width:34px;height:44px;object-fit:cover;border-radius:6px;flex:none;background:rgba(255,255,255,.06)} .ch-logo{width:40px;height:40px;object-fit:contain;border-radius:8px;flex:none;background:rgba(255,255,255,.06)} .ch-star.fav{color:#e5484d;text-shadow:0 0 10px rgba(229,72,77,.55)} #side-search{margin:4px 14px 8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font:inherit} #side-tabs{display:flex;justify-content:space-between;padding:2px 20px 12px;direction:ltr} #side-tabs button{background:none;border:none;color:#f5c451;font:inherit;font-size:1.25rem;font-weight:800;cursor:pointer;padding:4px 2px;border-bottom:2px solid transparent} #side-tabs button.on{border-bottom-color:#22c8f5;color:#fff}
 .ch-empty{color:var(--muted);text-align:center;padding:30px 10px;line-height:1.8}
 
 /* ---------- النوافذ المنبثقة ---------- */
@@ -368,6 +368,9 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
               <button class="vo-btn" id="vo-mute" data-i18n="sound">الصوت</button>
               <input type="range" id="vo-vol" min="0" max="100" value="80" aria-label="مستوى الصوت">
             </div>
+            <button class="vo-btn" id="vo-pip">مصغّر PiP</button>
+            <button class="vo-btn" id="vo-rec">● تسجيل</button>
+            <button class="vo-btn" id="vo-dl">تنزيل</button>
             <button class="vo-btn" id="vo-fs" data-i18n="fullscreen">ملء الشاشة</button>
           </div>
         </div>
