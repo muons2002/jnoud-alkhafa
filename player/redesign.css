@@ -173,3 +173,10 @@ html[data-theme="royal"] .vo-btn:active,html[data-theme="royal"] .cbtn:active{co
 html[data-theme="royal"] .vo-btn.play,html[data-theme="royal"] .cbtn.play{background:var(--grad-gold);border-color:var(--gold);color:#241a02}
 html[data-theme="royal"] .vo-btn.play:hover,html[data-theme="royal"] .cbtn.play:hover{background:var(--grad-gold);color:#241a02;filter:brightness(1.07)}
 html[data-theme="royal"] .vo-btn.play:active,html[data-theme="royal"] .cbtn.play:active{background:var(--grad-gold);color:#241a02;filter:brightness(.96)}
+
+/* ===== ملحوظة بابا: البطاقات كبيرة نسبياً — تصغير هادئ يبين أكتر من صفين ===== */
+html[data-theme="royal"] .acc-grid{gap:18px;padding:20px 8px 10px}
+html[data-theme="royal"] .acc-card{height:calc(var(--acc-h,232px) - 6px);padding:22px 18px 16px;border-radius:20px}
+html[data-theme="royal"] .acc-avatar{width:calc(var(--acc-avatar,64px) + 8px);height:calc(var(--acc-avatar,64px) + 8px)}
+html[data-theme="royal"] .acc-name{margin-top:12px;font-size:1.45rem}
+html[data-theme="royal"] .acc-status{margin-top:8px;font-size:1rem;margin-bottom:8px}
