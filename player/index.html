@@ -114,8 +114,8 @@ input,select{font-family:inherit}
 
 /* بطاقات الحسابات — تصميم هادئ ونضيف */
 .acc-grid::-webkit-scrollbar{display:none}
-.acc-grid{grid-auto-rows:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--acc-min,130px),1fr));gap:12px;margin-top:8px;overflow-y:auto;overflow-x:hidden;padding:14px 4px 4px;min-height:0;flex:1;align-content:start;justify-content:center;scrollbar-width:none;max-width:1100px;margin-inline:auto;width:100%}
-.acc-card{height:150px;background:linear-gradient(180deg,var(--panel2),var(--navy2));border:1px solid var(--line);border-radius:18px;padding:20px 8px 14px;text-align:center;cursor:pointer;position:relative;color:var(--text);box-shadow:var(--shadow-soft);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.acc-grid{grid-auto-rows:auto;display:grid;grid-template-columns:repeat(auto-fill,var(--acc-min,150px));gap:12px;margin-top:8px;overflow-y:auto;overflow-x:hidden;padding:14px 4px 4px;min-height:0;flex:1;align-content:start;justify-content:center;scrollbar-width:none;max-width:1100px;margin-inline:auto;width:fit-content}
+.acc-card{height:var(--acc-h,190px);background:linear-gradient(180deg,var(--panel2),var(--navy2));border:1px solid var(--line);border-radius:18px;padding:20px 8px 14px;text-align:center;cursor:pointer;position:relative;color:var(--text);box-shadow:var(--shadow-soft);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .acc-card:hover .acc-del{position:absolute;top:-10px;inset-inline-end:-8px;z-index:5;background:#c0392b;color:#fff;border-radius:50%;width:28px;height:28px;box-shadow:0 4px 12px rgba(0,0,0,.5);opacity:1;}
 .acc-card:hover .acc-edit,.acc-card:hover .acc-server-edit{position:absolute;top:-10px;inset-inline-start:-8px;z-index:5;background:linear-gradient(135deg,#f5c451,#c9932b);color:#241a02;border-radius:50%;width:32px;height:32px;box-shadow:0 4px 12px rgba(0,0,0,.5);opacity:1;}
 .acc-card:hover{border-color:var(--gold);box-shadow:var(--shadow-lift),0 0 0 1px rgba(245,196,81,.35);transform:translateY(-3px)}
