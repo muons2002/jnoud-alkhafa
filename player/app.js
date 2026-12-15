@@ -1154,6 +1154,16 @@
   function openSide() { clearTimeout(sideTimer); $('side').classList.add('open'); $('side-edge').classList.remove('show'); }
   function closeSideSoon() { clearTimeout(sideTimer); sideTimer = setTimeout(function () { $('side').classList.remove('open'); if ($('app').classList.contains('ready')) $('side-edge').classList.add('show'); }, 700); }
   $('btn-channels').addEventListener('click', function () { openSide(); });
+  var expBtn = $('btn-export');
+  if (expBtn) expBtn.addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(lsGet(K.accounts, []), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'jnoud-accounts-backup.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    toast('اتحفظت نسخة حساباتك، خليها في مكان أمين', 6000);
+  });
   var recBtn = $('btn-recover');
   if (recBtn) recBtn.addEventListener('click', function () {
     if (!window.jnoud || !jnoud.recoverAccounts) { toast('الاسترجاع محتاج تحديث البرنامج', 5000, true); return; }
