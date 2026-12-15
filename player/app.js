@@ -674,7 +674,7 @@
     renderSideHeader(); renderList();
   }
   function goBack() {
-    if (query) { query = ''; $('search').value = ''; $('side-search').value = ''; }
+    if (query) { query = ''; $('side-search').value = ''; }
     focusedIdx = -1;
     level = { type: 'packages' };
     renderSideHeader(); renderList();
@@ -759,7 +759,7 @@
     var num = document.createElement('span'); num.className = 'ch-num'; num.textContent = c.num;
     var nm = document.createElement('span'); nm.className = 'ch-name'; nm.textContent = c.name;
     row.appendChild(star); row.appendChild(num);
-    if (c.icon && /^https?:\/\//.test(c.icon)) { var im = document.createElement('img'); im.style.visibility='hidden'; im.onload=function(){im.style.visibility='visible'}; im.className = (c.kind === 'vod' || c.kind === 'series') ? 'ch-poster' : 'ch-logo'; im.src = c.icon; im.loading = 'lazy'; im.onerror = function () { im.remove(); }; row.appendChild(im); }
+    { var im = document.createElement('img'); im.className = (c.kind === 'vod' || c.kind === 'series') ? 'ch-poster' : 'ch-logo'; im.loading = 'lazy'; im.onerror = function () { if (im.src.indexOf('gs-emblem') < 0) im.src = 'assets/gs-emblem.png'; }; im.src = (c.icon && /^https?:\/\//.test(c.icon)) ? c.icon : 'assets/gs-emblem.png'; row.appendChild(im); }
     row.appendChild(nm);
     row.addEventListener('click', function () {
       focusedIdx = i;
@@ -1070,16 +1070,10 @@
   }
 
   /* ================= البحث ================= */
-  $('search').addEventListener('input', function () {
-    query = $('search').value.trim();
-    focusedIdx = -1;
-    renderSideHeader(); renderList();
-  });
 
   /* ================= البطاقات السفلية ================= */
   $('side-search').addEventListener('input', function () {
     query = $('side-search').value.trim();
-    $('search').value = query;
     focusedIdx = -1;
     renderSideHeader(); renderList();
   });
@@ -1178,7 +1172,7 @@
     var tag = (ev.target && ev.target.tagName) || '';
     var typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
     if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'k' || ev.key === 'K' || ev.key === 'f' || ev.key === 'F')) {
-      ev.preventDefault(); $('search').focus(); return;
+      ev.preventDefault(); openSide(); setTimeout(function(){ $('side-search').focus(); }, 350); return;
     }
     if (typing) { if (ev.key === 'Escape') ev.target.blur(); return; }
     var rows = displayedRows;
