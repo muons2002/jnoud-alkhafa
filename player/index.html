@@ -60,7 +60,7 @@ html[data-theme="royalblue"] .ch-star{color:#5a76c4}
 html[data-theme="royalblue"] ::placeholder{color:#a9bde8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:var(--fs)}
-.win-titlebar{position:fixed;top:0;inset-inline:0;height:36px;background:linear-gradient(180deg,#0d2142,#081426);color:var(--gold);border-bottom:1px solid rgba(245,196,81,.35);font-weight:800;display:flex;align-items:center;padding:0 14px;z-index:999;-webkit-app-region:drag}
+.win-titlebar{position:fixed;top:0;inset-inline:0;height:36px;justify-content:space-between;background:linear-gradient(180deg,#0d2142,#081426);color:var(--gold);border-bottom:1px solid rgba(245,196,81,.35);font-weight:800;display:flex;align-items:center;padding:0 14px;z-index:999;-webkit-app-region:drag}
 body{padding-top:36px;box-sizing:border-box;font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);height:100vh;overflow:hidden}
 button{font-family:inherit;cursor:pointer}
 input,select{font-family:inherit}
@@ -273,10 +273,12 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 #sub-modal .card{max-width:320px;padding:14px}#sub-modal .card h2{font-size:16px}
 #a-overlay{position:absolute;top:14px;left:14px;z-index:8;display:none;direction:ltr;text-align:left;background:rgba(0,0,0,.55);color:#fff;font-family:Consolas,'Courier New',monospace;font-size:15px;line-height:1.55;padding:8px 12px;border-radius:4px;pointer-events:none;white-space:pre-line}
 #a-overlay.open{display:block}.icon-btn{width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:14px}.icon-btn svg{width:23px;height:23px}
+.win-btns{display:flex;gap:4px;-webkit-app-region:no-drag}.win-btns button{width:44px;height:28px;background:none;border:none;color:var(--gold);font-size:15px;cursor:pointer;border-radius:6px}.win-btns button:hover{background:rgba(245,196,81,.18)}#win-close:hover{background:#c0392b;color:#fff}
 </style>
 </head>
 <body>
-<div class="win-titlebar">مشغّل جنود الخفاء</div>
+<div class="win-titlebar"><span>مشغّل جنود الخفاء</span><span class="win-btns"><button id="win-min" title="تصغير">—</button><button id="win-max" title="تكبير">▢</button><button id="win-close" title="إغلاق">✕</button></span></div>
+<script>document.addEventListener('click',function(e){if(!window.jnoud)return;if(e.target.id==='win-min')jnoud.minimize();if(e.target.id==='win-max')jnoud.maximize();if(e.target.id==='win-close')jnoud.close()})</script>
 
 <!-- ======== اختيار الحساب ======== -->
 <div id="account-screen">
