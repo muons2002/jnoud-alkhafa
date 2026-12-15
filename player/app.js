@@ -1154,6 +1154,23 @@
   function openSide() { clearTimeout(sideTimer); $('side').classList.add('open'); $('side-edge').classList.remove('show'); }
   function closeSideSoon() { clearTimeout(sideTimer); sideTimer = setTimeout(function () { $('side').classList.remove('open'); if ($('app').classList.contains('ready')) $('side-edge').classList.add('show'); }, 700); }
   $('btn-channels').addEventListener('click', function () { openSide(); });
+  var impBtn = $('btn-import'), impFile = $('import-file');
+  if (impBtn && impFile) {
+    impBtn.addEventListener('click', function () { impFile.click(); });
+    impFile.addEventListener('change', function () {
+      var f = impFile.files && impFile.files[0]; if (!f) return;
+      f.text().then(function (txt) {
+        try {
+          var arr = JSON.parse(txt);
+          if (!Array.isArray(arr)) throw 0;
+          var cur = lsGet(K.accounts, []), added = 0;
+          arr.forEach(function (acc) { if (acc && acc.id && !cur.some(function (x) { return x.id === acc.id; })) { cur.push(acc); added++; } });
+          lsSet(K.accounts, cur); renderAccounts();
+          toast(added ? ('استوردنا ' + added + ' حساب يا بابا') : 'الحسابات موجودة أصلاً', 6000);
+        } catch (e) { toast('الملف ده مش نسخة حسابات صح', 5000, true); }
+      });
+    });
+  }
   var expBtn = $('btn-export');
   if (expBtn) expBtn.addEventListener('click', function () {
     var blob = new Blob([JSON.stringify(lsGet(K.accounts, []), null, 2)], { type: 'application/json' });
