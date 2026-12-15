@@ -1017,14 +1017,6 @@
   document.querySelectorAll('#side-tabs button').forEach(function (b) {
     b.addEventListener('click', function () { loadTab(b.dataset.tab); });
   });
-  $('card-search').addEventListener('click', function () { $('search').focus(); });
-  $('card-fav').addEventListener('click', function () {
-    query = ''; $('search').value = '';
-    level = { type: 'favs' };
-    renderSideHeader(); renderList();
-  });
-  $('card-epg').addEventListener('click', openEpgModal);
-  $('card-settings').addEventListener('click', function () { $('settings-modal').classList.add('open'); });
 
   function openEpgModal() {
     var body = $('epg-modal-body'); body.innerHTML = '';
