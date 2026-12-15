@@ -230,7 +230,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 .ch-num{color:var(--gold);font-weight:900;min-width:48px}
 .ch-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-star{background:none;border:none;color:#5b7398;font-size:1.4rem;padding:2px 6px}
-.ch-star.fav{color:var(--gold);text-shadow:0 0 10px rgba(245,196,81,.6)}
+.ch-star.fav{color:#e5484d;text-shadow:0 0 10px rgba(229,72,77,.55)} #side-search{margin:4px 14px 8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font:inherit} #side-tabs{display:flex;gap:16px;padding:0 16px 10px;direction:ltr} #side-tabs button{background:none;border:none;color:#f5c451;font:inherit;font-weight:700;cursor:pointer;padding:2px 0;border-bottom:2px solid transparent} #side-tabs button.on{border-bottom-color:#22c8f5;color:#fff}
 .ch-empty{color:var(--muted);text-align:center;padding:30px 10px;line-height:1.8}
 
 /* ---------- النوافذ المنبثقة ---------- */
@@ -402,6 +402,8 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
     <div id="jnoud-drag" title="اسحب لتغيير العرض" style="width:10px;flex:none;cursor:col-resize;border-radius:6px;background:rgba(245,196,81,.25)"></div>
     <aside class="side" id="side">
       <h2><button id="btn-back" aria-label="رجوع">←</button><span id="side-title">القنوات</span><button id="btn-side-close" aria-label="إغلاق القائمة">✕</button></h2>
+      <input id="side-search" type="search" placeholder="بحث..." autocomplete="off">
+      <div id="side-tabs"><button data-tab="live" class="on">Live</button><button data-tab="vod">Vod</button><button data-tab="series">Series</button></div>
       <div id="ch-list"></div>
     </aside>
     <button id="side-edge" aria-label="إظهار قائمة القنوات">›</button>
