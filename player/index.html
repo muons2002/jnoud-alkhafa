@@ -443,6 +443,18 @@ html[data-theme="royal"] .ch-row:hover{border-inline-start:3px solid var(--cyan)
 html[data-theme="royal"] .ch-row.active{background:rgba(245,196,81,.09);border-color:var(--gold);box-shadow:none}
 @media (max-width:900px){html[data-theme="royal"] .side{width:300px}}
 @media (max-width:760px){html[data-theme="royal"] .side{top:0;bottom:0;width:min(340px,86vw);border-radius:0}html[data-theme="royal"] main{padding:12px}}
+
+/* ===== إصلاح 100 من سكرينات بابا: اسم الحساب وتباين زرار الإيقاف ===== */
+/* اسم/رقم الحساب ظاهر كبير تحت الدائرة، لا ينكمش في عمود البطاقة المرن */
+html[data-theme="royal"] .acc-name{display:block;flex:none;min-height:1.35em;margin-top:20px;font-size:1.72rem;line-height:1.35;font-weight:900;color:#fff;text-align:center}
+html[data-theme="royal"] .acc-status{flex:none}
+/* زرار التشغيل/الإيقاف المؤقت: ذهبي بنص غامق في كل الحالات، وباقي أزرار الشريط نصها أبيض مقروء */
+html[data-theme="royal"] .vo-btn,html[data-theme="royal"] .cbtn{color:#fff}
+html[data-theme="royal"] .vo-btn:hover,html[data-theme="royal"] .cbtn:hover{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(245,196,81,.65)}
+html[data-theme="royal"] .vo-btn:active,html[data-theme="royal"] .cbtn:active{color:#fff;background:rgba(255,255,255,.2)}
+html[data-theme="royal"] .vo-btn.play,html[data-theme="royal"] .cbtn.play{background:var(--grad-gold);border-color:var(--gold);color:#241a02}
+html[data-theme="royal"] .vo-btn.play:hover,html[data-theme="royal"] .cbtn.play:hover{background:var(--grad-gold);color:#241a02;filter:brightness(1.07)}
+html[data-theme="royal"] .vo-btn.play:active,html[data-theme="royal"] .cbtn.play:active{background:var(--grad-gold);color:#241a02;filter:brightness(.96)}
 </style>
 </head>
 <body>
