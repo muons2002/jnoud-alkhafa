@@ -74,3 +74,17 @@ html[data-theme="royal"] .ch-row.active{box-shadow:inset 3px 0 0 var(--gold),0 0
 html[data-theme="royal"] .acc-avatar{position:relative;overflow:hidden}
 html[data-theme="royal"] .acc-avatar::before{inset:6px;bottom:auto;left:auto;transform:none;width:auto;height:auto;background-size:contain;background-position:center;background-repeat:no-repeat;opacity:1}
 html[data-theme="royal"] .acc-name{margin-top:18px}
+
+/* ===== تحسين 96 من سكرينات بابا: أقرب لصورة العرض ===== */
+html[data-theme="royal"] #account-screen,html[data-theme="royal"] #login-screen{background:radial-gradient(1000px 560px at 85% -10%,#0d2247 0%,transparent 55%),#030b1c}
+html[data-theme="royal"] .login-card.wide{background:linear-gradient(180deg,rgba(10,26,54,.96),rgba(4,13,30,.98));border-color:rgba(245,196,81,.45);box-shadow:0 34px 90px rgba(0,0,0,.7),0 0 44px rgba(245,196,81,.10)}
+html[data-theme="royal"] .acc-head{display:flex;align-items:center;gap:20px;text-align:start}
+html[data-theme="royal"] .acc-head .login-logo{order:1;width:170px;height:88px;margin:0;object-fit:contain}
+html[data-theme="royal"] .acc-head .login-title:not([data-i18n]){order:2;flex:1;text-align:start;font-size:2.7rem;color:var(--gold);line-height:1.1}
+html[data-theme="royal"] .acc-head .login-title[data-i18n="acc_title"]{order:3;width:100%;text-align:start;font-size:1.35rem!important}
+html[data-theme="royal"] .acc-head .login-sub{order:4;width:auto;text-align:start}
+html[data-theme="royal"] .acc-size{order:5;margin-inline-start:auto}
+html[data-theme="royal"] .acc-card{border-color:rgba(245,196,81,.55);box-shadow:0 20px 46px rgba(0,0,0,.55),0 0 30px rgba(245,196,81,.16),inset 0 1px 0 rgba(255,255,255,.05)}
+html[data-theme="royal"] .acc-avatar{box-shadow:0 10px 28px rgba(245,196,81,.5),0 0 26px rgba(245,196,81,.35)}
+html[data-theme="royal"] .acc-del,html[data-theme="royal"] .acc-edit,html[data-theme="royal"] .acc-server-edit{opacity:0!important;pointer-events:none;transition:opacity .15s}
+html[data-theme="royal"] .acc-card:hover .acc-del,html[data-theme="royal"] .acc-card:hover .acc-edit,html[data-theme="royal"] .acc-card:hover .acc-server-edit,html[data-theme="royal"] .acc-card:focus-within .acc-del,html[data-theme="royal"] .acc-card:focus-within .acc-edit,html[data-theme="royal"] .acc-card:focus-within .acc-server-edit{opacity:1!important;pointer-events:auto}
