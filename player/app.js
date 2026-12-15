@@ -1154,6 +1154,21 @@
   function openSide() { clearTimeout(sideTimer); $('side').classList.add('open'); $('side-edge').classList.remove('show'); }
   function closeSideSoon() { clearTimeout(sideTimer); sideTimer = setTimeout(function () { $('side').classList.remove('open'); if ($('app').classList.contains('ready')) $('side-edge').classList.add('show'); }, 700); }
   $('btn-channels').addEventListener('click', function () { openSide(); });
+  var recBtn = $('btn-recover');
+  if (recBtn) recBtn.addEventListener('click', function () {
+    if (!window.jnoud || !jnoud.recoverAccounts) { toast('الاسترجاع محتاج تحديث البرنامج', 5000, true); return; }
+    recBtn.textContent = 'بدوّر على حساباتك...';
+    jnoud.recoverAccounts().then(function (found) {
+      recBtn.textContent = 'استرجاع حساباتي';
+      if (!found || !found.length) { toast('ما لقيتش حسابات محفوظة على الجهاز', 6000, true); return; }
+      var cur = lsGet(K.accounts, []);
+      var added = 0;
+      found.forEach(function (acc) { if (!cur.some(function (x) { return x.id === acc.id; })) { cur.push(acc); added++; } });
+      lsSet(K.accounts, cur);
+      renderAccounts();
+      toast(added ? ('رجعنا ' + added + ' حساب يا بابا') : 'حساباتك موجودة أصلاً', 6000);
+    }).catch(function () { recBtn.textContent = 'استرجاع حساباتي'; toast('حصلت مشكلة في الاسترجاع', 5000, true); });
+  });
   $('btn-side-close').addEventListener('click', function () { $('side').classList.remove('open'); $('side-edge').classList.add('show'); });
   $('side-edge').addEventListener('mouseenter', openSide);
   $('side-edge').addEventListener('click', openSide);
