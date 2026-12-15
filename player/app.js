@@ -1166,7 +1166,7 @@
           var cur = lsGet(K.accounts, []), added = 0;
           arr.forEach(function (acc) { if (acc && acc.id && !cur.some(function (x) { return x.id === acc.id; })) { cur.push(acc); added++; } });
           lsSet(K.accounts, cur); renderAccounts();
-          toast(added ? ('استوردنا ' + added + ' حساب يا بابا') : 'الحسابات موجودة أصلاً', 6000);
+          toast(added ? ('استوردنا ' + added + ' حساب') : 'الحسابات موجودة أصلاً', 6000);
         } catch (e) { toast('الملف ده مش نسخة حسابات صح', 5000, true); }
       });
     });
@@ -1193,7 +1193,7 @@
       found.forEach(function (acc) { if (!cur.some(function (x) { return x.id === acc.id; })) { cur.push(acc); added++; } });
       lsSet(K.accounts, cur);
       renderAccounts();
-      toast(added ? ('رجعنا ' + added + ' حساب يا بابا') : 'حساباتك موجودة أصلاً', 6000);
+      toast(added ? ('رجعنا ' + added + ' حساب') : 'حساباتك موجودة أصلاً', 6000);
     }).catch(function () { recBtn.textContent = 'استرجاع حساباتي'; toast('حصلت مشكلة في الاسترجاع', 5000, true); });
   });
   $('btn-side-close').addEventListener('click', function () { $('side').classList.remove('open'); $('side-edge').classList.add('show'); });
