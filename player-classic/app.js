@@ -1163,8 +1163,9 @@
   $('set-lang').addEventListener('change', function () {
     settings.lang = $('set-lang').value; lsSet(K.set, settings); applyI18n(); updatePlayBtn(); updateMuteBtn(); toast(t('toast_saved'));
   });
-  $('set-theme').addEventListener('change', function () {
-    settings.theme = $('set-theme').value; lsSet(K.set, settings); applyTheme(); toast(t('toast_saved'));
+  var themeSel = $('set-theme');
+  if (themeSel) themeSel.addEventListener('change', function () {
+    settings.theme = themeSel.value; lsSet(K.set, settings); applyTheme(); toast(t('toast_saved'));
   });
   document.querySelectorAll('[data-theme-pick]').forEach(function (b) {
     b.addEventListener('click', function () {
