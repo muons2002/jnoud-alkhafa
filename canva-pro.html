@@ -64,7 +64,7 @@
   <div class="tile">🎨</div>
   <h1><span class="cv">Canva</span> برو للأعضاء</h1>
   <div class="free">خدمة مجانية ١٠٠٪ لأعضاء الجروب</div>
-  <div class="status">🟢 باب الطلبات مفتوح الآن<br>الدورة الحالية تنتهي <b>27 ديسمبر 2026</b></div>
+  <div class="status">🟢 باب الطلبات مفتوح الآن<br>الفترة الحالية مستمرة حتى <b>14 يناير 2027</b></div>
 
   <div class="sec">إزاي تطلب؟ ٣ خطوات بس</div>
   <div class="steps">
@@ -82,17 +82,8 @@
     <div class="msg" id="reqMsg"></div>
   </form>
 
-  <div class="rules">⚠️ <b>الشروط:</b> ممنوع تبعت دعوات من عضويتك لحد برّه الجروب — ولازم تعمل منشور مصداقية بعد التفعيل، وإلا العضوية تتلغي. إيميلك لا يظهر لأي عضو — يوصل للإدارة فقط.</div>
+  <div class="rules">⚠️ <b>الشروط:</b> طلب واحد لكل عضو، ولا تكتب إيميلك في منشورات أو تعليقات الجروب — الطلبات من الصفحة دي فقط. ممنوع تبعت دعوات من عضويتك لحد برّه الجروب. لا يوجد منشور مصداقية مطلوب. إيميلك لا يظهر لأي عضو — يوصل للإدارة فقط.</div>
 
-  <div class="sec">✅ اتفعّلت خلاص؟ أكّد منشور المصداقية</div>
-  <form id="cfForm">
-    <label for="cEmail">إيميلك اللي طلبت بيه</label>
-    <input id="cEmail" class="ltr" type="email" placeholder="example@gmail.com">
-    <label for="cLink">رابط منشور المصداقية في الجروب</label>
-    <input id="cLink" class="ltr" type="url" placeholder="https://www.facebook.com/groups/...">
-    <button id="cfBtn" type="submit" style="background:linear-gradient(90deg,#ba567b,#671c3a)">تأكيد المنشور 📝</button>
-    <div class="msg" id="cfMsg"></div>
-  </form>
 
   <div class="foot">جنود الخفاء (حب الخير للغير) 🛡️</div>
 </div>
@@ -126,25 +117,6 @@
     }).catch(function () {
       btn.disabled = false; btn.textContent = "ابعت الطلب 📩";
       showMsg("reqMsg", false, "حصلت مشكلة مؤقتة في الإرسال — حاول كمان شوية");
-    });
-  });
-  document.getElementById("cfForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var email = document.getElementById("cEmail").value.trim();
-    var link = document.getElementById("cLink").value.trim();
-    var btn = document.getElementById("cfBtn");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || link.indexOf("facebook.com") === -1) {
-      showMsg("cfMsg", false, "راجع الإيميل ورابط المنشور (لازم يكون رابط فيسبوك)"); return;
-    }
-    btn.disabled = true; btn.textContent = "بيتبعت...";
-    post("/confirm", { email: email, link: link }).then(function (res) {
-      btn.disabled = false; btn.textContent = "تأكيد المنشور 📝";
-      if (res.j && res.j.ok) showMsg("cfMsg", true, "وصل رابط منشورك ✅ هيتراجع ويتعلم عندك «كامل»");
-      else if (res.status === 404) showMsg("cfMsg", false, "الإيميل ده مش لاقيه في الطلبات — اتأكد إنه نفس الإيميل اللي طلبت بيه");
-      else showMsg("cfMsg", false, "حصلت مشكلة مؤقتة — حاول كمان شوية");
-    }).catch(function () {
-      btn.disabled = false; btn.textContent = "تأكيد المنشور 📝";
-      showMsg("cfMsg", false, "حصلت مشكلة مؤقتة — حاول كمان شوية");
     });
   });
 </script>
