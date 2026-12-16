@@ -506,6 +506,7 @@ html[data-theme="royal"] .acc-badge{font-size:.8rem;padding:1px 9px}
 html[data-theme="royal"] .acc-card.acc-add{grid-column:1/-1;justify-self:center;width:min(420px,82%);height:60px!important;min-height:60px!important;max-height:60px;padding:0 24px;font-size:1.15rem;border-radius:14px}
 html[data-theme="royal"] .acc-card.acc-add>div:first-child{font-size:1.35rem!important}
 html[data-theme="royal"] .acc-total{padding:10px 0 2px;font-size:1.15rem}
+html[data-theme="royal"] .acc-card.acc-add{background:var(--grad-gold)!important;color:#241a02!important;border:1px solid var(--gold)}html[data-theme="royal"] .acc-card.acc-add:hover{background:linear-gradient(180deg,#ffe1a1,#f8cd6d)!important;color:#241a02!important}/*jnoud-royal-add-108*/
 </style>
 </head>
 <body>
@@ -702,7 +703,7 @@ html[data-theme="royal"] .acc-total{padding:10px 0 2px;font-size:1.15rem}
 
 <script src="vendor/hls.min.js"></script>
 <script src="vendor/mpegts.min.js"></script>
-<script src="app.js?v=107"></script>
+<script src="app.js?v=108"></script>
 
 <div id="about-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center">
   <div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:420px;width:92%;text-align:center;color:var(--text)">
@@ -750,7 +751,7 @@ d.addEventListener('mousedown',function(e){e.preventDefault();var x=e.clientX,w=
 </script>
 <script>setInterval(function(){var a=document.querySelector('main'),b=document.getElementById('btn-about-out');if(b)b.style.display=(a&&a.offsetParent!==null)?'none':'block'},500);document.addEventListener('click',function(e){if(e.target.id==='btn-about-out'){var m=document.getElementById('about-modal');if(m)m.style.display='flex'}})</script>
 <script>
-/*jnoud-fallback-107*/
+/*jnoud-fallback-108*/
 document.addEventListener('click',function(e){
   var side=document.getElementById('side'),edge=document.getElementById('side-edge');
   if(e.target.closest('#btn-channels,#side-edge')){if(side)side.classList.add('open');if(edge)edge.classList.remove('show');}

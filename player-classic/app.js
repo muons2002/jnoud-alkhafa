@@ -18,7 +18,7 @@
       login_note: 'بياناتك تبقى على جهازك فقط ولا تُرسل لأي خادم خارجي.',
       login_note2: 'لا تتبع ولا إعلانات ولا جمع بيانات.',
       back_acc: '← الحسابات',
-      acc_title: 'شاشة الحسابات', acc_sub: 'إدارة حسابات الاشتراك الخاصة بك بسهولة وأمان',
+      acc_title: 'بأي حساب تبدأ؟', acc_sub: 'اختر حساباً للبدء، أو أضف حساباً جديداً',
       acc_add: 'إضافة حساب جديد', acc_type_xtream: 'اشتراك Xtream', acc_type_m3u: 'قائمة M3U',
       acc_delete_confirm: 'حذف هذا الحساب من القائمة؟',
       confirm_title: 'تأكيد', confirm_ok: 'موافق', confirm_cancel: 'إلغاء',
@@ -342,7 +342,7 @@
       var nmClean = nm0.replace(/^اشتراك\s+/, '');
       lt.textContent = /^\d+$/.test(nmClean) ? nmClean : (nmClean.charAt(0) || '؟');
       if (lt.textContent.length > 1) lt.style.fontSize = '.72em';
-      av.appendChild(lt);
+      /*jnoud-classic-clean-108*/
       /* حالة الاشتراك وتاريخه من آخر بيانات معروفة (subCache) إن وجدت، من غير اختراع */
       var st = document.createElement('div'); st.className = 'acc-status';
       var badge = document.createElement('span'); badge.className = 'acc-badge';
@@ -399,7 +399,7 @@
           if (!accounts.length) showLoginScreen(); else renderAccounts();
         });
       });
-      card.appendChild(del); if (!srv) card.appendChild(edit); if (srv) card.appendChild(srv); if (acc.type !== 'xtream') { av.style.borderColor = '#1e9be0'; tp.textContent = 'M3U'; tp.style.fontSize = '.7rem'; tp.style.padding = '1px 8px'; card.appendChild(av); card.appendChild(nm); card.appendChild(st); card.appendChild(badge); } else { card.appendChild(av); card.appendChild(nm); card.appendChild(st); card.appendChild(badge); }
+      card.appendChild(del); if (!srv) card.appendChild(edit); if (srv) card.appendChild(srv); if (acc.type !== 'xtream') { av.style.borderColor = '#1e9be0'; tp.textContent = 'M3U'; tp.style.fontSize = '.7rem'; tp.style.padding = '1px 8px'; card.appendChild(av); card.appendChild(nm); card.appendChild(tp); } else { card.appendChild(av); card.appendChild(nm); }
       card.addEventListener('click', function () { pickAccount(acc); });
       grid.appendChild(card);
     });
@@ -416,7 +416,7 @@
     /* سطر إجمالي الحسابات (من غير حد أقصى — تصحيح بابا 16 ديسمبر 2026) */
     var tot = document.createElement('div'); tot.className = 'acc-total';
     tot.textContent = 'إجمالي الحسابات: ' + accounts.length;
-    grid.appendChild(tot);
+    /*jnoud-classic-no-total-108*/
   }
   function pickAccount(acc) {
     account = acc;
