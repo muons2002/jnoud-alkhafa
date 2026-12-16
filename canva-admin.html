@@ -14,12 +14,12 @@
   .title { font-family:"Changa","Cairo",sans-serif; font-size:28px; font-weight:800; }
   .title small { display:block; font-size:15px; color:#2FB9D8; font-weight:800; margin-top:2px; }
   .cycle { font-size:15px; font-weight:900; color:#081426; background:linear-gradient(90deg,#FFD257,#F5C542); padding:8px 18px; border-radius:999px; }
-  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
   .stat { border-radius:16px; padding:14px 8px 11px; text-align:center; box-shadow:inset 0 0 0 2px rgba(255,255,255,.22), 0 10px 24px rgba(0,0,0,.35); }
   .stat .n { font-size:36px; font-weight:900; line-height:1; }
   .stat .l { font-size:15px; font-weight:800; margin-top:6px; }
   .s1 { background:linear-gradient(160deg,#FFB340,#E36414); } .s2 { background:linear-gradient(160deg,#4FD2F2,#1668A0); }
-  .s3 { background:linear-gradient(160deg,#A55EEA,#5F27CD); } .s4 { background:linear-gradient(160deg,#2ED573,#12805C); }
+.s4 { background:linear-gradient(160deg,#2ED573,#12805C); }
   .toolbar { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
   .toolbar button { flex:1; min-width:170px; border:none; cursor:pointer; font-family:inherit; font-size:17px; font-weight:900; color:#fff; padding:12px; border-radius:12px; background:linear-gradient(90deg,#00C4CC,#7B5CFF); }
   .toolbar button.ghost { background:#0D2742; border:2px solid #274B63; color:#9FC6D8; }
@@ -31,7 +31,7 @@
   .mail { color:#9FC6D8; font-size:14px; direction:ltr; text-align:right; font-weight:600; word-break:break-all; }
   .date { color:#9FC6D8; font-size:14px; font-weight:600; white-space:nowrap; }
   .chip { display:inline-block; font-size:14px; font-weight:900; padding:4px 13px; border-radius:999px; color:#081426; white-space:nowrap; }
-  .c-new { background:#FFB340; } .c-sent { background:#4FD2F2; } .c-cred { background:#C39BFF; } .c-done { background:#2ED573; color:#fff; }
+  .c-new { background:#FFB340; } .c-sent { background:#4FD2F2; } .c-done { background:#2ED573; color:#fff; }
   .act { display:flex; gap:6px; flex-wrap:wrap; }
   .act button { border:none; cursor:pointer; font-family:inherit; font-size:13px; font-weight:900; padding:6px 11px; border-radius:8px; background:#1668A0; color:#fff; }
   .act button.green { background:#12805C; } .act button.red { background:rgba(255,71,87,.25); color:#FFC9CE; }
@@ -40,7 +40,6 @@
   #gate input { width:100%; background:#0D2742; border:2px solid #274B63; border-radius:12px; padding:12px; font-size:17px; color:#fff; margin:12px 0; direction:ltr; text-align:center; font-family:inherit; }
   #gate button { width:100%; border:none; cursor:pointer; font-family:inherit; font-size:18px; font-weight:900; color:#fff; background:linear-gradient(90deg,#00C4CC,#7B5CFF); padding:12px; border-radius:12px; }
   .note { margin-top:14px; text-align:center; font-size:14px; color:#FFE9A8; font-weight:700; }
-  a.postlink { color:#4FD2F2; font-size:13px; font-weight:700; }
   @media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr);} th:nth-child(4), td:nth-child(4){display:none;} }
 </style>
 </head>
@@ -58,12 +57,11 @@
   <div id="board" style="display:none">
     <div class="head">
       <div class="title">🛡️ لوحة متابعة طلبات كانفا برو<small>جنود الخفاء — إدارة الخدمة</small></div>
-      <div class="cycle">الدورة الحالية تنتهي 27 ديسمبر 2026</div>
+      <div class="cycle">الفترة الحالية مستمرة حتى 14 يناير 2027</div>
     </div>
     <div class="stats">
       <div class="stat s1"><div class="n" id="nNew">0</div><div class="l">🟡 طلبات جديدة منتظرة</div></div>
       <div class="stat s2"><div class="n" id="nSent">0</div><div class="l">📩 اتبعتت دعواتهم</div></div>
-      <div class="stat s3"><div class="n" id="nCred">0</div><div class="l">📝 بانتظار تأكيد المصداقية</div></div>
       <div class="stat s4"><div class="n" id="nDone">0</div><div class="l">✅ كاملين</div></div>
     </div>
     <div class="toolbar">
@@ -82,7 +80,6 @@
   var ST = {
     "new":  { t: "جديد — منتظر", c: "c-new" },
     "sent": { t: "اتبعتت الدعوة", c: "c-sent" },
-    "cred": { t: "أرسل رابط المصداقية", c: "c-cred" },
     "done": { t: "كامل ✅", c: "c-done" }
   };
   function fmtDate(ts) {
@@ -105,24 +102,24 @@
       .then(function (r) { return r.json(); }).then(function (j) { if (j.ok) load(); });
   }
   function render() {
-    var counts = { "new": 0, "sent": 0, "cred": 0, "done": 0 };
-    ITEMS.forEach(function (it) { if (counts[it.status] !== undefined) counts[it.status]++; });
+    var counts = { "new": 0, "sent": 0, "done": 0 };
+    ITEMS.forEach(function (it) { var s = it.status === "cred" ? "sent" : it.status; if (counts[s] !== undefined) counts[s]++; });
     document.getElementById("nNew").textContent = counts["new"];
     document.getElementById("nSent").textContent = counts["sent"];
-    document.getElementById("nCred").textContent = counts["cred"];
     document.getElementById("nDone").textContent = counts["done"];
     var w = document.getElementById("tableWrap");
     if (!ITEMS.length) { w.innerHTML = '<div class="empty">لسه مفيش طلبات — أول طلب يوصل هيظهر هنا فوراً 📭</div>'; return; }
     var h = '<table><tr><th>العضو</th><th>الإيميل</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th></tr>';
     ITEMS.forEach(function (it) {
-      var st = ST[it.status] || ST["new"];
-      h += '<tr><td>' + esc(it.name) + (it.link ? '<br><a class="postlink" href="' + esc(it.link) + '" target="_blank" rel="noopener">رابط المنشور ↗</a>' : '') + '</td>' +
+      var status = it.status === "cred" ? "sent" : it.status;
+      var st = ST[status] || ST["new"];
+      h += '<tr><td>' + esc(it.name) + '</td>' +
         '<td class="mail">' + esc(it.email) + '</td>' +
         '<td><span class="chip ' + st.c + '">' + st.t + '</span></td>' +
         '<td class="date">' + fmtDate(it.ts) + '</td><td><div class="act">';
-      if (it.status === "new") h += '<button data-a="sent" data-e="' + esc(it.email) + '">اتبعتت ✓</button>';
-      if (it.status === "sent" || it.status === "cred") h += '<button class="green" data-a="done" data-e="' + esc(it.email) + '">كامل ✅</button>';
-      if (it.status !== "new") h += '<button data-a="new" data-e="' + esc(it.email) + '">↩ جديد</button>';
+      if (status === "new") h += '<button data-a="sent" data-e="' + esc(it.email) + '">اتبعتت ✓</button>';
+      if (status === "sent") h += '<button class="green" data-a="done" data-e="' + esc(it.email) + '">كامل ✅</button>';
+      if (status !== "new") h += '<button data-a="new" data-e="' + esc(it.email) + '">↩ جديد</button>';
       h += '<button class="red" data-a="delete" data-e="' + esc(it.email) + '">حذف</button>';
       h += '</div></td></tr>';
     });
