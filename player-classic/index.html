@@ -706,7 +706,7 @@ html[data-theme="royal"] .acc-total{padding:10px 0 2px;font-size:1.15rem}
 
 <script src="vendor/hls.min.js"></script>
 <script src="vendor/mpegts.min.js"></script>
-<script src="app.js?v=106"></script>
+<script src="app.js?v=107"></script>
 
 <div id="about-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center">
   <div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:420px;width:92%;text-align:center;color:var(--text)">
@@ -754,7 +754,7 @@ d.addEventListener('mousedown',function(e){e.preventDefault();var x=e.clientX,w=
 </script>
 <script>setInterval(function(){var a=document.querySelector('main'),b=document.getElementById('btn-about-out');if(b)b.style.display=(a&&a.offsetParent!==null)?'none':'block'},500);document.addEventListener('click',function(e){if(e.target.id==='btn-about-out'){var m=document.getElementById('about-modal');if(m)m.style.display='flex'}})</script>
 <script>
-/*jnoud-fallback-106*/
+/*jnoud-fallback-107*/
 document.addEventListener('click',function(e){
   var side=document.getElementById('side'),edge=document.getElementById('side-edge');
   if(e.target.closest('#btn-channels,#side-edge')){if(side)side.classList.add('open');if(edge)edge.classList.remove('show');}

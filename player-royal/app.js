@@ -126,9 +126,9 @@
 
   /* ================= التخزين ================= */
   var K = { acc: 'jnoud_account', accounts: 'jnoud_accounts', fav: 'jnoud_favs', last: 'jnoud_last', vol: 'jnoud_vol', set: 'jnoud_settings', hist: 'jnoud_history' };
-  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function lsGet(k, d) { try { if (window.jnoud && jnoud.storeGet) { var sv = jnoud.storeGet(k); if (sv !== null && sv !== undefined) return JSON.parse(sv); } var v = localStorage.getItem(k); if (v !== null && window.jnoud && jnoud.storeSet) jnoud.storeSet(k, v); return v === null ? d : JSON.parse(v); } catch (e) { return d; } } /*jnoud-file-store-107*/
+  function lsSet(k, v) { try { var txt = JSON.stringify(v); localStorage.setItem(k, txt); if (window.jnoud && jnoud.storeSet) jnoud.storeSet(k, txt); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { localStorage.removeItem(k); if (window.jnoud && jnoud.storeDel) jnoud.storeDel(k); } catch (e) {} }
 
   var settings = Object.assign({ quality: 'auto', font: 'medium', lang: 'ar', theme: 'royal' }, lsGet(K.set, {}));
   var favorites = new Set(lsGet(K.fav, []));
@@ -539,9 +539,7 @@
       if (last) playChannel(last, true);
     }).catch(function () {
       toast(t('err_connect'));
-      account = null; lsDel(K.acc);
-      showLoginScreen();
-      showLoginError();
+      /*jnoud-keep-account-107*/ if (accounts.length) showAccountScreen(); else { showLoginScreen(); showLoginError(); }
     });
   }
 
@@ -1301,5 +1299,6 @@
     showOnly('app');
     loadChannels();
   }
+  /*jnoud-auto-recover-107*/ if (!accounts.length && window.jnoud && jnoud.recoverAccounts) { jnoud.recoverAccounts().then(function(found){ if(found&&found.length){ accounts=found; lsSet(K.accounts,accounts); if(!account) showAccountScreen(); } }).catch(function(){}); }
   // غير ذلك: شاشة الدخول ظاهرة افتراضياً
 })();
