@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-20",
+  "label": "الأحد 20 ديسمبر 2026",
+  "files": {
+   "dz": "2026-12-20-dz.mp3",
+   "eg": "2026-12-20-eg.mp3",
+   "maghreb": "2026-12-20-maghreb.mp3",
+   "general": "2026-12-20-general.mp3"
+  }
+ },
+ {
   "date": "2026-12-19",
   "label": "السبت 19 ديسمبر 2026",
   "files": {
@@ -127,16 +137,6 @@
    "eg": "nashra/2026-12-07-eg.mp3",
    "general": "nashra/2026-12-07-general.mp3",
    "maghreb": "nashra/2026-12-07-maghreb.mp3"
-  }
- },
- {
-  "date": "2026-12-06",
-  "label": "الأحد 6 ديسمبر 2026",
-  "files": {
-   "dz": "nashra/2026-12-06-dz.mp3",
-   "eg": "nashra/2026-12-06-eg.mp3",
-   "general": "nashra/2026-12-06-general.mp3",
-   "maghreb": "nashra/2026-12-06-maghreb.mp3"
   }
  }
 ]
