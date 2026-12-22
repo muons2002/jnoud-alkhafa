@@ -151,7 +151,7 @@ var EMBEDDED_CHANNELS = [
   { n: 7, name: 'beIN Sports 7 HD', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_7_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true },
   { n: 8, name: 'beIN Sports 8 HD', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_8_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true },
   { n: 9, name: 'beIN Sports 9 HD', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_9_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true },
-  { n: 10, label: '1', name: 'beIN Sports 1 HD (قديم)', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true }
+  { n: 10, label: '—', name: 'beIN Sports 1 HD (قديم)', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true }
 ];
 var CHANNELS = EMBEDDED_CHANNELS.slice();
 var LS_KEY = 'bein_last_channel';
@@ -496,7 +496,8 @@ function buildGrid(){
     var tag = ch.coming_soon
       ? '<div class="soon-tag">قريبا</div>'
       : '<div class="live">▶ اضغط للتشغيل</div>';
-    b.innerHTML = '<div class="num">' + (ch.label || ch.n) + '</div><div class="nm">' + ch.name + '</div>' + tag;
+    var dispNum = ch.label || (/\(قديم\)/.test(ch.name) ? '—' : (/\(بديل\)/.test(ch.name) ? '1' : ch.n));
+    b.innerHTML = '<div class="num">' + dispNum + '</div><div class="nm">' + ch.name + '</div>' + tag;
     if (ch.coming_soon) {
       b.addEventListener('click', function(){ toast('قريبا'); });
     } else {
