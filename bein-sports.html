@@ -47,6 +47,8 @@ h1 b{color:#d4af37}
 .player-box{margin:16px auto 0;background:#000;border:1px solid rgba(243,198,165,.4);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .player-box.fs{position:fixed;inset:0;z-index:9999;margin:0;border:0;border-radius:0;display:flex;flex-direction:column}
 .player-box.fs video{flex:1;width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+#embedPlayer{display:none;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.player-box.fs #embedPlayer{flex:1;height:100%;aspect-ratio:auto}
 .player-box.fs.rot{top:50%;left:50%;right:auto;bottom:auto;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
 .player-box.fs.rot .bar{display:none}
 .exitfs{display:none;position:fixed;top:12px;inset-inline-end:12px;z-index:10001;background:rgba(0,0,0,.65);border:1px solid #d4af37;color:#fff;border-radius:10px;padding:8px 14px;font-size:14px}
@@ -103,6 +105,7 @@ footer{text-align:center;color:#c9a096;font-size:12px;padding:18px 12px 0}
 
   <div class="player-box" id="playerWrap">
     <video id="player" controls playsinline preload="none"></video>
+    <iframe id="embedPlayer" title="beIN Sports 1 HD (بديل)" allow="autoplay; fullscreen; encrypted-media" allowfullscreen referrerpolicy="no-referrer"></iframe>
     <div class="bar">
       <div class="status"><span class="dot" id="dot"></span><span id="statusText">اختر قناة من الأسفل للبدء</span></div>
       <div class="btns">
@@ -122,7 +125,7 @@ footer{text-align:center;color:#c9a096;font-size:12px;padding:18px 12px 0}
 
   <div class="upd">🔄 أي قناة جديدة تضاف من الموقع تظهر هنا بزر «تحديث القنوات» — من غير إعادة تثبيت.</div>
 
-  <div class="note">التشغيل عبر HLS — اختر قناة من الأسفل لبدء المشاهدة، ولا يبدأ أي بث تلقائياً عند فتح الصفحة.<br>البث من روابطك الخاصة (http) — لا يُستخدم أي بروكسي أو وسيط.</div>
+  <div class="note">التشغيل عبر HLS — اختر قناة من الأسفل لبدء المشاهدة، وتفتح الصفحة على beIN Sports 1 الشغالة.<br>البث من روابطك الخاصة (http) — لا يُستخدم أي بروكسي أو وسيط.</div>
   <footer>جنود الخفاء — حب الخير للغير · muons2002.dpdns.org</footer>
 </div>
 
@@ -138,7 +141,8 @@ function logoErr(img){
 
 /* القائمة المضمّنة — بديل احتياطي لو فشل جلب bein-channels.json (ملف محلي أو بلا نت) */
 var EMBEDDED_CHANNELS = [
-  { n: 1, name: 'beIN Sports 1 HD', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true },
+  { n: 1, name: 'beIN Sports 1 HD', url: 'https://edge22.358598.ir.cdn.ir/hls2/bein1.m3u8' },
+  { n: 11, label: '1', name: 'beIN Sports 1 HD (بديل)', url: 'https://footballii.ir/embed/bein1', type: 'embed' },
   { n: 2, name: 'beIN Sports 2 HD', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_2_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true },
   { n: 3, name: 'beIN Sports 3 HD', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_3_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true },
   { n: 4, name: 'beIN Sports 4 HD', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_4_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true },
@@ -147,11 +151,12 @@ var EMBEDDED_CHANNELS = [
   { n: 7, name: 'beIN Sports 7 HD', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_7_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true },
   { n: 8, name: 'beIN Sports 8 HD', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_8_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true },
   { n: 9, name: 'beIN Sports 9 HD', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_9_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true },
-  { n: 10, name: 'beIN Sports 1 HD (بديل)', url: 'https://edge22.358598.ir.cdn.ir/hls2/bein1.m3u8' }
+  { n: 10, label: '1', name: 'beIN Sports 1 HD (قديم)', url: 'http://dashclloudflare.ddns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8', coming_soon: true }
 ];
 var CHANNELS = EMBEDDED_CHANNELS.slice();
 var LS_KEY = 'bein_last_channel';
 var video = document.getElementById('player');
+var embedPlayer = document.getElementById('embedPlayer');
 var dot = document.getElementById('dot');
 var statusText = document.getElementById('statusText');
 var errbox = document.getElementById('errbox');
@@ -181,7 +186,7 @@ function normalizeChannels(data){
     if (!n || !name || !/^https?:\/\//.test(url)) continue;
     var dup = false;
     for (var j = 0; j < out.length; j++) if (out[j].n === n) dup = true;
-    if (!dup) out.push({ n: n, name: name, url: url, coming_soon: it.coming_soon === true });
+    if (!dup) out.push({ n: n, label: String(it.label || ''), name: name, url: url, type: it.type === 'embed' ? 'embed' : '', coming_soon: it.coming_soon === true });
   }
   return out;
 }
@@ -275,6 +280,20 @@ function loadChannel(n){
   markActive(n);
   hideError();
   if (hls) { hls.destroy(); hls = null; }
+  if (ch.type === 'embed') {
+    try { video.pause(); } catch (e) {}
+    video.removeAttribute('src'); video.load();
+    video.style.display = 'none';
+    embedPlayer.style.display = 'block';
+    embedPlayer.src = ch.url;
+    setStatus('playing', 'يعمل الآن — ' + ch.name + ' (الصوت بزر التفعيل داخل المشغّل)');
+    var ecard = document.querySelector('.ch[data-n="' + n + '"] .live');
+    if (ecard) ecard.textContent = '● يعمل الآن';
+    return;
+  }
+  embedPlayer.removeAttribute('src');
+  embedPlayer.style.display = 'none';
+  video.style.display = '';
   setStatus('loading', 'جارٍ تحميل ' + ch.name + '…');
   if (window.Hls && Hls.isSupported()) {
     hls = new Hls({ maxBufferLength: 30 });
@@ -477,7 +496,7 @@ function buildGrid(){
     var tag = ch.coming_soon
       ? '<div class="soon-tag">قريبا</div>'
       : '<div class="live">▶ اضغط للتشغيل</div>';
-    b.innerHTML = '<div class="num">' + ch.n + '</div><div class="nm">' + ch.name + '</div>' + tag;
+    b.innerHTML = '<div class="num">' + (ch.label || ch.n) + '</div><div class="nm">' + ch.name + '</div>' + tag;
     if (ch.coming_soon) {
       b.addEventListener('click', function(){ toast('قريبا'); });
     } else {
@@ -489,9 +508,9 @@ function buildGrid(){
 }
 
 function boot(){
-  /* لا تشغيل تلقائي: العضو يختار القناة بنفسه أولاً */
+  /* الافتراضية عند الفتح: beIN Sports 1 الشغالة */
   buildGrid();
-  setStatus('', 'اختر قناة من الأسفل للبدء');
+  loadChannel(1);
 }
 
 document.addEventListener('DOMContentLoaded', function(){
