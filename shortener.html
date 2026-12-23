@@ -100,7 +100,7 @@
           url: document.getElementById("url").value.trim(),
           slug: document.getElementById("slug").value.trim(),
           title: document.getElementById("title").value.trim(),
-          key: document.getElementById("key").value,
+          key: document.getElementById("key").value.trim(),
         }),
       });
       const data = await res.json();
@@ -108,7 +108,8 @@
       lastShort = data.short;
       document.getElementById("short").textContent = data.short;
       result.style.display = "block";
-      loadList();
+      try { const savedKey = localStorage.getItem("jnoud_board_key"); if (savedKey) document.getElementById("key").value = savedKey; } catch (e) {}
+  loadList();
     } catch (ex) {
       err.textContent = ex.message || "حصل خطأ — اتأكد من اللينك وكلمة السر";
     } finally {
