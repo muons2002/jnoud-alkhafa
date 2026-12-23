@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>رفع ملفات جنود الخفاء</title>
+<title>رفع وكتابة جنود الخفاء</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -45,6 +45,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .linkrow{display:flex;gap:8px}
 .linkrow input{flex:1;min-width:0;direction:ltr;text-align:left;font-family:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#081c33;color:var(--text)}
 .actions{display:flex;gap:8px;margin-top:8px}
+.tabs{display:flex;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:16px}
+.tab{flex:1;background:transparent;color:var(--muted);padding:11px 10px;font-size:16px;border-radius:10px}
+.tab.active{background:var(--cyan);color:#04263a}
+.field{width:100%;font-family:inherit;font-size:16px;color:var(--text);background:#081c33;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+textarea.field{min-height:220px;resize:vertical;line-height:1.9}
+.field::placeholder{color:var(--muted)}
+#writeMsg{min-height:24px;color:var(--muted);font-size:14px;margin-top:10px;text-align:center}
 footer{text-align:center;color:var(--muted);margin-top:20px;font-size:14px}
 @media(max-width:560px){h1{font-size:26px}.card{padding:16px}}
 </style>
@@ -53,8 +60,8 @@ footer{text-align:center;color:var(--muted);margin-top:20px;font-size:14px}
 <div class="wrap">
   <header>
     <div class="banner-wrap"><span class="banner-fallback">🦅 جنود الخفاء</span><img class="banner" src="https://muons2002.dpdns.org/royal-sharh.jpg" alt="شعار جنود الخفاء" onerror="this.remove()"></div>
-    <h1>👑 ارفع ملف</h1>
-    <div class="sub">ارفع الملف على Drive بتاعك، وخد <b>لينك التحميل</b> انشره في المجموعة — وبس كده.</div>
+    <h1>👑 ارفع أو اكتب</h1>
+    <div class="sub">ارفع ملف أو اكتب نص على Drive بتاعك، وخد <b>لينك التحميل</b> انشره في المجموعة — وبس كده.</div>
   </header>
 
   <div class="card">
@@ -63,6 +70,18 @@ footer{text-align:center;color:var(--muted);margin-top:20px;font-size:14px}
     <div class="row">
       <div id="authState">لسه ما سجلتش دخول بحساب Google.</div>
       <button id="signInBtn" class="btn-gold">تسجيل الدخول بـ Google</button>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button id="tabUpload" class="tab active" type="button">⬆️ ارفع ملف</button>
+      <button id="tabWrite" class="tab" type="button">✍️ اكتب نص</button>
+    </div>
+
+    <div id="writePanel" hidden>
+      <input id="writeTitle" class="field" type="text" placeholder="العنوان (اختياري)">
+      <textarea id="writeText" class="field" placeholder="اكتب أو الصق النص هنا…"></textarea>
+      <div style="text-align:center"><button id="saveTextBtn" class="btn-primary" type="button">💾 احفظ وخد اللينك</button></div>
+      <div id="writeMsg"></div>
     </div>
 
     <div id="drop">
@@ -304,6 +323,30 @@ function showLinks(item, fileId){
   });
 }
 
+
+/* ===== وضع الكتابة ===== */
+function setMode(write){
+  $("tabUpload").classList.toggle("active", !write);
+  $("tabWrite").classList.toggle("active", write);
+  $("drop").hidden = write;
+  $("writePanel").hidden = !write;
+}
+$("tabUpload").addEventListener("click", () => setMode(false));
+$("tabWrite").addEventListener("click", () => setMode(true));
+
+$("saveTextBtn").addEventListener("click", () => {
+  const text = $("writeText").value.trim();
+  const msg = $("writeMsg");
+  if(!text){ msg.textContent = "اكتب النص الأول يا بابا، وبعدين احفظ."; $("writeText").focus(); return; }
+  if(!accessToken){ msg.textContent = "سجّل دخول بـ Google الأول عشان الحفظ يبدأ."; return; }
+  msg.textContent = "";
+  let title = $("writeTitle").value.trim() || text.split(/\r?\n/)[0].trim();
+  title = title.replace(/[\\/:*?"<>|]/g, " ").replace(/\s+/g, " ").slice(0, 80).trim() || "نص جنود الخفاء";
+  const file = new File([text], title + ".txt", { type: "text/plain;charset=utf-8" });
+  addFiles([file]);
+  $("queue").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
 /* ===== سحب وإفلات واختيار ===== */
 const drop = $("drop");
 $("pickBtn").addEventListener("click", () => $("fileInput").click());
@@ -313,6 +356,7 @@ $("fileInput").addEventListener("change", e => { addFiles(e.target.files); e.tar
 drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
 
 setAuthUI();
+if(location.hash === "#write") setMode(true);
 window.addEventListener("load", initGIS);
 </script>
 </body>
