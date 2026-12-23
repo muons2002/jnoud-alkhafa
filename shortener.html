@@ -51,8 +51,6 @@
     <input id="slug" type="text" placeholder="مثال: aghani">
     <label>عنوان اللينك (اختياري)</label>
     <input id="title" type="text" placeholder="مثال: أغاني جنود الخفاء">
-    <label>كلمة السر *</label>
-    <input id="key" type="password" placeholder="كلمة سر الاختصار" required>
     <button type="submit">✂️ اختصر اللينك</button>
   </form>
   <p class="err" id="err"></p>
@@ -100,7 +98,6 @@
           url: document.getElementById("url").value.trim(),
           slug: document.getElementById("slug").value.trim(),
           title: document.getElementById("title").value.trim(),
-          key: document.getElementById("key").value.trim(),
         }),
       });
       const data = await res.json();
@@ -108,10 +105,9 @@
       lastShort = data.short;
       document.getElementById("short").textContent = data.short;
       result.style.display = "block";
-      try { const savedKey = localStorage.getItem("jnoud_board_key"); if (savedKey) document.getElementById("key").value = savedKey; } catch (e) {}
-  loadList();
+      loadList();
     } catch (ex) {
-      err.textContent = ex.message || "حصل خطأ — اتأكد من اللينك وكلمة السر";
+      err.textContent = ex.message || "حصل خطأ — اتأكد من اللينك";
     } finally {
       btn.disabled = false; btn.textContent = "✂️ اختصر اللينك";
     }
