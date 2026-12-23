@@ -1037,6 +1037,40 @@
     } catch (e) {}
   });
 
+  /* شريط تقدم الفيديو — منفصل عن شريط الصوت (ملحوظة بابا 23 ديسمبر 2026) */
+  var seekEl = $('vo-seek'), seekWrap = $('vo-seek-wrap'), seeking = false;
+  function fmtTime(s) {
+    if (!isFinite(s) || s < 0) return '0:00';
+    s = Math.floor(s);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    var mm = h ? String(m).padStart(2, '0') : String(m);
+    return (h ? h + ':' : '') + mm + ':' + String(sec).padStart(2, '0');
+  }
+  function updateSeek() {
+    var d = video.duration;
+    var live = !isFinite(d) || d <= 0;
+    seekWrap.style.display = live ? 'none' : 'flex';
+    if (live) return;
+    if (!seeking) seekEl.value = Math.round((video.currentTime / d) * 1000);
+    $('vo-time-cur').textContent = fmtTime(video.currentTime);
+    $('vo-time-dur').textContent = fmtTime(d);
+  }
+  seekEl.addEventListener('input', function () {
+    seeking = true;
+    var d = video.duration;
+    if (isFinite(d) && d > 0) $('vo-time-cur').textContent = fmtTime((seekEl.value / 1000) * d);
+  });
+  seekEl.addEventListener('change', function () {
+    var d = video.duration;
+    if (isFinite(d) && d > 0) { try { video.currentTime = (seekEl.value / 1000) * d; } catch (e) {} }
+    seeking = false;
+    updateSeek();
+  });
+  video.addEventListener('timeupdate', updateSeek);
+  video.addEventListener('durationchange', updateSeek);
+  video.addEventListener('loadedmetadata', updateSeek);
+  updateSeek();
+
   /* الصوت */
   function setVolume(v, silent) {
     v = Math.max(0, Math.min(100, Number(v) || 0));

@@ -174,7 +174,10 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 .vo-btn{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:10px 15px;font-weight:800;font-size:1rem;transition:background .15s ease,border-color .15s ease}
 .vo-btn:hover{border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.7)}
 .vo-btn.play{background:var(--grad-gold);border-color:var(--gold);color:#241a02;min-width:120px;box-shadow:0 4px 16px rgba(245,196,81,.35)}
-.vo-vol{flex:1 1 160px;display:flex;align-items:center;gap:8px;min-width:0}
+.vo-vol{flex:0 1 240px;display:flex;align-items:center;gap:8px;min-width:0}
+.vo-seek{display:flex;align-items:center;gap:10px;padding:0 14px}
+.vo-seek input{flex:1;min-width:80px;accent-color:var(--gold);height:6px;cursor:pointer}
+.vo-time{color:#fff;font-weight:800;font-size:.95rem;text-shadow:0 1px 5px #000;white-space:nowrap;direction:ltr}
 .vo-vol input{flex:1;min-width:50px;accent-color:var(--cyan)}
 
 /* أيقونة التشغيل/الإيقاف الكبيرة في نص الفيديو */
@@ -365,6 +368,11 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
           <div class="vo-top">
             <span class="vo-title" id="vo-title"></span>
             <button class="vo-x" id="vo-x" aria-label="تصغير ملء الشاشة">✕</button>
+          </div>
+          <div class="vo-seek" id="vo-seek-wrap">
+            <span class="vo-time" id="vo-time-cur">0:00</span>
+            <input type="range" id="vo-seek" min="0" max="1000" value="0" aria-label="شريط تقدم الفيديو">
+            <span class="vo-time" id="vo-time-dur">0:00</span>
           </div>
           <div class="vo-bottom">
             <button class="vo-btn play" id="vo-play">▶ تشغيل</button>
