@@ -70,7 +70,7 @@ footer{text-align:center;color:var(--muted);margin-top:20px;font-size:14px}
 
     <div class="row">
       <div id="authState">لسه ما سجلتش دخول بحساب Google.</div>
-      <button id="signInBtn" class="btn-gold">تسجيل الدخول بـ Google</button>
+      <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="signInBtn" class="btn-gold">تسجيل الدخول بـ Google</button><button id="signOutBtn" class="btn-ghost" type="button" hidden>تسجيل خروج</button></span>
     </div>
 
     <div class="tabs" role="tablist">
@@ -111,7 +111,39 @@ const CHUNK = 16 * 1024 * 1024; // 16MB، من مضاعفات 256KB زي ما Dr
 const configured = !GOOGLE_CLIENT_ID.startsWith("PUT_YOUR");
 const $ = id => document.getElementById(id);
 let tokenClient = null;
-let accessToken = null; // في الذاكرة بس، ما بيتخزنش في localStorage
+let accessToken = null;
+let tokenExpiresAt = 0;
+let silentRenewal = false;
+/* بطلب بابا: دخوله يفضل متسجل بعد تحديث الصفحة.
+   بنحفظ توكن الوصول ووقت انتهائه بس في localStorage — مفيش أي كلمة مرور،
+   والتوكن بصلاحية drive.file فقط (ملفات الصفحة دي بس). */
+const TOKEN_KEY = "junud_upload_drive_token_v1";
+
+function saveToken(resp){
+  accessToken = resp.access_token;
+  const secs = Number(resp.expires_in) || 3600;
+  tokenExpiresAt = Date.now() + secs * 1000;
+  try{ localStorage.setItem(TOKEN_KEY, JSON.stringify({ token: accessToken, expiresAt: tokenExpiresAt })); }catch(_){}
+}
+function clearSavedToken(){
+  accessToken = null; tokenExpiresAt = 0;
+  try{ localStorage.removeItem(TOKEN_KEY); }catch(_){}
+}
+function restoreSavedToken(){
+  try{
+    const raw = localStorage.getItem(TOKEN_KEY);
+    if(!raw) return false;
+    const saved = JSON.parse(raw);
+    if(saved && saved.token && Number(saved.expiresAt) > Date.now() + 60000){
+      accessToken = saved.token; tokenExpiresAt = Number(saved.expiresAt);
+      return true;
+    }
+  }catch(_){}
+  return false; // منتهي أو تالف: هنحاول تجديد صامت بعد تحميل GIS
+}
+function hasSavedToken(){
+  try{ return !!localStorage.getItem(TOKEN_KEY); }catch(_){ return false; }
+}
 const items = [];
 
 function fmtSize(n){
@@ -126,6 +158,7 @@ function setAuthUI(){
     ? "✅ مسجل دخول، جاهز ترفع ملفاتك على Drive بتاعك."
     : "لسه ما سجلتش دخول بحساب Google.";
   $("signInBtn").textContent = accessToken ? "تبديل الحساب" : "تسجيل الدخول بـ Google";
+  $("signOutBtn").hidden = !accessToken;
 }
 
 function initGIS(){
@@ -138,12 +171,29 @@ function initGIS(){
     client_id: GOOGLE_CLIENT_ID,
     scope: DRIVE_SCOPE,
     callback: resp => {
-      if(resp && resp.access_token){ accessToken = resp.access_token; setAuthUI(); pump(); }
+      const wasSilent = silentRenewal; silentRenewal = false;
+      if(resp && resp.access_token){ saveToken(resp); setAuthUI(); pump(); }
+      else if(wasSilent){ clearSavedToken(); setAuthUI(); }
       else $("authState").textContent = "تسجيل الدخول ما كملش، جرّب تاني.";
     },
-    error_callback: () => { $("authState").textContent = "تسجيل الدخول اتلغى أو حصلت مشكلة، جرّب تاني."; }
+    error_callback: () => {
+      const wasSilent = silentRenewal; silentRenewal = false;
+      if(wasSilent){ clearSavedToken(); setAuthUI(); return; }
+      $("authState").textContent = "تسجيل الدخول اتلغى أو حصلت مشكلة، جرّب تاني.";
+    }
   });
+  if(!accessToken && hasSavedToken()){
+    // التوكن المحفوظ انتهى: تجديد صامت من غير ما بابا يضغط حاجة
+    silentRenewal = true;
+    try{ tokenClient.requestAccessToken({ prompt: "" }); }
+    catch(_){ silentRenewal = false; clearSavedToken(); setAuthUI(); }
+  }
 }
+
+$("signOutBtn").addEventListener("click", () => {
+  clearSavedToken(); setAuthUI();
+  $("authState").textContent = "سجلت خروج، دوس تسجيل الدخول لما تحب ترجع.";
+});
 
 $("signInBtn").addEventListener("click", () => {
   if(!configured) return;
@@ -225,7 +275,7 @@ async function uploadItem(item){
       },
       body: JSON.stringify({ name: file.name, mimeType: file.type || "application/octet-stream" })
     });
-    if(start.status === 401){ accessToken = null; setAuthUI(); throw new Error("انتهت جلسة الدخول، سجّل دخول تاني واضغط إعادة محاولة."); }
+    if(start.status === 401){ clearSavedToken(); setAuthUI(); throw new Error("انتهت جلسة الدخول، سجّل دخول تاني واضغط إعادة محاولة."); }
     if(!start.ok) throw new Error("Drive رفض بدء الرفع (كود " + start.status + ").");
     const sessionUrl = start.headers.get("Location");
     if(!sessionUrl) throw new Error("Drive ما بعتش لينك جلسة الرفع.");
@@ -279,7 +329,7 @@ function uploadChunks(item, sessionUrl){
           offset = range ? parseInt(range.split("-")[1], 10) + 1 : end;
           sendNext();
         } else if(xhr.status === 401){
-          accessToken = null; setAuthUI();
+          clearSavedToken(); setAuthUI();
           reject(new Error("انتهت جلسة الدخول، سجّل دخول تاني واضغط إعادة محاولة."));
         } else {
           reject(new Error("الرفع وقف (كود " + xhr.status + ")، اضغط إعادة محاولة."));
@@ -357,6 +407,7 @@ $("fileInput").addEventListener("change", e => { addFiles(e.target.files); e.tar
 ["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
 
+restoreSavedToken();
 setAuthUI();
 if(location.hash === "#write") setMode(true);
 window.addEventListener("load", initGIS);
