@@ -60,6 +60,7 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
   <img class="royal-head" src="https://muons2002.dpdns.org/royal-sharh.jpg" alt="شعار جنود الخفاء">
   <h1>👑 اكتب منشور</h1>
   <p class="sub">اكتب أو الصق النص، احفظ، وخد اللينك انشره في المجموعة — وبس كده.</p>
+  <p class="sub" id="visits" style="color:#F5C451;font-weight:800"></p>
 
   <label for="fTitle">العنوان (اختياري)</label>
   <input type="text" id="fTitle" placeholder="لو سبته فاضي هيتاخد من أول سطر">
@@ -185,6 +186,9 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
     window.scrollTo({top:0,behavior:'smooth'});
   });
   window.loadItems=function(){
+    api('/admin/stats').then(function(d){
+      if(d && typeof d.visits==='number') document.getElementById('visits').textContent='👁 زيارات صفحة الشرح: '+d.visits;
+    }).catch(function(){});
     api('/admin/list').then(function(d){
       var box=document.getElementById('items');
       var items=(d.items||[]).filter(function(it){return it.active!==false});
