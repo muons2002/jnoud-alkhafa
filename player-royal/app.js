@@ -1046,23 +1046,29 @@
     var mm = h ? String(m).padStart(2, '0') : String(m);
     return (h ? h + ':' : '') + mm + ':' + String(sec).padStart(2, '0');
   }
-  function updateSeek() {
+  function effDuration() {
     var d = video.duration;
-    var live = !isFinite(d) || d <= 0;
-    seekWrap.style.display = live ? 'none' : 'flex';
-    if (live) return;
-    if (!seeking) seekEl.value = Math.round((video.currentTime / d) * 1000);
+    if (isFinite(d) && d > 0) return d;
+    try { if (video.seekable && video.seekable.length) { var e = video.seekable.end(video.seekable.length - 1); if (isFinite(e) && e > 0) return e; } } catch (err) {}
+    return 0;
+  }
+  function updateSeek() {
+    var d = effDuration();
+    var isVod = current && (current.kind === 'vod' || current.kind === 'episode');
+    seekWrap.style.display = (isVod || d > 0) ? 'flex' : 'none';
+    seekEl.disabled = !(d > 0);
+    if (!seeking && d > 0) seekEl.value = Math.round((video.currentTime / d) * 1000);
     $('vo-time-cur').textContent = fmtTime(video.currentTime);
-    $('vo-time-dur').textContent = fmtTime(d);
+    $('vo-time-dur').textContent = d > 0 ? fmtTime(d) : '--:--';
   }
   seekEl.addEventListener('input', function () {
     seeking = true;
-    var d = video.duration;
-    if (isFinite(d) && d > 0) $('vo-time-cur').textContent = fmtTime((seekEl.value / 1000) * d);
+    var d = effDuration();
+    if (d > 0) $('vo-time-cur').textContent = fmtTime((seekEl.value / 1000) * d);
   });
   seekEl.addEventListener('change', function () {
-    var d = video.duration;
-    if (isFinite(d) && d > 0) { try { video.currentTime = (seekEl.value / 1000) * d; } catch (e) {} }
+    var d = effDuration();
+    if (d > 0) { try { video.currentTime = (seekEl.value / 1000) * d; } catch (e) {} }
     seeking = false;
     updateSeek();
   });

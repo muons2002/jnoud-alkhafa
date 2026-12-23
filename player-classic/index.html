@@ -483,14 +483,14 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 
 <script src="vendor/hls.min.js"></script>
 <script src="vendor/mpegts.min.js"></script>
-<script src="app.js?v=108"></script>
+<script src="app.js?v=111"></script>
 
 <div id="about-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center">
   <div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:420px;width:92%;text-align:center;color:var(--text)">
     <img src="assets/gs-emblem.png" style="width:80px;height:80px;object-fit:contain">
     <h2 style="margin:10px 0">مشغّل جنود الخفاء</h2>
     <p>جنود الخفاء (حب الخير للغير)</p>
-    <p id="about-version">الإصدار 1.0</p>
+    <p id="about-version">الإصدار 1.0 — واجهة 111</p>
     <button id="btn-update" style="background:#1e9be0;color:#fff;border:none;border-radius:999px;padding:10px 26px;font-weight:800;cursor:pointer;margin:12px 0">تحديث الآن</button>
     <p style="color:var(--muted)">© جنود الخفاء — جميع الحقوق محفوظة</p>
     <button id="btn-about-close" style="background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 22px;cursor:pointer">إغلاق</button>
@@ -499,7 +499,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 <script>
 document.addEventListener('click',function(e){
  if(e.target.closest('#btn-about,#btn-about-bottom,#btn-about-out')){var m=document.getElementById('about-modal');m.style.display='flex';
-  fetch('https://muons2002.dpdns.org/player-classic/version.json?x='+Date.now()).then(r=>r.json()).then(v=>{document.getElementById('about-version').textContent='الإصدار 1.0'}).catch(()=>{})}
+  fetch('https://muons2002.dpdns.org/player-classic/version.json?x='+Date.now()).then(r=>r.json()).then(v=>{document.getElementById('about-version').textContent='الإصدار 1.0 — واجهة 111'+(v.version>111?' (متاح تحديث واجهة '+v.version+')':'')}).catch(()=>{})}
  if(e.target.closest('#btn-about-close')||e.target.id==='about-modal')document.getElementById('about-modal').style.display='none';
  if(e.target.id==='btn-update'){e.target.textContent='جاري التحديث...';if(window.jnoud&&window.jnoud.updateNow){window.jnoud.updateNow().then(ok=>{if(!ok){e.target.textContent='أنت على آخر إصدار ✓';setTimeout(()=>e.target.textContent='تحديث الآن',3000)}})}else location.reload()}
 });
@@ -531,7 +531,7 @@ d.addEventListener('mousedown',function(e){e.preventDefault();var x=e.clientX,w=
 </script>
 <script>setInterval(function(){var a=document.querySelector('main'),b=document.getElementById('btn-about-out');if(b)b.style.display=(a&&a.offsetParent!==null)?'none':'block'},500);document.addEventListener('click',function(e){if(e.target.id==='btn-about-out'){var m=document.getElementById('about-modal');if(m)m.style.display='flex'}})</script>
 <script>
-/*jnoud-fallback-110*/
+/*jnoud-fallback-111*/
 document.addEventListener('click',function(e){
   var side=document.getElementById('side'),edge=document.getElementById('side-edge');
   if(e.target.closest('#btn-channels,#side-edge')){if(side)side.classList.add('open');if(edge)edge.classList.remove('show');}
