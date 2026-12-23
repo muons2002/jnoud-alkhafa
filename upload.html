@@ -42,6 +42,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .status{font-size:14px;color:var(--muted)}
 .status.ok{color:var(--ok)} .status.err{color:var(--err)}
 .links{display:grid;gap:8px;margin-top:10px}
+.linklabel{font-size:13px;color:var(--muted);margin-top:4px}
 .linkrow{display:flex;gap:8px}
 .linkrow input{flex:1;min-width:0;direction:ltr;text-align:left;font-family:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#081c33;color:var(--text)}
 .actions{display:flex;gap:8px;margin-top:8px}
@@ -310,7 +311,8 @@ function showLinks(item, fileId){
   const view = "https://drive.google.com/file/d/" + fileId + "/view?usp=sharing";
   const box = item.el.querySelector(".links");
   box.innerHTML = "";
-  [["لينك التحميل المباشر", download], ["لينك المشاهدة على Drive", view]].forEach(([label, url]) => {
+  [["⬇️ لينك التحميل المباشر — ده اللي تنشره، بينزّل الملف على طول", download], ["👁️ لينك المشاهدة — يفتح الملف على Drive الأول قبل التحميل", view]].forEach(([label, url]) => {
+    const cap = document.createElement("div"); cap.className = "linklabel"; cap.textContent = label; box.appendChild(cap);
     const row = document.createElement("div"); row.className = "linkrow";
     const input = document.createElement("input"); input.readOnly = true; input.value = url; input.title = label;
     const btn = document.createElement("button"); btn.className = "btn-ghost"; btn.textContent = "نسخ";
