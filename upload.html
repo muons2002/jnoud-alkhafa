@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفع ملفات جنود الخفاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--navy:#07182e;--navy2:#0b2748;--cyan:#22c7e8;--gold:#d9a441;--text:#f4f8fc;--muted:#a9bfd3;--card:#0d2b4d;--line:#1d4a73;--ok:#2ecc71;--err:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#14406e,var(--navy));color:var(--text);min-height:100vh;padding:20px 16px 20px}
+.wrap{max-width:760px;margin:auto}
+header{text-align:center;margin-bottom:16px}
+.banner-wrap{position:relative;width:100%;height:54px;border-radius:14px;border:1px solid rgba(217,164,65,.55);overflow:hidden;background:linear-gradient(135deg,#0b2748,#14406e 55%,#3a2a08);display:flex;align-items:center;justify-content:center}
+.banner-fallback{font-size:20px;font-weight:800;color:var(--gold);letter-spacing:.5px}
+.banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+h1{margin:14px 0 4px;font-size:27px;font-weight:800}
+.sub{color:var(--muted);font-size:16px;line-height:1.8}
+.sub b{color:var(--gold)}
+.card{background:linear-gradient(180deg,var(--card),var(--navy2));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#setupWarning{display:none;text-align:center;color:var(--muted);font-size:14px;margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+#authState{color:var(--muted);font-size:15px}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 30px;font-weight:800;font-size:18px}
+.btn-primary{background:var(--cyan);color:#04263a}
+.btn-gold{background:var(--gold);color:#2b1c02}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);padding:7px 16px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+#drop{border:2px dashed var(--cyan);border-radius:16px;padding:30px 18px;text-align:center;background:rgba(34,199,232,.06);transition:.15s}
+#drop.over{background:rgba(34,199,232,.18);border-color:var(--gold)}
+#drop .big{font-size:40px}
+#drop p{margin:8px 0;color:var(--muted)}
+#queue{margin-top:18px;display:grid;gap:12px}
+.item{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.name{font-weight:700;word-break:break-all}
+.size{color:var(--muted);font-size:13px;white-space:nowrap}
+.bar{height:10px;background:#081c33;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .2s}
+.status{font-size:14px;color:var(--muted)}
+.status.ok{color:var(--ok)} .status.err{color:var(--err)}
+.links{display:grid;gap:8px;margin-top:10px}
+.linkrow{display:flex;gap:8px}
+.linkrow input{flex:1;min-width:0;direction:ltr;text-align:left;font-family:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#081c33;color:var(--text)}
+.actions{display:flex;gap:8px;margin-top:8px}
+footer{text-align:center;color:var(--muted);margin-top:20px;font-size:14px}
+@media(max-width:560px){h1{font-size:26px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="banner-wrap"><span class="banner-fallback">🦅 جنود الخفاء</span><img class="banner" src="https://muons2002.dpdns.org/royal-sharh.jpg" alt="شعار جنود الخفاء" onerror="this.remove()"></div>
+    <h1>👑 ارفع ملف</h1>
+    <div class="sub">ارفع الملف على Drive بتاعك، وخد <b>لينك التحميل</b> انشره في المجموعة — وبس كده.</div>
+  </header>
+
+  <div class="card">
+    <div id="setupWarning">الربط مع Drive لسه بيتجهز</div>
+
+    <div class="row">
+      <div id="authState">لسه ما سجلتش دخول بحساب Google.</div>
+      <button id="signInBtn" class="btn-gold">تسجيل الدخول بـ Google</button>
+    </div>
+
+    <div id="drop">
+      <div class="big">⬆️</div>
+      <p><b>اسحب الملفات هنا وسيبها</b><br>أو اختارها من جهازك، ملف واحد أو كذا ملف مع بعض.</p>
+      <button id="pickBtn" class="btn-primary">اختيار ملفات</button>
+      <input type="file" id="fileInput" multiple hidden>
+    </div>
+
+    <div id="queue"></div>
+  </div>
+
+  <footer>© جنود الخفاء — جميع الحقوق محفوظة</footer>
+</div>
+
+<script>
+"use strict";
+/* ===== الإعداد الوحيد المطلوب =====
+   حط هنا Google OAuth Client ID بتاع بابا (من Google Cloud Console).
+   شكله بيكون: 1234567890-xxxx.apps.googleusercontent.com
+   طول ما القيمة placeholder، الصفحة هتوري رسالة الإعداد والرفع هيبقى واقف. */
+const GOOGLE_CLIENT_ID = "486317804220-uqvird2d0c3c1n4e4o9ecl2t6n5c7l4i.apps.googleusercontent.com";
+const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file"; // صلاحية ملفات الصفحة دي بس
+const CHUNK = 16 * 1024 * 1024; // 16MB، من مضاعفات 256KB زي ما Drive بيطلب
+
+const configured = !GOOGLE_CLIENT_ID.startsWith("PUT_YOUR");
+const $ = id => document.getElementById(id);
+let tokenClient = null;
+let accessToken = null; // في الذاكرة بس، ما بيتخزنش في localStorage
+const items = [];
+
+function fmtSize(n){
+  if(n < 1024) return n + " بايت";
+  const u = ["كيلوبايت","ميجابايت","جيجابايت"]; let i = -1;
+  do { n /= 1024; i++; } while(n >= 1024 && i < u.length - 1);
+  return n.toFixed(n >= 100 ? 0 : 1) + " " + u[i];
+}
+
+function setAuthUI(){
+  $("authState").textContent = accessToken
+    ? "✅ مسجل دخول، جاهز ترفع ملفاتك على Drive بتاعك."
+    : "لسه ما سجلتش دخول بحساب Google.";
+  $("signInBtn").textContent = accessToken ? "تبديل الحساب" : "تسجيل الدخول بـ Google";
+}
+
+function initGIS(){
+  if(!configured){ $("setupWarning").style.display = "block"; $("signInBtn").disabled = true; return; }
+  if(!(window.google && google.accounts && google.accounts.oauth2)){
+    $("authState").textContent = "جارٍ تحميل تسجيل دخول Google… لو طول، حدّث الصفحة.";
+    setTimeout(initGIS, 500); return;
+  }
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: GOOGLE_CLIENT_ID,
+    scope: DRIVE_SCOPE,
+    callback: resp => {
+      if(resp && resp.access_token){ accessToken = resp.access_token; setAuthUI(); pump(); }
+      else $("authState").textContent = "تسجيل الدخول ما كملش، جرّب تاني.";
+    },
+    error_callback: () => { $("authState").textContent = "تسجيل الدخول اتلغى أو حصلت مشكلة، جرّب تاني."; }
+  });
+}
+
+$("signInBtn").addEventListener("click", () => {
+  if(!configured) return;
+  if(!tokenClient){ initGIS(); return; }
+  tokenClient.requestAccessToken({ prompt: accessToken ? "select_account" : "consent" });
+});
+
+/* ===== قائمة الملفات ===== */
+function addFiles(fileList){
+  for(const file of fileList){
+    const el = document.createElement("div");
+    el.className = "item";
+    el.innerHTML =
+      '<div class="top"><span class="name"></span><span class="size"></span></div>' +
+      '<div class="bar"><div class="fill"></div></div>' +
+      '<div class="status">في الانتظار…</div>' +
+      '<div class="actions"><button class="btn-ghost cancel">إلغاء</button>' +
+      '<button class="btn-ghost retry" style="display:none">إعادة محاولة</button></div>' +
+      '<div class="links"></div>';
+    el.querySelector(".name").textContent = file.name;
+    el.querySelector(".size").textContent = fmtSize(file.size);
+    $("queue").appendChild(el);
+    const item = { file, el, state: "waiting", xhr: null };
+    el.querySelector(".cancel").addEventListener("click", () => cancelItem(item));
+    el.querySelector(".retry").addEventListener("click", () => { item.state = "waiting"; render(item); pump(); });
+    items.push(item);
+  }
+  pump();
+}
+
+function render(item, pct, msg, cls){
+  if(pct != null) item.el.querySelector(".fill").style.width = pct + "%";
+  const st = item.el.querySelector(".status");
+  if(msg){ st.textContent = msg; st.className = "status" + (cls ? " " + cls : ""); }
+  item.el.querySelector(".cancel").style.display = (item.state === "uploading" || item.state === "waiting") ? "" : "none";
+  item.el.querySelector(".retry").style.display = (item.state === "error" || item.state === "cancelled") ? "" : "none";
+}
+
+function cancelItem(item){
+  item.state = "cancelled";
+  if(item.xhr) item.xhr.abort();
+  render(item, null, "اتلغى الرفع.", "err");
+  pump();
+}
+
+let active = 0;
+function pump(){
+  if(!configured){
+    items.filter(i => i.state === "waiting").forEach(i =>
+      render(i, 0, "الربط مع Drive لسه بيتجهز.", "err"));
+    return;
+  }
+  if(!accessToken){
+    items.filter(i => i.state === "waiting").forEach(i =>
+      render(i, 0, "سجّل دخول بـ Google الأول عشان الرفع يبدأ."));
+    return;
+  }
+  while(active < 2){
+    const next = items.find(i => i.state === "waiting");
+    if(!next) return;
+    active++;
+    uploadItem(next).finally(() => { active--; pump(); });
+  }
+}
+
+/* ===== رفع قابل للاستئناف على Drive ===== */
+async function uploadItem(item){
+  const { file } = item;
+  item.state = "uploading";
+  render(item, 0, "بنجهز الرفع على Drive…");
+  try{
+    const start = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + accessToken,
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-Upload-Content-Type": file.type || "application/octet-stream",
+        "X-Upload-Content-Length": String(file.size)
+      },
+      body: JSON.stringify({ name: file.name, mimeType: file.type || "application/octet-stream" })
+    });
+    if(start.status === 401){ accessToken = null; setAuthUI(); throw new Error("انتهت جلسة الدخول، سجّل دخول تاني واضغط إعادة محاولة."); }
+    if(!start.ok) throw new Error("Drive رفض بدء الرفع (كود " + start.status + ").");
+    const sessionUrl = start.headers.get("Location");
+    if(!sessionUrl) throw new Error("Drive ما بعتش لينك جلسة الرفع.");
+
+    const fileId = await uploadChunks(item, sessionUrl);
+    if(item.state === "cancelled") return;
+
+    render(item, 100, "خلص الرفع، بنجهز لينك التحميل…");
+    const share = await fetch("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId) + "/permissions", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
+      body: JSON.stringify({ role: "reader", type: "anyone" })
+    });
+    if(!share.ok) throw new Error("الملف اترفع بس مشاركته فشلت (كود " + share.status + ")، افتحه من Drive وشاركه يدوياً.");
+
+    item.state = "done";
+    render(item, 100, "✅ اترفع وبقى جاهز للتحميل.", "ok");
+    showLinks(item, fileId);
+  }catch(e){
+    if(item.state === "cancelled") return;
+    item.state = "error";
+    render(item, null, "❌ " + (e && e.message ? e.message : "حصل خطأ في الرفع، جرّب تاني."), "err");
+  }
+}
+
+function uploadChunks(item, sessionUrl){
+  const { file } = item;
+  return new Promise((resolve, reject) => {
+    let offset = 0;
+    const sendNext = () => {
+      if(item.state === "cancelled") return reject(new Error("cancelled"));
+      const end = Math.min(offset + CHUNK, file.size);
+      const chunk = file.slice(offset, end);
+      const xhr = new XMLHttpRequest();
+      item.xhr = xhr;
+      xhr.open("PUT", sessionUrl, true);
+      xhr.setRequestHeader("Content-Range", "bytes " + offset + "-" + (end - 1) + "/" + file.size);
+      xhr.upload.onprogress = ev => {
+        if(ev.lengthComputable){
+          const done = offset + ev.loaded;
+          render(item, Math.round(done / file.size * 100),
+            "بيترفع… " + fmtSize(done) + " من " + fmtSize(file.size));
+        }
+      };
+      xhr.onload = () => {
+        if(xhr.status === 200 || xhr.status === 201){
+          try{ resolve(JSON.parse(xhr.responseText).id); }
+          catch(_){ reject(new Error("الرفع خلص بس رد Drive مش مفهوم.")); }
+        } else if(xhr.status === 308){
+          const range = xhr.getResponseHeader("Range"); // bytes=0-N
+          offset = range ? parseInt(range.split("-")[1], 10) + 1 : end;
+          sendNext();
+        } else if(xhr.status === 401){
+          accessToken = null; setAuthUI();
+          reject(new Error("انتهت جلسة الدخول، سجّل دخول تاني واضغط إعادة محاولة."));
+        } else {
+          reject(new Error("الرفع وقف (كود " + xhr.status + ")، اضغط إعادة محاولة."));
+        }
+      };
+      xhr.onerror = () => reject(new Error("النت قطع أثناء الرفع، اضغط إعادة محاولة."));
+      xhr.onabort = () => reject(new Error("cancelled"));
+      xhr.send(chunk);
+    };
+    if(file.size === 0){ // ملف فاضي: PUT واحد من غير أجزاء
+      const xhr = new XMLHttpRequest(); item.xhr = xhr;
+      xhr.open("PUT", sessionUrl, true);
+      xhr.setRequestHeader("Content-Range", "bytes */0");
+      xhr.onload = () => {
+        if(xhr.status === 200 || xhr.status === 201){
+          try{ resolve(JSON.parse(xhr.responseText).id); }catch(_){ reject(new Error("رد Drive مش مفهوم.")); }
+        } else reject(new Error("الرفع وقف (كود " + xhr.status + ")."));
+      };
+      xhr.onerror = () => reject(new Error("النت قطع أثناء الرفع."));
+      xhr.send();
+      return;
+    }
+    sendNext();
+  });
+}
+
+function showLinks(item, fileId){
+  const download = "https://drive.google.com/uc?export=download&id=" + fileId;
+  const view = "https://drive.google.com/file/d/" + fileId + "/view?usp=sharing";
+  const box = item.el.querySelector(".links");
+  box.innerHTML = "";
+  [["لينك التحميل المباشر", download], ["لينك المشاهدة على Drive", view]].forEach(([label, url]) => {
+    const row = document.createElement("div"); row.className = "linkrow";
+    const input = document.createElement("input"); input.readOnly = true; input.value = url; input.title = label;
+    const btn = document.createElement("button"); btn.className = "btn-ghost"; btn.textContent = "نسخ";
+    btn.addEventListener("click", async () => {
+      try{ await navigator.clipboard.writeText(url); btn.textContent = "اتنسخ ✅"; }
+      catch(_){ input.select(); document.execCommand("copy"); btn.textContent = "اتنسخ ✅"; }
+      setTimeout(() => btn.textContent = "نسخ", 1800);
+    });
+    row.append(input, btn); box.appendChild(row);
+  });
+}
+
+/* ===== سحب وإفلات واختيار ===== */
+const drop = $("drop");
+$("pickBtn").addEventListener("click", () => $("fileInput").click());
+$("fileInput").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+
+setAuthUI();
+window.addEventListener("load", initGIS);
+</script>
+</body>
+</html>
