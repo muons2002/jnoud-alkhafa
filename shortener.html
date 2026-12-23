@@ -67,12 +67,11 @@
   <h2 class="sec">📊 الروابط المختصرة</h2>
   <div class="cards" id="list"><p class="note">جارٍ تحميل الروابط…</p></div>
   <p class="note">النقرات تُحسب من اللينكات المختصرة بتاعتنا — زيارات روبوتات فيسبوك للمعاينة لا تُحسب.<br>
-  لينك عايز له معاينة بصورة على فيسبوك؟ قول لجوليا تعمله صفحة تحويل خاصة زي سجل النشاط.</p>
+  اللينك المختصر بيظهر بمعاينة الصفحة الأصلية نفسها عند النشر.</p>
 </div>
 <script>
   // لو اتغير اسم الـ Worker بعد النشر، غيّر السطر ده بس
   const WORKER_BASE = "https://jnoud-links.m-uons2002.workers.dev";
-  const DOMAIN_BASE = "https://muons2002.dpdns.org";
   let lastShort = "";
 
   function copyText(t) {
@@ -123,7 +122,7 @@
       if (!slugs.length) { box.innerHTML = '<p class="note">لسه مفيش روابط مختصرة.</p>'; return; }
       box.innerHTML = slugs.map(s => {
         const d = data[s];
-        const short = DOMAIN_BASE + "/r/" + s;
+        const short = WORKER_BASE + "/r/" + s;
         return '<div class="card"><h2>' + d.title + '</h2>' +
           '<div class="url">' + d.url + '</div>' +
           '<div class="clicks">' + d.clicks.toLocaleString("ar-EG") + ' <small>نقرة</small></div>' +
