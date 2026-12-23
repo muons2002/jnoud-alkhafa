@@ -61,7 +61,7 @@ body{margin:0;font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;color:#EAF6
   var API='https://jnoud-notes.m-uons2002.workers.dev';
   var id=new URLSearchParams(location.search).get('id')||'';
   var box=document.getElementById('box');
-  try{fetch(API+'/visit',{method:'POST',keepalive:true}).catch(function(){})}catch(e){}
+  try{fetch(API+'/visit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id})}).catch(function(){})}catch(e){}
   function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
   function linkify(s){return s.replace(/https?:\/\/[^\s<]+/g,function(u){var t=u.replace(/&amp;/g,'&');return '<a href="'+t+'" target="_blank" rel="noopener">'+u+'</a>'})}
   function fmt(ts){var d=new Date(ts);return d.toLocaleDateString('ar-EG')+' — '+d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}

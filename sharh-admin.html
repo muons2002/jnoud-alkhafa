@@ -186,16 +186,18 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
     window.scrollTo({top:0,behavior:'smooth'});
   });
   window.loadItems=function(){
-    api('/admin/stats').then(function(d){
-      if(d && typeof d.visits==='number') document.getElementById('visits').textContent='👁 زيارات صفحة الشرح: '+d.visits;
+    var postVisits={};
+    var statsP=api('/admin/stats').then(function(d){
+      if(d && typeof d.visits==='number') document.getElementById('visits').textContent='👁 زيارات صفحة الشرح: الإجمالي '+d.visits+' — النهاردة '+(d.today||0)+' — امبارح '+(d.yesterday||0);
+      if(d && d.posts) postVisits=d.posts;
     }).catch(function(){});
-    api('/admin/list').then(function(d){
+    Promise.all([statsP,api('/admin/list')]).then(function(res){ var d=res[1];
       var box=document.getElementById('items');
       var items=(d.items||[]).filter(function(it){return it.active!==false});
       if(!items.length){box.innerHTML='<div style="color:rgba(230,243,250,.6);font-size:14px">مفيش منشورات لسه.</div>';return}
       box.innerHTML=items.map(function(it){
         var when=fmt(it.ts); if(it.exp) when+=' • ⏰ يتدمر '+new Date(it.exp).toLocaleDateString('ar-EG')+' '+new Date(it.exp).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
-        return '<div class="mrow"><div class="t">'+esc(it.title)+'<span>'+when+'</span></div>'+
+        return '<div class="mrow"><div class="t">'+esc(it.title)+'<span>'+when+' • 👁 '+(postVisits[it.id]||0)+' زيارة</span></div>'+
         '<button data-link="'+it.id+'">🔗 اللينك</button><button class="del" data-del="'+it.id+'">حذف</button></div>';
       }).join('');
       box.querySelectorAll('[data-link]').forEach(function(b){b.addEventListener('click',function(){
