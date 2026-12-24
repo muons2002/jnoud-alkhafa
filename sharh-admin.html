@@ -101,7 +101,7 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
   function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
   function open(){gate.style.display='none';document.body.style.overflow='';loadItems()}
   var saved='';try{saved=localStorage.getItem('jnoud_board_key')||''}catch(e){}
-  if(saved){sha(saved).then(function(h){if(h===HASH)open()}).catch(function(){})}
+  if(saved){sha(saved.trim()).then(function(h){if(h===HASH){try{localStorage.setItem('jnoud_board_key',saved.trim())}catch(e){} open()}else{try{localStorage.removeItem('jnoud_board_key')}catch(e){}}}).catch(function(){})}
   function tryKey(){
     var v=document.getElementById('gateKey').value.trim();
     if(!v)return;
@@ -118,7 +118,7 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
 (function(){
   var API='https://jnoud-notes.m-uons2002.workers.dev';
   var PAGE='https://jnoud-notes.m-uons2002.workers.dev/share?id=';
-  function key(){try{return localStorage.getItem('jnoud_board_key')||''}catch(e){return''}}
+  function key(){try{return (localStorage.getItem('jnoud_board_key')||'').trim()}catch(e){return''}}
   function api(path,body){
     return fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json','X-Key':key()},body:JSON.stringify(body||{})}).then(function(r){return r.json()});
   }
@@ -194,6 +194,7 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
     Promise.all([statsP,api('/admin/list')]).then(function(res){ var d=res[1];
       var box=document.getElementById('items');
       var items=(d.items||[]).filter(function(it){return it.active!==false});
+      if(d && d.error){box.innerHTML='<div style="color:#ff9d9d;font-size:14px">المفتاح المحفوظ مش شغال — حدّث الصفحة واكتب المفتاح من جديد.</div>';try{localStorage.removeItem('jnoud_board_key')}catch(e){} return}
       if(!items.length){box.innerHTML='<div style="color:rgba(230,243,250,.6);font-size:14px">مفيش منشورات لسه.</div>';return}
       box.innerHTML=items.map(function(it){
         var when=fmt(it.ts); if(it.exp) when+=' • ⏰ يتدمر '+new Date(it.exp).toLocaleDateString('ar-EG')+' '+new Date(it.exp).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
