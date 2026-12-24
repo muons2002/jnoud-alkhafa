@@ -99,7 +99,7 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
   var gate=document.getElementById('gate');
   document.body.style.overflow='hidden';
   function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
-  function open(){gate.style.display='none';document.body.style.overflow='';loadItems()}
+  function open(){gate.style.display='none';document.body.style.overflow='';if(window.loadItems)loadItems();else setTimeout(function(){if(window.loadItems)loadItems()},300)}
   var saved='';try{saved=localStorage.getItem('jnoud_board_key')||''}catch(e){}
   if(saved){sha(saved.trim()).then(function(h){if(h===HASH){try{localStorage.setItem('jnoud_board_key',saved.trim())}catch(e){} open()}else{try{localStorage.removeItem('jnoud_board_key')}catch(e){}}}).catch(function(){})}
   function tryKey(){
