@@ -120,7 +120,11 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
   var PAGE='https://jnoud-notes.m-uons2002.workers.dev/share?id=';
   function key(){try{return (localStorage.getItem('jnoud_board_key')||'').trim()}catch(e){return''}}
   function api(path,body){
-    return fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json','X-Key':key()},body:JSON.stringify(body||{})}).then(function(r){return r.json()});
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ctl.abort()},15000):null;
+    var opts={method:'POST',headers:{'Content-Type':'application/json','X-Key':key()},body:JSON.stringify(body||{})};
+    if(ctl)opts.signal=ctl.signal;
+    return fetch(API+path,opts).then(function(r){if(timer)clearTimeout(timer);return r.json()},function(e){if(timer)clearTimeout(timer);throw e});
   }
   function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
   function wrapLines(x,text,maxW,maxLines){
@@ -186,19 +190,20 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
     window.scrollTo({top:0,behavior:'smooth'});
   });
   window.loadItems=function(){
-    var postVisits={};
-    var statsP=api('/admin/stats').then(function(d){
+    var box=document.getElementById('items');
+    box.innerHTML='<div style="color:rgba(230,243,250,.6);font-size:14px">جارٍ التحميل…</div>';
+    // القائمة لوحدها: العداد ما يعطلهاش لو اتأخر
+    api('/admin/stats').then(function(d){
       if(d && typeof d.visits==='number') document.getElementById('visits').textContent='👁 زيارات صفحة الشرح: الإجمالي '+d.visits+' — النهاردة '+(d.today||0)+' — امبارح '+(d.yesterday||0);
-      if(d && d.posts) postVisits=d.posts;
+      if(d && d.posts){document.querySelectorAll('[data-visits]').forEach(function(el){el.textContent=(d.posts[el.getAttribute('data-visits')]||0)+' زيارة'})}
     }).catch(function(){});
-    Promise.all([statsP,api('/admin/list')]).then(function(res){ var d=res[1];
-      var box=document.getElementById('items');
-      var items=(d.items||[]).filter(function(it){return it.active!==false});
+    api('/admin/list').then(function(d){
+      var items=((d&&d.items)||[]).filter(function(it){return it.active!==false});
       if(d && d.error){box.innerHTML='<div style="color:#ff9d9d;font-size:14px">المفتاح المحفوظ مش شغال — حدّث الصفحة واكتب المفتاح من جديد.</div>';try{localStorage.removeItem('jnoud_board_key')}catch(e){} return}
       if(!items.length){box.innerHTML='<div style="color:rgba(230,243,250,.6);font-size:14px">مفيش منشورات لسه.</div>';return}
       box.innerHTML=items.map(function(it){
         var when=fmt(it.ts); if(it.exp) when+=' • ⏰ يتدمر '+new Date(it.exp).toLocaleDateString('ar-EG')+' '+new Date(it.exp).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
-        return '<div class="mrow"><div class="t">'+esc(it.title)+'<span>'+when+' • 👁 '+(postVisits[it.id]||0)+' زيارة</span></div>'+
+        return '<div class="mrow"><div class="t">'+esc(it.title)+'<span>'+when+' • 👁 <b data-visits="'+it.id+'">…</b></span></div>'+
         '<button data-link="'+it.id+'">🔗 اللينك</button><button class="del" data-del="'+it.id+'">حذف</button></div>';
       }).join('');
       box.querySelectorAll('[data-link]').forEach(function(b){b.addEventListener('click',function(){
@@ -206,12 +211,15 @@ textarea{min-height:190px;resize:vertical;line-height:1.85}
         function done(){b.textContent='✅ اتنسخ'; setTimeout(function(){b.textContent='🔗 اللينك'},1600)}
         if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done).catch(function(){})}else{var ta=document.createElement('textarea');ta.value=link;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
       })});
-      items.forEach(function(it){if(!it.hasOg)makeOg(it.id,it.title,it.body)});
+      items.forEach(function(it){if(!it.hasOg && it.body)makeOg(it.id,it.title,it.body)});
       box.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){
         if(!confirm('حذف المنشور ده نهائياً؟ اللينك بتاعه هيقف.'))return;
         api('/admin/del',{id:b.getAttribute('data-del')}).then(loadItems);
       })});
-    }).catch(function(){document.getElementById('items').innerHTML='<div style="color:#ff9d9d;font-size:14px">تعذر تحميل القائمة.</div>'});
+    }).catch(function(){
+      box.innerHTML='<div style="color:#ff9d9d;font-size:14px">تعذر تحميل القائمة. <button id="retryLoad">🔄 حاول تاني</button></div>';
+      var rb=document.getElementById('retryLoad'); if(rb)rb.addEventListener('click',loadItems);
+    });
   };
 })();
 </script>
