@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ركن الشاشات — مجاني | جنود الخفاء</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,'Segoe UI',Tahoma,Arial,sans-serif;background:#071426;color:#fff;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 40px}
+h1{text-align:center;font-size:clamp(30px,6vw,52px);margin:10px 0 6px;color:#7dd3fc}
+.sub{text-align:center;font-size:clamp(17px,3vw,24px);color:#e2e8f0;margin:0 0 8px}
+.note{text-align:center;color:#94a3b8;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+button.sys{font:inherit;font-size:21px;font-weight:700;padding:22px 14px;border:2px solid #155e75;border-radius:16px;background:linear-gradient(160deg,#0b2a4a,#0e3a5f);color:#fff;cursor:pointer}
+button.sys:hover,button.sys:focus{border-color:#38bdf8;outline:3px solid rgba(56,189,248,.35)}
+button.sys.active{background:linear-gradient(160deg,#0369a1,#0284c7);border-color:#7dd3fc}
+#result{margin-top:26px}
+.card{background:#0b2239;border:1px solid #164e63;border-radius:16px;padding:18px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:23px;color:#7dd3fc}
+.badge{display:inline-block;background:#16a34a;color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-inline-start:8px;vertical-align:middle}
+.warn{color:#fbbf24}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.step{background:#0b2239;border:1px solid #164e63;border-radius:14px;padding:16px;font-size:17px;line-height:1.7}
+.step b{color:#38bdf8;font-size:26px;display:block}
+h2{color:#7dd3fc;margin:34px 0 6px}
+footer{text-align:center;color:#94a3b8;margin-top:40px}
+a{color:#38bdf8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📺 ركن الشاشات — مجاني</h1>
+<p class="sub">للغلابة اللي ملهمش غير اللي قدامهم — اختار نظام شاشتك</p>
+<p class="note">أندرويد بعدين، مش مستبعد</p>
+
+<div class="grid" id="systems"></div>
+<div id="result" aria-live="polite"></div>
+
+<h2>إزاي تشغّل SS IPTV؟</h2>
+<div class="steps">
+<div class="step"><b>1</b>نزّله من متجر الشاشة، وسامسونج القديم بفلاشة تفضل راكبة.</div>
+<div class="step"><b>2</b>هات الكود من إعدادات التطبيق واضغط Get Code.</div>
+<div class="step"><b>3</b>اربط موبايلك: افتح موقع SS IPTV وحط الكود ورابط M3U.</div>
+<div class="step"><b>4</b>شغّل: ارجع للشاشة وحدّث القائمة واختار قناتك.</div>
+</div>
+<p class="warn">بياخد رابط قائمة M3U بس، مش دخول Xtream مباشر. صاحب Xtream هيحتاج المحوّل المحلي بتاعنا عشان يجهز الرابط. مجاني بجد، لا تفعيل، لا MAC.</p>
+
+<footer>© جنود الخفاء — جميع الحقوق محفوظة</footer>
+</div>
+<script>
+var DATA={
+"samsung-new":{label:"Samsung أحدث (Tizen)",players:[
+["IPTV Smarters","لو ظهر في متجر الشاشة، مجاني، Xtream/M3U. تنبيه: ممكن يفشل لو سيرفر المزود مش متسجل عند مطوّر التطبيق."],
+["OttPlayer عبر MSX","مجاني، بيشتغل من خلال Media Station X على الشاشة."],
+["Pleione","خيار متقدم للمتمكنين، مش الحل الأساسي للعضو العادي، ومش متحقق إنه مجاني بلا تفعيل مدفوع."]]},
+
+"lg":{label:"LG webOS",players:[
+["SS IPTV","من متجر الشاشة حيث يظهر، مجاني بلا تفعيل، M3U فقط."],
+["OttPlayer","مجاني من متجر الشاشة حيث يظهر."],
+["TiviBro / webOS IPTV","مجاني، بديل إضافي حيث يظهر في المتجر."]]},
+"vidaa":{label:"Hisense VIDAA",players:[
+["SS IPTV","من متجر VIDAA حيث يظهر حسب الموديل والبلد، مجاني بلا تفعيل، M3U فقط."],
+["OttPlayer عبر MSX","مجاني من خلال Media Station X."],
+["لا ثالث مجاني مؤكد","مش هنقدّم خيار مش متأكدين منه."]]},
+"samsung-old":{label:"Samsung 2012–2019",players:[
+["SS IPTV بفلاشة","نسخة سنة الشاشة من الموقع الرسمي، والفلاشة تفضل راكبة، M3U فقط."],
+["OttPlayer عبر MSX","مجاني من خلال Media Station X حيث يشتغل على الموديل."]]},
+"philips-sony":{label:"Philips / Sony غير أندرويد",players:[
+["SS IPTV من المتصفح","افتح app.ss-iptv.com، تجريبي والنتيجة حسب الموديل، M3U فقط."],
+["OttPlayer عبر MSX","مجاني من خلال Media Station X حيث يشتغل على الموديل."]]},
+"titan":{label:"Philips Titan OS",players:[
+["Anume","من المتجر الرسمي، والتفعيل المدفوع متوقف حالياً، فمش هنقدّمه كمجاني مؤكد."],
+["SS IPTV من المتصفح","افتح app.ss-iptv.com، تجريبي والنتيجة حسب الموديل، M3U فقط."],
+["مفيش مشغّل معروف تاني","ولا تثبيت فلاشة رسمي؛ مشغّل الويب بتاعنا مرحلة جاية، وجهاز HDMI حل أخير غير مجاني."]]}
+};
+var box=document.getElementById('systems'),res=document.getElementById('result');
+Object.keys(DATA).forEach(function(k){
+ var b=document.createElement('button');b.className='sys';b.textContent=DATA[k].label;b.dataset.key=k;
+ b.onclick=function(){
+  document.querySelectorAll('button.sys').forEach(function(x){x.classList.remove('active')});
+  b.classList.add('active');
+  var html='<h2>'+DATA[k].label+'</h2>';
+  DATA[k].players.forEach(function(p){
+   var badge=(p[0].indexOf('لا ثالث')===0||p[0].indexOf('مفيش مشغّل')===0||p[0]==='Pleione'||p[0]==='Anume')?'':'<span class="badge">مجاني</span>';
+   html+='<div class="card"><h3>'+p[0]+badge+'</h3><p>'+p[1]+'</p></div>';
+  });
+  res.innerHTML=html;
+ };
+ box.appendChild(b);
+});
+</script>
+</body>
+</html>
