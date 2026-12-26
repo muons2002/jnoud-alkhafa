@@ -11,7 +11,7 @@
   --navy:#081226; --navy2:#0b1c38; --panel:#0e2242; --panel2:#12294e;
   --cyan:#22c8f5; --cyan-dim:#1599c4; --gold:#f5c451; --gold-dim:#c9932b;
   --text:#eaf2ff; --muted:#9db4d6; --line:#1d3a63; --danger:#ff6b6b;
-  --fs:17px; --radius:14px;
+  --fs:15px; --side-w:380px; --radius:14px;
   --grad-gold:linear-gradient(180deg,#ffd97a,#f5c451);
   --grad-panel:linear-gradient(180deg,#10294f,var(--panel) 55%,#0c1d3a 100%);
   --shadow-soft:0 6px 18px rgba(0,0,0,.28);
@@ -60,8 +60,8 @@ html[data-theme="royalblue"] .ch-star{color:#5a76c4}
 html[data-theme="royalblue"] ::placeholder{color:#a9bde8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:var(--fs)}
-.win-titlebar{position:fixed;top:0;inset-inline:0;height:36px;justify-content:space-between;background:linear-gradient(180deg,#0d2142,#081426);color:var(--gold);border-bottom:1px solid rgba(245,196,81,.35);font-weight:800;display:flex;align-items:center;padding:0 14px;z-index:999;-webkit-app-region:drag}
-body{padding-top:36px;box-sizing:border-box;font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);height:100vh;overflow:hidden}
+.win-titlebar{position:fixed;top:0;inset-inline:0;height:30px;justify-content:space-between;background:#1283d8;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;z-index:999;-webkit-app-region:drag}
+body{padding-top:30px;box-sizing:border-box;font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);height:100vh;overflow:hidden}
 button{font-family:inherit;cursor:pointer}
 input,select{font-family:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -213,7 +213,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 .card span{color:var(--muted);font-size:.88rem}
 
 /* ---------- القائمة الجانبية ---------- */
-.side{position:fixed;top:36px;bottom:0;inset-inline-end:0;width:min(290px,88vw);z-index:60;transform:translateX(-110%);transition:transform .55s ease;background:linear-gradient(180deg,var(--panel2),var(--panel) 30%);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 44px rgba(0,0,0,.65)} .side.open{transform:none} #jnoud-drag{display:none!important} #side-edge{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:59;width:22px;height:96px;border-radius:0 48px 48px 0;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-left:none;color:#fff;font-size:1.3rem;display:none;align-items:center;justify-content:center;cursor:pointer} #side-edge.show{display:flex}
+.side{position:fixed;top:30px;bottom:0;inset-inline-end:0;width:min(var(--side-w),88vw);z-index:60;transform:translateX(-110%);transition:transform .55s ease;background:linear-gradient(180deg,var(--panel2),var(--panel) 30%);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 44px rgba(0,0,0,.65)} .side.open{transform:none} #jnoud-drag{display:none!important} #side-edge{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:59;width:22px;height:96px;border-radius:0 48px 48px 0;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-left:none;color:#fff;font-size:1.3rem;display:none;align-items:center;justify-content:center;cursor:pointer} #side-edge.show{display:flex}
 .side h2{padding:14px 16px 8px;font-size:1.15rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #btn-back{display:none;background:var(--navy2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 12px;font-weight:800;font-size:1rem;flex:none}
 #btn-back.show{display:inline-block}
@@ -261,12 +261,12 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--cyan);color:var(--text);padding:12px 24px;border-radius:999px;font-weight:700;z-index:80;display:none;box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 1px rgba(34,200,245,.15);max-width:90vw;text-align:center}
 #toast.err{border-color:var(--danger)}
 .kbd-hint{color:var(--muted);font-size:.82rem;text-align:center;padding:6px 0 0}
-@media (max-width:1100px){.side{width:340px}}
-@media (max-width:900px){.side{width:300px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1100px){.side{width:min(var(--side-w),88vw)}}
+@media (max-width:900px){.side{width:min(var(--side-w),88vw)}.cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){
   #btn-channels{display:inline-block}
   #btn-side-close{display:inline-block}
-  .side{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(340px,86vw);z-index:40;transform:translateX(-110%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.6);border-radius:0}
+  .side{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(var(--side-w),86vw);z-index:40;transform:translateX(-110%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.6);border-radius:0}
   .side.open{transform:none}
   main{padding:12px}
   .cards{grid-template-columns:repeat(2,1fr)}
@@ -276,7 +276,7 @@ main{flex:1;display:flex;gap:16px;padding:16px 20px;min-height:0}
 #sub-modal .card{max-width:320px;padding:14px}#sub-modal .card h2{font-size:16px}
 #a-overlay{position:absolute;top:14px;left:14px;z-index:8;display:none;direction:ltr;text-align:left;background:rgba(0,0,0,.55);color:#fff;font-family:Consolas,'Courier New',monospace;font-size:15px;line-height:1.55;padding:8px 12px;border-radius:4px;pointer-events:none;white-space:pre-line}
 #a-overlay.open{display:block}.icon-btn{width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:14px}.icon-btn svg{width:23px;height:23px}
-.win-btns{display:flex;gap:4px;-webkit-app-region:no-drag}.win-btns button{width:44px;height:28px;background:none;border:none;color:var(--gold);font-size:15px;cursor:pointer;border-radius:6px}.win-btns button:hover{background:rgba(245,196,81,.18);color:var(--gold)}#win-close:hover{background:#c0392b;color:#fff}
+#side-resize{position:absolute;top:0;bottom:0;right:0;width:12px;cursor:col-resize;z-index:5;background:linear-gradient(90deg,transparent,rgba(245,196,81,.35))}#side-resize:hover{background:rgba(245,196,81,.55)}#win-pin.on{background:rgba(245,196,81,.9);color:#081226}.win-btns{display:flex;gap:0;-webkit-app-region:no-drag}.win-btns button{width:38px;height:30px;background:transparent;border:none;color:#fff;font-size:12px;cursor:pointer;border-radius:0;padding:0}.win-btns button:hover{background:rgba(255,255,255,.18);color:#fff}#win-close:hover{background:#e81123;color:#fff}
 .acc-head{flex:none}.acc-grid{min-height:0;scrollbar-width:thin}.acc-grid::-webkit-scrollbar{display:block;width:8px}.acc-grid::-webkit-scrollbar-track{background:transparent}.acc-grid::-webkit-scrollbar-thumb{background:rgba(245,196,81,.55);border-radius:99px}
 .acc-del{inset-inline-start:auto;inset-inline-end:-8px;background:linear-gradient(135deg,#e5484d,#b42318);color:#fff}.acc-server-edit{top:28px}
 .acc-grid{border:none;outline:none;box-shadow:none}
@@ -292,7 +292,7 @@ html[data-theme="royal"] .acc-total{display:block}
 /* بابا: نشيل أول حرف/رقم ونكتفي بالشعار المجنح جوه الدائرة */
 .acc-letter{display:none!important}
 html[data-theme="royal"] body{font-family:'Noto Kufi Arabic','Cairo',sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#16305c 0%,transparent 55%),radial-gradient(900px 700px at 0% 110%,#10294f 0%,transparent 55%),#050f22}
-html[data-theme="royal"] .win-titlebar{background:linear-gradient(180deg,#0a1c3a,#061228);letter-spacing:.2px}
+html[data-theme="royal"] .win-titlebar{background:#1283d8;color:#fff}
 html[data-theme="royal"] #account-screen,html[data-theme="royal"] #login-screen{background:transparent;padding:52px 22px 18px}
 html[data-theme="royal"] .login-card.wide{max-width:min(1240px,96vw);background:linear-gradient(180deg,rgba(16,38,76,.92),rgba(7,19,42,.96));border:1px solid rgba(245,196,81,.28);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05);padding:22px 34px 14px}
 html[data-theme="royal"] .acc-head{text-align:start;display:flex;align-items:center;gap:18px;border-bottom:1px solid rgba(245,196,81,.22);padding-bottom:16px;flex-wrap:wrap}
@@ -326,7 +326,7 @@ html[data-theme="royal"] .cbtn{border-radius:999px;background:rgba(255,255,255,.
 html[data-theme="royal"] .video-overlay{background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent 24%,transparent 72%,rgba(0,0,0,.35))}
 html[data-theme="royal"] .vo-bottom{justify-content:center;width:min(900px,94vw);margin:0 auto 22px;background:rgba(8,22,48,.78);backdrop-filter:blur(14px);border:1px solid rgba(245,196,81,.35);border-radius:999px;padding:12px 20px;box-shadow:0 22px 50px rgba(0,0,0,.55)}
 html[data-theme="royal"] .vo-btn{border-radius:999px;background:rgba(8,22,48,.72);backdrop-filter:blur(10px)}
-html[data-theme="royal"] .side{top:110px;bottom:110px;left:18px;inset-inline-end:auto;width:min(360px,88vw);background:rgba(8,22,48,.66);backdrop-filter:blur(16px);border:1px solid rgba(245,196,81,.32);border-radius:22px;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+html[data-theme="royal"] .side{top:110px;bottom:110px;left:18px;inset-inline-end:auto;width:min(var(--side-w),88vw);background:rgba(8,22,48,.66);backdrop-filter:blur(16px);border:1px solid rgba(245,196,81,.32);border-radius:22px;box-shadow:0 26px 60px rgba(0,0,0,.6)}
 html[data-theme="royal"] #side-search{border-radius:999px;background:rgba(0,0,0,.4);border-color:rgba(245,196,81,.3);padding:12px 18px}
 html[data-theme="royal"] #side-tabs{justify-content:flex-start;gap:10px;padding:4px 14px 14px}
 html[data-theme="royal"] #side-tabs button{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 20px;color:var(--text);font-size:1.05rem;background:rgba(255,255,255,.05)}
@@ -434,7 +434,7 @@ html[data-theme="royal"] .controls{position:static;bottom:auto;inset-inline-star
 html[data-theme="royal"] .cbtn{border-radius:10px;background:var(--navy2)}
 html[data-theme="royal"] .vo-bottom{justify-content:flex-start;width:auto;margin:0;background:transparent;backdrop-filter:none;border:none;border-radius:0;padding:12px 14px;box-shadow:none}
 html[data-theme="royal"] .vo-btn{border-radius:10px;background:rgba(0,0,0,.55);backdrop-filter:none}
-html[data-theme="royal"] .side{top:36px;bottom:0;left:auto;inset-inline-end:0;width:min(290px,88vw);transform:translateX(-110%);background:linear-gradient(180deg,var(--panel2),var(--panel) 30%);backdrop-filter:none;border:1px solid rgba(245,196,81,.35);border-radius:var(--radius);box-shadow:0 0 44px rgba(0,0,0,.65)}
+html[data-theme="royal"] .side{top:30px;bottom:0;left:auto;inset-inline-end:0;width:min(var(--side-w),88vw);transform:translateX(-110%);background:linear-gradient(180deg,var(--panel2),var(--panel) 30%);backdrop-filter:none;border:1px solid rgba(245,196,81,.35);border-radius:var(--radius);box-shadow:0 0 44px rgba(0,0,0,.65)}
 html[data-theme="royal"] .side.open{transform:none}
 html[data-theme="royal"] #side-search{border-radius:10px;background:rgba(0,0,0,.35);border-color:var(--line);padding:10px 12px}
 html[data-theme="royal"] #side-tabs{justify-content:space-between;gap:0;padding:2px 20px 12px}
@@ -445,7 +445,7 @@ html[data-theme="royal"] .ch-row:hover,html[data-theme="royal"] .pkg-row:hover{b
 html[data-theme="royal"] .ch-row:hover{border-inline-start:3px solid var(--cyan)}
 html[data-theme="royal"] .ch-row.active{background:rgba(245,196,81,.09);border-color:var(--gold);box-shadow:none}
 @media (max-width:900px){html[data-theme="royal"] .side{width:300px}}
-@media (max-width:760px){html[data-theme="royal"] .side{top:0;bottom:0;width:min(340px,86vw);border-radius:0}html[data-theme="royal"] main{padding:12px}}
+@media (max-width:760px){html[data-theme="royal"] .side{top:0;bottom:0;width:min(var(--side-w),86vw);border-radius:0}html[data-theme="royal"] main{padding:12px}}
 
 /* ===== إصلاح 100 من سكرينات بابا: اسم الحساب وتباين زرار الإيقاف ===== */
 /* اسم/رقم الحساب ظاهر كبير تحت الدائرة، لا ينكمش في عمود البطاقة المرن */
@@ -513,8 +513,33 @@ html[data-theme="royal"] .acc-card.acc-add{background:var(--grad-gold)!important
 </style>
 </head>
 <body>
-<div class="win-titlebar"><span>مشغّل جنود الخفاء الذهبي الملكي</span><span class="win-btns"><button id="win-min" title="تصغير">—</button><button id="win-max" title="تكبير">▢</button><button id="win-close" title="إغلاق">✕</button></span></div>
-<script>document.addEventListener('click',function(e){if(!window.jnoud)return;if(e.target.id==='win-min')jnoud.minimize();if(e.target.id==='win-max')jnoud.maximize();if(e.target.id==='win-close')jnoud.close()})</script>
+<div class="win-titlebar"><span>مشغّل جنود الخفاء الذهبي الملكي</span><span class="win-btns"><button id="win-pin" title="تثبيت فوق كل التطبيقات" aria-label="تثبيت فوق كل التطبيقات" aria-pressed="false">📌</button><button id="win-min" title="تصغير">—</button><button id="win-max" title="تكبير">▢</button><button id="win-close" title="إغلاق">✕</button></span></div>
+<script>
+(function(){
+  var saved=parseInt(localStorage.getItem('jnoud_side_width')||'',10);
+  if(saved>=260&&saved<=720)document.documentElement.style.setProperty('--side-w',saved+'px');
+  document.addEventListener('click',function(e){
+    if(e.target.id==='win-pin'){var b=e.target;
+      if(window.jnoud&&jnoud.togglePin){jnoud.togglePin().then(function(on){b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',on?'true':'false');b.title=on?'مثبت فوق كل التطبيقات — اضغط للتحرير':'تثبيت فوق كل التطبيقات';});}
+      else{var on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');}
+      return;}
+    if(!window.jnoud)return;
+    if(e.target.id==='win-min')jnoud.minimize();
+    if(e.target.id==='win-max')jnoud.maximize();
+    if(e.target.id==='win-close')jnoud.close();
+  });
+  document.addEventListener('pointerdown',function(e){
+    if(e.target.id!=='side-resize')return;
+    e.preventDefault();
+    var side=document.getElementById('side'),startX=e.clientX,startW=side.getBoundingClientRect().width;
+    function move(ev){var w=Math.max(260,Math.min(720,Math.round(startW+(ev.clientX-startX))));document.documentElement.style.setProperty('--side-w',w+'px');}
+    function up(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);
+      var w=Math.round(side.getBoundingClientRect().width);localStorage.setItem('jnoud_side_width',String(w));
+      if(window.jnoud&&jnoud.storeSet)jnoud.storeSet('jnoud_side_width',JSON.stringify(w));}
+    document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);
+  });
+})();
+</script>
 
 <!-- ======== اختيار الحساب ======== -->
 <div id="account-screen">
@@ -639,7 +664,7 @@ html[data-theme="royal"] .acc-card.acc-add{background:var(--grad-gold)!important
     </section>
 
     <div id="jnoud-drag" title="اسحب لتغيير العرض" style="width:10px;flex:none;cursor:col-resize;border-radius:6px;background:rgba(245,196,81,.25)"></div>
-    <aside class="side" id="side">
+    <aside class="side" id="side"><div id="side-resize" title="اسحب لتوسيع أو تضييق قائمة القنوات"></div>
       <h2><button id="btn-back" aria-label="رجوع">←</button><span id="side-title">القنوات</span><button id="btn-side-close" aria-label="إغلاق القائمة">✕</button></h2>
       <input id="side-search" type="search" placeholder="بحث..." autocomplete="off">
       <div id="side-tabs"><button data-tab="live" class="on">Live</button><button data-tab="vod">Vod</button><button data-tab="series">Series</button></div>
@@ -711,14 +736,14 @@ html[data-theme="royal"] .acc-card.acc-add{background:var(--grad-gold)!important
 
 <script src="vendor/hls.min.js"></script>
 <script src="vendor/mpegts.min.js"></script>
-<script src="app.js?v=113"></script>
+<script src="app.js?v=114"></script>
 
 <div id="about-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center">
   <div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:420px;width:92%;text-align:center;color:var(--text)">
     <img src="assets/gs-emblem.png" style="width:80px;height:80px;object-fit:contain">
     <h2 style="margin:10px 0">مشغّل جنود الخفاء</h2>
     <p>جنود الخفاء (حب الخير للغير)</p>
-    <p id="about-version">الإصدار 1.0 — واجهة 113</p>
+    <p id="about-version">الإصدار 1.0 — واجهة 114</p>
     <button id="btn-update" style="background:#1e9be0;color:#fff;border:none;border-radius:999px;padding:10px 26px;font-weight:800;cursor:pointer;margin:12px 0">تحديث الآن</button>
     <p style="color:var(--muted)">© جنود الخفاء — جميع الحقوق محفوظة</p>
     <button id="btn-about-close" style="background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 22px;cursor:pointer">إغلاق</button>
@@ -727,7 +752,7 @@ html[data-theme="royal"] .acc-card.acc-add{background:var(--grad-gold)!important
 <script>
 document.addEventListener('click',function(e){
  if(e.target.closest('#btn-about,#btn-about-bottom,#btn-about-out')){var m=document.getElementById('about-modal');m.style.display='flex';
-  fetch('https://muons2002.dpdns.org/player-royal/version.json?x='+Date.now()).then(r=>r.json()).then(v=>{document.getElementById('about-version').textContent='الإصدار 1.0 — واجهة 113'+(v.version>113?' (متاح تحديث واجهة '+v.version+')':'')}).catch(()=>{})}
+  fetch('https://muons2002.dpdns.org/player-royal/version.json?x='+Date.now()).then(r=>r.json()).then(v=>{document.getElementById('about-version').textContent='الإصدار 1.0 — واجهة 114'+(v.version>114?' (متاح تحديث واجهة '+v.version+')':'')}).catch(()=>{})}
  if(e.target.closest('#btn-about-close')||e.target.id==='about-modal')document.getElementById('about-modal').style.display='none';
  if(e.target.id==='btn-update'){e.target.textContent='جاري التحديث...';if(window.jnoud&&window.jnoud.updateNow){window.jnoud.updateNow().then(r=>{if(r&&r.ok&&!r.updated){e.target.textContent='أنت على آخر إصدار ✓ (واجهة '+r.current+')';setTimeout(()=>e.target.textContent='تحديث الآن',3000)}else if(!r||!r.ok){e.target.textContent='فشل التحديث: '+((r&&r.error)||'سبب غير معروف');setTimeout(()=>e.target.textContent='تحديث الآن',8000)}}).catch(err=>{e.target.textContent='فشل التحديث: '+err;setTimeout(()=>e.target.textContent='تحديث الآن',8000)})}else location.reload()}
 });
@@ -759,7 +784,7 @@ d.addEventListener('mousedown',function(e){e.preventDefault();var x=e.clientX,w=
 </script>
 <script>setInterval(function(){var a=document.querySelector('main'),b=document.getElementById('btn-about-out');if(b)b.style.display=(a&&a.offsetParent!==null)?'none':'block'},500);document.addEventListener('click',function(e){if(e.target.id==='btn-about-out'){var m=document.getElementById('about-modal');if(m)m.style.display='flex'}})</script>
 <script>
-/*jnoud-fallback-113*/
+/*jnoud-fallback-114*/
 document.addEventListener('click',function(e){
   var side=document.getElementById('side'),edge=document.getElementById('side-edge');
   if(e.target.closest('#btn-channels,#side-edge')){if(side)side.classList.add('open');if(edge)edge.classList.remove('show');}

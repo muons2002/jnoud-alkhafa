@@ -197,7 +197,7 @@
     document.documentElement.dir = settings.lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
-    var fs = { small: '15px', medium: '17px', large: '20px' }[settings.font] || '17px';
+    var fs = { small: '13px', medium: '15px', large: '17px' }[settings.font] || '15px';
     document.documentElement.style.setProperty('--fs', fs);
     $('set-quality').value = settings.quality;
     $('set-font').value = settings.font;
