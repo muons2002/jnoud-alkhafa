@@ -253,6 +253,7 @@ function goHome(){
 }
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') goHome(); });
 function curList(){
+  if(!cur) return [];
   const q = document.getElementById('q').value.trim();
   const all = DATA[cur.id] || [];
   return q ? all.filter(x => x.t.includes(q)) : all;
