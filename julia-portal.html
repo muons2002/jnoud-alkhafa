@@ -4,10 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>جوليا — لوحة التحكم</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="fav-julia-portal-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="fav-julia-portal-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="جوليا — لوحة التحكم">
+<meta property="og:description" content="لوحة تحكم جوليا في جنود الخفاء">
+<meta property="og:image" content="https://muons2002.dpdns.org/og-julia-portal.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Cairo', sans-serif; background: #14100a; color: #f5eeda; padding: 18px; }
+  body { font-family:'Segoe UI',Tahoma,Arial,sans-serif; background: #14100a; color: #f5eeda; padding: 18px; }
   .wrap { max-width: 960px; margin: 0 auto; }
   header { text-align: center; padding: 26px 10px 18px; border-bottom: 2px solid #c9932b; margin-bottom: 18px; }
   header h1 { font-size: 44px; font-weight: 900; background: linear-gradient(90deg, #f5c451, #c9932b, #f5c451); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -39,8 +46,8 @@
   <div style="text-align:center;max-width:340px;width:100%;">
     <div style="font-size:40px;font-weight:900;background:linear-gradient(90deg,#f5c451,#c9932b,#f5c451);-webkit-background-clip:text;background-clip:text;color:transparent;">جوليا</div>
     <p style="color:#d8c690;margin:8px 0 18px;">بوابة خاصة — بكلمة سر</p>
-    <input id="gate-pass" type="password" placeholder="كلمة السر" style="width:100%;padding:12px;border-radius:10px;border:1px solid #c9932b;background:#241c10;color:#f5eeda;font-family:'Cairo',sans-serif;font-size:16px;text-align:center;">
-    <button onclick="unlockJulia()" style="width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:linear-gradient(90deg,#f5c451,#c9932b);color:#1a1408;font-weight:700;font-family:'Cairo',sans-serif;font-size:16px;cursor:pointer;">ادخل</button>
+    <input id="gate-pass" type="password" placeholder="كلمة السر" style="width:100%;padding:12px;border-radius:10px;border:1px solid #c9932b;background:#241c10;color:#f5eeda;font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:16px;text-align:center;">
+    <button onclick="unlockJulia()" style="width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:linear-gradient(90deg,#f5c451,#c9932b);color:#1a1408;font-weight:700;font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:16px;cursor:pointer;">ادخل</button>
     <label style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:14px;color:#d8c690;cursor:pointer;"><input id="gate-remember" type="checkbox" style="width:16px;height:16px;accent-color:#c9932b;"> تذكرني على هذا الجهاز</label>
     <p id="gate-err" style="color:#ff9d9d;font-size:13px;margin-top:10px;display:none;">كلمة السر غلط — اسأل جوليا</p>
   </div>

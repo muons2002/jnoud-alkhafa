@@ -20,37 +20,37 @@
 <!-- /OG -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#2b0d1c">
-<style>html{background:#2e0b18}</style>
+<meta name="theme-color" content="#081426">
+<style>html{background:#081426}</style>
 <title>بطاقة عضوية جنود الخفاء</title>
 <meta name="description" content="بطاقة عضوية جنود الخفاء: صمّم بطاقتك الشخصية باسمك وصورتك وشاركها مع الأعضاء.">
 <link rel="canonical" href="https://muons2002.dpdns.org/member-card.html">
 <style>
-@font-face{font-family:Cairo;src:url(fonts/cairo-arabic.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:'Segoe UI',Tahoma,Arial,sans-serif;src:url(fonts/cairo-arabic.woff2) format('woff2');font-weight:200 1000;font-display:swap}
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Cairo','Segoe UI',Tahoma,Arial, sans-serif; background: #2e0b18; color: #f8f1f3; min-height: 100vh; }
+  body { font-family:'Segoe UI',Tahoma,Arial,sans-serif; background: #081426; color: #EEF6FB; min-height: 100vh; }
   header { text-align: center; padding: 26px 14px 6px; }
   header h1 { color: #ffd257; font-size: 25px; }
-  header p { color: #f3c6a5; margin-top: 6px; font-size: 14px; }
+  header p { color: #CFE6F5; margin-top: 6px; font-size: 14px; }
   .wrap { max-width: 560px; margin: 0 auto; padding: 14px; }
   label { display: block; margin: 14px 0 6px; color: #d7a7b9; font-size: 14px; }
-  input[type=text] { width: 100%; padding: 13px; border-radius: 10px; border: 1px solid #681e39;
-                     background: #3f1021; color: #fff; font-size: 17px; }
+  input[type=text] { width: 100%; padding: 13px; border-radius: 10px; border: 1px solid #0A3A56;
+                     background: #0D2B45; color: #fff; font-size: 17px; }
   .designs { display: flex; gap: 10px; }
-  .designs button { flex: 1; padding: 12px 2px; border-radius: 10px; border: 2px solid #681e39; cursor: pointer;
+  .designs button { flex: 1; padding: 12px 2px; border-radius: 10px; border: 2px solid #0A3A56; cursor: pointer;
                     color: #fff; font-size: 13px; font-family: inherit; }
   .designs button.sel { border-color: #ffd257; }
   .d1 { background: linear-gradient(135deg,#0d2137,#123a5c); }
   .d2 { background: linear-gradient(135deg,#14181f,#3a2f10); }
   .d3 { background: linear-gradient(135deg,#2a0a3a,#5a2d82); }
-  .d4 { background: linear-gradient(135deg,#2b0818,#671c3a); }
+  .d4 { background: linear-gradient(135deg,#081426,#0A3A56); }
   canvas { width: 100%; height: auto; border-radius: 14px; margin-top: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
   .dl { width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 12px; cursor: pointer;
-        background: linear-gradient(135deg,#671c3a,#ba567b); color: #fff; font-size: 17px; font-weight: 700; font-family: inherit; }
-  .note { text-align: center; color: #c47f98; font-size: 12.5px; margin-top: 12px; line-height: 1.8; }
-  footer { text-align: center; color: #c47f98; font-size: 12px; padding: 16px 10px 24px; }
+        background: linear-gradient(135deg,#0A3A56,#2FB9D8); color: #fff; font-size: 17px; font-weight: 700; font-family: inherit; }
+  .note { text-align: center; color: #2FB9D8; font-size: 12.5px; margin-top: 12px; line-height: 1.8; }
+  footer { text-align: center; color: #2FB9D8; font-size: 12px; padding: 16px 10px 24px; }
 </style>
-<style id="section-color">:root{--section:#f3c6d8}body{border-top:4px solid #f3c6d8}h1,h2,h3{color:#f3c6d8!important}a{color:#f3c6d8}button,.btn{border-color:#f3c6d866}input:focus,select:focus{outline-color:#f3c6d8;border-color:#f3c6d8!important}</style></head>
+<style id="section-color">:root{--section:#CFE6F5}body{border-top:4px solid #CFE6F5}h1,h2,h3{color:#CFE6F5!important}a{color:#CFE6F5}button,.btn{border-color:#CFE6F566}input:focus,select:focus{outline-color:#CFE6F5;border-color:#CFE6F5!important}</style></head>
 <body>
 <header>
   <h1>🪪 بطاقة عضوية جنود الخفاء</h1>
@@ -64,7 +64,7 @@
     <button type="button" class="d1 sel" data-d="1">🌊 كحلي سماوي</button>
     <button type="button" class="d2" data-d="2">🏆 فحمي دهبي</button>
     <button type="button" class="d3" data-d="3">👑 ملكي بنفسجي</button>
-    <button type="button" class="d4" data-d="4">🍷 عنابي ملكي</button>
+    <button type="button" class="d4" data-d="4">🌊 كحلي ملكي</button>
   </div>
   <canvas id="card" width="1000" height="690"></canvas>
   <button class="dl" id="dl">⬇️ تنزيل البطاقة صورة</button>
@@ -80,7 +80,7 @@ const THEMES = {
   1: { a: '#0d2137', b: '#1f6fb4', accent: '#2fb9d8', gold: '#ffd257', name: '#ffffff', sub: '#bfe6f5' },
   2: { a: '#10151c', b: '#4a3a10', accent: '#c9a227', gold: '#ffd257', name: '#ffffff', sub: '#e8d9a8' },
   3: { a: '#2a0a3a', b: '#7b2dbe', accent: '#c99aff', gold: '#ffd257', name: '#ffffff', sub: '#e6d4ff' },
-  4: { a: '#2b0818', b: '#671c3a', accent: '#f3c6a5', gold: '#ffd257', name: '#ffffff', sub: '#f0d5c3' }
+  4: { a: '#081426', b: '#0A3A56', accent: '#CFE6F5', gold: '#ffd257', name: '#ffffff', sub: '#f0d5c3' }
 };
 
 function isFounder(name) {

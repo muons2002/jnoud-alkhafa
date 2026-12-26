@@ -25,20 +25,20 @@
 <title>مسابقات جنود الخفاء 🏆</title>
 <meta name="description" content="مسابقات جنود الخفاء الثقافية: أسئلة ومعلومات ممتعة واختبار سريع لمعرفتك في كل المجالات.">
 <link rel="canonical" href="https://muons2002.dpdns.org/jnoud-quiz.html">
-<style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:'Cairo';font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC,U+2122}</style>
+<style>@font-face{font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-style:normal;font-weight:400 1000;font-display:swap;src:url(fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC,U+2122}</style>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { overflow-x:hidden; }
   body {
-    font-family:'Cairo',sans-serif; color:#fff7ee; min-height:100vh;
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif; color:#fff7ee; min-height:100vh;
     background:linear-gradient(160deg,#2b0818 0%,#4a1230 55%,#671c3a 100%);
     background-attachment:fixed;
   }
   .wrap { max-width:520px; margin:0 auto; padding:18px 14px 34px; }
   .brand { text-align:center; color:#e6c3b8; font-weight:700; font-size:14px; letter-spacing:.3px; }
   h1.title {
-    font-family:'Cairo',sans-serif; font-weight:800; text-align:center;
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif; font-weight:800; text-align:center;
     font-size:34px; line-height:1.25; color:#fff; margin-top:6px;
   }
   h1.title .gold { color:#F5C542; }
@@ -50,12 +50,12 @@
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
   .tile {
     border:none; cursor:pointer; border-radius:18px; padding:22px 10px 18px;
-    color:#fff; font-family:'Cairo',sans-serif; text-align:center;
+    color:#fff; font-family:'Segoe UI',Tahoma,Arial,sans-serif; text-align:center;
     box-shadow:0 10px 22px rgba(0,0,0,.35); transition:transform .12s ease;
   }
   .tile:active { transform:scale(.97); }
   .tile .ic { font-size:36px; display:block; line-height:1.1; }
-  .tile .nm { font-family:'Cairo',sans-serif; font-weight:700; font-size:20px; display:block; margin-top:8px; }
+  .tile .nm { font-family:'Segoe UI',Tahoma,Arial,sans-serif; font-weight:700; font-size:20px; display:block; margin-top:8px; }
   .tile .ds { font-size:12.5px; opacity:.92; display:block; margin-top:2px; }
   .tile.wide { grid-column:1 / -1; padding:18px 10px 15px; }
   .tile.wide .ic { font-size:38px; }
@@ -79,10 +79,10 @@
     background:rgba(255,255,255,.05); border:1px solid rgba(243,198,165,.25);
     border-radius:20px; padding:22px 16px; margin-top:16px;
   }
-  .qtext { font-family:'Cairo',sans-serif; font-weight:700; font-size:23px; line-height:1.7; color:#fff; text-align:center; }
+  .qtext { font-family:'Segoe UI',Tahoma,Arial,sans-serif; font-weight:700; font-size:23px; line-height:1.7; color:#fff; text-align:center; }
   .opts { margin-top:18px; display:flex; flex-direction:column; gap:10px; }
   .opt {
-    font-family:'Cairo',sans-serif; font-size:17px; font-weight:700; text-align:right;
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif; font-size:17px; font-weight:700; text-align:right;
     background:rgba(255,255,255,.07); color:#fff7ee; border:1.5px solid rgba(255,255,255,.16);
     border-radius:14px; padding:13px 15px; cursor:pointer; transition:background .15s,border-color .15s;
     width:100%;
@@ -96,7 +96,7 @@
   .feedback.ok { color:#4ADE80; } .feedback.no { color:#F87171; }
   .btn {
     display:block; width:100%; border:none; cursor:pointer; border-radius:14px;
-    font-family:'Cairo',sans-serif; font-weight:700; font-size:19px; padding:13px 10px; margin-top:12px;
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif; font-weight:700; font-size:19px; padding:13px 10px; margin-top:12px;
     background:linear-gradient(135deg,#a85d7d,#671c3a); color:#fff;
     box-shadow:0 8px 18px rgba(0,0,0,.3); transition:transform .12s ease;
   }
@@ -107,8 +107,8 @@
 
   .result { text-align:center; padding-top:14px; }
   .medal { font-size:44px; line-height:1.1; }
-  .rank { font-family:'Cairo',sans-serif; font-weight:800; font-size:32px; color:#F5C542; margin-top:6px; }
-  .bigscore { font-family:'Cairo',sans-serif; font-weight:800; font-size:56px; color:#fff; margin-top:4px; }
+  .rank { font-family:'Segoe UI',Tahoma,Arial,sans-serif; font-weight:800; font-size:32px; color:#F5C542; margin-top:6px; }
+  .bigscore { font-family:'Segoe UI',Tahoma,Arial,sans-serif; font-weight:800; font-size:56px; color:#fff; margin-top:4px; }
   .bigscore small { font-size:22px; color:#e6c3b8; }
   .rmsg { color:#f6d9c8; font-size:16.5px; margin-top:6px; line-height:1.9; }
   .copied { color:#4ADE80; font-weight:800; min-height:24px; margin-top:8px; font-size:15px; }

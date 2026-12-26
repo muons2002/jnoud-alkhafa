@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ركن الشاشات — مجاني | جنود الخفاء</title>
-<meta name="description" content="مشغلات مجانية للشاشات المغلقة: Samsung وLG وHisense وPhilips وSony، وشرح التثبيت والتشغيل خطوة خطوة بلغة بسيطة.">
+<meta name="description" content="مشغلات مجانية للشاشات المغلقة: Samsung وLG وHisense وPhilips وSony وCondor، وشرح التثبيت والتشغيل خطوة خطوة بلغة بسيطة.">
 <link rel="icon" type="image/png" sizes="32x32" href="fav-screens-corner-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="fav-screens-corner-180.png">
 <meta property="og:title" content="ركن الشاشات — مجاني | جنود الخفاء">
@@ -276,6 +276,36 @@ details.guide[open] summary::after{content:'▴ اقفل الشرح'}
 <li>بعض تطبيقات الموبايل بتمنع البث وبتطلع شاشة سودا، ده من التطبيق نفسه مش من الشاشة.</li>
 </ul>
 </details>
+
+<details class="guide" id="guide-condor">
+<summary>7) كوندور Condor — أندرويد وGoogle TV</summary>
+<p>أخبار حلوة لأهلنا في تونس والجزائر: أغلب شاشات كوندور الحديثة شغالة <span class="en">Android TV</span> أو <span class="en">Google TV</span>، يعني مش شاشة مغلقة، ومشغلاتنا الأندرويد تشتغل عليها. من الموديلات المعروفة بنظام أندرويد/Google TV سلاسل <span class="en">UG720 / UG730</span> وموديل <span class="en">G7R</span>.</p>
+<h4>أولاً: اتأكد من نظام شاشتك</h4>
+<ol>
+<li>افتح <span class="en">Settings</span> (الإعدادات) من الشاشة الرئيسية.</li>
+<li>ادخل <span class="en">System</span> وبعدين <span class="en">About</span> (حول).</li>
+<li>لو لقيت مكتوب <span class="en">Android TV</span> أو <span class="en">Google TV</span> ومتجر <span class="en">Google Play</span> موجود عندك، كمّل الخطوات اللي تحت.</li>
+</ol>
+<h4>ثانياً: ثبّت مشغلاتنا (الطريقة الأسهل)</h4>
+<ol>
+<li>افتح متجر <span class="en">Google Play</span> على الشاشة وابحث عن <span class="en">Downloader</span> وثبّته. ده تطبيق مجاني بينزّل التطبيقات بكود رقمي.</li>
+<li>افتح <span class="en">Downloader</span> واكتب الكود <span class="en">3771381</span>، ده بيفتح صفحة تطبيقات جنود الخفاء المجمعة. أو اكتب <span class="en">4482368</span> عشان تنزّل مشغّل جنود الخفاء نفسه على طول.</li>
+<li>لو الشاشة طلبت السماح بالتثبيت من <span class="en">Downloader</span>، وافق من الإعدادات اللي هتفتح لك، وارجع كمّل.</li>
+<li>من صفحة التطبيقات اختار قسم <b>أندرويد</b> وثبّت المشغّل اللي يعجبك، مشغلاتنا أولاً.</li>
+<li>افتح المشغّل وحط بيانات اشتراكك زي ما جاتلك بالضبط: لو Xtream يبقى عنوان الخادم واسم المستخدم وكلمة السر، ولو رابط M3U الصقه كامل.</li>
+</ol>
+<h4>لو موديلك قديم ومش أندرويد</h4>
+<ul>
+<li>لو ما لقيتش Google Play ولا مكتوب Android في «حول»، موديلك غالباً قديم ومش أندرويد، وطريقة التثبيت بتختلف من موديل لموديل.</li>
+<li>اكتب لنا <b>الموديل بالضبط</b> (مكتوب على ضهر الشاشة أو في الإعدادات ← حول) وهنقولك الأنسب ليها، بدل ما تجرب حاجة مش بتاعتها.</li>
+</ul>
+<h4>لو حاجة ما اشتغلتش</h4>
+<ul>
+<li>الكود ما فتحش: اتأكد إن الشاشة متوصلة بالنت وإن الكود مكتوب صح من غير مسافات.</li>
+<li>التثبيت اترفض: ارجع لخطوة السماح بالتثبيت من Downloader في إعدادات الشاشة.</li>
+<li>القنوات ما حملتش: شيّك على بيانات اشتراكك حرف حرف، المشغّل مفيهوش قنوات من عنده.</li>
+</ul>
+</details>
 </section>
 
 <section class="coming">
@@ -293,7 +323,8 @@ var BRANDS=[
  {id:'philips',name:'Philips',sub:'Titan OS / Saphi'},
  {id:'hisense',name:'Hisense',sub:'VIDAA'},
  {id:'lg',name:'LG',sub:'webOS'},
- {id:'sony',name:'Sony / Philips',sub:'غير أندرويد'}
+ {id:'sony',name:'Sony / Philips',sub:'غير أندرويد'},
+ {id:'condor',name:'Condor كوندور',sub:'Android / Google TV'}
 ];
 var YEARS=[
  {id:'old',name:'قبل 2018'},
@@ -391,6 +422,23 @@ var DATA={
    C('مشغّل الويب بتاعنا','مرحلة جاية','soon','حلنا اللي بنبنيه للشاشات المغلقة.','متصفح الشاشة — لسه بيتبنى','M3U / Xtream','—','لسه ما اتبناش ولا اتجرب.',''),
    C('جهاز HDMI خارجي','حل أخير — غير مجاني','paid','Fire Stick أو بوكس أندرويد على مدخل HDMI.','مدخل HDMI','Xtream + M3U','سهل','بيكلف فلوس، آخر اختيار.','')
   ]}
+  },
+  condor:{
+   old:{title:'Condor كوندور قبل 2018 — اتأكد من نظامك الأول',cards:[
+    C('كوندور — اتأكد من النظام','مجاني','free','الموديلات القديمة ممكن تكون مش أندرويد، فأول خطوة تعرف نظام شاشتك: الإعدادات ← النظام ← حول. لو لقيت Android وGoogle Play، مشغلاتنا تشتغل عندك زي الموديلات الحديثة.','الإعدادات ← System ← About','حسب الموديل','سهل','لو مش أندرويد، اكتب لنا الموديل بالضبط من ضهر الشاشة وهنقولك الأنسب، لأن الطريقة بتختلف من موديل لموديل.',''),
+    C('مشغلات جنود الخفاء للأندرويد','مجاني','free','لو شاشتك أندرويد، ثبّت مشغلاتنا من صفحة التطبيقات قسم أندرويد بكود Downloader رقم 3771381، أو مشغّل جنود الخفاء نفسه بكود 4482368.','Google Play ← Downloader ← الكود','Xtream + M3U','سهل','محتاجة شاشة أندرويد/Google TV ومتجر Google Play.',''),
+    C('جهاز HDMI خارجي','حل أخير — غير مجاني','paid','لو الموديل قديم ومش أندرويد ومفيهوش متجر، بوكس أندرويد على مدخل HDMI بيحل المشكلة كلها.','مدخل HDMI','Xtream + M3U','سهل','بيكلف فلوس، آخر اختيار بعد ما نتأكد من الموديل.','')
+   ]},
+   mid:{title:'Condor كوندور 2018 – 2020 — مشغلاتنا تشتغل عليها',cards:[
+    C('مشغلات جنود الخفاء للأندرويد','مجاني','free','أغلب كوندور في السنين دي أندرويد TV، فمشغلاتنا أول اختيار: من صفحة التطبيقات قسم أندرويد بكود Downloader رقم 3771381، أو مشغّل جنود الخفاء بكود 4482368.','Google Play ← Downloader ← الكود','Xtream + M3U','سهل','اتأكد من الإعدادات ← حول إن نظامك Android TV وGoogle Play موجود.',''),
+    C('IPTV Smarters','مجاني — لو ظهر','check','لو ظهر في Google Play على شاشتك نزّله، بيدعم دخول Xtream مباشرة.','متجر Google Play حيث يظهر','Xtream / M3U','سهل','ممكن يفشل لو سيرفر مزوّدك مش متسجل عند مطوّر التطبيق، وخلي بالك من نسخ شبيهة بتفعيل مدفوع.',''),
+    C('البث من الموبايل','مجاني','free','شاشات كوندور الأندرويد فيها بث من الموبايل غالباً، شغّل من موبايلك وابعته للشاشة على نفس الشبكة.','بث من الموبايل على نفس الشبكة','حسب تطبيق الموبايل','متوسط','ده بث من الموبايل مش مشغّل على الشاشة نفسها، والموبايل لازم يفضل شغال.','')
+   ]},
+   new:{title:'Condor كوندور 2021 وأحدث — Android / Google TV',cards:[
+    C('مشغلات جنود الخفاء للأندرويد','مجاني','free','كوندور الحديثة Android TV / Google TV (زي سلاسل UG720 وUG730 وموديل G7R)، فمشغلاتنا تشتغل عليها على طول: صفحة التطبيقات قسم أندرويد بكود Downloader رقم 3771381، أو مشغّل جنود الخفاء بكود 4482368.','Google Play ← Downloader ← الكود','Xtream + M3U','سهل','',''),
+    C('IPTV Smarters','مجاني — لو ظهر','check','من Google Play حيث يظهر، دخول Xtream مباشرة.','متجر Google Play حيث يظهر','Xtream / M3U','سهل','ممكن يفشل لو سيرفر مزوّدك مش متسجل عند مطوّر التطبيق، وخلي بالك من نسخ شبيهة بتفعيل مدفوع.',''),
+    C('البث من الموبايل','مجاني','free','ابعت صورة موبايلك للشاشة على نفس الشبكة واتفرج من تطبيق الموبايل.','بث من الموبايل على نفس الشبكة','حسب تطبيق الموبايل','متوسط','بث من الموبايل مش مشغّل على الشاشة، والموبايل يفضل شغال.','')
+   ]}
  }
 };
 var curBrand='samsung', curYear='new';
@@ -425,6 +473,7 @@ function renderCards(){
   else if(c.name.indexOf('Famcue')===0) gid='guide-famcue';
   else if(c.name.indexOf('Anume')===0) gid='guide-anume';
   else if(c.name.indexOf('البث')===0) gid='guide-cast';
+  else if(c.name.indexOf('كوندور')>=0||c.name.indexOf('مشغلات جنود الخفاء')===0) gid='guide-condor';
   if(gid) h+='<br><a class="gbtn" href="#'+gid+'" onclick="openGuide(\''+gid+'\');return false;">📖 شرح التثبيت والتشغيل خطوة خطوة</a>';
   if(c.name.indexOf('Famcue')===0) h+=' <a class="gbtn" href="#guide-pleione" onclick="openGuide(\'guide-pleione\');return false;">📖 شرح Pleione</a>';
   if(c.src) h+='<div class="src">المصدر: '+c.src+'</div>';
