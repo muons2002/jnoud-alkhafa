@@ -881,12 +881,13 @@
               if (!isFinite(k18) || k18 <= 0 || !isFinite(k21) || k21 <= 0 || !isFinite(k24) || k24 <= 0) {
                 throw new Error("بيانات غير صالحة");
               }
-              var updatedAt = data.updated ? new Date(data.updated) : new Date();
+              var updatedAt = data.goldUpdated ? new Date(data.goldUpdated) : (data.updated ? new Date(data.updated) : new Date());
               if (isNaN(updatedAt.getTime())) updatedAt = new Date();
               applyPrices({ karats: { 18: k18, 21: k21, 24: k24 }, mode: "live", updatedAt: updatedAt });
+              var stale = (Date.now() - updatedAt.getTime()) > 6 * 60 * 60 * 1000;
               setStatus(
-                "live",
-                "أسعار حية",
+                stale ? "snap" : "live",
+                stale ? "آخر سعر متاح — المصدر لسه ما حدّثش" : "أسعار حية",
                 "آخر تحديث: <b>" + fmtTime.format(state.updatedAt) + "</b> (بتوقيت القاهرة) &nbsp;•&nbsp; المصدر: " + SOURCE_LABEL
               );
             })
