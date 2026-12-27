@@ -986,6 +986,7 @@
         renderDiffState();
         renderCalc();
         loadPrices();
+        setInterval(loadPrices, 5 * 60 * 1000);
       })();
     </script>
     <script>

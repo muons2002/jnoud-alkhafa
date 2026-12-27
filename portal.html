@@ -273,7 +273,7 @@ const match=relevantMatches(d.matches)[0];set('qMatchV',match?match.title:'—')
 const post=(d.posts||[])[0];set('qPostV',post?post.title:'—');set('qPostS',post?postTimeLabel(post.time||''):'');
 const pc=document.getElementById('qPostCard');if(pc&&post&&post.url)pc.href=post.url;}
 renderLive(SNAPSHOT,'بيانات تجريبية محفوظة للعرض المحلي');
-if(location.protocol.startsWith('http')){fetch('live-data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>renderLive(d,'بيانات حية')).catch(()=>{});}
+function loadLive(){if(location.protocol.startsWith('http')){fetch('live-data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>renderLive(d,'بيانات حية')).catch(()=>{});}}loadLive();setInterval(loadLive,5*60*1000);
 const THEMES=[['wine','عنابي ملكي'],['emerald','زمردي'],['plum','بنفسجي'],['light','فاتح عاجي']];
 const btn=document.getElementById('themeBtn');
 function applyTheme(name){const t=THEMES.find(x=>x[0]===name)||THEMES[0];document.documentElement.dataset.theme=t[0];btn.textContent=T().theme;btn.setAttribute('aria-label','الثيم الحالي: '+t[1]);btn.title='الثيم الحالي: '+t[1];try{localStorage.setItem('jnoud-portal-theme',t[0])}catch(e){}}
