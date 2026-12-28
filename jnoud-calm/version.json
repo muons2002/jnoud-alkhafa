@@ -1,7 +1,18 @@
 {
-  "version": "2.1",
+  "version": "2.2",
   "notes": "يوجد إصدار أحدث.",
-  "url": "https://muons2002.dpdns.org/jnoud-calm/JnoudPlayer-Calm-Update-2.1.cmd",
-  "sha256": "310117a17cfa0732e931a9939f370d54b8bfa440b17f47545f910b8918b937d7",
-  "size": 2903512
+  "files": [
+    {
+      "name": "index.html",
+      "url": "https://muons2002.dpdns.org/jnoud-calm/index.html",
+      "sha256": "20756c45d450d5f8ae0837b0add56b043a5e54dc966e8c6fcc59e33cb2a7b4f1",
+      "size": 50509
+    },
+    {
+      "name": "app.js",
+      "url": "https://muons2002.dpdns.org/jnoud-calm/app.js",
+      "sha256": "0a63b37acdb739abe9879337fa5546f636eef65685ba0bb6fc0e8ee06a6ec0b7",
+      "size": 100539
+    }
+  ]
 }
