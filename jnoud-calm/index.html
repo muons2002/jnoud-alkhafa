@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشغّل جنود الخفاء — برنامج الكمبيوتر</title>
+<link rel="icon" href="logo.png">
+<script src="hls.min.js"></script>
+<script src="mpegts.min.js"></script>
+<style>
+@font-face{font-family:Cairo;src:url(Cairo-Regular.ttf);font-weight:400}
+@font-face{font-family:Cairo;src:url(Cairo-Bold.ttf);font-weight:700}
+@font-face{font-family:Cairo;src:url(Cairo-Black.ttf);font-weight:900}
+:root{--bg:#0b1220;--panel:#121c30;--panel2:#182642;--line:#22345a;--gold:#d4af37;--txt:#eef2f8;--mut:#9fb0c9;--acc:#38bdf8;--err:#f87171;--ok:#4ade80}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#1b2c4d,var(--bg));color:var(--txt);height:100vh;overflow:hidden;display:flex;flex-direction:column}
+button{font-family:inherit;background:var(--panel2);color:var(--txt);border:1px solid #2b4470;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14.5px}
+button:hover{border-color:var(--gold)}
+button:disabled{opacity:.55;cursor:wait}
+button.primary{background:linear-gradient(180deg,#e8c65a,#c49a2a);color:#1a1405;font-weight:700;border:none}
+button.on{background:var(--gold);color:#1a1405;font-weight:700}
+input,select{font-family:inherit;background:#0d1628;color:var(--txt);border:1px solid #2b4470;border-radius:10px;padding:10px 12px;font-size:15px;width:100%}
+input:focus{outline:2px solid var(--acc)}
+.hidden{display:none!important}
+.note{color:var(--mut);font-size:13px;line-height:1.8}
+.msg{margin-top:12px;padding:11px 13px;border-radius:10px;display:none;line-height:1.7;font-size:14.5px}
+.msg.err{display:block;background:#3a1620;border:1px solid var(--err);color:#fecaca}
+.msg.ok{display:block;background:#123524;border:1px solid var(--ok);color:#bbf7d0}
+
+/* ===== الشريط العلوي الثابت ===== */
+header{flex:0 0 64px;display:flex;align-items:center;gap:14px;padding:8px 18px;border-bottom:1px solid var(--line);background:rgba(10,16,30,.92);z-index:20;position:relative}
+header img{width:44px;height:44px;object-fit:contain}
+header h1{margin:0;font-size:20px;font-weight:900;white-space:nowrap}
+header h1 b{color:var(--gold)}
+header .ver{color:var(--mut);font-size:12px;white-space:nowrap}
+header .verBadge{color:var(--gold);font-size:12px;font-weight:800;vertical-align:super}
+#searchBox{flex:1;max-width:560px;margin:0 auto;position:relative}
+#searchBox input{padding-inline-start:38px}
+#searchBox .ico{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+#accountBtn{white-space:nowrap;font-weight:700}
+#accountPanel{position:absolute;top:70px;inset-inline-end:16px;width:340px;max-height:calc(100vh - 110px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;z-index:30;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+#accountPanel h3{margin:2px 0 10px;font-size:16px}
+.accRow{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid transparent;border-radius:10px;padding:9px 11px;margin:7px 0}
+.accRow.cur{border-color:var(--gold)}
+.accRow .meta{flex:1;min-width:0}
+.accRow .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.accRow .tp{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.accRow button{padding:6px 10px;font-size:13px}
+.accRow .renameInput{width:100%;padding:7px 9px;font-size:14px;font-family:Cairo,sans-serif}
+
+/* ===== منطقة العمل: ثابتة، الصفحة ما تسكرولش ===== */
+#stage{flex:1;min-height:0;display:flex}
+footer{flex:0 0 30px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line);background:rgba(10,16,30,.92)}
+
+/* ===== شاشة الدخول (أساس القديمة، فراغ أقل) ===== */
+#loginView{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:26px 18px}
+.loginWrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+#loginCard{width:440px;max-width:94vw;text-align:center}
+#loginCard img{width:76px}
+#loginCard h2{margin:6px 0 4px;font-weight:900}
+#loginCard .f{text-align:right;margin:10px 0}
+#loginCard label{display:block;margin-bottom:5px;color:var(--mut);font-size:14px}
+.modeTabs{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
+.loginBtns{display:flex;gap:10px;margin-top:14px}
+.loginBtns .primary{flex:1;padding:12px;font-size:16px}
+#savedCard{width:330px;max-width:94vw}
+#savedCard h3{margin:2px 0 8px}
+
+/* ===== هيكل التطبيق: تصنيفات يمين | محتوى نص | مشغّل ثابت شمال ===== */
+#appView{flex:1;min-height:0;display:grid;grid-template-columns:240px minmax(300px,1fr) 44%;gap:0}
+#catsCol{border-inline-end:1px solid var(--line);background:rgba(13,22,40,.65);display:flex;flex-direction:column;min-height:0}
+#catsCol .colHead{padding:12px 14px 8px;font-weight:900;font-size:16px}
+#cats{flex:1;min-height:0;overflow-y:auto;padding:4px 10px 14px}
+#cats button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:right;margin:5px 0;background:transparent;border-color:transparent}
+#cats button:hover{background:var(--panel2)}
+#cats button.on{background:var(--gold);color:#1a1405}
+#cats .cnt{color:var(--mut);font-size:12.5px}
+#cats button.on .cnt{color:#5c4a08}
+
+#contentCol{display:flex;flex-direction:column;min-height:0;min-width:0}
+#kindTabs{display:flex;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+#kindTabs .sp{flex:1}
+#contentScroll{flex:1;min-height:0;overflow-y:auto;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer;position:relative}
+.item:hover{border-color:var(--gold)}
+.item.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.item img{width:100%;height:88px;object-fit:contain;background:#0d1628;display:block;padding:6px}
+.item.poster img{height:170px;object-fit:cover;padding:0}
+.item .t{padding:8px 10px;font-size:14px;line-height:1.5;min-height:42px}
+.item .playingBadge{position:absolute;top:8px;inset-inline-start:8px;background:var(--gold);color:#1a1405;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;display:none}
+.item.sel .playingBadge{display:block}
+#emptyBox{text-align:center;padding:44px 16px;color:var(--mut)}
+#loadMore{display:block;margin:16px auto 6px}
+
+#playerCol{border-inline-start:1px solid var(--line);background:rgba(10,16,30,.75);display:flex;flex-direction:column;min-height:0;padding:14px;gap:12px;overflow-y:auto}
+#videoWrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line);flex:0 0 auto}
+video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+#playOverlay{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(4,8,18,.72);text-align:center;padding:20px}
+#playOverlay.show{display:flex}
+.spinner{width:46px;height:46px;border-radius:50%;border:5px solid #2b4470;border-top-color:var(--gold);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#playOverlay .ttl{font-size:18px;font-weight:700;line-height:1.7}
+#playOverlay .sub{color:var(--mut);font-size:14px}
+#nowBox{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+#nowTitle{font-weight:900;font-size:17px;line-height:1.6;word-break:break-word}
+#nowSub{color:var(--mut);font-size:13px;margin-top:2px}
+#controls{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+#controls button{min-width:44px}
+#vol{width:110px;padding:0}
+#seekWrap{margin-top:10px;display:none;align-items:center;gap:10px}
+#seekWrap.show{display:flex}
+#seek{flex:1;padding:0}
+#timeLbl{color:var(--mut);font-size:13px;white-space:nowrap}
+#playMsg{margin:0}
+#playMsg .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.idleHint{color:var(--mut);text-align:center;line-height:1.9;padding:8px 6px}
+
+
+/* ===== المرحلة التانية: أوضاع عرض وتحكمات ومفضلة ===== */
+/* قائمة الحسابات تنزل من اليمين فوق التصنيفات، ما تحجبش المشغّل الشمال */
+#accountPanel{inset-inline-end:auto;inset-inline-start:16px}
+button:disabled{opacity:.38;cursor:not-allowed}
+/* وضع التركيز: مشغّل ~65% وقائمة أسماء سريعة */
+body.focusMode #appView{grid-template-columns:180px minmax(170px,1fr) 65%}
+body.focusMode .grid{grid-template-columns:1fr;gap:7px}
+body.focusMode .item{display:flex;align-items:center;min-height:52px}
+body.focusMode .item img,body.focusMode .item .logoPh{width:66px;height:46px;flex:0 0 66px}
+body.focusMode .item.poster img{height:46px}
+body.focusMode .item .t{flex:1;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.focusMode .item .playingBadge{position:static;margin-inline-end:8px}
+/* بطاقة: نجمة مفضلة وبديل شعار باسم القناة */
+.item .favStar{position:absolute;top:6px;inset-inline-end:6px;z-index:3;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(10,16,30,.78);font-size:17px;line-height:1;color:#cbd5e1}
+.item .favStar.on{color:var(--gold);border-color:var(--gold)}
+.logoPh{width:100%;height:88px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:linear-gradient(160deg,#1b2c4d,#0d1628);color:var(--gold);font-weight:900;font-size:16px;line-height:1.5;overflow:hidden}
+.item.poster .logoPh{height:170px;font-size:19px}
+.item.kb{outline:3px solid var(--acc);outline-offset:-3px}
+/* اسم القناة عند التبديل */
+#nameToast{position:absolute;top:16px;inset-inline:0;margin:auto;width:fit-content;max-width:88%;background:rgba(6,10,20,.82);border:1px solid var(--gold);color:#fff;font-weight:900;font-size:20px;padding:8px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:8;text-align:center}
+#nameToast.show{opacity:1}
+/* تحكمات فوق الفيديو: تظهر مع الماوس وتختفي */
+#ovControls{position:absolute;inset-inline:0;bottom:0;z-index:7;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(3,6,14,.88));opacity:0;pointer-events:none;transition:opacity .25s}
+#videoWrap.showOv #ovControls{opacity:1;pointer-events:auto}
+#videoWrap:fullscreen{background:#000}
+body.fsMode #videoWrap{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:auto;z-index:80;border-radius:0;background:#000}
+#videoWrap:fullscreen video{width:100%;height:100%}
+#ovSeekRow{display:none;align-items:center;gap:10px;margin-bottom:6px}
+#ovSeekRow.show{display:flex}
+#ovSeek{flex:1;padding:0}
+#ovTime{color:#e2e8f0;font-size:13px;white-space:nowrap}
+#ovBar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#ovBar button{background:rgba(18,28,48,.85);min-width:42px;padding:7px 10px}
+#ovVol{width:90px;padding:0}
+#trackMenu{position:absolute;bottom:74px;inset-inline-start:12px;z-index:9;background:rgba(13,22,40,.97);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:190px;max-height:60%;overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+#trackMenu h4{margin:2px 6px 8px;font-size:14px;color:var(--gold)}
+#trackMenu button{display:block;width:100%;text-align:right;background:transparent;border-color:transparent;margin:2px 0}
+#trackMenu button:hover{background:var(--panel2)}
+#trackMenu button.on{background:var(--gold);color:#1a1405;font-weight:700}
+/* الصورة المصغرة */
+#videoWrap.mini{position:fixed;width:320px;height:180px;aspect-ratio:auto;z-index:60;box-shadow:0 20px 55px rgba(0,0,0,.65);border-color:var(--gold)}
+#miniBar{position:absolute;top:0;inset-inline:0;z-index:10;display:none;align-items:center;gap:6px;padding:5px 8px;background:linear-gradient(rgba(3,6,14,.88),transparent);cursor:move;user-select:none}
+#videoWrap.mini #miniBar{display:flex}
+#miniTitle{flex:1;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miniBar button{min-width:32px;padding:3px 8px;background:rgba(18,28,48,.9)}
+#miniPlaceholder{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:26px 14px;text-align:center;color:var(--mut);line-height:1.9}
+#miniPlaceholder.show{display:block}
+/* تحت المشغّل: آخر مشاهدة وحلقات */
+.sideBox{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.sideBox h3{margin:0 0 8px;font-size:15px}
+.recentRow{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:transparent;border-color:transparent;padding:6px 6px;margin:2px 0}
+.recentRow:hover{background:var(--panel2)}
+.recentRow img,.recentRow .logoPh{width:52px;height:36px;flex:0 0 52px;border-radius:7px;font-size:11px;padding:2px}
+.recentRow .rn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.recentRow .rk{color:var(--mut);font-size:12px;white-space:nowrap}
+#episodesBox .epBtn{margin:3px}
+#episodesBox .epBtn.on{background:var(--gold);color:#1a1405;font-weight:700}
+#controls .sep{flex:1}
+@media(max-width:1180px){body.focusMode #appView{grid-template-columns:165px minmax(150px,1fr) 62%}}
+
+@media(max-width:1180px){
+  #appView{grid-template-columns:205px minmax(270px,1fr) 42%}
+  header h1{font-size:17px}
+  header .ver{display:none}
+  #themeBtn,#settingsBtn,#accountBtn{padding:7px 9px;font-size:13px}
+  #controls{gap:5px}
+  #controls button{min-width:36px;padding:6px 8px;font-size:13px}
+  #vol{width:64px}
+}
+/* ===== المرحلة التالتة: أخطاء وأداء + ملحوظات جوليا ===== */
+/* 1) المصغّر ما يحجبش آخر مشاهدة: المحتوى يندفع لفوق لما يظهر */
+body.miniMode #playerCol{padding-bottom:224px}
+body.miniMode #contentScroll{padding-bottom:212px}
+/* 2) تحكمات المباشر خفيفة: مفيش ±10 ولا سرعة، دول للأفلام والمسلسلات بس */
+body.liveMode #back10Btn,body.liveMode #fwd10Btn,body.liveMode #speedBtn,
+body.liveMode #ovBack10,body.liveMode #ovFwd10,body.liveMode #ovSpeed,
+body.noItem #back10Btn,body.noItem #fwd10Btn,body.noItem #speedBtn,
+body.noItem #ovBack10,body.noItem #ovFwd10,body.noItem #ovSpeed{display:none!important}
+body.focusMode .item .logoPh{font-size:10px;line-height:1.3;padding:3px;overflow:hidden;word-break:break-word}
+#videoWrap.mini #nameToast{font-size:13px;padding:5px 12px;top:34px}
+/* 3) أسماء التركيز سطر واحد مع قص واضح ونقط */
+body.focusMode .item .t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 10px}
+/* 4) الحالة الفاضية: مفيش شريط وقت لحد أول اختيار */
+body.noItem #seekWrap,body.noItem #ovSeekRow{display:none!important}
+#netBanner{position:fixed;top:74px;inset-inline:0;margin:auto;width:fit-content;max-width:92%;z-index:90;
+  background:#3a1620;border:1px solid var(--err);color:#fecaca;font-weight:700;font-size:15px;
+  padding:9px 20px;border-radius:12px;display:none;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#netBanner.show{display:block}
+#playMsg .reason{color:#fecaca;font-weight:700}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#2b4470;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ===== المرحلة الرابعة: EPG وثيمات وتشخيص وقفل أبوي وتحديث ===== */
+/* ملحوظة جوليا 2: تحكمات الحالة الفارغة باين تعطيلها بصرياً */
+body.noItem #controls>*:not(#focusBtn){opacity:.32;filter:grayscale(1);pointer-events:none}
+body.noItem #nowBox{border-style:dashed}
+/* الثيم الفاتح */
+body.light{--bg:#eef2f8;--panel:#ffffff;--panel2:#e6edf7;--line:#c3d2e8;--gold:#a87f14;--txt:#16233c;--mut:#54677f;--acc:#0284c7}
+body.light{background:radial-gradient(1000px 500px at 50% -10%,#dbe7f7,var(--bg))}
+body.light header,body.light footer{background:rgba(255,255,255,.94)}
+body.light input,body.light select{background:#fff;border-color:#b6c7e0}
+body.light button{border-color:#b6c7e0}
+body.light #catsCol{background:rgba(255,255,255,.6)}
+body.light #playerCol{background:rgba(240,245,252,.8)}
+body.light .item img{background:#eef3fa}
+body.light .logoPh{background:linear-gradient(160deg,#dbe7f7,#eef3fa)}
+body.light .msg.err{background:#fde8e8;color:#8c1d1d}
+body.light .msg.ok{background:#e2f6e8;color:#14532d}
+body.light ::-webkit-scrollbar-thumb{background:#b6c7e0}
+#settingsBtn{white-space:nowrap;font-weight:700}
+#settingsPanel{position:fixed;top:70px;inset-inline-start:16px;width:400px;max-width:94vw;max-height:calc(100vh - 110px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;z-index:40;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+#settingsPanel h3{margin:14px 0 8px;font-size:16px}
+#settingsPanel h3:first-child{margin-top:0}
+.setRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.setRow input{flex:1;min-width:120px}
+#updateUrl{font-size:12.5px;letter-spacing:-.2px}
+#diagBox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.9;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
+.lockCatRow{display:flex;align-items:center;gap:8px;padding:5px 4px;font-size:14.5px}
+.lockCatRow input{width:auto}
+#epgBox .epgNow{font-weight:900;line-height:1.7}
+#epgBox .epgNext{color:var(--mut);line-height:1.7;font-size:14px}
+#epgBar{height:8px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:8px 0}
+#epgBarFill{height:100%;background:var(--gold);width:0%}
+.epgRow{display:flex;gap:10px;padding:4px 0;font-size:14px;border-top:1px solid var(--line)}
+.epgRow .et{color:var(--gold);font-weight:700;white-space:nowrap}
+.epgRow.cur{font-weight:900}
+#pinModal{position:fixed;inset:0;z-index:100;background:rgba(3,6,14,.72);display:none;align-items:center;justify-content:center}
+#editModal{position:fixed;inset:0;z-index:110;background:rgba(3,6,14,.72);display:none;align-items:center;justify-content:center}
+#editModal.show{display:flex}
+#editCard{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:20px;width:420px;max-width:94vw;max-height:92vh;overflow:auto}
+#editCard h3{margin:0 0 4px;text-align:center}
+#editCard .f{text-align:right;margin:10px 0}
+#editCard label{display:block;margin-bottom:5px;color:var(--mut);font-size:14px}
+#editCard .passRow{display:flex;gap:8px}#editCard .passRow input{flex:1;min-width:0}
+#pinModal.show{display:flex}
+#pinCard{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:22px;width:360px;max-width:94vw;text-align:center}
+#pinCard h3{margin:0 0 6px}
+#pinInput{text-align:center;font-size:24px;letter-spacing:8px}
+.item .lockBadge{position:absolute;bottom:48px;inset-inline-start:8px;background:rgba(10,16,30,.85);color:#fbbf24;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;z-index:3}
+
+/* ===== المرحلة الخامسة: نسخ احتياطي + تصليحات جوليا ===== */
+/* 1) الإعدادات على جهة التصنيفات، ما تغطيش المشغّل، وزر إغلاق واضح فوق */
+#settingsHead{display:flex;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--panel);padding:10px 0 8px;z-index:2;border-bottom:1px solid var(--line)}
+#settingsHead h3{margin:0;flex:1}
+#closeSettingsBtn{font-weight:900;border-color:var(--gold)}
+/* 2) المصغّر ما يغطيش نص الإرشاد: حشوة أكبر ودفع متكرر بعد استقرار التوزيع */
+body.miniMode #playerCol{padding-bottom:264px}
+body.miniMode .idleHint{margin-bottom:18px}
+/* 3) تحكمات الحالة الفارغة مخفية لحد أول اختيار (التركيز بس ظاهر لأنه وضع عرض) */
+body.noItem #controls>*:not(#focusBtn){display:none!important}
+body.noItem #controls{justify-content:flex-end;margin-top:6px}
+.backupWarn{background:#3a2a10;border:1px solid var(--gold);color:#fde68a;border-radius:10px;padding:10px 12px;line-height:1.8;font-size:14px}
+body.light .backupWarn{background:#fef3c7;color:#92400e}
+
+/* ===== ملاحظات محمد 28 ديسمبر: سحب وتثبيت وفايلد وكليك يمين ===== */
+#appView{grid-template-columns:var(--catsW,240px) 7px minmax(260px,1fr) 7px var(--playerW,44%)}
+body.focusMode #appView{grid-template-columns:180px 7px minmax(170px,1fr) 7px 65%}
+.dragDivider{cursor:col-resize;background:transparent;position:relative;z-index:15;touch-action:none}
+.dragDivider::after{content:'';position:absolute;top:0;bottom:0;left:3px;width:1px;background:var(--line)}
+.dragDivider:hover::after,.dragDivider.dragging::after{background:var(--gold);width:3px;left:2px}
+#miniResize{position:absolute;bottom:0;left:0;width:26px;height:26px;z-index:12;cursor:nwse-resize;display:none;touch-action:none}
+#miniResize::after{content:'';position:absolute;bottom:4px;left:4px;width:14px;height:14px;border-left:3px solid var(--gold);border-bottom:3px solid var(--gold);border-bottom-left-radius:8px;opacity:.9}
+#videoWrap.mini #miniResize{display:block}
+#ctxMenu{position:fixed;z-index:200;background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:6px;min-width:170px;box-shadow:0 16px 44px rgba(0,0,0,.55);display:none}
+#ctxMenu.show{display:block}
+#ctxMenu button{display:block;width:100%;text-align:right;background:transparent;border-color:transparent;padding:9px 12px;font-size:15px}
+#ctxMenu button:hover{background:var(--panel2)}
+#pinBtn{white-space:nowrap;font-weight:700}
+#pinBtn.on{background:var(--gold);color:#1a1405}
+#playMsg.failed{background:transparent;border:none;padding:0;margin:0}
+#playMsg.failed .row{margin-top:0}
+#playOverlay .ttl.failedWord{font-size:44px;font-weight:900;color:#fff;letter-spacing:1px}
+@media(max-width:1180px){#appView{grid-template-columns:var(--catsW,205px) 7px minmax(240px,1fr) 7px var(--playerW,42%)}
+body.focusMode #appView{grid-template-columns:165px 7px minmax(150px,1fr) 7px 62%}}
+
+#accountCard{position:absolute;top:16px;inset-inline-start:16px;z-index:11;display:none;
+  background:rgba(6,10,20,.68);backdrop-filter:blur(6px);border:1px solid rgba(212,175,55,.75);
+  color:#fff;border-radius:14px;padding:14px 18px;font-family:Cairo,sans-serif;line-height:1.9;
+  font-size:16px;min-width:240px;max-width:86%;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+#accountCard.show{display:block}
+#accountCard h4{margin:0 0 4px;font-size:17px;font-weight:900;color:var(--gold)}
+#accountCard b{color:#fde68a}
+#volToast{position:absolute;top:16px;inset-inline-end:16px;z-index:11;background:rgba(6,10,20,.78);
+  border:1px solid var(--gold);color:#fff;font-weight:900;font-size:20px;padding:8px 20px;
+  border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s}
+#volToast.show{opacity:1}
+
+/* شريط تقدم رفيع فوق التحكمات (أفلام ومسلسلات) */
+#ovSeekRow,#seekWrap{direction:ltr}
+#seek,#ovSeek{-webkit-appearance:none;appearance:none;height:5px;border-radius:4px;padding:0;
+  background:linear-gradient(90deg,var(--gold) var(--fill,0%),rgba(255,255,255,.28) var(--fill,0%));
+  cursor:pointer;outline:none}
+#seekWrap #seek{background:linear-gradient(90deg,var(--gold) var(--fill,0%),var(--panel2) var(--fill,0%))}
+#seek::-webkit-slider-thumb,#ovSeek::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
+  border-radius:50%;background:var(--gold);border:2px solid #fff;opacity:0;transition:opacity .15s;cursor:grab}
+#seek:hover::-webkit-slider-thumb,#ovSeek:hover::-webkit-slider-thumb,
+#seek.dragging::-webkit-slider-thumb,#ovSeek.dragging::-webkit-slider-thumb,
+#seek:focus::-webkit-slider-thumb,#ovSeek:focus::-webkit-slider-thumb{opacity:1}
+#seekTip{position:fixed;z-index:120;display:none;background:rgba(6,10,20,.92);border:1px solid var(--gold);
+  color:#fff;font-family:Cairo,sans-serif;font-weight:900;font-size:15px;padding:4px 14px;
+  border-radius:9px;pointer-events:none;transform:translate(-50%,-130%)}
+#seekTip.show{display:block}
+#liveBadge{display:none;align-items:center;gap:6px;background:rgba(185,28,28,.9);color:#fff;
+  font-weight:900;font-size:13px;padding:5px 14px;border-radius:20px}
+body.liveMode #liveBadge{display:inline-flex}
+#backLiveBtn{display:none}
+body.liveMode #backLiveBtn.behind{display:inline-block}
+#timeLbl,#ovTime{font-variant-numeric:tabular-nums}
+
+/* ===== تصور الروقان 1.1 ===== */
+header{flex-basis:48px;padding:5px 12px;gap:8px}header img{width:34px;height:34px}header h1{font-size:16px}
+.iconBtn,#controls button,#kindTabs button{position:relative;min-width:40px;padding:7px 9px}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);inset-inline-start:50%;transform:translateX(50%);background:rgba(6,10,20,.94);color:#fff;border:1px solid var(--gold);border-radius:8px;padding:3px 10px;font-size:12.5px;white-space:nowrap;z-index:300;pointer-events:none}
+#kindTabs [data-tip]:hover::after{bottom:auto;top:calc(100% + 8px)}
+footer{flex-basis:22px;font-size:11.5px}
+#appView{grid-template-columns:var(--listW,280px) 7px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);transition:grid-template-columns .35s ease}
+body.listHidden #appView{grid-template-columns:0 0 minmax(0,1fr)}
+#catsCol{grid-column:1;grid-row:1;border-inline-end:1px solid var(--line)}
+#contentCol{grid-column:1;grid-row:2;border-inline-end:1px solid var(--line)}
+#playerDrag{grid-column:2;grid-row:1/3}
+#catsDrag{display:none}
+#playerCol{grid-column:3;grid-row:1/3;padding:0;gap:0;overflow:hidden;position:relative;background:#000}
+body.listHidden #catsCol,body.listHidden #contentCol,body.listHidden #playerDrag{visibility:hidden;overflow:hidden}
+#catsCol .colHead{display:none}
+#cats{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 10px 4px;flex:none;scrollbar-width:thin}
+#cats button{width:auto;white-space:nowrap;margin:0;padding:5px 10px;font-size:13px;border:1px solid var(--line);border-radius:20px}
+#cats .cnt{display:none}
+#kindTabs{padding:6px 10px;gap:6px;border-bottom:none}
+#countLbl{font-size:11.5px}
+#contentScroll{padding:6px 8px}
+.grid{grid-template-columns:1fr;gap:2px;counter-reset:rownum}
+.item{display:flex;align-items:center;gap:8px;background:transparent;border-color:transparent;border-radius:8px;padding:7px 8px;min-height:38px;counter-increment:rownum}
+.item::before{content:counter(rownum);color:var(--mut);font-size:12px;min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.item:hover{background:var(--panel2)}
+.item.sel{background:rgba(212,175,55,.14);box-shadow:none}
+.item img,.item .logoPh{display:none!important}
+.item .t{flex:1;min-width:0;padding:0;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+.item .playingBadge{position:static;display:none;font-size:10px;padding:1px 7px}
+.item .favStar{position:static;width:28px;height:28px;font-size:14px;background:transparent;border-color:transparent;opacity:0}
+.item:hover .favStar,.item .favStar.on{opacity:1}
+.item .lockBadge{position:static;font-size:10px;padding:1px 7px}
+#videoWrap{flex:1;aspect-ratio:auto;border:none;border-radius:0;min-height:0}
+#nowBox{position:absolute;inset-inline:0;bottom:0;z-index:9;background:linear-gradient(transparent,rgba(3,6,14,.92) 38%);border:none;border-radius:0;padding:34px 14px 10px;pointer-events:none}
+#nowBox button,#nowBox input{pointer-events:auto}
+#nowTitle{position:fixed;top:58px;inset-inline-start:50%;transform:translateX(50%);z-index:8;font-size:15px;font-weight:700;color:#fff;text-shadow:0 2px 10px #000;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.listHidden #nowTitle{inset-inline-start:50%}
+#nowSub{display:none}
+#controls{margin-top:4px;flex-wrap:nowrap;overflow-x:auto}
+#controls button{background:rgba(18,28,48,.85)}
+#focusBtn,#miniBtn,#recentBox,.idleHint,#epgBox{display:none!important}
+#episodesBox{position:absolute;bottom:76px;inset-inline-start:12px;z-index:12;max-width:90%}
+#ovControls{display:none!important}
+#failedToast{position:absolute;top:14px;left:14px;z-index:20;display:flex;flex-direction:column;gap:4px;background:rgba(6,10,20,.82);backdrop-filter:blur(6px);border:1px solid rgba(248,113,113,.7);color:#fff;border-radius:12px;padding:10px 14px;max-width:min(320px,52%);font-size:13.5px;line-height:1.6}
+#failedToast b{font-size:16px;letter-spacing:.5px}
+#failedToast .fbtns{display:flex;gap:8px}
+#failedToast button{position:relative;min-width:40px;padding:5px 10px}
+@media(max-width:640px){#appView{grid-template-columns:0 0 minmax(0,1fr)!important}#catsCol,#contentCol,#playerDrag{visibility:hidden;overflow:hidden}body:not(.listHidden) #catsCol,body:not(.listHidden) #contentCol{position:absolute;inset-inline-start:0;top:48px;bottom:22px;width:min(280px,82vw);z-index:30;background:var(--panel);visibility:visible}}
+@media(max-width:760px){#failedToast{max-width:min(168px,44%);font-size:11.5px;padding:7px 9px}#failedToast b{font-size:13px}#failedToast button{min-width:32px;padding:3px 7px}
+#appView{grid-template-columns:minmax(190px,var(--listW,240px)) 7px minmax(0,1fr)}header .ver{display:none}#vol{width:56px}}
+.calmRows{display:flex;flex-direction:column}
+.calmRow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.calmRow input[type=range]{width:130px;padding:0}.calmRow input[type=number]{width:76px;padding:6px 8px}
+.switch{appearance:none;width:46px;height:26px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);position:relative;cursor:pointer;flex:none;padding:0}
+.switch::after{content:'';position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:.2s}
+.switch:checked{background:var(--gold)}.switch:checked::after{transform:translateX(-20px);background:#1a1405}
+#clockLbl{color:#fff;font-variant-numeric:tabular-nums;font-weight:700;padding:0 6px}
+.accRow .tp{display:none}
+
+/* ===== 1.4: شاشة كاملة — حركة الماوس تظهر الشريط والبيانات ===== */
+body.fsMode #nowBox{position:fixed;inset-inline:0;bottom:0;z-index:95;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s;pointer-events:none}
+body.fsMode.fsShow #nowBox{opacity:1;transform:none;pointer-events:auto}
+body.fsMode #nowTitle{top:16px;opacity:0;transition:opacity .25s}
+body.fsMode.fsShow #nowTitle{opacity:1}
+body.fsMode:not(.fsShow){cursor:none}
+body.fsMode:not(.fsShow) #videoWrap{cursor:none}
+</style>
+</head>
+<body class="noItem">
+<header>
+  <img src="logo.png" alt="شعار جنود الخفاء">
+  <div><h1>مشغّل <b>جنود الخفاء</b> <span class="verBadge">2.2</span></h1><div class="ver">برنامج الكمبيوتر — الإصدار 2.2</div></div>
+  <button id="accountBtn" class="hidden iconBtn" data-tip="الحسابات" aria-label="الحسابات">👤</button>
+  <button id="pinBtn" class="iconBtn" data-tip="تثبيت فوق التطبيقات" aria-label="تثبيت فوق التطبيقات">📌</button>
+  <button id="themeBtn" class="iconBtn" data-tip="الثيم فاتح / غامق" aria-label="الثيم">☀️</button>
+  <button id="settingsBtn" class="iconBtn" data-tip="الإعدادات" aria-label="الإعدادات">⚙️</button>
+  <div id="searchBox" class="hidden">
+    <span class="ico">🔎</span>
+    <input id="search" placeholder="ابحث عن قناة أو فيلم أو مسلسل…">
+  </div>
+  <div style="flex:1" id="headSpacer"></div>
+  <div id="accountPanel" class="hidden">
+    <h3>الحسابات المحفوظة</h3>
+    <div id="accountList"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button id="addAccountBtn" class="primary" style="flex:1">➕ إضافة حساب</button>
+      <button id="closePanelBtn">إغلاق</button>
+    </div>
+    <p class="note">بيانات الحسابات محفوظة على جهازك بس ومشفرة، وما بتظهرش على الشاشة.</p>
+  </div>
+</header>
+
+<div id="stage">
+  <!-- تسجيل الدخول / إضافة حساب -->
+  <section id="loginView">
+    <div class="loginWrap">
+      <div class="card" id="loginCard">
+        <img src="logo.png" alt="">
+        <h2 id="loginTitle">تسجيل الدخول</h2>
+        <p class="note">بياناتك بتروح لسيرفرك إنت بس، وبتتحفظ مشفرة على جهازك. إحنا ما بنستلمش أي بيانات.</p>
+        <div class="modeTabs">
+          <button data-mode="xtream" class="modeTab on">Xtream</button>
+          <button data-mode="m3u" class="modeTab">M3U</button>
+          <button data-mode="mac" class="modeTab">MAC Portal</button>
+        </div>
+        <div class="f"><label>اسم الحساب (اختياري)</label><input id="accName" placeholder="مثال: اشتراكي الأساسي"></div>
+        <div id="mode-xtream">
+          <div class="f"><label>رابط السيرفر</label><input id="server" dir="ltr" placeholder="http://example.com:8080"></div>
+          <div class="f"><label>اسم المستخدم</label><input id="username" dir="ltr" autocomplete="username"></div>
+          <div class="f"><label>كلمة المرور</label><input id="password" type="password" dir="ltr" autocomplete="current-password"></div>
+        </div>
+        <div id="mode-m3u" class="hidden">
+          <div class="f"><label>رابط ملف M3U</label><input id="m3uUrl" dir="ltr" placeholder="http://example.com/playlist.m3u"></div>
+          <div class="f"><label>أو اختار ملف M3U من جهازك</label><input id="m3uFile" type="file" accept=".m3u,.m3u8,text/plain"></div>
+          <p class="note">رابط أو ملف M3U بيتحفظ كحساب، وبعد قفل البرنامج وفتحه هيدخل عليه لوحده.</p>
+        </div>
+        <div id="mode-mac" class="hidden">
+          <div class="f"><label>رابط البورتال</label><input id="portal" dir="ltr" placeholder="http://example.com/c/"></div>
+          <div class="f"><label>عنوان MAC</label><input id="mac" dir="ltr" placeholder="00:1A:79:XX:XX:XX"></div>
+          <p class="note">البورتال لازم يكون مسجل عليه الماك ده. لو البورتال رفض أو الماك مش متفعل، هنقولك السبب زي ما وصلنا.</p>
+        </div>
+        <div class="loginBtns">
+          <button id="loginBtn" class="primary">دخول وحفظ ▶</button>
+          <button id="testBtn">اختبار الاتصال</button>
+        </div>
+        <button id="backBtn" class="hidden" style="margin-top:10px">↩ رجوع للمشغّل</button>
+        <div id="loginMsg" class="msg"></div>
+      </div>
+      <div class="card hidden" id="savedCard">
+        <h3>حسابات محفوظة على جهازك</h3>
+        <div id="savedList"></div>
+        <p class="note">دوس «دخول» على أي حساب، والبرنامج بيفتح على آخر حساب استخدمته.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- التطبيق: هيكل ثابت -->
+  <section id="appView" class="hidden">
+    <aside id="catsCol">
+      <div class="colHead">التصنيفات</div>
+      <div id="cats"></div>
+    </aside>
+    <div class="dragDivider" id="catsDrag" title="اسحب لتكبير وتصغير قائمة التصنيفات والقنوات"></div>
+    <main id="contentCol">
+      <div id="kindTabs">
+        <button data-kind="live" class="tab on" data-tip="بث مباشر" aria-label="بث مباشر">📺</button>
+        <button data-kind="vod" class="tab" data-tip="أفلام" aria-label="أفلام">🎬</button>
+        <button data-kind="series" class="tab" data-tip="مسلسلات" aria-label="مسلسلات">📚</button>
+        <span class="sp"></span>
+        <span id="countLbl" class="note"></span>
+      </div>
+      <div id="contentScroll">
+        <div id="appMsg" class="msg" style="margin:0 0 12px"></div>
+        <div class="grid" id="grid"></div>
+        <div id="emptyBox" class="hidden">مفيش نتائج هنا.<br>جرّب تصنيف تاني أو غيّر كلمة البحث.</div>
+        <button id="loadMore" class="hidden">عرض المزيد ↓</button>
+      </div>
+    </main>
+    <div class="dragDivider" id="playerDrag" title="اسحب لتكبير وتصغير المشغّل وقائمة القنوات"></div>
+    <section id="playerCol">
+      <div id="miniPlaceholder">المشغّل مصغّر تحت ولسه شغال 📺<br>
+        <button id="miniRestoreBtn2" style="margin-top:8px">↩ رجّع المشغّل مكانه</button></div>
+      <div id="videoWrap">
+        <video id="video" autoplay playsinline></video>
+        <div id="miniBar"><span id="miniTitle"></span>
+          <button id="miniRestoreBtn" title="استعادة المشغّل لمكانه">↩</button>
+          <button id="miniCloseBtn" title="إغلاق المصغّر وإيقاف البث">✕</button></div>
+        <div id="miniResize" title="اسحب لتكبير وتصغير المشغّل المصغّر"></div>
+        <div id="failedToast" class="hidden"><b>Failed</b><span id="failedReason"></span><span class="fbtns"><button id="failedRetry" data-tip="إعادة المحاولة" aria-label="إعادة المحاولة">↻</button><button id="failedNext" data-tip="القناة اللي بعدها" aria-label="القناة اللي بعدها">⏭</button></span></div><div id="accountCard"></div>
+        <div id="volToast"></div>
+        <div id="seekTip"></div>
+        <div id="nameToast"></div>
+        <div id="trackMenu" class="hidden"></div>
+        <div id="ovControls">
+          <div id="ovSeekRow"><span id="ovTime">0:00 / 0:00</span>
+            <input id="ovSeek" type="range" min="0" max="1000" value="0"></div>
+          <div id="ovBar">
+            <span id="liveBadge">🔴 مباشر</span><button id="backLiveBtn" title="رجوع للحظة المباشرة">⏩ للمباشر</button>
+            <button id="ovPrev" title="اللي قبلها">⏮</button>
+            <button id="ovPlay" title="تشغيل / إيقاف مؤقت">⏸</button>
+            <button id="ovNext" title="اللي بعدها">⏭</button>
+            <button id="ovBack10" title="رجوع 10 ثواني">⏪10</button>
+            <button id="ovFwd10" title="تقديم 10 ثواني">10⏩</button>
+            <button id="ovMute" title="كتم الصوت">🔊</button>
+            <input id="ovVol" type="range" min="0" max="100" value="90" title="مستوى الصوت">
+            <span style="flex:1"></span>
+            <button id="ovQuality" title="جودة البث">الجودة</button>
+            <button id="ovAudio" title="مسار الصوت">الصوت</button>
+            <button id="ovSubs" title="الترجمة">ترجمة</button>
+            <button id="ovAspect" title="نسبة العرض">احتواء</button>
+            <button id="ovSpeed" title="سرعة التشغيل">1×</button>
+            <button id="ovMini" title="صورة مصغرة أثناء التصفح">🗔 مصغّر</button>
+            <button id="ovFs" title="ملء الشاشة">⛶</button>
+          </div>
+        </div>
+        <div id="playOverlay">
+          <div class="spinner" id="overlaySpinner"></div>
+          <div class="ttl" id="overlayTitle"></div>
+          <div class="sub" id="overlaySub"></div>
+        </div>
+      </div>
+      <div id="nowBox">
+        <div id="nowTitle">لسه ما اخترتش قناة</div>
+        <div id="nowSub">اختار قناة من القائمة وهتشتغل هنا، والمشغّل هيفضل ثابت قدامك وانت بتسكرول.</div>
+        <div id="seekWrap">
+          <span id="timeLbl">0:00 / 0:00</span>
+          <input id="seek" type="range" min="0" max="1000" value="0">
+        </div>
+        <div id="controls">
+          <button id="prevBtn" title="القناة اللي قبلها">⏮</button>
+          <button id="playPauseBtn" title="تشغيل / إيقاف مؤقت">⏸</button>
+          <button id="nextBtn" title="القناة اللي بعدها">⏭</button>
+          <button id="muteBtn" title="كتم الصوت">🔊</button>
+          <input id="vol" type="range" min="0" max="100" value="90" title="مستوى الصوت">
+          <button id="favBtn" title="إضافة للمفضلة">☆</button>
+          <span class="sep"></span>
+          <button id="back10Btn" title="رجوع 10 ثواني">⏪10</button>
+          <button id="fwd10Btn" title="تقديم 10 ثواني">10⏩</button>
+          <button id="speedBtn" title="سرعة التشغيل">1×</button>
+          <button id="episodesBtn" data-tip="الحلقات" aria-label="الحلقات" class="hidden">☰</button>
+          <button id="focusBtn" title="وضع التركيز: مشغّل أكبر وقائمة أسماء سريعة">تركيز</button>
+          <button id="miniBtn" title="صورة مصغرة أثناء التصفح">🗔 مصغّر</button>
+          <button id="listBtn" data-tip="القنوات" aria-label="القنوات">☰</button><button id="stopBtn" data-tip="إيقاف" aria-label="إيقاف">⏹</button>
+          <button id="fsBtn" data-tip="ملء الشاشة" aria-label="ملء الشاشة">⛶</button><span id="clockLbl" class="hidden"></span>
+        </div>
+      </div>
+      <div id="epgBox" class="sideBox hidden"><h3>📅 دليل البرامج</h3><div id="epgBody"></div></div>
+      <div id="playMsg" class="msg"></div>
+      <div id="episodesBox" class="sideBox hidden"><h3>الحلقات</h3><div id="episodesList"></div></div>
+      <div id="recentBox" class="sideBox"><h3>🕘 آخر مشاهدة</h3><div id="recentList"></div></div>
+      <p class="idleHint">كليك واحدة على القناة تشغّلها، ومكانك في القائمة ما بيتغيرش.
+      الأسهم للتنقل في القائمة وEnter للتشغيل، ونجمة البطاقة للمفضلة.</p>
+    </section>
+  </section>
+</div>
+
+<div id="settingsPanel" class="hidden">
+  <div id="settingsHead"><h3>⚙️ الإعدادات</h3><button id="closeSettingsBtn">✕ إغلاق</button></div>
+  <div class="setRow"><span>الثيم:</span>
+    <button id="themeDarkBtn">🌙 غامق</button><button id="themeLightBtn">☀️ فاتح</button></div>
+  <h3>المشغّل</h3>
+  <div class="calmRows">
+   <label class="calmRow"><span>التحديث التلقائي</span><input type="checkbox" id="setAutoUpdate" class="switch"></label>
+   <label class="calmRow"><span>إخفاء القائمة تلقائياً</span><input type="checkbox" id="setAutoHide" class="switch" checked></label>
+   <label class="calmRow"><span>الساعة الرقمية</span><input type="checkbox" id="setClock" class="switch"></label>
+   <label class="calmRow"><span>منع نوم ويندوز أثناء المشاهدة</span><input type="checkbox" id="setNoSleep" class="switch"></label>
+   <label class="calmRow"><span>حجم الخط</span><input type="range" id="setFont" min="13" max="19" value="15"></label>
+   <label class="calmRow"><span>مهلة الشبكة (ثواني)</span><input type="number" id="setTimeout" min="3" max="60" value="14"></label>
+   <label class="calmRow"><span>أقصى مستوى صوت</span><input type="range" id="setMaxVol" min="20" max="100" value="100"></label>
+  </div>
+  <h3>💾 النسخ الاحتياطي والاستعادة</h3>
+  <p class="backupWarn">⚠️ ملف النسخة حساس: فيه حساباتك وإعداداتك مشفرة بكلمة مرورك. احفظه في مكان آمن وما تبعتهوش لحد، ولو نسيت كلمة المرور محدش هيقدر يفتحه.</p>
+  <p class="note">النسخة فيها الحسابات والمفضلة وآخر مشاهدة والاستكمال والثيم والقفل الأبوي والإعدادات، في ملف واحد مشفر.</p>
+  <div class="setRow"><input id="backupPass" type="password" placeholder="كلمة مرور النسخة (8 حروف على الأقل)" autocomplete="new-password"></div>
+  <div class="setRow"><input id="backupPass2" type="password" placeholder="تأكيد كلمة المرور للتصدير" autocomplete="new-password"></div>
+  <div class="setRow"><button id="backupExportBtn" class="primary">⬇️ تصدير نسخة احتياطية</button>
+    <button id="backupImportBtn">⬆️ استيراد نسخة…</button></div>
+  <div id="backupSummary" class="note"></div>
+  <div class="setRow"><button id="backupRestoreBtn" class="primary hidden">✅ تأكيد الاستعادة واستبدال الحالي</button>
+    <button id="backupCancelRestoreBtn" class="hidden">إلغاء الاستعادة</button></div>
+  <div id="backupMsg" class="note"></div>
+  <h3>🔄 التحديث أون لاين</h3>
+  <p class="note">البرنامج بيفحص إصدار أحدث من عنوان رسمي، وينزّله ويثبّته فوق القديم من غير ما يفقد حساباتك وإعداداتك ومفضلتك.</p>
+  <div class="setRow"><input id="updateUrl" dir="ltr" placeholder="https://…/version.json" title="عنوان التحديث الرسمي كاملاً — انسخه من هنا بأمان"></div>
+  <div class="setRow"><button id="updateCheckBtn" class="primary">فحص التحديث</button>
+    <button id="updateInstallBtn" class="hidden">⬇️ تنزيل وتثبيت التحديث</button></div>
+  <div id="updateMsg" class="note"></div>
+  <h3>🔒 القفل الأبوي</h3>
+  <p class="note">اختياري. برقم سري محلي محفوظ مشفر على جهازك، وبيحمي التصنيفات والقنوات اللي تختارها.</p>
+  <div id="parentalOff">
+    <div class="setRow"><input id="pinNew" type="password" inputmode="numeric" maxlength="8" placeholder="رقم سري 4–8 أرقام">
+    <button id="parentalEnableBtn" class="primary">تفعيل القفل</button></div>
+  </div>
+  <div id="parentalOn" class="hidden">
+    <div class="setRow"><span id="parentalState" class="note"></span>
+      <button id="parentalLockNowBtn">🔒 اقفل دلوقتي</button>
+      <button id="parentalDisableBtn">إلغاء القفل الأبوي</button></div>
+    <p class="note">علّم على التصنيفات المحمية في القسم الحالي:</p>
+    <div id="lockCatsList"></div>
+    <div class="setRow"><button id="lockCurrentBtn">🔒 اقفل القناة الشغالة دلوقتي</button></div>
+    <div id="lockedItemsList" class="note"></div>
+  </div>
+  <div id="parentalMsg" class="note"></div>
+  <h3>🩺 التشخيص</h3>
+  <p class="note">معلومات فنية بس: من غير روابط ومن غير بيانات دخول. تقدر تنسخها وتبعتها للدعم.</p>
+  <div id="diagBox">—</div>
+  <div class="setRow"><button id="diagRefreshBtn">تحديث التشخيص</button>
+    <button id="diagCopyBtn">📋 نسخ التشخيص</button></div>
+</div>
+<div id="pinModal"><div id="pinCard">
+  <h3>🔒 محتوى محمي بالقفل الأبوي</h3>
+  <p class="note" id="pinWhy">اكتب الرقم السري عشان تكمل.</p>
+  <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+  <div id="pinMsg" class="msg"></div>
+  <div class="setRow" style="justify-content:center;margin-top:14px">
+    <button id="pinOkBtn" class="primary">فتح 🔓</button><button id="pinCancelBtn">إلغاء</button></div>
+</div></div>
+<div id="editModal"><div id="editCard">
+  <h3 id="edTitle">تعديل بيانات الحساب</h3>
+  <p class="note" style="text-align:center">عدّل البيانات، وهنختبر الاتصال قبل الحفظ. التعديل بيتحفظ مشفراً على جهازك، والحساب الشغال يفضل شغال.</p>
+  <div class="f"><label>اسم الحساب (اختياري)</label><input id="edName" placeholder="مثال: اشتراكي الأساسي" maxlength="60"></div>
+  <div id="ed-xtream">
+    <div class="f"><label>رابط السيرفر</label><input id="edServer" dir="ltr" placeholder="http://example.com:8080"></div>
+    <div class="f"><label>اسم المستخدم</label><input id="edUsername" dir="ltr" autocomplete="username"></div>
+    <div class="f"><label>كلمة المرور</label><div class="passRow"><input id="edPassword" type="password" dir="ltr" autocomplete="current-password"><button id="edShowPass" type="button" title="إظهار/إخفاء كلمة المرور" aria-label="إظهار أو إخفاء كلمة المرور">👁️</button></div></div>
+  </div>
+  <div id="ed-m3u" class="hidden">
+    <div class="f"><label>رابط ملف M3U</label><input id="edM3uUrl" dir="ltr" placeholder="http://example.com/playlist.m3u"></div>
+    <div class="f"><label>أو مسار ملف M3U على الجهاز</label><input id="edM3uFile" dir="ltr" placeholder="C:\\playlist.m3u"></div>
+  </div>
+  <div id="ed-mac" class="hidden">
+    <div class="f"><label>رابط البورتال</label><input id="edPortal" dir="ltr" placeholder="http://example.com/c/"></div>
+    <div class="f"><label>عنوان MAC</label><input id="edMac" dir="ltr" placeholder="00:1A:79:XX:XX:XX"></div>
+  </div>
+  <div class="loginBtns">
+    <button id="edSaveBtn" class="primary">اختبار وحفظ التعديل ✓</button>
+    <button id="edTestBtn">اختبار الاتصال</button>
+    <button id="edCancelBtn">إلغاء</button>
+  </div>
+  <div id="edMsg" class="msg"></div>
+</div></div>
+<div id="ctxMenu"></div>
+<div id="netBanner">⚠️ النت قطع… البث هيعيد الاتصال لوحده لما النت يرجع</div>
+<footer>© جنود الخفاء — جميع الحقوق محفوظة</footer>
+<script src="app.js"></script>
+
+
+</body>
+</html>
