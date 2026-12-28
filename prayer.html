@@ -301,6 +301,9 @@ svg [stroke="#2FB9D8" i]{stroke:#f3c6a5}svg [fill="#2FB9D8" i]{fill:#f3c6a5}svg 
         { name: "جدة", country: "السعودية", cc: "SA", lat: 21.5433, lng: 39.1728, tz: "Asia/Riyadh" }
       ];
       var place = loadJSON("jnoud_prayer_place", QUICK[0]);
+      // مكان محفوظ ناقص المنطقة الزمنية/الإحداثيات كان يخلي العدّاد يتحسب بتوقيت المتصفح
+      if (!place || typeof place.lat !== "number" || typeof place.lng !== "number" || !place.tz) place = QUICK[0];
+      try { new Intl.DateTimeFormat("en-GB", { timeZone: place.tz }); } catch (e) { place = QUICK[0]; }
       var methodSelVal = loadJSON("jnoud_prayer_method", "auto");
       function effMethod() {
         if (methodSelVal !== "auto") return parseInt(methodSelVal, 10);

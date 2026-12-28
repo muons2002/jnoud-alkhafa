@@ -250,7 +250,7 @@ try{return new Intl.DateTimeFormat(T().locale,{weekday:'long',day:'numeric',mont
 function cairoNowMin(){try{const parts=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}).formatToParts(new Date());return (+parts.find(x=>x.type==='hour').value%24)*60+ +parts.find(x=>x.type==='minute').value;}catch(e){const n=new Date();return n.getHours()*60+n.getMinutes();}}
 function timeToMin(time){const m=String(time||'').match(/(\d{1,2}):(\d{2})/);if(!m)return null;let h=+m[1];const s=String(time);if(/ظهر|عصر|مساء|م\b|PM/i.test(s)&&h<12)h+=12;if(/صباح|فجر|ص\b|AM/i.test(s)&&h===12)h=0;return h*60+ +m[2];}
 function postTimeLabel(time){const s=String(time||'');const min=timeToMin(s);if(min!=null&&!/أمس|امس|yesterday|hier/i.test(s)&&min>cairoNowMin()+5)return T().yesterday+' '+s;return s;}
-function relevantMatches(matches){const now=cairoNowMin();const withMin=(matches||[]).map(m=>({...m,min:timeToMin(m.time)}));const rel=withMin.filter(m=>m.min==null||m.min>now-130);return rel.length?rel:[];}
+function relevantMatches(matches){const nowMs=Date.now();const now=cairoNowMin();const withMin=(matches||[]).map(m=>{const ko=m.kickoff?+m.kickoff:null;return {...m,kickoff:ko,min:ko?null:timeToMin(m.time)};});const rel=withMin.filter(m=>m.kickoff?m.kickoff>nowMs-130*60000:(m.min==null||m.min>now-130));if(rel.length)return rel;const upcoming=withMin.filter(m=>m.kickoff&&m.kickoff>nowMs).sort((a,b)=>a.kickoff-b.kickoff);return upcoming.length?upcoming:withMin.slice(-1);}
 function renderLive(d,source){liveData=d;const t=T();const items=[];
 (d.posts||[]).slice(0,3).forEach(p=>items.push(`<span class="tick-item"><b>${esc(t.posts)}</b> ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)} — ${esc(postTimeLabel(p.time||''))}</span>`));
 relevantMatches(d.matches).slice(0,4).forEach(m=>items.push(`<span class="tick-item"><b>${esc(t.matches)}</b> ${esc(m.title)} — ${esc(m.time||'')}</span>`));
@@ -267,13 +267,13 @@ set('qGoldV',d.gold&&d.gold.g21!=null?String(d.gold.g21):'—');set('qGoldS',t.q
 const prayers=(d.prayer||[]).map(p=>({...p,min:prayerMinutes(p.time)})).filter(p=>p.min!=null);
 let next=null;
 if(prayers.length){let nowMin;try{const parts=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}).formatToParts(new Date());const hh=+parts.find(x=>x.type==='hour').value%24,mm=+parts.find(x=>x.type==='minute').value;nowMin=hh*60+mm;}catch(e){const n=new Date();nowMin=n.getHours()*60+n.getMinutes();}
-next=prayers.find(p=>p.min>nowMin)||prayers[0];}
-set('qPrayerV',next?(t.prayer[next.name]||next.name):'—');set('qPrayerS',next?next.time:'');
-const match=relevantMatches(d.matches)[0];set('qMatchV',match?match.title:'—');set('qMatchS',match?(((match.min!=null&&match.min<=cairoNowMin())?t.liveNow+' — ':'')+(match.time||'')+(match.note?' — '+match.note:'')):'');
+next=prayers.find(p=>p.min>nowMin)||{...prayers[0],tomorrow:true};}
+set('qPrayerV',next?((t.prayer[next.name]||next.name)+(next.tomorrow?' (بكرة)':'')):'—');set('qPrayerS',next?next.time:'');
+const match=relevantMatches(d.matches)[0];set('qMatchV',match?match.title:'—');set('qMatchS',match?((((match.kickoff&&match.kickoff<=Date.now())||(match.min!=null&&match.min<=cairoNowMin()))?t.liveNow+' — ':'')+(match.day?match.day+' — ':'')+(match.time||'')+(match.note?' — '+match.note:'')):'');
 const post=(d.posts||[])[0];set('qPostV',post?post.title:'—');set('qPostS',post?postTimeLabel(post.time||''):'');
 const pc=document.getElementById('qPostCard');if(pc&&post&&post.url)pc.href=post.url;}
 renderLive(SNAPSHOT,'بيانات تجريبية محفوظة للعرض المحلي');
-function loadLive(){if(location.protocol.startsWith('http')){fetch('https://jnoud-live-data.m-uons2002.workers.dev/',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>renderLive(d,'بيانات حية')).catch(()=>fetch('live-data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>renderLive(d,'بيانات حية')).catch(()=>{}));}}loadLive();setInterval(loadLive,5*60*1000);
+function loadLive(){if(location.protocol.startsWith('http')){fetch('https://jnoud-live-data.m-uons2002.workers.dev/',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>renderLive(d,'بيانات حية')).catch(()=>fetch('live-data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>renderLive(d,'بيانات حية')).catch(()=>{}));}}loadLive();setInterval(loadLive,5*60*1000);setInterval(()=>{if(liveData)renderQuick(liveData);},30000);
 const THEMES=[['wine','عنابي ملكي'],['emerald','زمردي'],['plum','بنفسجي'],['light','فاتح عاجي']];
 const btn=document.getElementById('themeBtn');
 function applyTheme(name){const t=THEMES.find(x=>x[0]===name)||THEMES[0];document.documentElement.dataset.theme=t[0];btn.textContent=T().theme;btn.setAttribute('aria-label','الثيم الحالي: '+t[1]);btn.title='الثيم الحالي: '+t[1];try{localStorage.setItem('jnoud-portal-theme',t[0])}catch(e){}}
