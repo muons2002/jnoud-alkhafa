@@ -1,1 +1,7 @@
-{"notes": "يوجد إصدار أحدث.", "sha256": "c2f8e50f0e4d6421a26de8f27a7b8d656728fd5c688b78ebd676c5a224e52576", "size": 2094583, "url": "https://muons2002.dpdns.org/jnoud-calm/JnoudPlayer-Calm-1.4.asar", "version": "1.4"}
+{
+  "version": "1.4",
+  "notes": "يوجد إصدار أحدث.",
+  "url": "https://muons2002.dpdns.org/jnoud-calm/JnoudPlayer-Calm-Update-1.4.cmd",
+  "sha256": "84e1eaff4af7aef1a0b32443e0dfcf4076bbb7bb1d64bfeb073a4e057dfd325e",
+  "size": 2871484
+}
