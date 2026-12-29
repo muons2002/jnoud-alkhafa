@@ -535,13 +535,13 @@
 
       <section class="history" aria-labelledby="historyTitle">
         <h2 id="historyTitle">📈 سجل أسعار الذهب</h2>
-        <p class="lead">سعر عيار ٢١ يوم بيوم — السجل بيتبني من التنبيهات اليومية، وأول يوم مسجل ١٤ نوفمبر ٢٠٢٦.</p>
+        <p class="lead">سعر عيار ٢١ يوم بيوم — السجل بيتبني من التسجيل اليومي، وأول يوم مسجل ١٤ نوفمبر ٢٠٢٦.</p>
         <svg id="historyChart" viewBox="0 0 600 190" role="img" aria-label="رسم بياني لسعر عيار 21 في الأيام المسجلة"></svg>
         <table>
           <thead><tr><th>اليوم</th><th>عيار ٢١</th><th>الفرق</th></tr></thead>
           <tbody id="historyBody"></tbody>
         </table>
-        <p class="foot-note">قيمة النهاردة لسه بتتحدث مع كل تنبيه لحد ٩:٣٠ مساءً، والقيمة النهائية لليوم بتتثبت بعدها. السجل بيكبر يوم بيوم من التنبيهات — مفيش أيام متخيلة قبل ١٤ نوفمبر.</p>
+        <p class="foot-note">قيمة النهاردة لسه بتتحدث مع كل تنبيه لحد ٩:٣٠ مساءً، والقيمة النهائية لليوم بتتثبت بعدها. السجل بيكبر يوم بيوم من التسجيل اليومي — مفيش أيام متخيلة قبل ١٤ نوفمبر.</p>
       </section>
 
       <section class="diff-panel" aria-labelledby="diffTitle">
@@ -990,57 +990,26 @@
       })();
     </script>
     <script>
-      /* Gold history log — seeded ONLY from genuine daily alerts (calibrated
-         عيار 21 = world price + local market premium; +120 EGP until
-         2026-11-19, +272 EGP from 2026-11-20 after the iSagha market
-         re-calibration, +202 EGP from 2026-11-21 after the Youm7
-         re-calibration). Append one entry per
-         day (last alerted price of that day); never back-fill days before
-         14 Nov 2026. Today's row stays intraday until alerts stop at 21:30. */
+      /* Gold history log — single aggregated source: gold-history.json.
+         The daily recording job appends one entry per day to that same
+         file, and this page only reads it. No hard-coded prices here, so
+         the visible log can never freeze behind the daily record. */
       (function () {
         "use strict";
-        var HISTORY = [
-          { d: "السبت ١٤ نوفمبر ٢٠٢٦", v: 5964, note: "أول يوم مسجل (خط الأساس)" },
-          { d: "الأحد ١٥ نوفمبر ٢٠٢٦", v: 5960, note: "" },
-          { d: "الاثنين ١٦ نوفمبر ٢٠٢٦", v: 5956, note: "آخر تنبيه في اليوم" },
-          { d: "الثلاثاء ١٧ نوفمبر ٢٠٢٦", v: 5943, note: "آخر تنبيه في اليوم" },
-          { d: "الأربعاء ١٨ نوفمبر ٢٠٢٦", v: 5760, note: "آخر تنبيه في اليوم" },
-          { d: "الخميس ١٩ نوفمبر ٢٠٢٦", v: 5683, note: "آخر تنبيه في اليوم" },
-          { d: "الجمعة ٢٠ نوفمبر ٢٠٢٦", v: 5600, note: "آخر تنبيه في اليوم" },
-          { d: "السبت ٢١ نوفمبر ٢٠٢٦", v: 5476, note: "آخر تنبيه في اليوم" },
-          { d: "الاثنين ٢٣ نوفمبر ٢٠٢٦", v: 5682, note: "آخر تنبيه في اليوم" },
-          { d: "الثلاثاء ٢٤ نوفمبر ٢٠٢٦", v: 5557, note: "آخر تنبيه في اليوم" },
-          { d: "الأربعاء ٢٥ نوفمبر ٢٠٢٦", v: 5575, note: "آخر تنبيه في اليوم" },
-          { d: "الخميس ٢٦ نوفمبر ٢٠٢٦", v: 5645, note: "آخر تنبيه في اليوم" },
-          { d: "الجمعة ٢٧ نوفمبر ٢٠٢٦", v: 5800, note: "آخر تنبيه في اليوم" },
-          { d: "السبت ٢٨ نوفمبر ٢٠٢٦", v: 5815, note: "آخر تنبيه في اليوم" },
-          { d: "الاثنين ٣٠ نوفمبر ٢٠٢٦", v: 5805, note: "آخر تنبيه في اليوم" },
-          { d: "الثلاثاء ١ ديسمبر ٢٠٢٦", v: 5740, note: "آخر تنبيه في اليوم" },
-          { d: "الأربعاء ٢ ديسمبر ٢٠٢٦", v: 5760, note: "آخر تنبيه في اليوم" },
-          { d: "الخميس ٣ ديسمبر ٢٠٢٦", v: 5825, note: "آخر تنبيه في اليوم" },
-          { d: "الجمعة ٤ ديسمبر ٢٠٢٦", v: 5835, note: "آخر تنبيه في اليوم" },
-          { d: "السبت ٥ ديسمبر ٢٠٢٦", v: 5925, note: "آخر تنبيه في اليوم" },
-          { d: "الاثنين ٧ ديسمبر ٢٠٢٦", v: 5920, note: "آخر تنبيه في اليوم" },
-          { d: "الثلاثاء ٨ ديسمبر ٢٠٢٦", v: 5945, note: "آخر تنبيه في اليوم" },
-          { d: "الأربعاء ٩ ديسمبر ٢٠٢٦", v: 5950, note: "آخر تنبيه في اليوم" },
-          { d: "الخميس ١٠ ديسمبر ٢٠٢٦", v: 5990, note: "آخر تنبيه في اليوم" },
-          { d: "الجمعة ١١ ديسمبر ٢٠٢٦", v: 5950, note: "آخر تنبيه في اليوم" },
-          { d: "السبت ١٢ ديسمبر ٢٠٢٦", v: 5940, note: "آخر تنبيه في اليوم" },
-          { d: "الأحد ١٣ ديسمبر ٢٠٢٦", v: 5910, note: "آخر تنبيه في اليوم" },
-          { d: "الاثنين ١٤ ديسمبر ٢٠٢٦", v: 5850, note: "آخر تنبيه في اليوم" },
-          { d: "الأربعاء ١٦ ديسمبر ٢٠٢٦", v: 5795, note: "آخر تنبيه في اليوم" },
-          { d: "الجمعة ١٨ ديسمبر ٢٠٢٦", v: 5815, note: "آخر تنبيه في اليوم" },
-          { d: "السبت ١٩ ديسمبر ٢٠٢٦", v: 5800, note: "آخر تنبيه في اليوم" },
-          { d: "الاثنين ٢١ ديسمبر ٢٠٢٦", v: 5745, note: "آخر تنبيه في اليوم" },
-          { d: "الثلاثاء ٢٢ ديسمبر ٢٠٢٦", v: 5625, note: "آخر تنبيه في اليوم" },
-          { d: "الخميس ٢٤ ديسمبر ٢٠٢٦", v: 5625, note: "آخر تنبيه في اليوم" },
-          { d: "الجمعة ٢٥ ديسمبر ٢٠٢٦", v: 5625, note: "آخر تنبيه في اليوم" },
-          { d: "السبت ٢٦ ديسمبر ٢٠٢٦", v: 5630, note: "آخر تنبيه في اليوم" }
-        ];
-        var fmt = new Intl.NumberFormat("en-US");
         var body = document.getElementById("historyBody");
         var svg = document.getElementById("historyChart");
         if (!body || !svg) return;
+        fetch("gold-history.json", { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (data) {
+            var HISTORY = (data.entries || []).map(function (e) {
+              return { d: e.label, v: e.value, note: e.note || "" };
+            });
+            if (HISTORY.length) render(HISTORY);
+          })
+          .catch(function () { /* leave empty rather than show stale prices */ });
+        function render(HISTORY) {
+        var fmt = new Intl.NumberFormat("en-US");
 
         HISTORY.forEach(function (row, i) {
           var tr = document.createElement("tr");
@@ -1105,6 +1074,7 @@
         t2.textContent = fmt.format(vals[loI]) + " أقل";
         svg.appendChild(t1);
         svg.appendChild(t2);
+        }
       })();
     </script>
   </body>
