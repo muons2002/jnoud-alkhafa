@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>لوحة تحكم توقعات المباريات — جنود الخفاء</title>
+<title>لوحة تحكم استطلاع رأي المباريات — جنود الخفاء</title>
 <link rel="icon" type="image/png" sizes="32x32" href="fav-contest-32.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -93,7 +93,7 @@ button.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
 <div id="gate">
   <div class="gbox">
     <div style="font-size:44px">🔒</div>
-    <h2>لوحة تحكم التوقعات</h2>
+    <h2>لوحة تحكم استطلاع الرأي</h2>
     <p>الصفحة دي خاصة بالإدارة — اكتب مفتاح اللوحة عشان تدخل</p>
     <input id="gateKey" type="password" placeholder="🔑 مفتاح اللوحة" autocomplete="off">
     <button id="gateBtn" type="button">دخول</button>
@@ -102,12 +102,12 @@ button.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
 </div>
 
 <div class="wrap">
-  <h1>🎛️ لوحة تحكم توقعات المباريات</h1>
-  <div class="sub">إنشاء التوقعات، فتح وقفل التوقعات، اعتماد النتائج، وسجل الأعضاء — جنود الخفاء</div>
+  <h1>🎛️ لوحة تحكم استطلاع رأي المباريات</h1>
+  <div class="sub">إنشاء الاستطلاع، فتح وقفل المشاركة، اعتماد النتائج، وسجل الأعضاء — جنود الخفاء</div>
 
   <div id="previewBox" hidden></div>
   <div class="card gold" id="summaryCard">
-    <h2>📋 التوقعات الحالية</h2>
+    <h2>📋 الاستطلاع الحالي</h2>
     <div id="summary"><div class="empty">جارٍ التحميل…</div></div>
     <div class="btnrow">
       <button class="ghost" id="refreshBtn" type="button">🔄 حدّث الحالة</button>
@@ -115,42 +115,42 @@ button.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
   </div>
 
   <div class="card">
-    <h2>🆕 إنشاء توقعات جديدة</h2>
-    <label>اسم التوقعات</label>
-    <input type="text" id="cTitle" maxlength="60" placeholder="مثال: توقعات المباريات — ليلة الأبطال">
+    <h2>🆕 إنشاء استطلاع جديد</h2>
+    <label>اسم الاستطلاع</label>
+    <input type="text" id="cTitle" maxlength="60" placeholder="مثال: استطلاع رأي المباريات — ليلة المباريات الكبيرة">
     <label>سطر تعريفي (اختياري)</label>
     <input type="text" id="cSub" maxlength="80" placeholder="مثال: دوري أبطال أوروبا — الجولة الخامسة">
     <div id="matchRows"></div>
     <div class="btnrow">
       <button class="ghost" id="addMatchBtn" type="button">➕ ضيف ماتش تاني</button>
       <button class="ghost" id="previewBtn" type="button">👁️ معاينة قبل النشر</button>
-      <button class="gold" id="createBtn" type="button">إنشاء التوقعات وفتحها 🏆</button>
+      <button class="gold" id="createBtn" type="button">إنشاء الاستطلاع وفتحه ⚽</button>
     </div>
-    <div class="warn">⚠️ إنشاء توقعات جديدة بيمسح توقعات ونتائج التوقعات الحالية (السجل والأرشيف محفوظين في لوحة الشرف والتوقعات السابقة).</div>
+    <div class="warn">⚠️ إنشاء استطلاع جديد بيمسح مشاركات ونتائج الاستطلاع الحالي (السجل والأرشيف محفوظين في سجل المشاركات والاستطلاعات السابقة).</div>
     <div class="msg" id="createMsg"></div>
   </div>
 
   <div class="card">
-    <h2>🚪 فتح وقفل التوقعات</h2>
+    <h2>🚪 فتح وقفل المشاركة</h2>
     <div class="meta" id="toggleState">—</div>
     <div class="btnrow">
-      <button class="green" id="openBtn" type="button">🟢 افتح التوقعات</button>
-      <button class="red" id="closeBtn" type="button">🔴 اقفل التوقعات</button>
+      <button class="green" id="openBtn" type="button">🟢 افتح المشاركة</button>
+      <button class="red" id="closeBtn" type="button">🔴 اقفل المشاركة</button>
     </div>
     <div class="msg" id="toggleMsg"></div>
   </div>
 
   <div class="card gold">
-    <h2>🏁 اعتماد النتائج وحساب الفائزين</h2>
+    <h2>🏁 اعتماد النتائج وحساب أصحاب الإجابة الصحيحة</h2>
     <div id="resultsForm"><div class="empty">جارٍ التحميل…</div></div>
     <div class="btnrow">
-      <button class="gold" id="resultsBtn" type="button">اعتمد النتيجة واحسب الفائزين 🏆</button>
+      <button class="gold" id="resultsBtn" type="button">اعتمد النتيجة واحسب أصحاب الإجابة الصحيحة ⚽</button>
     </div>
-    <div class="warn">⚠️ الاعتماد بيتحسب مرة واحدة بس: بيحدّث سجل الأعضاء والأرشيف ولوحة الشرف، وبيقفل التوقعات.</div>
+    <div class="warn">⚠️ الاعتماد بيتحسب مرة واحدة بس: بيحدّث سجل الأعضاء والأرشيف وسجل المشاركات، وبيقفل المشاركة.</div>
     <div class="msg" id="resultsMsg"></div>
     <div id="winnersBox"></div>
     <div id="announceBox" hidden>
-      <label>📣 نص إعلان الفائزين — جاهز للنسخ والنشر</label>
+      <label>📣 نص إعلان أصحاب الإجابة الصحيحة — جاهز للنسخ والنشر</label>
       <textarea id="announceTxt" readonly></textarea>
       <div class="btnrow">
         <button id="copyBtn" type="button">📋 انسخ الإعلان</button>
@@ -160,20 +160,20 @@ button.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
   </div>
 
   <div class="card">
-    <h2>🗂️ ترحيل توقعات ٢٣ نوفمبر</h2>
-    <div class="meta">ترحيل لمرة واحدة: بيضيف نتائج وتوقعات الجونة × الزمالك والأهلي × بيراميدز (٢٣ نوفمبر) إلى سجل الأعضاء ولوحة الشرف والأرشيف.</div>
+    <h2>🗂️ ترحيل استطلاع ٢٣ نوفمبر</h2>
+    <div class="meta">ترحيل لمرة واحدة: بيضيف نتائج ومشاركات الجونة × الزمالك والأهلي × بيراميدز (٢٣ نوفمبر) إلى سجل الأعضاء وسجل المشاركات والأرشيف.</div>
     <div class="btnrow">
-      <button id="migrateBtn" type="button">رحّل توقعات ٢٣ نوفمبر</button>
+      <button id="migrateBtn" type="button">رحّل استطلاع ٢٣ نوفمبر</button>
     </div>
     <div class="msg" id="migrateMsg"></div>
   </div>
 
   <div class="card">
-    <h2>🏅 لوحة الشرف والتوقعات السابقة</h2>
+    <h2>🏅 سجل المشاركات والاستطلاعات السابقة</h2>
     <div id="hallHist"><div class="empty">جارٍ التحميل…</div></div>
   </div>
 
-  <div class="foot">لوحة تحكم توقعات المباريات v3 — جنود الخفاء</div>
+  <div class="foot">لوحة تحكم استطلاع رأي المباريات v3 — جنود الخفاء</div>
 </div>
 
 <script>
@@ -217,13 +217,13 @@ async function load() {
 function renderSummary() {
   const cfg = STATE && STATE.cfg;
   if (!cfg) {
-    $('summary').innerHTML = '<div class="empty">مفيش توقعات معمولة دلوقتي — اعمل واحدة من نموذج الإنشاء تحت 👇</div>';
-    $('toggleState').textContent = 'مفيش توقعات حالية';
+    $('summary').innerHTML = '<div class="empty">مفيش استطلاع معمول دلوقتي — اعمل واحد من نموذج الإنشاء تحت 👇</div>';
+    $('toggleState').textContent = 'مفيش استطلاع حالي';
     return;
   }
   let h = '<div style="font-size:17px;font-weight:800">' + esc(cfg.title) +
     '<span class="status ' + (cfg.scored ? 'scored' : (cfg.open ? 'open' : 'closed')) + '">' +
-    (cfg.scored ? '🏁 اتسجلت النتائج' : (cfg.open ? '🟢 التوقعات مفتوحة' : '🔴 التوقعات مقفولة')) + '</span></div>';
+    (cfg.scored ? '🏁 اتسجلت النتائج' : (cfg.open ? '🟢 المشاركة مفتوحة' : '🔴 المشاركة مقفولة')) + '</span></div>';
   if (cfg.sub) h += '<div class="meta">' + esc(cfg.sub) + '</div>';
   for (const m of cfg.matches) {
     const cnt = (STATE.entries[m.k] || []).length;
@@ -231,12 +231,12 @@ function renderSummary() {
     h += '<div class="mrow-sum"><span>' + esc(m.home) + ' × ' + esc(m.away) +
          '<span style="color:#9FC6DA;font-size:12.5px"> — ' + esc(m.when || '') + '</span></span>' +
          (R ? '<span class="sc" dir="ltr">' + R.h + ' - ' + R.w + '</span>' : '') +
-         '<span class="cnt">' + cnt + ' توقع</span></div>';
+         '<span class="cnt">' + cnt + ' مشاركة</span></div>';
   }
   $('summary').innerHTML = h;
   $('toggleState').textContent = cfg.scored
-    ? 'التوقعات خلصت واتسجلت نتائجها — التوقعات مقفولة نهائياً'
-    : (cfg.open ? 'الحالة دلوقتي: 🟢 التوقعات مفتوحة' : 'الحالة دلوقتي: 🔴 التوقعات مقفولة');
+    ? 'الاستطلاع خلص واتسجلت نتائجه — المشاركة مقفولة نهائياً'
+    : (cfg.open ? 'الحالة دلوقتي: 🟢 المشاركة مفتوحة' : 'الحالة دلوقتي: 🔴 المشاركة مقفولة');
 }
 
 /* ---------- إنشاء توقعات ---------- */
@@ -288,13 +288,13 @@ async function createContest() {
   msg.className = 'msg'; msg.textContent = 'جارٍ الإنشاء…';
   try {
     const { j } = await api('/admin/create', {
-      title: $('cTitle').value.trim() || 'توقعات المباريات',
+      title: $('cTitle').value.trim() || 'استطلاع رأي المباريات',
       sub: $('cSub').value.trim(),
       matches: matches
     });
     if (j.ok) {
       msg.className = 'msg ok';
-      msg.textContent = 'اتعملت التوقعات واتفتحت ✅';
+      msg.textContent = 'اتعمل الاستطلاع واتفتح ✅';
       await load();
     } else {
       msg.className = 'msg err';
@@ -314,11 +314,11 @@ async function toggle(open) {
     const { j } = await api('/admin/toggle', { open: open });
     if (j.ok) {
       msg.className = 'msg ok';
-      msg.textContent = open ? 'التوقعات اتفتحت 🟢' : 'التوقعات اتقفلت 🔴';
+      msg.textContent = open ? 'المشاركة اتفتحت 🟢' : 'المشاركة اتقفلت 🔴';
       await load();
     } else {
       msg.className = 'msg err';
-      msg.textContent = 'مفيش توقعات حالية أصلاً';
+      msg.textContent = 'مفيش استطلاع حالي أصلاً';
     }
   } catch (e) {
     if (e.message !== 'auth') { msg.className = 'msg err'; msg.textContent = 'مشكلة في الاتصال — حاول تاني'; }
@@ -329,7 +329,7 @@ async function toggle(open) {
 function renderResultsForm() {
   const cfg = STATE && STATE.cfg;
   if (!cfg) {
-    $('resultsForm').innerHTML = '<div class="empty">مفيش توقعات حالية</div>';
+    $('resultsForm').innerHTML = '<div class="empty">مفيش استطلاع حالي</div>';
     $('resultsBtn').disabled = true;
     return;
   }
@@ -354,7 +354,7 @@ function buildAnnouncement(cfg, results, winners, champs) {
   lines.push('');
   lines.push('السلام عليكم ورحمة الله وبركاته يا جنود الخفاء');
   lines.push('');
-  lines.push('خلصت الماتشات، ودي النتائج والفائزين:');
+  lines.push('خلصت الماتشات، ودي النتائج وأصحاب الإجابة الصحيحة:');
   lines.push('');
   for (const m of cfg.matches) {
     const R = results[m.k];
@@ -363,14 +363,14 @@ function buildAnnouncement(cfg, results, winners, champs) {
     const w = winners[m.k] || [];
     const c = champs[m.k];
     if (c) {
-      lines.push('👑 بطل التوقعات: ' + c + ' (أسرع توقع صحيح)');
-      lines.push('🏆 الفائزون: ' + w.join('، '));
+      lines.push('👑 أسرع إجابة صحيحة: ' + c);
+      lines.push('⚽ أصحاب الإجابة الصحيحة: ' + w.join('، '));
     } else {
       lines.push('محدش أصاب نتيجة الماتش ده بالضبط المرة دي — حظ أوفر للجميع 🍀');
     }
     lines.push('');
   }
-  lines.push('مبروك للفائزين، وشكراً من القلب لكل اللي شارك وتوقّع معانا 💙');
+  lines.push('شكراً من القلب لكل اللي شارك برأيه معانا، ومبروك لأصحاب الإجابة الصحيحة 💙');
   lines.push('');
   lines.push('جنود الخفاء — حب الخير للغير');
   return lines.join('\n');
@@ -404,16 +404,16 @@ async function submitResults() {
     const { status, j } = await api('/admin/results', { results: results });
     if (j.ok) {
       msg.className = 'msg ok';
-      msg.textContent = 'اتسجلت النتائج واتحسب الفائزون ✅';
-      // عرض الفائزين
+      msg.textContent = 'اتسجلت النتائج واتحسب أصحاب الإجابة الصحيحة ✅';
+      // عرض أصحاب الإجابة الصحيحة
       let h = '';
       for (const m of cfg.matches) {
         const c = j.champs && j.champs[m.k];
         const w = (j.winners && j.winners[m.k]) || [];
         if (c) {
-          h += '<div class="champbox"><div>👑 بطل توقعات ' + esc(m.home) + ' × ' + esc(m.away) + '</div>' +
+          h += '<div class="champbox"><div>👑 أسرع إجابة صحيحة في ' + esc(m.home) + ' × ' + esc(m.away) + '</div>' +
                '<div class="n">' + esc(c) + '</div>' +
-               '<div class="winlist">🏆 كل الفائزين: <b>' + w.map(esc).join('</b>، <b>') + '</b></div></div>';
+               '<div class="winlist">⚽ كل أصحاب الإجابة الصحيحة: <b>' + w.map(esc).join('</b>، <b>') + '</b></div></div>';
         } else {
           h += '<div class="champbox" style="border-color:rgba(255,255,255,.25);background:rgba(0,0,0,.2)">' +
                '<div>' + esc(m.home) + ' × ' + esc(m.away) + '</div>' +
@@ -449,10 +449,10 @@ async function migrate() {
     const { j } = await api('/admin/migrate', {});
     if (j.ok && j.already) {
       msg.className = 'msg ok';
-      msg.textContent = 'توقعات ٢٣ نوفمبر اترحلت قبل كده ✅';
+      msg.textContent = 'استطلاع ٢٣ نوفمبر اترحّل قبل كده ✅';
     } else if (j.ok) {
       msg.className = 'msg ok';
-      msg.textContent = 'تم ترحيل توقعات ٢٣ نوفمبر إلى السجل والأرشيف ✅';
+      msg.textContent = 'تم ترحيل استطلاع ٢٣ نوفمبر إلى السجل والأرشيف ✅';
       await load();
     } else {
       msg.className = 'msg err';
@@ -464,14 +464,14 @@ async function migrate() {
   $('migrateBtn').disabled = false;
 }
 
-/* ---------- لوحة الشرف + الأرشيف ---------- */
+/* ---------- سجل المشاركات + الأرشيف ---------- */
 function renderHallHist() {
   if (!STATE) return;
   const hall = STATE.hall || {};
   const cols = [
     { key: 'players', title: '👥 أكتر ناس شاركت', field: 'p', unit: 'مشاركة' },
-    { key: 'champs', title: '👑 أبطال التوقعات', field: 'champ', unit: 'بطولة' },
-    { key: 'snipers', title: '🎯 ملوك الإصابة', field: 'hit', unit: 'إصابة' }
+    { key: 'champs', title: '👑 أسرع إجابة صحيحة', field: 'champ', unit: 'مرة' },
+    { key: 'snipers', title: '🎯 أصحاب الإجابات الصحيحة', field: 'hit', unit: 'إجابة صحيحة' }
   ];
   let h = '';
   if (cols.some(c => (hall[c.key] || []).length)) {
@@ -501,13 +501,13 @@ function renderHallHist() {
       h += (item.matches || []).map((mm, i) =>
         esc(mm.home) + ' × ' + esc(mm.away) +
         (mm.res ? ' (<b>' + mm.res.h + ' - ' + mm.res.w + '</b>)' : '') +
-        (champsArr[i] ? ' — 👑 <b>' + esc(champsArr[i]) + '</b>' : ' — مفيش بطل')
+        (champsArr[i] ? ' — 👑 <b>' + esc(champsArr[i]) + '</b>' : ' — مفيش إجابة صحيحة')
       ).join('<br>');
       h += '</div>';
     }
     h += '</div>';
   }
-  $('hallHist').innerHTML = h || '<div class="empty">لسه مفيش سجل — أول توقعات تتحسب هتظهر هنا</div>';
+  $('hallHist').innerHTML = h || '<div class="empty">لسه مفيش سجل — أول استطلاع يتحسب هيظهر هنا</div>';
 }
 
 /* ---------- البوابة ---------- */
@@ -547,7 +547,7 @@ $('gateKey').addEventListener('keydown', e => { if (e.key === 'Enter') tryKey();
 $('refreshBtn').addEventListener('click', load);
 function renderPreview() {
   const box = $('previewBox');
-  const title = $('cTitle').value.trim() || 'عنوان التوقعات';
+  const title = $('cTitle').value.trim() || 'عنوان الاستطلاع';
   const sub = $('cSub').value.trim();
   let cards = '';
   let n = 0;
@@ -558,10 +558,10 @@ function renderPreview() {
     n++;
     const cm = Math.max(0, Math.min(120, parseInt(g('closeMin'), 10) || 10));
     cards += '<div class="pvCard"><div class="pvMatch">' + esc(home || 'الفريق الأول') + ' × ' + esc(away || 'الفريق الثاني') + '</div>' +
-      '<div class="pvTime">' + esc(g('when') || 'ميعاد الماتش') + ' — باب التوقعات يقفل قبل الماتش بـ' + cm + ' دقيقة</div>' +
+      '<div class="pvTime">' + esc(g('when') || 'ميعاد الماتش') + ' — باب المشاركة يقفل قبل الماتش بـ' + cm + ' دقيقة</div>' +
       '<div class="pvName">اكتب اسمك هنا…</div>' +
       '<div class="pvScore"><span class="pvTeam">' + esc(home || 'الأول') + '</span><span class="pvNum">٠</span><span>×</span><span class="pvNum">٠</span><span class="pvTeam">' + esc(away || 'الثاني') + '</span></div>' +
-      '<button class="pvBtn" type="button">سجّل توقعك ⚽</button></div>';
+      '<button class="pvBtn" type="button">شارك برأيك ⚽</button></div>';
   });
   box.innerHTML = '<span class="pvTag">👁️ معاينة فقط — لسه ما اتنشرش حاجة</span>' +
     '<div class="pvTitle">🏆 ' + esc(title) + '</div>' +

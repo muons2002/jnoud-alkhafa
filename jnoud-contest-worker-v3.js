@@ -1,4 +1,4 @@
-// جنود الخفاء — مسابقة التوقعات v3: محرك خفيف + لوحة تحكم + سجل أعضاء ولوحة شرف
+// جنود الخفاء — استطلاع رأي المباريات v3: محرك خفيف + لوحة تحكم + سجل أعضاء ولوحة شرف
 // KV binding: CONTEST_KV
 // التخزين: v3:cfg (إعداد المسابقة الحالية) | v3:e:<match>:<id> (توقع) | v3:res (النتائج)
 //          v3:stats (سجل الأعضاء: مشاركات/إصابات/بطولات) | v3:hist (أرشيف المسابقات)
@@ -155,7 +155,7 @@ export default {
         }
         const cfg = {
           id: "c" + Date.now(),
-          title: clean(b.title, 60) || "مسابقة التوقعات",
+          title: clean(b.title, 60) || "استطلاع رأي المباريات",
           sub: clean(b.sub, 80),
           matches: matches,
           open: true,
@@ -188,7 +188,7 @@ export default {
           return new Response(JSON.stringify({ error: "bad" }), { status: 400, headers: cors() });
         }
         await env.CONTEST_KV.put("v3:res", JSON.stringify(res));
-        // حساب الفائزين وتحديث سجل الأعضاء والأرشيف — مرة واحدة
+        // حساب أصحاب الإجابة الصحيحة وتحديث سجل الأعضاء والأرشيف — مرة واحدة
         const stats = (await env.CONTEST_KV.get("v3:stats", "json")) || {};
         const winners = {}, champs = {};
         for (const m of cfg.matches) {
@@ -250,7 +250,7 @@ export default {
         await env.CONTEST_KV.put("v3:stats", JSON.stringify(stats));
         const hist = (await env.CONTEST_KV.get("v3:hist", "json")) || [];
         hist.push({
-          id: "c20261123", title: "مسابقة التوقعات — الإثنين ٢٣ نوفمبر", date: Date.UTC(2026, 10, 23),
+          id: "c20261123", title: "استطلاع رأي المباريات — الإثنين ٢٣ نوفمبر", date: Date.UTC(2026, 10, 23),
           matches: ["z", "a"].map(m => ({ home: META[m].home, away: META[m].away, res: RES[m] })),
           winners: winners, champs: champs
         });

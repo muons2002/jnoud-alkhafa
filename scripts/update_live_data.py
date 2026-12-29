@@ -93,7 +93,7 @@ def todays_matches(today):
         matches.append({
             "time": fmt_time(kickoff.strftime("%H:%M")),
             "title": f"{m.group(1)} × {m.group(2)}",
-            "note": "توقعات جنود الخفاء",
+            "note": "استطلاع رأي جنود الخفاء",
         })
     return matches
 

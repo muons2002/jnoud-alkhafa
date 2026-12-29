@@ -91,7 +91,7 @@
  },
  {
   "key": "contest",
-  "title": "توقعات المباريات",
+  "title": "استطلاع رأي المباريات",
   "emoji": "⚽",
   "category": "sport",
   "color1": "#1B5E20",
@@ -131,7 +131,7 @@
  },
  {
   "key": "champions",
-  "title": "لوحة الأبطال",
+  "title": "لوحة أصحاب الإجابة الصحيحة",
   "emoji": "🏆",
   "category": "sport",
   "color1": "#6A1B9A",

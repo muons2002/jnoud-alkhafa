@@ -85,7 +85,7 @@ async function todaysMatches(env) {
       return {
         time: fmtTime(`${k.getHours()}:${String(k.getMinutes()).padStart(2, "0")}`),
         title: `${m.home} × ${m.away}`,
-        note: "توقعات جنود الخفاء",
+        note: "استطلاع رأي جنود الخفاء",
       };
     });
 }

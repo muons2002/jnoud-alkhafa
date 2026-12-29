@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="أبطال التوقعات | جنود الخفاء">
-<meta name="twitter:description" content="ترتيب أبطال توقعات جنود الخفاء — النقاط والإصابات بالظبط والبطولات، ويتحدث تلقائيًا من جداول التوقعات.">
+<meta name="twitter:title" content="أصحاب الإجابة الصحيحة | جنود الخفاء">
+<meta name="twitter:description" content="أصحاب الإجابة الصحيحة في استطلاع رأي جنود الخفاء — النقاط والإجابات الصحيحة بالظبط وأسرع إجابة صحيحة، ويتحدث تلقائيًا من سجل استطلاع الرأي.">
 <meta name="twitter:image" content="https://muons2002.dpdns.org/og-champions.jpg">
 
 <link rel="icon" type="image/png" sizes="32x32" href="https://muons2002.dpdns.org/fav-champions-32.png">
@@ -11,13 +11,13 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أبطال التوقعات | جنود الخفاء</title>
+<title>أصحاب الإجابة الصحيحة | جنود الخفاء</title>
 <link rel="canonical" href="https://muons2002.dpdns.org/champions.html">
-<meta name="description" content="ترتيب أبطال توقعات جنود الخفاء — النقاط والإصابات بالظبط والبطولات، ويتحدث تلقائيًا من جداول التوقعات.">
+<meta name="description" content="أصحاب الإجابة الصحيحة في استطلاع رأي جنود الخفاء — النقاط والإجابات الصحيحة بالظبط وأسرع إجابة صحيحة، ويتحدث تلقائيًا من سجل استطلاع الرأي.">
 <meta name="theme-color" content="#2b1408">
 <meta property="og:type" content="website">
-<meta property="og:title" content="أبطال التوقعات | جنود الخفاء">
-<meta property="og:description" content="ترتيب أبطال توقعات جنود الخفاء — النقاط والإصابات بالظبط والبطولات.">
+<meta property="og:title" content="أصحاب الإجابة الصحيحة | جنود الخفاء">
+<meta property="og:description" content="أصحاب الإجابة الصحيحة في استطلاع رأي جنود الخفاء — النقاط والإجابات الصحيحة بالظبط وأسرع إجابة صحيحة.">
 <meta property="og:image" content="https://muons2002.dpdns.org/og-champions.jpg">
 <meta property="og:url" content="https://muons2002.dpdns.org/champions.html">
 <style>
@@ -67,20 +67,20 @@ h1{font-size:32px;line-height:1.2}
 <div class="wrap">
   <div class="top">
     <div class="gs"><img src="emblem-alpha-light.png" alt="شعار جنود الخفاء"></div>
-    <h1>⚽ أبطال التوقعات</h1>
-    <div class="sub">جنود الخفاء • منصة التتويج</div>
-    <div class="status" id="status">تتحدث تلقائيًا من جداول التوقعات<br>جارٍ جلب أحدث ترتيب…</div>
+    <h1>⚽ أصحاب الإجابة الصحيحة</h1>
+    <div class="sub">جنود الخفاء • استطلاع رأي المباريات</div>
+    <div class="status" id="status">تتحدث تلقائيًا من سجل استطلاع الرأي<br>جارٍ جلب أحدث ترتيب…</div>
   </div>
 
-  <div class="message" id="message">جارٍ تحميل أبطال التوقعات… 🏆</div>
+  <div class="message" id="message">جارٍ تحميل أصحاب الإجابة الصحيحة… ⚽</div>
 
   <main id="board" hidden>
     <div class="podium" id="podium"></div>
     <div class="list" id="list"></div>
-    <div class="tie">عند تساوي النقاط يتقدّم الأكثر إصابة بالنتيجة بالظبط</div>
+    <div class="tie">عند تساوي النقاط يتقدّم صاحب الإجابات الصحيحة الأكثر بالنتيجة بالظبط</div>
   </main>
 
-  <div class="foot">عايز تبقى بطل التوقعات؟ <a href="https://muons2002.dpdns.org/contest.html" target="_blank" rel="noopener">توقّع الماتشات الجاية</a> قبل ما الباب يقفل 🏆</div>
+  <div class="foot">مين برأيك هيفوز؟ <a href="https://muons2002.dpdns.org/contest.html" target="_blank" rel="noopener">شارك في استطلاع الماتشات الجاية</a> قبل ما باب المشاركة يقفل ⚽</div>
   <div class="brand">جنود الخفاء</div>
 </div>
 
@@ -103,16 +103,16 @@ h1{font-size:32px;line-height:1.2}
     return isFinite(n) ? n : 0;
   }
   function hitsText(hit){
-    if (hit === 0) return '0 إصابة بالظبط';
-    if (hit === 1) return '1 إصابة بالظبط';
-    if (hit === 2) return 'إصابتان بالظبط';
-    return hit + ' إصابات بالظبط';
+    if (hit === 0) return '0 إجابة صحيحة بالظبط';
+    if (hit === 1) return '1 إجابة صحيحة بالظبط';
+    if (hit === 2) return 'إجابتان صحيحتان بالظبط';
+    return hit + ' إجابات صحيحة بالظبط';
   }
   function champsText(champ){
-    if (champ === 0) return '0 بطولة';
-    if (champ === 1) return '1 بطولة';
-    if (champ === 2) return 'بطولتان';
-    return champ + ' بطولات';
+    if (champ === 0) return '0 مرة أسرع إجابة صحيحة';
+    if (champ === 1) return '1 مرة أسرع إجابة صحيحة';
+    if (champ === 2) return 'مرتان أسرع إجابة صحيحة';
+    return champ + ' مرات أسرع إجابة صحيحة';
   }
   function spot(player, rank, maxHit){
     var medals = {1:'🥇', 2:'🥈', 3:'🥉'};
@@ -141,7 +141,7 @@ h1{font-size:32px;line-height:1.2}
     boardEl.hidden = true;
     messageEl.hidden = false;
     messageEl.textContent = 'مش قادرين نجيب أحدث ترتيب دلوقتي. جرّب تفتح الصفحة تاني بعد شوية. 🙏';
-    statusEl.innerHTML = 'تتحدث تلقائيًا من جداول التوقعات<br>تعذّر جلب أحدث ترتيب';
+    statusEl.innerHTML = 'تتحدث تلقائيًا من سجل استطلاع الرأي<br>تعذّر جلب أحدث ترتيب';
   }
   function render(players){
     var top = players.slice(0, 10);
@@ -160,7 +160,7 @@ h1{font-size:32px;line-height:1.2}
       day:'numeric', month:'long', year:'numeric',
       hour:'numeric', minute:'2-digit'
     });
-    statusEl.innerHTML = 'تتحدث تلقائيًا من جداول التوقعات<br>آخر جلب ناجح: ' + esc(when);
+    statusEl.innerHTML = 'تتحدث تلقائيًا من سجل استطلاع الرأي<br>آخر جلب ناجح: ' + esc(when);
     messageEl.hidden = true;
     boardEl.hidden = false;
   }
