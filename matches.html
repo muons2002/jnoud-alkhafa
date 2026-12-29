@@ -545,6 +545,27 @@ svg [stroke="#2FB9D8" i]{stroke:#CFE6F5}svg [fill="#2FB9D8" i]{fill:#CFE6F5}svg 
     });
   }
 
+  function fetchBoardMatches(dateStr){
+    return fetch("https://jnoud-live-data.m-uons2002.workers.dev/", {cache:"no-store"})
+      .then(function(res){ if(!res.ok) throw new Error("HTTP "+res.status); return res.json(); })
+      .then(function(d){
+        var evs = (d.matches||[]).filter(function(x){ return x.kickoff; })
+          .filter(function(x){
+            var k = new Date(x.kickoff);
+            var cairo = new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(k).replace(/-/g,"");
+            return cairo === dateStr;
+          })
+          .map(function(x){
+            var parts = String(x.title||"").split(" × ");
+            return { date:new Date(x.kickoff).toISOString(),
+              status:{type:{state: x.kickoff < Date.now()-130*60000 ? "post" : (x.kickoff <= Date.now() ? "in" : "pre"), shortDetail:"", detail:""}, displayClock:""},
+              competitions:[{competitors:[
+                {homeAway:"home", team:{displayName:parts[0]||x.title}, score:""},
+                {homeAway:"away", team:{displayName:parts[1]||""}, score:""}]}] };
+          });
+        return { league:{slug:"jnoud.board", name:"مباريات توقعات جنود الخفاء (تشمل الدوري المصري)"}, events:evs };
+      });
+  }
   function loadDay(idx, force){
     var slot = state.cache[idx];
     if(!slot || slot.loading) return;
@@ -556,6 +577,7 @@ svg [stroke="#2FB9D8" i]{stroke:#CFE6F5}svg [fill="#2FB9D8" i]{fill:#CFE6F5}svg 
     if(!slot.loaded) renderLoading();
     var dateStr = yyyymmdd(dateForDay(idx));
     var jobs = LEAGUES.map(function(l){ return fetchLeague(l, dateStr); });
+    jobs.push(fetchBoardMatches(dateStr));
     Promise.allSettled(jobs).then(function(results){
       slot.loading = false;
       var groups = [];
