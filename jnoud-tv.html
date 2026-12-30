@@ -58,6 +58,7 @@
   .player-box{max-width:680px;margin:14px auto 0;padding:0}
   .screen{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/9;box-shadow:0 16px 40px rgba(0,0,0,.45)}
   video{width:100%;height:100%;display:block;background:#000}
+  #ytframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#000}
   .placeholder{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#380d20,#200612);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:var(--muted);font-size:16px;text-align:center;padding:16px}
   .placeholder .big{font-size:36px}
   .nowbar{display:flex;align-items:center;gap:10px;margin-top:10px}
@@ -93,6 +94,16 @@
   footer{margin-top:34px;text-align:center;color:var(--faint);font-size:13px;line-height:1.9}
   footer a{color:var(--cyan-hi);text-decoration:none}
   .empty{display:none;text-align:center;color:var(--muted);padding:26px 0;font-size:15px}
+
+  .card{position:relative}
+  .star{position:absolute;top:4px;inset-inline-end:8px;font-size:19px;color:#a87f92;cursor:pointer;line-height:1;padding:2px}
+  .star.on{color:#f5b301}
+  .tile.logo-txt{font-size:15px;font-weight:900;color:#fff;text-align:center;line-height:1.15;padding:2px}
+  .matches{margin-top:22px}
+  .matches h2{font-size:20px;margin:0 0 10px}
+  .matches table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+  .matches th{background:var(--card2);color:var(--gold);padding:10px 8px;font-size:14px}
+  .matches td{padding:9px 8px;text-align:center;border-top:1px solid var(--line-soft);font-size:14.5px}
 </style>
 <style id="section-color">:root{--section:#d9c2ec}body{border-top:4px solid #d9c2ec}h1,h2,h3{color:#d9c2ec!important}a{color:#d9c2ec}button,.btn{border-color:#d9c2ec66}input:focus,select:focus{outline-color:#d9c2ec;border-color:#d9c2ec!important}</style></head>
 <body>
@@ -107,12 +118,26 @@
   <div class="player-box">
     <div class="screen">
       <video id="vid" playsinline></video>
+      <iframe id="ytframe" title="مشغل يوتيوب" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <div class="placeholder" id="ph"><div class="big">📺</div><div>اختر قناة من تحت وهي تشتغل هنا</div></div>
     </div>
     <div class="nowbar" id="nowbar"><span class="dot"></span><span class="nowname" id="nowname">لا توجد قناة مشغلة</span><button class="stopbtn" id="stopbtn" type="button">إيقاف</button></div>
     <div class="err" id="err"></div>
   </div>
 
+
+  <section class="matches">
+  <h2>⚽ مباريات اليوم — الأربعاء 30 ديسمبر 2026 (بتوقيت القاهرة)</h2>
+<table>
+<tr><th>المباراة</th><th>الموعد</th><th>القناة الناقلة</th></tr>
+<tr><td>الوداد الرياضي × الجيش الملكي</td><td>8:00 مساءً</td><td>الرياضية المغربية</td></tr>
+<tr><td>فولهام × أرسنال</td><td>9:30 مساءً</td><td>beIN Sports HD 1</td></tr>
+<tr><td>مانشستر يونايتد × سندرلاند</td><td>9:30 مساءً</td><td>beIN Sports HD 4</td></tr>
+<tr><td>نيوكاسل يونايتد × نوتينجهام فورست</td><td>9:30 مساءً</td><td>beIN Sports</td></tr>
+<tr><td>أستون فيلا × ليفربول</td><td>10:15 مساءً</td><td>beIN Sports HD 2</td></tr>
+<tr><td>إيبسويتش تاون × تشيلسي</td><td>10:15 مساءً</td><td>beIN Sports HD 3</td></tr>
+</table>
+  </section>
   <div class="tools"><input class="search" id="search" type="search" placeholder="ابحث عن قناة…"></div>
   <div class="chips" id="chips"></div>
   <div id="sections"></div>
@@ -120,6 +145,7 @@
 
   <footer>
     كل القنوات هنا بثها مجاني وعلني على الإنترنت من مصادرها الرسمية.<br>
+    © جنود الخفاء — جميع الحقوق محفوظة<br>
     <a href="https://muons2002.dpdns.org/radio-jnoud.html" target="_blank" rel="noopener">راديو جنود الخفاء</a> · <a href="https://muons2002.dpdns.org/" target="_blank" rel="noopener">بوابة جنود الخفاء</a>
   </footer>
 </div>
@@ -127,6 +153,7 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <script>
 const CATS = [
+  {id:'fav',     t:'المفضلة',            e:'⭐'},
   {id:'news',    t:'أخبار عربية',        e:'📰'},
   {id:'general', t:'منوعات ومصرية',      e:'🎬'},
   {id:'movies',  t:'أفلام ومسلسلات',     e:'🎞️'},
@@ -137,7 +164,23 @@ const CATS = [
   {id:'world',   t:'قنوات أجنبية',       e:'🌍'},
 ];
 const CH = [
+ // قنوات يوتيوب رسمية مجانية
+ {n:'كرتون نتورك بالعربية', c:'kids', e:'🧸', g:'g2', yt:'DCOwDr3NaeA', u:''},
+ {n:'نيكلوديون العربية', c:'kids', e:'🧸', g:'g5', yt:'DIyPdXNGIQY', u:''},
+ {n:'مغامرات منصور', c:'kids', e:'🧸', g:'g3', yt:'-Ye42cCA4Pg', u:''},
+ {n:'الحدث', c:'news', e:'📰', g:'g1', yt:'au8t81S0tag', u:''},
+ {n:'المشهد', c:'news', e:'📰', g:'g4', yt:'7ZXKKo_Su24', u:''},
+ {n:'القاهرة والناس', c:'general', e:'🎬', g:'g6', yt:'ENOR_-SUZkA', u:''},
+ {n:'beIN SPORTS الإخبارية', c:'sports', e:'⚽', g:'g4', yt:'2lJZPT6OljI', u:''},
+ {n:'أبوظبي الرياضية', c:'sports', e:'⚽', g:'g1', yt:'9M8SWgBzVqY', u:''},
+ {n:'الجزيرة الوثائقية', c:'general', e:'🎬', g:'g7', yt:'TiPYdMXt_XI', u:''},
+ {n:'الشرق ديسكفري', c:'general', e:'🎬', g:'g3', yt:'FlzMedKfQOs', u:''},
+ {n:'Quest Arabiya', c:'general', e:'🎬', g:'g8', yt:'t4i5FCXJlP4', u:''},
+ {n:'قناة القرآن الكريم', c:'religion', e:'🕌', g:'g3', yt:'IsJTAdC3-Jw', u:''},
+ {n:'السنة النبوية', c:'religion', e:'🕌', g:'g7', yt:'lsOqkXH9reI', u:''},
+ {n:'Rotana Station', c:'music', e:'🎵', g:'g2', yt:'haRt_29y2iQ', u:''},
  // أخبار عربية
+ {n:'BBC عربي', c:'news', e:'🔴', g:'g1', logo:'BBC', bg:'#b80000', u:'https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/iptv_hd_abr_v1.m3u8'},
  {n:'الجزيرة', c:'news', e:'🔴', g:'g1', u:'https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8'},
  {n:'RT عربي', c:'news', e:'📰', g:'g4', u:'https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8'},
  {n:'الجزيرة مباشر', c:'news', e:'📡', g:'g1', u:'https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8'},
@@ -161,6 +204,7 @@ const CH = [
  {n:'Red Bull TV', c:'sports', e:'🐂', g:'g1', u:'https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8'},
  {n:'Motorvision', c:'sports', e:'🏎️', g:'g8', u:'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/motorvision_en/live.livx/playlist.m3u8'},
  // دينية
+ {n:'مكة', c:'religion', e:'🕋', g:'g3', logo:'مكة', bg:'#14663c', u:'https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8'},
  {n:'اقرأ', c:'religion', e:'📖', g:'g3', u:'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8'},
  {n:'هدى TV', c:'religion', e:'🌙', g:'g7', u:'https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8'},
  // أطفال
@@ -587,6 +631,8 @@ const vid = document.getElementById('vid'), ph = document.getElementById('ph'),
       emptyEl = document.getElementById('empty');
 document.getElementById('count').textContent = CH.length + ' قناة مجانية';
 let hls = null, activeBtn = null, filter = 'all';
+let favs = [];
+try{ favs = JSON.parse(localStorage.getItem('jnoud-tv-favs') || '[]'); }catch(e){}
 
 function render(){
   sectionsEl.innerHTML = '';
@@ -594,7 +640,7 @@ function render(){
   const q = searchEl.value.trim();
   for (const cat of CATS){
     if (filter !== 'all' && filter !== cat.id) continue;
-    const list = CH.filter(x => x.c === cat.id && (!q || x.n.includes(q)));
+    const list = (cat.id === 'fav' ? CH.filter(x => favs.includes(x.n)) : CH.filter(x => x.c === cat.id)).filter(x => !q || x.n.includes(q));
     if (!list.length) continue;
     visible += list.length;
     const sec = document.createElement('div');
@@ -602,16 +648,28 @@ function render(){
     const grid = document.createElement('div'); grid.className = 'grid';
     for (const ch of list){
       const b = document.createElement('button'); b.className = 'card'; b.type = 'button';
-      b.innerHTML = '<span class="tile ' + ch.g + '">' + ch.e + '</span><span><span class="cname">' + ch.n + '</span><div class="csub">بث مباشر</div></span>';
+      const tile = ch.logo
+        ? '<span class="tile logo-txt" style="background:' + ch.bg + '">' + ch.logo + '</span>'
+        : '<span class="tile ' + ch.g + '">' + ch.e + '</span>';
+      b.innerHTML = tile + '<span><span class="cname">' + ch.n + '</span><div class="csub">بث مباشر</div></span>'
+        + '<span class="star' + (favs.includes(ch.n) ? ' on' : '') + '" title="مفضلة">★</span>';
       b.addEventListener('click', () => play(ch, b));
+      b.querySelector('.star').addEventListener('click', ev => {
+        ev.stopPropagation();
+        favs = favs.includes(ch.n) ? favs.filter(x => x !== ch.n) : [...favs, ch.n];
+        try{ localStorage.setItem('jnoud-tv-favs', JSON.stringify(favs)); }catch(e){}
+        render();
+      });
       grid.appendChild(b);
     }
     sec.appendChild(grid); sectionsEl.appendChild(sec);
   }
   emptyEl.style.display = visible ? 'none' : 'block';
 }
+const ytframe = document.getElementById('ytframe');
 function stop(){
   if (hls){ hls.destroy(); hls = null; }
+  ytframe.removeAttribute('src'); ytframe.style.display = 'none'; vid.style.display = 'block';
   vid.pause(); vid.removeAttribute('src'); vid.load();
   vid.controls = false;
   ph.style.display = 'flex'; nowbar.classList.remove('live'); nowname.textContent = 'لا توجد قناة مشغلة';
@@ -619,7 +677,7 @@ function stop(){
   errBox.style.display = 'none';
 }
 function showErr(msg){ errBox.textContent = msg; errBox.style.display = 'block'; }
-function play(ch, btn){
+async function play(ch, btn){
   errBox.style.display = 'none';
   if (hls){ hls.destroy(); hls = null; }
   if (activeBtn) activeBtn.classList.remove('active');
@@ -627,10 +685,18 @@ function play(ch, btn){
   vid.controls = true;
   ph.style.display = 'none'; nowbar.classList.add('live'); nowname.textContent = ch.n;
   document.querySelector('.player-box').scrollIntoView({behavior:'smooth', block:'start'});
+  if (ch.yt){
+    vid.pause(); vid.removeAttribute('src'); vid.load(); vid.style.display = 'none';
+    ytframe.src = 'https://www.youtube.com/embed/' + ch.yt + '?autoplay=1&rel=0';
+    ytframe.style.display = 'block';
+    return;
+  }
+  ytframe.removeAttribute('src'); ytframe.style.display = 'none'; vid.style.display = 'block';
   const fail = () => showErr('القناة «' + ch.n + '» لا تستجيب الآن من مصدرها — جرّب قناة تانية أو عيد المحاولة بعد شوية.');
+  const url = ch.u;
   if (window.Hls && Hls.isSupported()){
     hls = new Hls({maxBufferLength: 30});
-    hls.loadSource(ch.u); hls.attachMedia(vid);
+    hls.loadSource(url); hls.attachMedia(vid);
     hls.on(Hls.Events.MANIFEST_PARSED, () => { vid.play().catch(()=>{}); });
     let retries = 0;
     hls.on(Hls.Events.ERROR, (ev, data) => {
@@ -640,7 +706,7 @@ function play(ch, btn){
       fail();
     });
   } else if (vid.canPlayType('application/vnd.apple.mpegurl')){
-    vid.src = ch.u; vid.play().catch(()=>{});
+    vid.src = url; vid.play().catch(()=>{});
     vid.onerror = fail;
   } else {
     showErr('متصفحك لا يدعم تشغيل البث المباشر هنا.');
