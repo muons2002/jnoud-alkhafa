@@ -1,8 +1,8 @@
 // jnoud-live-data — periodic-by-request updater for جنود الخفاء.
-// Gold (iSagha), Cairo prayer times (Aladhan) and today's matches
+// Cairo prayer times (Aladhan) and today's matches
 // (predictions board) are fetched fresh and cached for 10 minutes;
 // posts/news come from the static live-data.json (daily نشرة).
-// `updated`/`goldUpdated` are the fetch time in Cairo, so the stamp
+// `updated` is the fetch time in Cairo, so the stamp
 // advances with every refresh instead of manual one-off edits.
 
 const CACHE_MS = 10 * 60 * 1000;
@@ -32,27 +32,6 @@ function fmtTime(hhmm) {
   const suffix = h < 12 ? "صباحاً" : "مساءً";
   h = h % 12 || 12;
   return `${h}:${String(m).padStart(2, "0")} ${suffix}`;
-}
-
-async function goldPrices() {
-  const res = await fetch("https://market.isagha.com/prices", {
-    headers: { "User-Agent": "Mozilla/5.0 (JnoudAlKhafa live-data)" },
-  });
-  if (!res.ok) throw new Error("iSagha HTTP " + res.status);
-  let text = await res.text();
-  text = text.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ");
-  text = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  const out = {};
-  for (const karat of [18, 21, 24]) {
-    const m = text.match(new RegExp(
-      `عيار ${karat} iSagha\\.com بيع السعر الذي يبيع به التاجر للعميل ([\\d,]+(?:\\.\\d+)?) ج\\.م`
-    ));
-    if (!m) throw new Error("iSagha karat " + karat + " not found");
-    const v = parseFloat(m[1].replace(/,/g, ""));
-    if (!(v > 1000 && v < 30000)) throw new Error("iSagha price out of range");
-    out["g" + karat] = v;
-  }
-  return out;
 }
 
 async function prayerTimes() {
@@ -95,15 +74,15 @@ async function build(env) {
     headers: { "User-Agent": "JnoudAlKhafa live-data" },
   });
   const data = baseRes.ok ? await baseRes.json() : {};
-  const [gold, prayer, matches] = await Promise.all([
-    goldPrices(), prayerTimes(), todaysMatches(env).catch(() => []),
+  const [prayer, matches] = await Promise.all([
+    prayerTimes(), todaysMatches(env).catch(() => []),
   ]);
-  data.gold = gold;
+  delete data.gold;
   data.prayer = prayer;
   if (matches.length) data.matches = matches;
   const s = stamp(new Date());
   data.updated = s;
-  data.goldUpdated = s;
+  delete data.goldUpdated;
   return data;
 }
 
