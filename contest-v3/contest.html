@@ -307,10 +307,10 @@ function matchHTML(m) {
        (m.closeMin != null ? ' — باب المشاركة يقفل قبل الماتش بـ' + m.closeMin + ' دقيقة' : '') + '</div>';
 
   if (R) {
-    // شريط النتيجة: الرقم داخل span باتجاه LTR بقيمة «الأواي - الهوم» عشان كل رقم يقعد جنب فريقه
+    // شريط النتيجة: الرقم داخل span باتجاه LTR بقيمة «الهوم - الأواي» زي لوحة التحكم والأرشيف، عشان النتيجة تتقرأ بنفس ترتيب الفريقين في كل الأسطح
     h += '<div class="result"><div class="rlabel">النتيجة النهائية ⚽</div>' +
          '<div class="rrow"><span class="rteam">' + logoHTML(m.home, 'sm') + esc(m.home) + '</span>' +
-         '<span class="rsc" dir="ltr">' + R.w + ' - ' + R.h + '</span>' +
+         '<span class="rsc" dir="ltr">' + R.h + ' - ' + R.w + '</span>' +
          '<span class="rteam">' + logoHTML(m.away, 'sm') + esc(m.away) + '</span></div></div>';
     h += podiumHTML(m);
     if (!exactWinners(m).length)
@@ -342,9 +342,9 @@ function matchHTML(m) {
   } else {
     h += entries.slice().reverse().map(e => {
       const win = R && e.h === R.h && e.w === R.w;
-      // النتيجة داخل span باتجاه LTR بقيمة «الأواي - الهوم» زي شريط النتيجة النهائية، عشان القارئ بالعربي يقرأ الهوم أولاً فتطلع النتيجة صح (هـ - واو كانت بتتقرأ معكوسة)
+      // النتيجة داخل span باتجاه LTR بقيمة «الهوم - الأواي» زي شريط النتيجة النهائية ولوحة التحكم
       return '<div class="entry' + (win ? ' win' : '') + '"><span>' + (win ? '🏆 ' : '') + esc(e.name) +
-             '</span><span class="sc" dir="ltr">' + e.w + ' - ' + e.h + '</span></div>';
+             '</span><span class="sc" dir="ltr">' + e.h + ' - ' + e.w + '</span></div>';
     }).join('');
   }
   h += '</div>';
@@ -390,7 +390,7 @@ function histHTML() {
     (item.matches || []).forEach((mm, i) => {
       if (mm.res) {
         h += '<div class="result small"><div class="rrow"><span class="rteam">' + esc(mm.home) + '</span>' +
-             '<span class="rsc" dir="ltr">' + mm.res.w + ' - ' + mm.res.h + '</span>' +
+             '<span class="rsc" dir="ltr">' + mm.res.h + ' - ' + mm.res.w + '</span>' +
              '<span class="rteam">' + esc(mm.away) + '</span></div></div>';
       } else {
         h += '<div class="mtime" style="margin-top:8px">' + esc(mm.home) + ' × ' + esc(mm.away) + '</div>';
