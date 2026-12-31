@@ -545,24 +545,47 @@ svg [stroke="#2FB9D8" i]{stroke:#CFE6F5}svg [fill="#2FB9D8" i]{fill:#CFE6F5}svg 
     });
   }
 
+  function boardTimeToMin(time){
+    var s = String(time || "").replace(/[٠-٩]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩".indexOf(c); });
+    var m = s.match(/(\d{1,2}):(\d{2})/);
+    if(!m) return null;
+    var h = +m[1];
+    if(/ظهر|عصر|مساء|PM/i.test(s) && h < 12) h += 12;
+    if(/صباح|فجر|AM/i.test(s) && h === 12) h = 0;
+    return h * 60 + (+m[2]);
+  }
+
   function fetchBoardMatches(dateStr){
     return fetch("https://jnoud-live-data.m-uons2002.workers.dev/", {cache:"no-store"})
       .then(function(res){ if(!res.ok) throw new Error("HTTP "+res.status); return res.json(); })
       .then(function(d){
-        var evs = (d.matches||[]).filter(function(x){ return x.kickoff; })
-          .filter(function(x){
-            var k = new Date(x.kickoff);
-            var cairo = new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(k).replace(/-/g,"");
-            return cairo === dateStr;
-          })
-          .map(function(x){
+        // Live-data board matches carry {time:"3:00 مساءً", title, note} and no
+        // kickoff timestamp. Derive the kickoff from the Arabic Cairo time on
+        // the payload's Cairo date (d.updated); if a real kickoff ever appears,
+        // prefer it. Only today's board matches exist, so other days get none.
+        var updated = d.updated ? new Date(d.updated) : new Date();
+        if(isNaN(updated)) updated = new Date();
+        var cairoDate = new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(updated).replace(/-/g,"");
+        var offsetMatch = String(d.updated || "").match(/([+-]\d{2}:\d{2})$/);
+        var offset = offsetMatch ? offsetMatch[1] : "+02:00";
+        var evs = (d.matches||[]).map(function(x){
+            var kickoffMs = x.kickoff ? +new Date(x.kickoff) : null;
+            if(!kickoffMs || isNaN(kickoffMs)){
+              var min = boardTimeToMin(x.time);
+              if(min == null) return null;
+              var iso = cairoDate.slice(0,4) + "-" + cairoDate.slice(4,6) + "-" + cairoDate.slice(6,8) +
+                        "T" + pad(Math.floor(min/60)) + ":" + pad(min%60) + ":00" + offset;
+              kickoffMs = +new Date(iso);
+            }
+            var kCairo = new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(kickoffMs)).replace(/-/g,"");
+            if(kCairo !== dateStr) return null;
             var parts = String(x.title||"").split(" × ");
-            return { date:new Date(x.kickoff).toISOString(),
-              status:{type:{state: x.kickoff < Date.now()-130*60000 ? "post" : (x.kickoff <= Date.now() ? "in" : "pre"), shortDetail:"", detail:""}, displayClock:""},
+            return { date:new Date(kickoffMs).toISOString(),
+              status:{type:{state: kickoffMs < Date.now()-130*60000 ? "post" : (kickoffMs <= Date.now() ? "in" : "pre"), shortDetail:"", detail:""}, displayClock:""},
               competitions:[{competitors:[
                 {homeAway:"home", team:{displayName:parts[0]||x.title}, score:""},
                 {homeAway:"away", team:{displayName:parts[1]||""}, score:""}]}] };
-          });
+          }).filter(Boolean);
         return { league:{slug:"jnoud.board", name:"مباريات استطلاع رأي جنود الخفاء (تشمل الدوري المصري)"}, events:evs };
       });
   }
