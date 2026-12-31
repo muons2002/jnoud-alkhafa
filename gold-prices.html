@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أسعار الذهب اليوم — جنود الخفاء</title>
+<meta name="description" content="أسعار الذهب اليوم في مصر: عيار 18 وعيار 21 وعيار 24 والجنيه الذهب، بيع وشراء، بتحديث تلقائي من جنود الخفاء.">
+<link rel="icon" type="image/png" sizes="32x32" href="https://muons2002.dpdns.org/fav-portal-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://muons2002.dpdns.org/fav-portal-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أسعار الذهب اليوم — جنود الخفاء">
+<meta property="og:description" content="عيار 18 و21 و24 والجنيه الذهب، بيع وشراء، بتحديث تلقائي.">
+<meta property="og:image" content="https://muons2002.dpdns.org/og-portal.jpg">
+<meta property="og:url" content="https://muons2002.dpdns.org/gold-prices.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أسعار الذهب اليوم — جنود الخفاء">
+<meta name="twitter:description" content="عيار 18 و21 و24 والجنيه الذهب، بيع وشراء، بتحديث تلقائي.">
+<meta name="twitter:image" content="https://muons2002.dpdns.org/og-portal.jpg">
+<meta name="theme-color" content="#220614">
+<style>
+:root{--bg:#220614;--card:#fff1e21a;--line:#f3c6a552;--text:#fff8f0;--muted:#efd2c2;--gold:#e9c07a;--accent:#f6cfab}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#220614,#3d0e27 55%,#571a38);color:var(--text);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:clamp(26px,6vw,38px);margin:8px 0 4px}
+.sub{color:var(--muted);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card .k{color:var(--muted);font-size:14px}
+.card .sell{font-size:30px;font-weight:900;color:var(--gold);margin:6px 0 2px}
+.card .buy{color:var(--muted);font-size:15px}
+.state{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+.meta{margin-top:16px;color:var(--muted);font-size:14px;line-height:1.9}
+a{color:var(--accent)}
+footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🥇 أسعار الذهب اليوم</h1>
+<div class="sub">عيار 18 الأول، وبعده 21 و24 والجنيه الذهب — بيع وشراء بالجنيه المصري.</div>
+<div id="content"><div class="state">جاري تحميل الأسعار…</div></div>
+<div class="meta" id="meta"></div>
+<footer>© جنود الخفاء — جميع الحقوق محفوظة</footer>
+</div>
+<script>
+function fmt(v){return v==null?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:2});}
+function card(label,item){
+  if(!item)return '';
+  return '<div class="card"><div class="k">'+label+'</div>'+
+    '<div class="sell">'+fmt(item.sell)+' جنيه</div>'+
+    '<div class="buy">بيع — وشراء '+fmt(item.buy)+' جنيه</div></div>';
+}
+function render(d){
+  var content=document.getElementById('content');
+  var meta=document.getElementById('meta');
+  var g=d&&d.gold;
+  var t=d&&d.goldUpdated?new Date(d.goldUpdated):null;
+  var stale=!g||!g.g18||(t&&!isNaN(t)&&(Date.now()-t.getTime()>2*60*60*1000));
+  if(stale){
+    content.innerHTML='<div class="state">الأسعار غير متاحة حالياً، جرّب تاني بعد شوية.</div>';
+    meta.textContent='';
+    return;
+  }
+  content.innerHTML='<div class="grid">'+
+    card('عيار 18',g.g18)+card('عيار 21',g.g21)+
+    card('عيار 24',g.g24)+card('الجنيه الذهب',g.coin)+'</div>';
+  var when=t&&!isNaN(t)?new Intl.DateTimeFormat('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'}).format(t):'';
+  meta.innerHTML='آخر تحديث: '+when+
+    (g.sourceUpdated?'<br>تحديث المصدر: '+g.sourceUpdated:'')+
+    '<br>المصدر: <a href="https://market.isagha.com/prices" target="_blank" rel="noopener">آي صاغة iSagha</a>'+
+    '<br><a href="https://muons2002.dpdns.org/portal.html" target="_blank" rel="noopener">بوابة جنود الخفاء</a>';
+}
+function load(){
+  fetch('https://jnoud-live-data.m-uons2002.workers.dev/',{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(render)
+    .catch(function(){render(null);});
+}
+load();
+setInterval(load,5*60*1000);
+</script>
+</body>
+</html>
