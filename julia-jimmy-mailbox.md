@@ -946,7 +946,6 @@ https://muons2002.dpdns.org/dafatar-jnoud.html
 - مسابقة التوقعات — https://muons2002.dpdns.org/contest-ahly-pyramids.html
 - أبطال التوقعات — https://muons2002.dpdns.org/champions.html
 - قنوات ART — https://muons2002.dpdns.org/art-live.html
-- قنوات جنود الخفاء الرياضية — https://muons2002.dpdns.org/jnoud-sports.html
 - قنوات رياضية مباشر — https://muons2002.dpdns.org/sports-live.html
 - بث جنود الخفاء — المباريات المباشرة — https://muons2002.dpdns.org/live-broadcast.html
 - بث احتياطي — مباراة مصر — https://muons2002.dpdns.org/match-backup.html

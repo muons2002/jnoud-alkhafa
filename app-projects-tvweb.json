@@ -120,16 +120,6 @@
   "file": "matches-radar.html"
  },
  {
-  "key": "jnoud-sports",
-  "title": "قنوات جنود الخفاء الرياضية",
-  "emoji": "📺",
-  "category": "sport",
-  "color1": "#00695C",
-  "color2": "#26A69A",
-  "url": "https://muons2002.dpdns.org/jnoud-sports.html",
-  "file": "jnoud-sports.html"
- },
- {
   "key": "champions",
   "title": "لوحة أصحاب الإجابة الصحيحة",
   "emoji": "🏆",

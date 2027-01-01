@@ -50,11 +50,9 @@ h2{font-size:20px;margin:18px 0 4px}.row{display:flex;justify-content:space-betw
     <a class="btn alt" target="_blank" rel="noopener" href="https://yallashootstudio.com/">🎯 يلا شوت ستوديو</a>
     <a class="btn alt" target="_blank" rel="noopener" href="https://beinmatch.yachts/">📡 بين ماتش</a>
     <a class="btn alt" target="_blank" rel="noopener" href="https://snrtlive.ma/">🇲🇦 الرياضية المغربية — رسمي</a>
-    <a class="btn alt" target="_blank" rel="noopener" href="jnoud-sports.html">📺 قنواتنا الرياضية</a>
   </div></div>
   <div class="card"><h2 style="margin-top:0">روابط سريعة</h2><div class="btns">
     <a class="btn alt" href="#sites">مواقع البث</a>
-    <a class="btn alt" target="_blank" rel="noopener" href="jnoud-sports.html">قنوات رياضية</a>
     <a class="btn alt" target="_blank" rel="noopener" href="jnoud-tv.html">قنوات التلفزيون</a>
     <a class="btn alt" target="_blank" rel="noopener" href="matches-radar.html">نتائج مباشرة</a>
     <a class="btn alt" target="_blank" rel="noopener" href="contest.html">استطلاع الرأي</a>
@@ -71,7 +69,7 @@ function render(matches,updated,failed){
   const next=items.find(m=>m.mins>now);
   const hero=open||next;
   const main=document.getElementById('main');
-  if(hero){const [a,b]=splitTeams(hero.title);const isOpen=!!open;main.innerHTML='<div class="card main"><span class="badge'+(isOpen?'':' soon')+'">'+(isOpen?'المشاهدة مفتوحة':'يبدأ قريباً')+'</span> <span class="time"></span><div class="teams"><div class="team"><div class="shirt">⚽</div><div class="name"></div></div><div class="vs">VS</div><div class="team"><div class="shirt">⚽</div><div class="name"></div></div></div>'+(isOpen?'<div class="btns"><a class="btn watch" href="#sites">▶ شاهد البث</a><a class="btn alt" target="_blank" rel="noopener" href="jnoud-sports.html">قنوات رياضية</a></div>':'<div class="note">زر المشاهدة يفتح قبل الماتش بـ30 دقيقة.</div>')+'<div class="note">كارت المشاهدة يقفل بعد انتهاء الماتش.</div></div>';main.querySelector('.time').textContent=hero.time;const names=main.querySelectorAll('.name');names[0].textContent=a;names[1].textContent=b;}
+  if(hero){const [a,b]=splitTeams(hero.title);const isOpen=!!open;main.innerHTML='<div class="card main"><span class="badge'+(isOpen?'':' soon')+'">'+(isOpen?'المشاهدة مفتوحة':'يبدأ قريباً')+'</span> <span class="time"></span><div class="teams"><div class="team"><div class="shirt">⚽</div><div class="name"></div></div><div class="vs">VS</div><div class="team"><div class="shirt">⚽</div><div class="name"></div></div></div>'+(isOpen?'<div class="btns"><a class="btn watch" href="#sites">▶ شاهد البث</a></div>':'<div class="note">زر المشاهدة يفتح قبل الماتش بـ30 دقيقة.</div>')+'<div class="note">كارت المشاهدة يقفل بعد انتهاء الماتش.</div></div>';main.querySelector('.time').textContent=hero.time;const names=main.querySelectorAll('.name');names[0].textContent=a;names[1].textContent=b;}
   else if(failed){main.innerHTML='<div class="card"><div class="empty">تعذّر تحميل مباريات اليوم — تحقق من الاتصال.<br><br><button class="btn watch" id="retryBtn" type="button" style="border:0;cursor:pointer;font:inherit">🔄 إعادة المحاولة</button><div class="note">تقدر تشاهد من <a href="#sites" style="color:#f5c451">مواقع البث</a> مباشرة.</div></div></div>';const rb=document.getElementById('retryBtn');if(rb)rb.addEventListener('click',load);}
   else main.innerHTML='<div class="card"><div class="empty">لا توجد مباريات متاحة الآن</div></div>';
   const list=document.getElementById('list');list.innerHTML='';
