@@ -136,8 +136,12 @@ html[data-theme=light] .c0{--catc:#7a2148}html[data-theme=light] .c1{--catc:#9a5
 
 html{scroll-padding-top:104px}
 h2,.catsec,.most,.quick{scroll-margin-top:104px}
-.platbadge{display:inline-block;margin-inline-start:6px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid var(--accent);color:var(--text);font-size:12px;font-weight:900;vertical-align:middle;white-space:nowrap}
-.apkbadge{display:inline-block;margin-inline-start:8px;padding:2px 9px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--bg1);font-size:12px;font-weight:900;vertical-align:middle;white-space:nowrap}
+/* Badge row fix 2027-01-01: badges on their own row, readable in every theme */
+.card .badges{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 5px}
+.card .platbadge{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid var(--accent);color:var(--text);font-size:12.5px;font-weight:900;line-height:1.5;white-space:nowrap}
+.card .apkbadge{display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f6cfab,#e9c07a);border:1px solid #b97b12;color:#3d0c22;font-size:12.5px;font-weight:900;line-height:1.5;white-space:nowrap}
+html[data-theme=light] .card .platbadge{background:#7a2b4d14;color:#3d0c22}
+.card .main>span:last-child{padding-inline-end:46px}
 </style></head><body><div class="wrap">
 <header><div class="logo"><img id="logoImg" src="emblem-alpha-light.png" alt="شعار جنود الخفاء" width="360" height="329" fetchpriority="high" decoding="async"></div><div><h1 id="h1">جنود الخفاء</h1><div class="sub" id="sub">كل مشاريعنا في مكان واحد</div></div>
 <button class="theme" id="themeBtn" type="button">🎨 الثيم</button></header>
@@ -223,7 +227,7 @@ const isFav=p=>favs.includes(p.url);
 function saveFavs(){try{localStorage.setItem('jnoud-portal-favs',JSON.stringify(favs))}catch(e){}}
 function toggleFav(url){favs=favs.includes(url)?favs.filter(u=>u!==url):[...favs,url];saveFavs();renderMost();renderGrid();}
 const catIdx=c=>Math.max(0,CATS.indexOf(c)-1);
-function cardHTML(p,i,big){const f=isFav(p);return `<div class="card${big?' big':''}"><a class="main" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="tile t${catIdx(p.cat)}">${esc(p.icon)}</span><span><b>${esc(pName(p,i))}${/\.apk(\?|$)/i.test(p.url)?`<span class="apkbadge">${esc(T().apk)}</span><span class="platbadge">${esc(p.platform==='tv'?T().apkTv:p.platform==='both'?T().apkBoth:T().apkAndroid)}</span>`:''}</b><span>${esc(pDesc(p,i))}</span></span></a><button type="button" class="favbtn${f?' on':''}" data-fav="${esc(p.url)}" aria-pressed="${f}" aria-label="${esc(f?T().favRemove:T().favAdd)}: ${esc(pName(p,i))}" title="${esc(f?T().favRemove:T().favAdd)}">${f?'⭐':'☆'}</button></div>`;}
+function cardHTML(p,i,big){const f=isFav(p);return `<div class="card${big?' big':''}"><a class="main" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="tile t${catIdx(p.cat)}">${esc(p.icon)}</span><span><b>${esc(pName(p,i))}</b>${/\.apk(\?|$)/i.test(p.url)?`<span class="badges"><span class="apkbadge">${esc(T().apk)}</span><span class="platbadge">${esc(p.platform==='tv'?T().apkTv:p.platform==='both'?T().apkBoth:T().apkAndroid)}</span></span>`:''}<span>${esc(pDesc(p,i))}</span></span></a><button type="button" class="favbtn${f?' on':''}" data-fav="${esc(p.url)}" aria-pressed="${f}" aria-label="${esc(f?T().favRemove:T().favAdd)}: ${esc(pName(p,i))}" title="${esc(f?T().favRemove:T().favAdd)}">${f?'⭐':'☆'}</button></div>`;}
 function bindFavs(root){root.querySelectorAll('[data-fav]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();toggleFav(b.dataset.fav);});}
 const MOST=['quran.html','live-broadcast.html','contest.html','jnoud-tv.html','sat-db.html'];
 function renderMost(){const el=document.getElementById('most');el.innerHTML=MOST.map(u=>{const i=PROJECTS.findIndex(p=>p.url.endsWith(u));return i<0?'':cardHTML(PROJECTS[i],i,true);}).join('');bindFavs(el);}
