@@ -210,16 +210,6 @@
   "file": "bein-sports.html"
  },
  {
-  "key": "lessons-player",
-  "title": "مشغل الدروس التعليمية",
-  "emoji": "▶️",
-  "category": "audio",
-  "color1": "#AD1457",
-  "color2": "#EC407A",
-  "url": "https://muons2002.dpdns.org/lessons/player.html",
-  "file": "player.html"
- },
- {
   "key": "jnoud-player",
   "title": "مشغل جنود الخفاء",
   "emoji": "▶️",

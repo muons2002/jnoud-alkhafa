@@ -970,7 +970,6 @@ https://muons2002.dpdns.org/dafatar-jnoud.html
 - مشغل جنود الخفاء — https://muons2002.dpdns.org/tv.html
 - تطبيقات جنود الخفاء — https://muons2002.dpdns.org/jnoud-apps.html
 - تحديث تطبيق جنود الخفاء — https://muons2002.dpdns.org/app-update.html
-- مشغل الدروس التعليمية — https://muons2002.dpdns.org/lessons/player.html
 - إضافة سيرفرك للمشغل — https://muons2002.dpdns.org/pair.html
 - لعبة الثعبان — https://muons2002.dpdns.org/snake/
 
